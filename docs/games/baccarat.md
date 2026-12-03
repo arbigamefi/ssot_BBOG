@@ -11,7 +11,8 @@
 
 The module implements the standard baccarat third-card table:
 
-- Initial deal: Player, Banker, Player, Banker
+- Initial deal: Player, Banker, Player, Banker (zero-based draw slots 0 through 3).
+- Player’s third card uses slot 4. Banker’s third card always uses slot 5, including when Player stands and slot 4 is unused. Each slot uses the same bet ID, roll index and seed with its own draw index in `RNG.roll2`.
 - Naturals: if either side has total `8` or `9`, both sides stand
 - Player draws on totals `0..5` and stands on `6..7`
 - Banker draw behavior follows the standard third-card table based on Banker total and Player third card
