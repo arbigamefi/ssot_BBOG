@@ -612,11 +612,12 @@ function GameInfoPanel({
 }) {
   const tagline = safeT(t, `casino.room.gameInfo.${slug}.tagline`);
   const houseEdge = houseEdgeBps == null ? "—" : `${(houseEdgeBps / 100).toFixed(2)}%`;
-  const bets = readBets(t, slug).map((bet) =>
-    houseEdgeBps == null
-      ? { ...bet, multiplier: "—" }
-      : applyGameInfoMultiplier(bet, slug, houseEdgeBps, t)
-  );
+  const grossDiceOdds = slug === "dice";
+  const bets = readBets(t, slug).map((bet) => {
+    if (grossDiceOdds) return bet;
+    if (houseEdgeBps == null) return { ...bet, multiplier: "—" };
+    return applyGameInfoMultiplier(bet, slug, houseEdgeBps, t);
+  });
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
@@ -664,7 +665,7 @@ function GameInfoPanel({
           </table>
         </div>
         <p className="mt-3 text-[11px] leading-5 text-fg-muted">
-          {t("casino.room.audit.infoFormulaNote")}
+          {t(grossDiceOdds ? "casino.room.gameInfo.dice.payoutNote" : "casino.room.audit.infoFormulaNote")}
         </p>
       </section>
     </div>

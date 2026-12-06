@@ -1,6 +1,7 @@
 import * as React from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { decodeDiceParams } from "@ssot/ssot/encoding";
 import { kenoMultiplier } from "@ssot/ssot/domain";
 
 import { CoinTossStage } from "./coin-toss/stage";
@@ -13,6 +14,7 @@ import { SicBoStage } from "./sic-bo/stage";
 import {
   applyHouseEdgeToMultiplier,
   baccaratMultiplier,
+  buildGameParams,
   PLINKO_FACTOR_TABLE,
   sicBoMultiplier
 } from "../room/params";
@@ -113,6 +115,18 @@ describe("game room stages", () => {
 
     fireEvent.change(screen.getByRole("slider"), { target: { value: "60" } });
     expect(onTargetChange).toHaveBeenCalledWith(60);
+    for (const [attempt, target] of [[1, 2], [99, 98]]) {
+      fireEvent.change(screen.getByRole("slider"), { target: { value: String(attempt) } });
+      const selected = onTargetChange.mock.lastCall?.[0];
+      expect(selected).toBe(target);
+      for (const direction of ["under", "over"] as const) {
+        const bet = buildGameParams({
+          slug: "dice", diceTarget: selected, diceDirection: direction, coinSide: "HEADS",
+          rouletteSpots: [], kenoSpots: [], plinkoRisk: "medium"
+        });
+        expect(bet.ok && decodeDiceParams(bet.params)).toEqual({ direction, target });
+      }
+    }
   });
 
   it("runs Dice reveal before completing the stage", () => {
