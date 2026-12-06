@@ -123,6 +123,8 @@ Owner 于 2026-10-25 追加两项决定：
 
    **主网接线已执行并完成最终确认（2026-11-12）**。Owner 于北京时间 01:28:37 执行接线。交易 `0x742d217d…bc7c1` 在区块 56,138,708 的回执 `status=1`，22 条 `CallExecuted` 与封存批次逐项一致。Infura 和 Alchemy 的回执与区块哈希一致，两家 `finalized` 均推进到 56,139,835 并覆盖回执。接线状态为 `Done`，池 1 已注册且 `active=false`，激活为 `Unset`。回调域、多签及签名人代码核对通过。K0-4 生产日志记录 ops 和公开频道的执行公告，公开帖于北京时间 01:30:43 发布。监控成功提交游标 56,139,026，失败为 0。证据 `dist/mainnet-wiring-execution-2026-11-12/` 的清单 `19c5191a…` 共 23 项。归档 `2026-11-12-mainnet-wiring-execution/` 恢复 24/24。按 Owner 指令准备 `579058d3f` 对应的主网签名发布包，主网投注和 LP 入金保持关闭。 [链上回执](https://basescan.org/tx/0x742d217db494c9b872af9c35a24ff175f049b815d938ec2f9a5002049d6bc7c1) · [K0-4 公开公告](https://t.me/arbigamefiops/26)
 
+   **主网 keeper 已追平并通过 30 分钟验收（2026-12-06）**。北京时间 18:24:49 至 18:54:59 的 10 次采样连续覆盖 1,810 秒。主网和测试网 keeper 均为 `running`，队列为零，两网 K0-4 游标推进。末次主网治理、应付款和 Vault 账本游标均为 finalized 区块 66,815,217。此前中断的采样未计入本窗口。证据归档 `2026-12-06-base-mainnet-keeper-acceptance/`，恢复校验 16/16。下一步准备将 `arbigamefi.com` 路由到主网 Web，测试网使用 `sepolia.arbigamefi.com` 并保留旧收据跳转。主网投注和 LP 入金继续关闭。
+
 ## 6. 工作包 A：发布工具与 CI
 
 | 编号 | 内容 | 来源 | 涉及文件 | 验收 |
