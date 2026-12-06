@@ -125,6 +125,15 @@ Owner 于 2026-10-25 追加两项决定：
 
    **主网 keeper 已追平并通过 30 分钟验收（2026-12-06）**。北京时间 18:24:49 至 18:54:59 的 10 次采样连续覆盖 1,810 秒。主网和测试网 keeper 均为 `running`，队列为零，两网 K0-4 游标推进。末次主网治理、应付款和 Vault 账本游标均为 finalized 区块 66,815,217。此前中断的采样未计入本窗口。证据归档 `2026-12-06-base-mainnet-keeper-acceptance/`，恢复校验 16/16。下一步准备将 `arbigamefi.com` 路由到主网 Web，测试网使用 `sepolia.arbigamefi.com` 并保留旧收据跳转。主网投注和 LP 入金继续关闭。
 
+   **双网 keeper 已分流，主域已切至 Base 主网（2026-12-06，UTC+8）**。测试网 keeper 的 HTTP RPC 于 19:50 切至 Tenderly，主网使用 Infura，两网 WebSocket 继续使用 Alchemy。分流前后各取 15 分钟（19:33:46–19:48:46、19:50:51–20:05:51），主网 HTTP 429 告警由 14 条降至 3 条，测试网由 20 条降至 0 条。主网 19:51:53.958、19:54:36.367 两条为 `casino.keeper.scan_failed`，19:55:26.786 一条为 `casino.keeper.governance_scan_failed`。这些是应用日志条数，供应商限额数值未核实。
+
+   CI 47641988952 和双网预检通过，20:00 切换后公网 `arbigamefi.com` 返回 8453、`sepolia.arbigamefi.com` 返回 84532。旧收据 `/casino/receipt/84532/1?view=detail` 以 302 跳至测试网，保留查询串并返回 200。主网投注及 LP 入金的客户端和服务端开关均关闭。至 20:06:18 的六个切换后样本双网均正常。窗口外另有一条主网 429（20:12:52.432，`casino.keeper.scan_failed`）；20:29:52 主网 keeper 因 `pools` 显示 degraded，治理和应付款扫描已追平，测试网健康。原始记录及回退脚本归档于 `2026-12-06-base-dual-keeper-domain-cutover/`，恢复校验 54/54。
+
+   **生产回退**。两项可独立执行；同时撤回时按以下顺序操作。归档时已核对备份和脚本，未在生产演练回退。
+
+   1. 回退域名，在生产主机执行 `bash /root/agf-domain-preflight-20261206-wtAtQW0S/domain-cutover/host.sh rollback /root/agf-domain-8453-DnSiYbev`。脚本先将双域切回测试网，再恢复主网 Web 原 Compose、网络及 Caddy 配置。验收双域均返回 84532，旧收据跳转后返回 200，主网本地 Web 返回 8453。
+   2. 回退测试网 keeper 分流，在生产主机执行 `bash /root/agf-keeper-http-IPR0ubs4/sepolia-http.sh rollback`。脚本核对当前 Compose 与候选一致，恢复原配置并仅重建测试网 keeper。恢复共用 Infura 后，从运维机运行归档内的 `bash current-state.sh`，核对双网健康、队列和游标，观察 429 是否回升。遇到配置漂移先核对差异。
+
 ## 6. 工作包 A：发布工具与 CI
 
 | 编号 | 内容 | 来源 | 涉及文件 | 验收 |

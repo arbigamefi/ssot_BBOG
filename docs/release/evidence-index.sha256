@@ -132,6 +132,10 @@ fe46f80ba5265579da73a204c79fd8e23ebca63411ccc07bd484d007be8683e1  2026-11-12-mai
 4dca38a0ddb3b0fcc8185633d4ab12aad1d3978f9dea36519949b7a52795ac6f  2026-11-12-mainnet-wiring-execution/dist.PATHS.txt
 5e990dc36b00314c6715d05d1e69c9893792e8622d41fdce166ae1c6799c1828  2026-11-12-mainnet-wiring-execution/dist.tar.gz
 6518aba92fea80a9c8235ef9e82290f2942e875078021e655f2996b28a013009  2026-11-12-mainnet-wiring-execution/restore-check.json
+57778f04ef3a1da3edd28e712f4aacfd7293ab0747bcccf1a91583394e92839d  2026-12-06-base-dual-keeper-domain-cutover/dist.MANIFEST.sha256
+00f5c9fa062262cebf3c036a58b570c070be257629c79081647b1b1b4609da73  2026-12-06-base-dual-keeper-domain-cutover/dist.PATHS.txt
+0e64f77679271b30f790d40299cf568efd1e93041364e62fea5c685aab7d22a2  2026-12-06-base-dual-keeper-domain-cutover/dist.tar.gz
+6bd2c882a1fc599186613963f50d3f18b8ad2fab79e5a1202e4f077df8c4ad8e  2026-12-06-base-dual-keeper-domain-cutover/restore-check.json
 1bbcde7b260c5cc67b8011fb3b592b76fbdce8a2c1ba386cf573358f0dc4377f  2026-12-06-base-mainnet-keeper-acceptance/dist.MANIFEST.sha256
 f0efd5047e12cf252b560a794dd5045a10ae283182aea17ad19f8c83c0c22224  2026-12-06-base-mainnet-keeper-acceptance/dist.PATHS.txt
 1dcbbdefd0b823445877e1ab824c07f998ba69e2a809a6f33a518b261386a923  2026-12-06-base-mainnet-keeper-acceptance/dist.tar.gz
