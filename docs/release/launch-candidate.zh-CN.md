@@ -134,6 +134,12 @@ Owner 于 2026-10-25 追加两项决定：
    1. 回退域名，在生产主机执行 `bash /root/agf-domain-preflight-20261206-wtAtQW0S/domain-cutover/host.sh rollback /root/agf-domain-8453-DnSiYbev`。脚本先将双域切回测试网，再恢复主网 Web 原 Compose、网络及 Caddy 配置。验收双域均返回 84532，旧收据跳转后返回 200，主网本地 Web 返回 8453。
    2. 回退测试网 keeper 分流，在生产主机执行 `bash /root/agf-keeper-http-IPR0ubs4/sepolia-http.sh rollback`。脚本核对当前 Compose 与候选一致，恢复原配置并仅重建测试网 keeper。恢复共用 Infura 后，从运维机运行归档内的 `bash current-state.sh`，核对双网健康、队列和游标，观察 429 是否回升。遇到配置漂移先核对差异。
 
+   **主网 keeper 已切至 PublicNode，双网追平后通过 30 分钟验收（2026-12-06，UTC+8）**。Infura 池扫描先出现三次 HTTP 429，放慢请求后又返回 HTTP 402。21:49:36 主网 keeper 切至 PublicNode，读链和交易提交使用同一 HTTP 端点，请求间隔为 7,200 毫秒。本次核对了提交路径配置，未广播测试交易。测试网 keeper 继续使用 Tenderly。
+
+   21:56:17–22:26:22，两网各五类游标越过官方节点参照高度后连续采集 148 对样本，覆盖 1,805 秒，最大间隔 13 秒。主网和测试网分别完成 14 和 31 次池扫描，账务均有效，游标均推进并通过持久化核对。两网均未观察到 HTTP 429 或 402。客户端和服务端核验确认主网投注和 LP 入金均关闭。证据归档 `2026-12-06-base-mainnet-keeper-publicnode/`，恢复校验 45/45。
+
+   **回退主网 keeper HTTP**。在生产主机先核实 Infura 额度已恢复、主网队列为空，并按归档内 `rollback-check.txt` 比对脚本及备份摘要。确认当前 Compose 覆盖文件与 `http.candidate` 一致、`http.before` 与 `pace.yml` 一致后，执行 `bash /root/agf-mainnet-pools-0OoefbA2/switch-http.sh rollback`。发现配置漂移时先核对差异。脚本恢复 Infura 和 7,200 毫秒请求间隔，只重建主网 keeper。随后核对运行镜像、链 ID、持久化游标和双域健康；从追平开始重新连续观察 30 分钟，检查池账务、队列、429、402，并复查主网两个开关。封存时已只读核对回退输入，未执行生产回退。
+
 ## 6. 工作包 A：发布工具与 CI
 
 | 编号 | 内容 | 来源 | 涉及文件 | 验收 |

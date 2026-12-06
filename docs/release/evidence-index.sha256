@@ -140,3 +140,7 @@ fe46f80ba5265579da73a204c79fd8e23ebca63411ccc07bd484d007be8683e1  2026-11-12-mai
 f0efd5047e12cf252b560a794dd5045a10ae283182aea17ad19f8c83c0c22224  2026-12-06-base-mainnet-keeper-acceptance/dist.PATHS.txt
 1dcbbdefd0b823445877e1ab824c07f998ba69e2a809a6f33a518b261386a923  2026-12-06-base-mainnet-keeper-acceptance/dist.tar.gz
 d64e1702745ebaa2e807233201d6c2a56bf7bbf15b90dbbdec3b3829e54025e4  2026-12-06-base-mainnet-keeper-acceptance/restore-check.json
+8f5415b18158bc97ce32cf7fbd545461d6b9f26ee1973f641524dbc33491a2de  2026-12-06-base-mainnet-keeper-publicnode/dist.MANIFEST.sha256
+f3e10b4b8675a206642d8d14d6bbe2a5e861e10fcbe9c7ffc5b6062ec6131c86  2026-12-06-base-mainnet-keeper-publicnode/dist.PATHS.txt
+0e1a12213477c5393fe8aeca63cf78cb4d1ca1070d2bc3ca802718a760564697  2026-12-06-base-mainnet-keeper-publicnode/dist.tar.gz
+67dd9e2577323c637cb7198b6f19420914eae06213cd1511e0d5508b8672894c  2026-12-06-base-mainnet-keeper-publicnode/restore-check.json
