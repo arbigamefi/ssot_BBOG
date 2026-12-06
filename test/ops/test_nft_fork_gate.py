@@ -28,13 +28,28 @@ class NftForkGateTests(unittest.TestCase):
             '  return {"hash":"0x"+("b" if os.environ.get("REORG_AFTER_GOVERNANCE") else "a")*64}\n'
             'if __name__=="__main__":\n'
             ' if os.environ.get("REJECT_GOVERNANCE"): sys.exit(1)\n'
-            ' # The release state, replayed from the checkpoint the record signs.\n'
-            ' assert (os.environ["GOVERNANCE_VERIFY_MODE"], os.environ["GOVERNANCE_CHECKPOINT"],\n'
-            '         os.environ["GOVERNANCE_CHECKPOINT_SHA256"]) == ("release", "checkpoint.json", "0x"+"c"*64)\n'
-            ' print(json.dumps({"status":"verified", "chainId":84532, "blockNumber":50000123, "blockHash":"0x"+"a"*64}))\n')
+            ' from pathlib import Path\n'
+            ' chain=json.loads(Path(os.environ["SNAPSHOT_PATH"]).read_text())["chainId"]\n'
+            ' checkpoint=os.environ["GOVERNANCE_CHECKPOINT"]\n'
+            ' assert os.environ["GOVERNANCE_VERIFY_MODE"]=="release"\n'
+            ' refreshed=os.environ.get("EXPECT_REFRESH")=="1"\n'
+            ' if refreshed: assert Path("refresh-verified").is_file()\n'
+            ' expected="./governance-checkpoint-refreshed-latest-v16.json" if refreshed else "checkpoint.json"\n'
+            ' assert checkpoint==expected\n'
+            ' assert os.environ["GOVERNANCE_CHECKPOINT_SHA256"]=="0x"+("d" if refreshed else "c")*64\n'
+            ' if chain==8453 and not os.environ.get("FORK_RPC_URL"):\n'
+            '  assert os.environ["RPC_URL"]=="https://base-rpc.publicnode.com"\n'
+            '  assert os.environ["GOVERNANCE_LOG_PAGE_BLOCKS"]=="5000"\n'
+            ' print(json.dumps({"status":"verified", "chainId":chain, "blockNumber":50000123, "blockHash":"0x"+"a"*64}))\n')
         forge = self.root / 'bin/forge'
         forge.write_text(f'#!{sys.executable}\n' +
                          'import json, os, pathlib, sys\n'
+                         'if any("VerifyCheckpointRefreshV16" in arg for arg in sys.argv):\n'
+                         ' assert pathlib.Path(os.environ["CHECKPOINT_REFRESH_PATH"]).is_file()\n'
+                         ' assert pathlib.Path(os.environ["REFRESHED_CHECKPOINT_PATH"]).is_file()\n'
+                         ' if os.environ.get("REJECT_SIGNATURE"): sys.exit(1)\n'
+                         ' pathlib.Path("refresh-verified").touch()\n'
+                         ' sys.exit(0)\n'
                          'pathlib.Path("invocation.json").write_text(json.dumps({"args":sys.argv[1:],'
                          '"env":{k:v for k,v in os.environ.items() if k.startswith("NFT_")}}))\n'
                          'count=int(os.environ.get("TEST_COUNT", "4"))\n'
@@ -84,6 +99,24 @@ class NftForkGateTests(unittest.TestCase):
             with self.subTest(env=env):
                 self.assertNotEqual(self.run_gate(**env).returncode, 0)
                 self.assertFalse((self.root / 'invocation.json').exists())
+
+    def test_mainnet_selects_verified_refresh_and_publicnode(self):
+        self.snapshot['chainId'] = 8453
+        self.env.pop('FORK_RPC_URL')
+        self.env.pop('GOVERNANCE_LOG_PAGE_BLOCKS', None)
+        no_refresh = self.run_gate()
+        self.assertEqual(no_refresh.returncode, 0, no_refresh.stderr)
+        (self.root / 'governance-checkpoint-refresh-latest-v16.json').write_text(
+            json.dumps({'checkpointSha256': '0x' + 'd' * 64}))
+        partial = self.run_gate()
+        self.assertNotEqual(partial.returncode, 0)
+        self.assertIn('incomplete checkpoint refresh', partial.stderr)
+        (self.root / 'governance-checkpoint-refreshed-latest-v16.json').write_text('{}')
+        rejected = self.run_gate(EXPECT_REFRESH='1', REJECT_SIGNATURE='1')
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertFalse((self.root / 'refresh-verified').exists())
+        accepted = self.run_gate(EXPECT_REFRESH='1')
+        self.assertEqual(accepted.returncode, 0, accepted.stderr)
 
     def test_reorg_after_governance_rejects_even_when_every_fork_test_passes(self):
         result = self.run_gate(REORG_AFTER_GOVERNANCE='1')

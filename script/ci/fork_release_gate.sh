@@ -36,7 +36,13 @@ fi
 # The Base public RPCs serve the gate: governance replay pages and retries within their limits. FORK_RPC_URL
 # overrides them, for example with an operator endpoint from script/tools/with-ops-rpc.sh.
 case "$CHAIN_ID" in
-  8453) NETWORK="base"; RPC_URL="${FORK_RPC_URL:-https://mainnet.base.org}" ;;
+  8453)
+    NETWORK="base"
+    RPC_URL="${FORK_RPC_URL:-https://base-rpc.publicnode.com}"
+    if [[ "$RPC_URL" == https://base-rpc.publicnode.com ]]; then
+      export GOVERNANCE_LOG_PAGE_BLOCKS="${GOVERNANCE_LOG_PAGE_BLOCKS:-5000}"
+    fi
+    ;;
   84532) NETWORK="base_sepolia"; RPC_URL="${FORK_RPC_URL:-https://sepolia.base.org}" ;;
   *)
     echo "unsupported chainId=$CHAIN_ID; the release gate covers Base and Base Sepolia"
@@ -61,7 +67,22 @@ echo "[fork gate] network=$NETWORK chainId=$CHAIN_ID wrapper=$WRAPPER"
 # verified the record and the checkpoint's digest before this step).
 RELEASE_PATH="${RELEASE_PATH:-deployments/release-latest-v16.json}"
 GOVERNANCE_CHECKPOINT_PATH="${GOVERNANCE_CHECKPOINT_PATH:-deployments/governance-checkpoint-latest-v16.json}"
-CHECKPOINT_SHA256=$(jq -er '.checkpointSha256' "$RELEASE_PATH")
+SIGNED_RECORD="$RELEASE_PATH"
+if [[ "$CHAIN_ID" == 8453 ]]; then
+  # Resolve optional refresh files inside the imported bundle, alongside its verified release record.
+  release_dir=$(dirname "$RELEASE_PATH")
+  refresh="$release_dir/governance-checkpoint-refresh-latest-v16.json"
+  refreshed="$release_dir/governance-checkpoint-refreshed-latest-v16.json"
+  if [[ -e "$refresh" || -e "$refreshed" ]]; then
+    [[ -f "$refresh" && -f "$refreshed" ]] || { echo "incomplete checkpoint refresh" >&2; exit 1; }
+    SNAPSHOT_PATH="$SNAPSHOT_PATH" RELEASE_PATH="$RELEASE_PATH" CHECKPOINT_REFRESH_PATH="$refresh" \
+      REFRESHED_CHECKPOINT_PATH="$refreshed" \
+      forge script script/release/VerifyCheckpointRefreshV16.s.sol:VerifyCheckpointRefreshV16
+    SIGNED_RECORD="$refresh"
+    GOVERNANCE_CHECKPOINT_PATH="$refreshed"
+  fi
+fi
+CHECKPOINT_SHA256=$(jq -er '.checkpointSha256' "$SIGNED_RECORD")
 GOVERNANCE_RESULT=$(SNAPSHOT_PATH="$SNAPSHOT_PATH" RPC_URL="$RPC_URL" GOVERNANCE_VERIFY_MODE=release \
   GOVERNANCE_CHECKPOINT="$GOVERNANCE_CHECKPOINT_PATH" GOVERNANCE_CHECKPOINT_SHA256="$CHECKPOINT_SHA256" \
   "${PYTHON:-python3}" script/release/verify_governance.py)
