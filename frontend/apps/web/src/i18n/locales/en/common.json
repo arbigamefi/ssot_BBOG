@@ -27,6 +27,7 @@
       },
       "links": {
         "casino": "Casino",
+        "rewards": "Rewards",
         "liquidity": "Liquidity",
         "status": "System status",
         "support": "Support",
@@ -102,7 +103,8 @@
       "unknown": "The transaction could not be completed. Check your wallet activity before trying again."
     },
     "asset": "Asset",
-    "closeMessage": "Close message"
+    "closeMessage": "Close message",
+    "tip": "What {term} means"
   },
   "metadata": {
     "siteTitle": "ArbiGameFi",
@@ -188,14 +190,12 @@
     },
     "lobby": {
       "title": "Pick a game.",
-      "lede": "Casino games on Base. Chainlink VRF picks every result, a win pays straight to your wallet, and every settled bet has a receipt anyone can check.",
       "testnet": {
         "note": "Bets on {chain} use test USDC, which has no value, plus a little test ETH for gas.",
         "faucet": "Get test USDC"
       },
       "noRelease": "Games aren't available on this network yet.",
       "games": {
-        "lede": "Each table prints its win chance and the most one bet can return, with the {rate} house edge already counted. The live maximum also depends on the house pool's free capital and is shown before you sign.",
         "chance": "Win chance",
         "pays": "Pays",
         "upTo": "Up to",
@@ -204,7 +204,6 @@
         "label": "{name}. {line} Win chance {chance}. {pays}",
         "paysFixed": "Pays {multiplier} times the stake.",
         "paysUpTo": "Pays up to {multiplier} times the stake.",
-        "note": "One transaction can play up to {rounds} rounds. The quote you sign shows the stake, the multiplier, your win chance and the fees.",
         "empty": "No game is taking bets right now.",
         "items": {
           "coinToss": "Call heads or tails.",
@@ -237,6 +236,7 @@
         "total": "Total stake",
         "fee": "Randomness fee",
         "feeUpTo": "up to {fee}",
+        "feeTip": "Pays Chainlink for the random number. One fee covers every round, and what isn't used goes back to your wallet.",
         "rounds": "Rounds",
         "fewer": "One round fewer",
         "more": "One more round",
@@ -247,7 +247,6 @@
         "max": "Max {amount}",
         "maxUnknown": "Max",
         "balance": "Balance {amount} {symbol}.",
-        "connectHint": "Connect a wallet to see your balance here.",
         "gameRounds": "{game}, {rounds} rounds"
       },
       "action": {
@@ -1022,7 +1021,8 @@
       "testnet": "A {chain} test network receipt. Test funds have no value.",
       "loading": "Printing the receipt…",
       "details": {
-        "title": "Where these facts come from",
+        "title": "Technical details",
+        "facts": "Where these facts come from",
         "lede": "Every line of the receipt is read from the chain, or from the bet index that copies it. Contract names appear only here.",
         "player": "Player",
         "referrerL1": "Direct referrer",
@@ -1213,7 +1213,6 @@
         "release": "Make {amount} claimable"
       },
       "kinds": {
-        "title": "What each line means",
         "payable": {
           "title": "Claimable balance",
           "detail": "The stake of a bet that had to be voided, or a payout that could not be sent when the bet settled. A claim pays all of it to your wallet."
@@ -1282,14 +1281,14 @@
         "pays": "Pays your wallet about",
         "stays": "Stays, locked 24 more hours"
       },
+      "depositMore": "Deposit terms",
       "depositTerms": "Each deposit is its own NFT with its own 24-hour lock, and takes part in game results from the start. Transferring the NFT keeps its deadline.",
       "ordering": "Once its lock expires, available capital may be withdrawn before a bet's result is recorded on-chain. Capital that remains or arrives later may share gains or absorb losses from earlier bets. The 24-hour lock does not remove this transaction-ordering risk.",
       "withdrawTitle": "Withdraw from the {symbol} house pool",
-      "withdrawTerms": "Choose a deposit and how much of it to take out. The money goes straight to your wallet.",
-      "connectHint": "Connect a wallet to deposit or withdraw.",
       "deposits": "Your deposit NFTs",
       "empty": "This wallet has no deposits in this pool.",
       "percent": "Share to withdraw",
+      "withdrawMore": "Withdrawal terms",
       "partial": "A partial withdrawal locks the remaining deposit for another 24 hours. A full withdrawal closes the NFT. The amount is an estimate; your transaction signs a percentage and is checked again against current chain state.",
       "shared": "All deposits share the pool's free capital. Bets and other withdrawals can change the amount, and no date for a full payout is guaranteed.",
       "stubLabel": "Deposit NFT {id}, worth {amount}",
@@ -1440,6 +1439,20 @@
         "deposit": "Paid by {payer} for {owner}",
         "withdraw": "Paid to {receiver}",
         "transfer": "From {from} to {to}"
+      }
+    },
+    "answers": {
+      "earn": {
+        "title": "What you earn",
+        "detail": "A share of the house edge on every settled bet, split across the pool. No return is promised."
+      },
+      "lose": {
+        "title": "What you can lose",
+        "detail": "Your deposit pays the winners, so a run of player wins can cut it, in the worst case to nothing."
+      },
+      "leave": {
+        "title": "How fast you can leave",
+        "detail": "Each deposit unlocks after 24 hours. Then you can withdraw up to the pool's free capital, first come, first served."
       }
     }
   },
@@ -1602,7 +1615,7 @@
       },
       "houseEdge": {
         "title": "House edge",
-        "detail": "Every game keeps {rate} of a win. It is already counted in the multipliers below.",
+        "detail": "Every game keeps {rate} of a win. Every payout you see already counts it.",
         "action": "See where it is set"
       },
       "changes": {
@@ -1617,88 +1630,41 @@
       }
     },
     "games": {
-      "title": "Games and what they pay",
-      "lede": "The right side of each stub is the most one bet can return, with the {rate} house edge already counted. The live maximum also depends on the house pool's free capital and is shown before you sign.",
-      "pays": "pays",
-      "upTo": "up to",
-      "note": "One transaction can play up to {rounds} rounds. The quote you sign shows the stake, the multiplier, your win chance and the fees.",
-      "items": {
-        "coinToss": {
-          "name": "Coin toss",
-          "desc": "Heads or tails."
+      "title": "Pick a game"
+    },
+    "ways": {
+      "title": "Play, refer, or fund the house.",
+      "titleClosed": "Play, or fund the house.",
+      "play": {
+        "title": "Play",
+        "detail": "Connect a wallet, pick a game and sign one transaction. A win pays straight to your wallet.",
+        "action": "Pick a game",
+        "look": "See the games"
+      },
+      "refer": {
+        "title": "Refer",
+        "detail": "Send a friend your link. You get part of the house edge on every bet they settle, and they get part of it back.",
+        "action": "Get your link"
+      },
+      "fund": {
+        "title": "Fund",
+        "detail": "Put USDC in the house pool and take the other side of every bet. You share half the house edge, and your deposit can fall, at worst to zero.",
+        "action": "About liquidity"
+      },
+      "sheet": {
+        "label": "Example",
+        "bet": "Bet",
+        "edge": "House edge, {percent}",
+        "goes": "Where the {amount} goes",
+        "parts": {
+          "player": "Back to the player",
+          "referrer": "Referral rewards",
+          "pool": "House pool",
+          "operator": "Operator"
         },
-        "dice": {
-          "name": "Dice",
-          "desc": "Set a line and pick a side. Win chance from 2% to 97%."
-        },
-        "roulette": {
-          "name": "Roulette",
-          "desc": "A single-zero wheel."
-        },
-        "baccarat": {
-          "name": "Baccarat",
-          "desc": "Back the player, the banker or a tie."
-        },
-        "sicBo": {
-          "name": "Sic bo",
-          "desc": "Bet on the roll of three dice."
-        },
-        "slots": {
-          "name": "Slots",
-          "desc": "Three reels. Pairs, triples and triple sevens pay."
-        },
-        "plinko": {
-          "name": "Plinko",
-          "desc": "Choose a risk level and drop the ball through eight rows."
-        },
-        "keno": {
-          "name": "Keno",
-          "desc": "Pick up to five numbers and match the draw."
-        }
+        "note": "This is a referred player's bet, on a long-run average. With no referrer, both rewards stay with the operator. The house pool also wins or loses on every bet.",
+        "noteClosed": "On a long-run average. The house pool also wins or loses on every bet."
       }
-    },
-    "steps": {
-      "title": "How one bet works",
-      "items": [
-        {
-          "title": "Pick a game and an amount",
-          "detail": "You see the multiplier, your win chance and the fees before anything is signed."
-        },
-        {
-          "title": "Sign one transaction",
-          "detail": "Your stake moves into the public house pool contract, and Chainlink is asked for a random number."
-        },
-        {
-          "title": "Get paid, keep the receipt",
-          "detail": "The bet settles when the number arrives. A win pays straight to your wallet in that same transaction."
-        }
-      ],
-      "late": "<lead>If the random number never arrives,</lead> you can take your stake back after {wait}. The randomness fee for that request is not returned.",
-      "hours": "{count, plural, one {an hour} other {# hours}}",
-      "minutes": "{count, plural, one {a minute} other {# minutes}}"
-    },
-    "liquidity": {
-      "title": "Or take the other side of every bet",
-      "lede": "Liquidity providers fund the house pool that pays the winners. Before you deposit, here are the three answers that matter.",
-      "earn": {
-        "title": "What you earn",
-        "detail": "A share of the house edge on every settled bet, split across the pool. No return is promised."
-      },
-      "lose": {
-        "title": "What you can lose",
-        "detail": "Your deposit pays the winners, so a run of player wins can cut it, in the worst case to nothing."
-      },
-      "leave": {
-        "title": "How fast you can leave",
-        "detail": "Each deposit unlocks after 24 hours. Then you can withdraw up to the pool's free capital, first come, first served."
-      },
-      "figures": {
-        "label": "House pool in {symbol}",
-        "pool": "In the house pool",
-        "free": "Free to pay winners",
-        "turnover": "Staked since launch"
-      },
-      "more": "How liquidity works"
     }
   },
   "legal": {
@@ -1926,6 +1892,10 @@
       "bound": "Your referrer is recorded on-chain.",
       "rejected": "This wallet cannot be your referrer. You may already have one, or it would make you refer yourself or close a loop."
     },
+    "invite": {
+      "text": "{wallet} invited you. You get back {percent} of the house edge on every bet you settle.",
+      "more": "How rewards work"
+    },
     "earned": {
       "title": "Your rewards",
       "claim": "Claim your rewards",
@@ -1983,31 +1953,31 @@
       "title": "How rewards are paid",
       "items": {
         "cost": {
-          "title": "The house pays",
+          "title": "Rewards come from the house",
           "detail": "Rewards come out of the operator’s half of the house edge. The house pool keeps its half, and the player’s odds and payouts stay the same."
         },
         "result": {
-          "title": "Win or lose",
+          "title": "Wins and losses earn the same",
           "detail": "The house edge is worked out on the stake, so a winning bet and a losing bet pay the same reward. A refunded or voided bet pays none."
         },
         "rebate": {
-          "title": "Your own bets",
+          "title": "Money back on your own bets",
           "detail": "If someone referred you, part of the house edge on your own bets comes back to you. Without a referrer there is no rebate."
         },
         "second": {
-          "title": "One level further",
+          "title": "Players your players refer",
           "detail": "When a player you referred refers someone else, you get a smaller share of that person’s bets. It ends there."
         },
         "vesting": {
-          "title": "Vesting",
+          "title": "Part of a reward vests",
           "detail": "Part of every referral reward becomes claimable little by little. Rebates on your own bets never wait."
         },
         "locked": {
-          "title": "New players",
+          "title": "Rewards from new players start locked",
           "detail": "Until a player you referred has bet enough, the rest of the reward from their bets is locked. After that you can unlock it on this page."
         },
         "rates": {
-          "title": "The rates",
+          "title": "Where the rates come from",
           "detail": "These rates are read from the contracts. Governance can change them, and a bet keeps the rates it was placed at."
         }
       },
@@ -2100,6 +2070,10 @@
         "q": "How do I start playing?",
         "a": "Connect a wallet, pick a game and set your stake. You need {symbol} on {chain} for the stake and a little ETH for the randomness fee and gas. There is no sign-up: a win is paid straight to your wallet.",
         "closed": "Betting isn’t open here yet. Until it opens, you can read each game’s rules and odds, or play with test USDC on Base Sepolia."
+      },
+      "steps": {
+        "q": "How does a bet work?",
+        "a": "You see the multiplier, your win chance and the fees before anything is signed. Your stake moves into the public house pool contract, and Chainlink is asked for a random number. The bet settles when the number arrives. A win pays straight to your wallet in that same transaction."
       },
       "funds": {
         "q": "How do I get test funds on {chain}?",

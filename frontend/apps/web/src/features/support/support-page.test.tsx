@@ -49,7 +49,7 @@ describe("SupportPage", () => {
   });
   afterEach(cleanup);
 
-  it("shows every answer in the open and jumps to each group", () => {
+  it("folds every answer under its question and jumps to each group", () => {
     renderPage();
     expect(screen.getByRole("heading", { level: 1, name: "Help" })).toBeVisible();
     for (const group of SUPPORT_GROUPS) {
@@ -58,7 +58,10 @@ describe("SupportPage", () => {
         expect(answer(item).getByRole("heading", { level: 3 })).toBeVisible();
       }
     }
-    expect(answer("start").getByText(/You need USDC on Base Sepolia/)).toBeVisible();
+    const start = answer("start");
+    expect(start.getByText(/You need USDC on Base Sepolia/)).not.toBeVisible();
+    fireEvent.click(start.getByRole("heading", { level: 3 }));
+    expect(start.getByText(/You need USDC on Base Sepolia/)).toBeVisible();
   });
 
   it("offers the faucets on a test network only", () => {
@@ -78,6 +81,7 @@ describe("SupportPage", () => {
     (access) => {
       state.access = access;
       renderPage();
+      fireEvent.click(answer("start").getByRole("heading", { level: 3 }));
       expect(answer("start").getByText(/Betting isn’t open here yet/)).toBeVisible();
       expect(answer("start").getByRole("link", { name: "Play on Base Sepolia" })).toBeVisible();
       expect(answer("start").queryByText(/Connect a wallet/)).toBeNull();

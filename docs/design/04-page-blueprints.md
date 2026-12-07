@@ -32,25 +32,31 @@ Must show, in this order:
   (`02-voice-and-copy.md` §8) and its one action, and a real receipt beside it. The receipt
   rotates through the latest settled bets, wins and losses alike, never only wins. On a phone the
   receipt's net result is inside the first screen.
+- **Games, on carbon.** The lobby's felt tables, one per enabled game, with its win chance and what
+  it pays.
 - **Verify, on paper.** A table of what the player can check and where: randomness, contract
   source, the house edge, the governance timelock and system status. The
   guardian joins it when the release manifest carries the guardian's address; the licence when
   the operator's licence number is published.
-- **Games, on paper.** One ticket stub per enabled game: its name, its multiplier range and a
-  link. Minimum stake and the round limit appear once, in a footnote.
-- **How a bet works, on paper.** Three numbered steps, the only numbered list on the page, plus
-  what happens if randomness is late.
-- **Liquidity, on carbon.** What a deposit funds, the worst case, and how and when it can be
-  withdrawn. No promised returns.
-- **Footer, on carbon-deep.** Official channels, legal pages, restricted regions.
+- **Three ways in, on carbon.** Play, refer or fund: one sentence and one link each, beside a sheet
+  that divides one bet's house edge at the rates read from the contract. No promised returns, no
+  second-level referral, and the worst case of a deposit stands in its sentence. While betting is
+  closed nothing can be earned by referring, so it is left out.
+- **Footer, on carbon-deep.** Official channels with the support address, legal pages, restricted
+  regions.
+
+How a bet works, step by step, is answered on `/support`.
+
+A visitor who came through a referral link sees whose it was and what it gives them back, on one
+line at the top of `/`, `/casino` and a receipt, until a referrer is recorded for their wallet.
 
 Failure behaviour: a figure that cannot be read shows `—`; the page still renders.
 
 ## 3. `/casino`
 
 Purpose: game discovery. **The tables are the page:** one line holds the title and the site state,
-the tables follow at once, all eight in the first screen of a 1440 × 900 window, and the prose on
-how betting works and what the figures mean is small print under them.
+the tables follow at once, all eight in the first screen of a 1440 × 900 window, and no prose explains
+them.
 
 Must show:
 
@@ -327,8 +333,8 @@ Purpose: the permanent, shareable receipt. It prints §1 in full and links back 
   cards) and the randomness fee are read from the chain when the bet belongs to the release the
   site runs; otherwise the fee prints `—`. The bet index records no place-bet transaction, so the
   receipt prints the bet's block and links the settling transaction.
-- **On paper:** where the facts come from (player, referrers, asset and GameHub contracts, block,
-  last event, index or chain logs) and the `HouseEdgeAllocated` turnover allocation.
+- **On paper, folded:** where the facts come from (player, referrers, asset and GameHub contracts,
+  block, last event, index or chain logs) and the `HouseEdgeAllocated` turnover allocation.
 - **States:** loading prints an empty sheet with the feed bar; a placed or randomness-ready bet
   is paper still printing (stake, request, refund time, no stamp) and the page asks again every
   10 seconds; a finished bet whose amounts are not all indexed prints the same way; a missing bet
@@ -368,7 +374,7 @@ Must show:
 - each claimable amount with its own button, which claims all of it;
 - rewards that are not claimable yet, apart from those that are;
 - why nothing can be sent, when the wallet or the site cannot;
-- what each kind of claim is, with or without a wallet.
+- what each line is, behind the tip beside it.
 
 ## 9. `/liquidity`
 
@@ -422,8 +428,8 @@ paused pool is not a fault: pausing is how betting is kept closed. Contract addr
 Static pages: a simple text layout, no wallet requirement, no marketing claims the protocol does
 not support.
 
-- `/support` groups its questions by the moment a player asks them and shows every answer in the
-  open. How to start follows the site state; the faucets appear on a test network only. Its only
+- `/support` groups its questions by the moment a player asks them, each answer folded under its
+  question. How to start follows the site state; the faucets appear on a test network only. Its only
   contacts are the support address and the official channels.
 - `/legal/*` sets the key points on carbon beside the title and the full text on paper. The date
   under the title is `TERMS_VERSION` (`config/legal.ts`); moving it asks every player to accept the
@@ -436,6 +442,10 @@ not support.
 - Product copy is localized.
 - Chain/release facts come from release artifacts or SDK reads, not guesses.
 - Error states tell the user what to do next.
+- Explanations are folded: a term's behind its tip (`components/tip.tsx`), a rule's or an answer's
+  under its heading, a slip's small print under its name (`components/fold.tsx`). Never folded,
+  because the player signs on it: that a deposit can fall to zero, the 24-hour lock, and the most
+  the randomness fee can be.
 
 The entry gate opens on `/casino` and the pages under it, not on the rest of the site. It asks for
 age, location and the terms, and opens again for a player who accepted an earlier `TERMS_VERSION`.

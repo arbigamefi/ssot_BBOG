@@ -19,6 +19,7 @@ const sdk = vi.hoisted(() => ({
   bank: { getPlayerPayable: vi.fn() }
 }));
 
+vi.mock("../rewards/invite-strip", () => ({ InviteStrip: () => null }));
 vi.mock("next/link", () => ({
   default: ({ href, children, ...props }: any) => (
     <a href={href} {...props}>

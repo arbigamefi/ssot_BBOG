@@ -19,18 +19,15 @@ const state = {
   betsPending: false,
   betsError: false,
   disabled: undefined as ReadonlySet<string> | undefined,
-  overview: undefined as any,
-  overviewPending: false,
-  overviewError: false
+  rates: undefined as any
 };
 
-vi.mock("@tanstack/react-query", () => ({
-  useQuery: () => ({
-    data: state.overview,
-    isPending: state.overviewPending,
-    isError: state.overviewError
-  })
+vi.mock("../../features/rewards/use-rewards", () => ({
+  useRewardPool: () => ({ poolId: 1, symbol: "USDC", decimals: 6 }),
+  useRewardTerms: (poolId?: number) => ({ data: poolId == null ? undefined : state.rates })
 }));
+
+vi.mock("../../features/rewards/invite-strip", () => ({ InviteStrip: () => null }));
 
 vi.mock("../../ssot/release/release-provider", () => ({
   useRelease: () => ({ release: state.release, chainId: state.chainId })
@@ -120,9 +117,7 @@ afterEach(() => {
     betsPending: false,
     betsError: false,
     disabled: undefined,
-    overview: undefined,
-    overviewPending: false,
-    overviewError: false
+    rates: undefined
   });
 });
 
@@ -169,7 +164,7 @@ describe("home page", () => {
   it("says when no bet has settled instead of printing a made-up receipt", () => {
     renderHome();
     expect(screen.getByRole("status")).toHaveTextContent("No bet has settled yet.");
-    expect(screen.queryByRole("article")).toBeNull();
+    expect(screen.queryByRole("article", { name: /Receipt/ })).toBeNull();
     expect(screen.queryByRole("button", { name: "Print another receipt" })).toBeNull();
   });
 
@@ -249,60 +244,57 @@ describe("home page", () => {
     );
     expect(
       within(ledger).getByText(
-        "Every game keeps 2% of a win. It is already counted in the multipliers below."
+        "Every game keeps 2% of a win. Every payout you see already counts it."
       )
     ).toBeVisible();
     expect(within(ledger).queryByText(/audit/i)).toBeNull();
   });
 
-  it("prints a ticket stub for each enabled game with its top multiplier", () => {
+  it("sets a table for each enabled game with its win chance and top multiplier", () => {
     state.disabled = new Set(["0x03"]);
     renderHome();
-    const games = screen.getByRole("region", { name: "Games and what they pay" });
-    const coin = within(games).getByRole("link", { name: /Coin toss/ });
+    const games = screen.getByRole("region", { name: "Pick a game" });
+    const coin = within(games).getByRole("link", { name: /^Coin toss\./ });
     expect(coin).toHaveAttribute("href", "/casino/coin-toss");
-    expect(coin).toHaveTextContent("pays1.96×");
-    expect(within(games).getByRole("link", { name: /Dice/ })).toHaveTextContent("up to49×");
+    expect(coin).toHaveTextContent("Pays1.96×");
+    expect(within(games).getByRole("link", { name: /^Dice\./ })).toHaveTextContent("Up to49.00×");
     expect(within(games).queryByRole("link", { name: /Keno/ })).toBeNull();
-    expect(within(games).getByText(/One transaction can play up to 25 rounds/)).toBeVisible();
-    expect(screen.getByText(/you can take your stake back after an hour/)).toBeVisible();
   });
 
-  it("shows the house pool figures it read, and a dash for what it could not", () => {
-    const rows = [
-      {
-        address: USDC,
-        symbol: "USDC",
-        decimals: 6,
-        lpCapital: 1_000_000n,
-        lockedCapital: 250_000n,
-        turnover: 12_500_000n
-      },
-      {
-        address: USDC,
-        symbol: "USDC",
-        decimals: 6,
-        lpCapital: 500_000n,
-        lockedCapital: 0n,
-        turnover: 0n
-      }
-    ];
-    state.overview = rows;
-    const { rerender } = renderHome();
-    const figures = screen.getByLabelText("House pool in USDC");
-    expect(figures).toHaveTextContent("In the house pool1.50USDC");
-    expect(figures).toHaveTextContent("Free to pay winners1.25USDC");
-    expect(figures).toHaveTextContent("Staked since launch12.50USDC");
-
-    // A failed refresh keeps the old data in the cache; it is no longer current.
-    state.overviewError = true;
-    rerender(
-      <NextIntlClientProvider locale="en" messages={en}>
-        <HomePageClient />
-      </NextIntlClientProvider>
+  it("shows the three ways in, and where one bet's house edge goes", async () => {
+    vi.stubEnv("NEXT_PUBLIC_CASINO_RISK_IN_ENABLED", "true");
+    state.rates = { playerBps: 1_000, referrerBps: 2_000, secondReferrerBps: 500 };
+    renderHome();
+    const ways = within(screen.getByRole("region", { name: "Play, refer, or fund the house." }));
+    expect(ways.getByRole("link", { name: "Pick a game" })).toHaveAttribute("href", "/casino");
+    expect(ways.getByRole("link", { name: "Get your link" })).toHaveAttribute("href", "/rewards");
+    expect(ways.getByRole("link", { name: "About liquidity" })).toHaveAttribute(
+      "href",
+      "/liquidity"
     );
-    expect(screen.getByLabelText("House pool in USDC")).toHaveTextContent(
-      "In the house pool—Free to pay winners—Staked since launch—"
+    expect(ways.getByText(/at worst to zero/)).toBeVisible();
+    const sheet = await ways.findByRole("article", { name: "Example" });
+    expect(sheet).toHaveTextContent("Bet100.00 USDCHouse edge, 2%2.00 USDC");
+    expect(sheet).toHaveTextContent(
+      "Back to the player0.20Referral rewards0.50House pool1.00Operator0.30"
+    );
+  });
+
+  it("invents no split it could not read", async () => {
+    vi.stubEnv("NEXT_PUBLIC_CASINO_RISK_IN_ENABLED", "true");
+    renderHome();
+    expect(await screen.findByRole("article", { name: "Example" })).toHaveTextContent(
+      "Back to the player—Referral rewards—House pool1.00Operator—"
+    );
+  });
+
+  it("promotes no referrals while betting is closed", async () => {
+    renderHome();
+    const ways = within(screen.getByRole("region", { name: "Play, or fund the house." }));
+    expect(ways.getByRole("link", { name: "See the games" })).toHaveAttribute("href", "/casino");
+    expect(ways.queryByRole("link", { name: "Get your link" })).toBeNull();
+    expect(await ways.findByRole("article", { name: "Example" })).toHaveTextContent(
+      "House pool1.00Operator1.00"
     );
   });
 
@@ -311,6 +303,6 @@ describe("home page", () => {
     renderHome("zh-Hans");
     expect(screen.getByRole("heading", { level: 1, name: "每一注都打印一张凭证。" })).toBeVisible();
     expect(screen.getByRole("article", { name: "第 1 注的凭证" })).toHaveTextContent("庄家优势 2%");
-    expect(screen.getByText(/1 小时后你可以取回下注额/)).toBeVisible();
+    expect(screen.getByRole("heading", { level: 2, name: "玩，或者出资。" })).toBeVisible();
   });
 });

@@ -29,6 +29,8 @@ vi.mock("../../../features/casino/use-casino-stats", () => ({
   useCasinoStats: () => ({ data: state.stats })
 }));
 
+vi.mock("../../../features/rewards/invite-strip", () => ({ InviteStrip: () => null }));
+
 vi.mock("next/link", () => ({
   default: ({ href, children, ...props }: any) => (
     <a href={href} {...props}>
@@ -97,8 +99,6 @@ describe("casino lobby", () => {
     expect(screen.getByRole("link", { name: /^Keno\./ })).toHaveTextContent(
       "Win chance9.5%–33.3%Up to490.49×"
     );
-    expect(screen.getByText(/with the 2% house edge already counted/)).toBeVisible();
-    expect(screen.getByText(/up to 25 rounds/)).toBeVisible();
   });
 
   it("leaves out a game GameHub has disabled", () => {

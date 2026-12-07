@@ -3,13 +3,14 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { SECTION_GRID } from "../../components/styles";
+import { Fold, Folds } from "../../components/fold";
+import { HEADING, SECTION_GRID } from "../../components/styles";
 import { getExplorerAddressUrl } from "../../config/chain-registry";
 import { shortId } from "../../lib/format";
 import { RECEIPT_LINK } from "./printed-receipt";
 import type { ReceiptPageView } from "./receipt-page-model";
 
-/** Where the receipt's facts come from, on paper: addresses, the index, the turnover allocation. */
+/** The technical details, folded: where the receipt's facts come from, and the turnover allocation. */
 export function ReceiptDetails({ view }: { view: Extract<ReceiptPageView, { kind: "printed" }> }) {
   const t = useTranslations("receipt.page.details");
   const locale = useLocale();
@@ -67,59 +68,62 @@ export function ReceiptDetails({ view }: { view: Extract<ReceiptPageView, { kind
   return (
     <section aria-labelledby="receipt-details-title" className="bg-paper py-section text-carbon">
       <div className={SECTION_GRID}>
-        <div className="mb-head lg:col-span-7">
-          <h2
-            id="receipt-details-title"
-            className="text-heading font-extrabold text-balance break-keep"
-          >
-            {t("title")}
-          </h2>
-          <p className="mt-4 max-w-[34em] text-lede text-faded">{t("lede")}</p>
-        </div>
-        <dl className="lg:col-span-7">
-          {rows.map((row) => (
-            <div
-              key={row.key}
-              className="grid grid-cols-1 gap-x-columns gap-y-1 border-t border-thermal py-3 sm:grid-cols-[14em_minmax(0,1fr)]"
-            >
-              <dt className="text-faded">{row.label}</dt>
-              <dd className="font-semibold tabular-nums [overflow-wrap:anywhere]">
-                {"href" in row && row.href ? (
-                  <a
-                    href={row.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className={RECEIPT_LINK}
-                  >
-                    {row.value}
-                  </a>
-                ) : (
-                  (row.value ?? "—")
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        {allocation ? (
-          <div className="mt-section lg:col-span-7">
-            <h3 className="text-lede font-extrabold">{t("allocation.title")}</h3>
-            <p className="mt-2 max-w-[34em] text-faded">{t("allocation.lede")}</p>
-            <dl className="mt-6">
-              {shares.map((row) => (
-                <div
-                  key={row.key}
-                  className="grid grid-cols-1 gap-x-columns gap-y-1 border-t border-thermal py-3 sm:grid-cols-[minmax(0,1fr)_auto]"
-                >
-                  <dt className="text-faded">{row.label}</dt>
-                  <dd className="font-semibold tabular-nums sm:text-right">
-                    {row.value} {bet.symbol}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ) : null}
+        <h2 id="receipt-details-title" className={`mb-head lg:col-span-4 ${HEADING}`}>
+          {t("title")}
+        </h2>
+        <Folds on="paper" className="lg:col-span-8">
+          <Fold on="paper" title={t("facts")}>
+            <p>{t("lede")}</p>
+            <Rows
+              rows={rows.map((row) => ({
+                key: row.key,
+                label: row.label,
+                value:
+                  "href" in row && row.href ? (
+                    <a
+                      href={row.href}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className={RECEIPT_LINK}
+                    >
+                      {row.value}
+                    </a>
+                  ) : (
+                    (row.value ?? "—")
+                  )
+              }))}
+            />
+          </Fold>
+          {allocation ? (
+            <Fold on="paper" title={t("allocation.title")}>
+              <p>{t("allocation.lede")}</p>
+              <Rows rows={shares.map((row) => ({ ...row, value: `${row.value} ${bet.symbol}` }))} />
+            </Fold>
+          ) : null}
+        </Folds>
       </div>
     </section>
+  );
+}
+
+function Rows({
+  rows
+}: {
+  rows: ReadonlyArray<{ key: string; label: string; value: React.ReactNode }>;
+}) {
+  return (
+    <dl className="mt-5">
+      {rows.map((row) => (
+        <div
+          key={row.key}
+          className="grid grid-cols-1 gap-x-columns gap-y-1 border-t border-thermal py-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+        >
+          <dt>{row.label}</dt>
+          <dd className="font-semibold text-carbon tabular-nums [overflow-wrap:anywhere]">
+            {row.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }

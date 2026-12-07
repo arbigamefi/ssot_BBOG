@@ -109,13 +109,12 @@ describe("ClaimsPageClient", () => {
   });
   state.pools = [usdcPool];
 
-  it("asks for a wallet and still explains what can be claimed", () => {
+  it("asks for a wallet first", () => {
     show();
     expect(screen.getByRole("heading", { level: 1, name: "Claims" })).toBeInTheDocument();
     expect(screen.getByText("Connect a wallet to see what it can claim.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Connect wallet" })).toBeInTheDocument();
     expect(screen.queryByTestId("claim-slip")).toBeNull();
-    expect(screen.getByText("Locked rewards")).toBeInTheDocument();
   });
 
   it("claims what each pool owes the player, pool by pool", async () => {
@@ -132,7 +131,21 @@ describe("ClaimsPageClient", () => {
       )
     );
     // The other pool owes nothing, so it has no button.
-    expect(paper.getAllByRole("button")).toHaveLength(1);
+    expect(paper.getAllByRole("button", { name: /^Claim/ })).toHaveLength(1);
+  });
+
+  it("says what a line is behind its tip", async () => {
+    connect({});
+    show();
+    const paper = within(await slip());
+    const tip = paper.getByRole("button", { name: "What Rewards means" });
+    const note = paper.getByText(en.portfolio.claims.kinds.rewards.detail);
+    expect(note).not.toBeVisible();
+    fireEvent.click(tip);
+    expect(note).toBeVisible();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(note).not.toBeVisible();
+    expect(tip).toHaveFocus();
   });
 
   it("claims all the rewards in the pool's asset, and the fee refund in ETH", async () => {

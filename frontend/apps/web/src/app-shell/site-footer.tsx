@@ -4,16 +4,22 @@ import * as React from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { OFFICIAL_CHANNELS } from "../config/site";
+import { OFFICIAL_CHANNELS, SUPPORT_EMAIL } from "../config/site";
 import { useCompliance } from "../features/compliance";
 import { FOCUS_ON_CARBON } from "../components/styles";
 
-const LINK = `inline-flex min-h-11 items-center text-on-carbon-muted decoration-1 underline-offset-4 hover:text-paper hover:underline ${FOCUS_ON_CARBON}`;
+const LINK = `inline-flex min-h-11 items-center text-on-carbon-muted lg:min-h-8 decoration-1 underline-offset-4 hover:text-paper hover:underline ${FOCUS_ON_CARBON}`;
 const INLINE_LINK = `font-semibold text-paper underline decoration-1 underline-offset-4 ${FOCUS_ON_CARBON}`;
 
 /** Footer links grouped by reader (03-information-architecture.md §4). */
 const FOOTER_GROUPS = [
-  { key: "play", links: [{ key: "casino", href: "/casino" }] },
+  {
+    key: "play",
+    links: [
+      { key: "casino", href: "/casino" },
+      { key: "rewards", href: "/rewards" }
+    ]
+  },
   {
     key: "liquidity",
     links: [
@@ -40,8 +46,8 @@ export function SiteFooter() {
   return (
     // In a game room the phone's bet slip is docked over the bottom of the page; the footer clears it.
     <footer className="house-lights bg-carbon-deep font-text text-note text-on-carbon-muted max-[720px]:[body:has([data-slip])_&]:pb-52">
-      <div className="mx-auto box-content grid max-w-page grid-cols-1 gap-x-columns gap-y-10 px-gutter py-section lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <div className="mx-auto box-content grid max-w-page grid-cols-1 gap-x-columns gap-y-10 px-gutter py-14 lg:grid-cols-12">
+        <div className="lg:col-span-4">
           <p className="flex items-center gap-3">
             <span
               aria-hidden
@@ -72,7 +78,7 @@ export function SiteFooter() {
 
         <nav
           aria-label={t("label")}
-          className="grid grid-cols-2 gap-x-columns gap-y-8 sm:grid-cols-4 lg:col-span-7"
+          className="grid grid-cols-2 gap-x-columns gap-y-8 sm:grid-cols-4 lg:col-span-8 lg:grid-cols-[1fr_1fr_1fr_auto]"
         >
           {FOOTER_GROUPS.map((group) => (
             <section key={group.key} aria-labelledby={`footer-${group.key}`}>
@@ -113,6 +119,14 @@ export function SiteFooter() {
                   className={LINK}
                 >
                   {t("links.x")}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${SUPPORT_EMAIL}`} className={LINK}>
+                  <span>
+                    {SUPPORT_EMAIL.split("@")[0]}@<wbr />
+                    {SUPPORT_EMAIL.split("@")[1]}
+                  </span>
                 </a>
               </li>
             </ul>

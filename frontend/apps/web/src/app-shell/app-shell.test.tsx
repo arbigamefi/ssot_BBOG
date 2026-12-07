@@ -181,7 +181,10 @@ describe("AppShell", () => {
     const footer = screen.getByRole("contentinfo");
     expect(footer.className).toContain("bg-carbon-deep");
     const group = (name: string) => linksIn(within(footer).getByRole("region", { name }));
-    expect(group("Play")).toEqual([["Casino", "/casino"]]);
+    expect(group("Play")).toEqual([
+      ["Casino", "/casino"],
+      ["Rewards", "/rewards"]
+    ]);
     expect(group("Liquidity")).toEqual([
       ["Liquidity", "/liquidity"],
       ["System status", "/status"]
@@ -194,7 +197,8 @@ describe("AppShell", () => {
     ]);
     expect(group("Official channels")).toEqual([
       ["Telegram", "https://t.me/arbigamefi"],
-      ["X (@arbi_game_fi)", "https://x.com/arbi_game_fi"]
+      ["X (@arbi_game_fi)", "https://x.com/arbi_game_fi"],
+      ["support@arbigamefi.com", "mailto:support@arbigamefi.com"]
     ]);
     expect(within(footer).getByRole("link", { name: "Operations" }).getAttribute("href")).toBe(
       "/ops"

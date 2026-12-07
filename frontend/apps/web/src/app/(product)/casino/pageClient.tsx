@@ -1,65 +1,36 @@
 "use client";
 
 import * as React from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 
 import { getCasinoAccess, isBettingClosed } from "../../../config/casino-access";
 import { getAppChain } from "../../../config/chain-registry";
 import { FOCUS_ON_CARBON, SECTION_GRID } from "../../../components/styles";
 import { TESTNET_USDC_FAUCET } from "../../../config/site";
 import { getDefaultCasinoPoolAssetContext } from "../../../ssot/release/pool-asset";
-import { useGameStubs } from "../../../features/casino/game-stubs";
-import { formatWinChance, winChanceRange } from "../../../features/casino/lobby-odds";
-import { LobbyTables, type LobbyTable } from "../../../features/casino/lobby-tables";
+import { LobbyTables } from "../../../features/casino/lobby-tables";
 import { useCasinoStats } from "../../../features/casino/use-casino-stats";
 import { BettingClosed, ClosedDock } from "../../../features/home/home-sections";
 import { PrintedFigure } from "../../../components/printed-figure";
 import { splitAmount, type SignedAmount } from "../../../lib/amount";
+import { InviteStrip } from "../../../features/rewards/invite-strip";
 import { useRelease } from "../../../ssot/release/release-provider";
 
 /**
  * The casino lobby in Carbon copy, all on carbon. The tables are the page: one small felt table per
  * game the release ships and GameHub has not disabled, each with its win chance and what one bet
- * can return, under one line with the title and the site state. What the figures mean is printed
- * below them. No paper: paper is for the slip and the receipt in the rooms.
+ * can return, under one line with the title and the site state. No paper: paper is for the slip and
+ * the receipt in the rooms.
  */
 export function CasinoLobbyClient() {
   const t = useTranslations("casino.lobby");
-  const names = useTranslations("casino.room.names");
-  const locale = useLocale();
   const { chainId, release } = useRelease();
   const access = getCasinoAccess(chainId);
   const chainName = getAppChain(chainId)?.name ?? String(chainId);
-  const houseEdgeBps = release?.defaultHouseEdgeBps ?? 0;
-  const houseEdgeRate = new Intl.NumberFormat(locale, {
-    style: "percent",
-    maximumFractionDigits: 2
-  }).format(houseEdgeBps / 10_000);
-  const stubs = useGameStubs(release?.gamesMeta, houseEdgeBps);
-  const maxRounds = release?.gamesMeta.reduce((max, game) => Math.max(max, game.maxBetCount), 0);
-
-  const tables = stubs.map((stub): LobbyTable => {
-    const [low, high] = winChanceRange(stub.slug, houseEdgeBps);
-    const from = formatWinChance(low, locale);
-    const to = formatWinChance(high, locale);
-    const name = names(stub.key);
-    const line = t(`games.items.${stub.key}`);
-    const multiplier = `${stub.multiplier.whole}.${stub.multiplier.fraction.padEnd(2, "0")}`;
-    return {
-      ...stub,
-      name,
-      chance: from === to ? from : t("games.range", { from, to }),
-      label: t("games.label", {
-        name,
-        line,
-        chance: from === to ? from : t("games.rangeSpoken", { from, to }),
-        pays: t(stub.fixed ? "games.paysFixed" : "games.paysUpTo", { multiplier })
-      })
-    };
-  });
 
   return (
     <div className="bg-carbon font-text text-body text-paper">
+      <InviteStrip />
       <header>
         <div
           className={`${SECTION_GRID} items-end gap-y-5 pt-8 pb-7 md:pt-10 max-[560px]:pt-5 max-[560px]:pb-5`}
@@ -96,23 +67,7 @@ export function CasinoLobbyClient() {
       {release ? (
         <section aria-labelledby="casino-title" className="pb-section">
           <div className={SECTION_GRID}>
-            {tables.length ? (
-              <LobbyTables
-                tables={tables}
-                chanceLabel={t("games.chance")}
-                pays={t("games.pays")}
-                upTo={t("games.upTo")}
-              />
-            ) : (
-              <p role="status" className="text-on-carbon-muted lg:col-span-8">
-                {t("games.empty")}
-              </p>
-            )}
-            <div className="mt-8 grid gap-x-columns gap-y-3 text-note text-on-carbon-muted md:grid-cols-3 lg:col-span-12">
-              <p>{t("lede")}</p>
-              <p>{t("games.lede", { rate: houseEdgeRate })}</p>
-              {maxRounds ? <p>{t("games.note", { rounds: maxRounds })}</p> : null}
-            </div>
+            <LobbyTables heading="h2" />
             <LobbyStats release={release} />
           </div>
         </section>

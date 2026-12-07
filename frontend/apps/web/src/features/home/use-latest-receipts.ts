@@ -14,7 +14,7 @@ const COUNT = 5;
 
 /** The latest settled bets, as the printer prints them. */
 export function useLatestReceipts() {
-  const t = useTranslations("home.games.items");
+  const t = useTranslations("casino.room.names");
   const { chainId, release } = useRelease();
   // Unsettled bets are skipped, so read more rows than the printer shows.
   const bets = useRecentBets({ limit: 20 });
@@ -30,7 +30,7 @@ export function useLatestReceipts() {
       if (row.state !== "finalized" || !asset || !slug || !isGameSlug(slug)) continue;
       const receipt = receiptFromRow(row, { chainId, decimals: asset.decimals });
       if (!receipt) continue;
-      printable.push({ ...receipt, game: t(`${gameKey(slug)}.name`), symbol: asset.symbol });
+      printable.push({ ...receipt, game: t(gameKey(slug)), symbol: asset.symbol });
       if (printable.length === COUNT) break;
     }
     return printable;

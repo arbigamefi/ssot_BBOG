@@ -142,8 +142,7 @@ export function useLiquidityPool() {
   const refresh = () =>
     Promise.all([
       queryClient.invalidateQueries({ queryKey: ["ssot", "liquidity"] }),
-      queryClient.invalidateQueries({ queryKey: ["ssot", "account", "assets"] }),
-      queryClient.invalidateQueries({ queryKey: ["ssot", "landing", "asset-overview"] })
+      queryClient.invalidateQueries({ queryKey: ["ssot", "account", "assets"] })
     ]);
 
   const submit = async (action: "deposit" | "withdraw") => {

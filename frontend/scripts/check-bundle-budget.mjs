@@ -12,7 +12,8 @@ const manifestPath = path.resolve(buildRoot, "app-build-manifest.json");
 
 // Each page as measured on 2026-12-07 plus about 4 kB: the CI builder compresses a little larger.
 const budgets = [
-  { route: "/(marketing)/page", publicPath: "/", maxKb: 157 },
+  // The lobby's table drawings, too.
+  { route: "/(marketing)/page", publicPath: "/", maxKb: 165 },
   { route: "/(product)/casino/page", publicPath: "/casino", maxKb: 161 },
   // Every game's table, not only the one on screen.
   { route: "/(product)/casino/[slug]/page", publicPath: "/casino/[slug]", maxKb: 185 },
