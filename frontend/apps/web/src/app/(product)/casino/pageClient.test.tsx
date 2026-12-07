@@ -37,10 +37,6 @@ vi.mock("next/link", () => ({
   )
 }));
 
-vi.mock("@ssot/ui", () => ({
-  cn: (...values: Array<string | false | null | undefined>) => values.filter(Boolean).join(" ")
-}));
-
 import { CasinoLobbyClient } from "./pageClient";
 
 function release(chainId = 84532) {

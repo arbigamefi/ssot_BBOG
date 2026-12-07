@@ -4,7 +4,7 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { DepositCursor, DomainError } from "@ssot/ssot";
-import { toast } from "@ssot/ui";
+import { toast } from "../../components/toaster";
 
 import { isLpDepositEnabledForChain } from "../../app-shell/casino-access";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
@@ -12,7 +12,7 @@ import { useSSOTSDK } from "../../ssot/sdk";
 import { getPoolAssetContext, type PoolAssetContext } from "../assets/pool-asset";
 import { parseDecimalToUnits } from "../betting/model/units";
 import { thrownErrorMessage, TxCopyError, txErrorMessage } from "../tx/tx-error-copy";
-import { useDirectTxAction, useSequencedTxAction } from "../tx/useDirectTxAction";
+import { useTxConfirming } from "../tx/useTxConfirming";
 import { depositBlock, parseDepositAmount, parseWithdrawalPercent } from "./slip-model";
 import { useProviderLedger } from "./useProviderLedger";
 
@@ -26,13 +26,8 @@ const ERROR_COPY: Readonly<Record<string, string>> = {
   NFT_WITHDRAWAL_UNAVAILABLE: "liquidity.notice.unavailable"
 };
 
-// The flows are tracked by journal action; the slip prints their progress as one line.
-const DEPOSIT_STEPS = [
-  { key: "preflight", title: "preflight" },
-  { key: "approve", title: "approve", action: "APPROVE_DEPOSIT", optional: true },
-  { key: "deposit", title: "deposit", action: "DEPOSIT" }
-];
-const WITHDRAW_LABELS = { preflight: "preflight", submit: "submit", confirm: "confirm" };
+/** Journal actions of a deposit, with its approval, and of a withdrawal. */
+const TX_ACTIONS = ["APPROVE_DEPOSIT", "DEPOSIT", "WITHDRAW"];
 
 /**
  * The liquidity page's controller: the chosen house pool, its snapshot at one block, the wallet's
@@ -76,7 +71,7 @@ export function useLiquidityPool() {
     percent: string;
   }>();
   const inFlight = React.useRef(false);
-  const [submitting, setSubmitting] = React.useState(false);
+  const [startedAt, setStartedAt] = React.useState<number>();
   const enabled = Boolean(sdk && ready && poolId && context);
   const snapshotQuery = useQuery({
     queryKey: ["ssot", "liquidity", "snapshot", scope, poolKey],
@@ -150,18 +145,8 @@ export function useLiquidityPool() {
     enabled: Boolean(snapshot),
     endBlock: snapshot?.updatedAtBlock
   });
-  const depositFlow = useSequencedTxAction({
-    finalAction: "DEPOSIT",
-    errorMessage: t("liquidity.toast.failed"),
-    steps: DEPOSIT_STEPS
-  });
-  const withdrawalFlow = useDirectTxAction({
-    action: "WITHDRAW",
-    labels: WITHDRAW_LABELS,
-    errorMessage: t("liquidity.toast.failed")
-  });
-  const currentFlow = mode === "deposit" ? depositFlow : withdrawalFlow;
-  const busy = submitting || depositFlow.busy || withdrawalFlow.busy;
+  const busy = startedAt !== undefined;
+  const confirming = useTxConfirming(TX_ACTIONS, startedAt);
   // ADR-0037 §9 D1: LPs deposit while the pool is registered but betting has not started; only the
   // Bank pause (riskInPaused) closes deposits on-chain.
   const depositsEnabled = isLpDepositEnabledForChain(chainId);
@@ -178,12 +163,12 @@ export function useLiquidityPool() {
   const submit = async (action: "deposit" | "withdraw") => {
     if (inFlight.current || busy || !writable || !sdk?.account || !poolId || !context) return;
     inFlight.current = true;
-    setSubmitting(true);
+    setStartedAt(Date.now());
     try {
       const account = sdk.account;
       const result =
         action === "deposit"
-          ? await depositFlow.execute(async () => {
+          ? await (async () => {
               if (!depositsEnabled) throw new TxCopyError("liquidity.notice.closed");
               let assets: bigint;
               try {
@@ -205,8 +190,8 @@ export function useLiquidityPool() {
               if (assets > balance)
                 throw new TxCopyError("liquidity.errors.insufficientWalletBalance");
               return sdk.vault.addDeposit(poolId, assets, account);
-            })
-          : await withdrawalFlow.execute(async () => {
+            })()
+          : await (async () => {
               if (!selected || parsedPercent == null)
                 throw new TxCopyError("liquidity.status.invalidPercent");
               const fresh = await sdk.vault
@@ -219,7 +204,7 @@ export function useLiquidityPool() {
               if (!fresh.executable)
                 throw new TxCopyError(`liquidity.status.${fresh.reason ?? fresh.position.status}`);
               return sdk.vault.withdrawDeposit(poolId, selected.depositId, parsedPercent);
-            });
+            })();
       if (!result.ok) {
         toast.error(errorCopy(result.error));
         return;
@@ -233,7 +218,7 @@ export function useLiquidityPool() {
       toast.error(thrownErrorMessage(t, error, "liquidity.toast.failed"));
     } finally {
       inFlight.current = false;
-      setSubmitting(false);
+      setStartedAt(undefined);
     }
   };
 
@@ -266,7 +251,7 @@ export function useLiquidityPool() {
     setMode,
     busy,
     /** The wallet has sent the current step and it waits for a block. */
-    confirming: currentFlow.journalEntry?.status === "submitted",
+    confirming,
     writable,
     refresh: () => void refresh(),
     deposit: {

@@ -41,8 +41,8 @@ export async function generateMetadata({
   );
   if (!chainId) return meta;
 
-  // Old receipt images were cached as immutable before refunds were included.
-  const imageUrl = `${SITE_URL}/casino/receipt/${chainId}/${betId}/og?v=refund-v1${
+  // The image is cached as immutable: a new look needs a new version.
+  const imageUrl = `${SITE_URL}/casino/receipt/${chainId}/${betId}/og?v=2${
     gameHub ? `&hub=${gameHub.toLowerCase()}` : ""
   }`;
   meta.openGraph = {

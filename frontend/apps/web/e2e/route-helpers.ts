@@ -10,7 +10,7 @@ export const coreRoutes = [
   { path: "/portfolio/activity", heading: "Your bets" },
   { path: "/liquidity", heading: "Fund the house pool" },
   { path: "/rewards", heading: "Refer players, share the house edge" },
-  { path: "/ops", heading: "Release and worker pulse." },
+  { path: "/ops", heading: "Operations" },
   { path: "/support", heading: "Help" },
   { path: "/status", heading: "System status" },
   { path: "/legal/privacy", heading: "Privacy Policy" }

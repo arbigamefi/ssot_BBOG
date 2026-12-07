@@ -44,9 +44,3 @@ export type BetReceiptResponse = Omit<RecentBetsResponse, "fromBlock" | "rows" |
   /** The chain was asked and has no such bet. */
   missing?: boolean;
 };
-
-export type RecentBetsQuery = {
-  chainId: number;
-  gameId?: string;
-  limit: number;
-};

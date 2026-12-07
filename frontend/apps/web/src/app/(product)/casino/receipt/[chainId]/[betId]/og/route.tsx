@@ -4,7 +4,7 @@ import { loadEmbeddedRelease } from "@ssot/ssot/release";
 import {
   OG_IMMUTABLE_CACHE_HEADERS,
   OG_NO_STORE_HEADERS,
-  renderOgCard
+  renderReceiptCard
 } from "../../../../../../og/render";
 import { parseStrictRequestChainId } from "../../../../../../../server/chain";
 import {
@@ -13,7 +13,6 @@ import {
   queryBetReceipt
 } from "../../../../../../../server/betting/recent-bets";
 import { formatTokenAmount } from "../../../../../../../features/assets/format";
-import { getCasinoGamePresentation } from "../../../../../../../features/casino/game-presentation";
 import {
   mergeHeaders,
   publicReadRateLimit
@@ -22,8 +21,6 @@ import {
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-const RECEIPT_OG_PENDING_HEADERS = OG_NO_STORE_HEADERS;
-const RECEIPT_OG_TERMINAL_HEADERS = OG_IMMUTABLE_CACHE_HEADERS;
 const RECEIPT_OG_NOT_READY_HEADERS = {
   "Cache-Control": "public, max-age=0, s-maxage=5, stale-while-revalidate=30",
   "CDN-Cache-Control": "public, s-maxage=5, stale-while-revalidate=30",
@@ -53,15 +50,9 @@ export async function GET(
   const chainId = parseStrictRequestChainId(rawChainId);
   const gameHub = safeNormalizeGameHub(new URL(request.url).searchParams.getAll("hub"));
   if (!betId || !chainId || gameHub === null) {
-    return renderOgCard({
-      eyebrow: "Casino receipt",
-      title: "Receipt unavailable",
-      subtitle: "This receipt path is not valid.",
-      badge: "AGF",
-      tone: "muted",
-      visualKind: "receipt",
-      variant: "receipt",
-      headers: mergeHeaders(RECEIPT_OG_PENDING_HEADERS, quota.headers)
+    return new Response("Not a receipt", {
+      headers: mergeHeaders(OG_NO_STORE_HEADERS, quota.headers),
+      status: 404
     });
   }
 
@@ -91,8 +82,7 @@ export async function GET(
   const payout = getCasinoCashReturned(row);
   const stake = bigintFromString(row.stake);
   const net = stake != null && payout != null ? payout - stake : undefined;
-  // Shared images carry no locale; like the other OG cards they are English.
-  const resultLabel =
+  const result =
     row.state === "finalized"
       ? net != null && net >= 0n
         ? "Won"
@@ -111,34 +101,13 @@ export async function GET(
     symbol,
     2
   );
-  const tone =
-    row.state === "refunded" || row.state === "voided"
-      ? "warning"
-      : row.state === "finalized"
-        ? net != null && net >= 0n
-          ? "success"
-          : "red"
-        : row.state === "randomReady"
-          ? "brand"
-          : "muted";
-  const gameVisual = getCasinoGamePresentation(game?.slug)?.visualKind;
-
-  return renderOgCard({
-    eyebrow: "Public casino receipt",
-    title: `${resultLabel} ${amount}`,
-    subtitle: `${game?.label ?? "Casino"} bet #${betId} · ${receipt.source} · chain ${chainId}`,
-    badge: row.state,
-    stat: row.state === "finalized" ? amount : row.state,
-    tone,
-    visualKind: gameVisual ?? "receipt",
-    variant: "receipt",
-    metrics: [
-      { label: "Game", value: game?.label ?? "Casino" },
-      { label: "Chain", value: String(chainId) },
-      { label: "Source", value: receipt.source }
-    ],
-    footerItems: ["Public receipt", "Indexed data", "Verify on explorer"],
-    headers: mergeHeaders(RECEIPT_OG_TERMINAL_HEADERS, quota.headers)
+  return renderReceiptCard({
+    result,
+    amount,
+    game: game?.label ?? "Casino",
+    betId,
+    network: release?.name ?? String(chainId),
+    headers: mergeHeaders(OG_IMMUTABLE_CACHE_HEADERS, quota.headers)
   });
 }
 

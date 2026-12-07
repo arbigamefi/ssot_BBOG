@@ -3,11 +3,10 @@ import { useTranslations } from "next-intl";
 
 import type { SSOTRelease } from "@ssot/ssot/release";
 
-import { getExplorerAddressUrl } from "../../app-shell/chain-registry";
+import { ExplorerAddress, Fact, FactList } from "../../components/fact-list";
 import { HEADING, SECTION_GRID } from "../../components/page-styles";
 import { shortHex } from "../assets/format";
 import { useGameName } from "../casino/use-game-name";
-import { FOCUS_ON_PAPER, LINK } from "../casino/table-room/styles";
 
 /** A contract's own name; what it does is `status.contracts.roles.<key>`. */
 const CONTRACTS = [
@@ -53,43 +52,17 @@ export function ContractsSection({ release, chainId }: { release: SSOTRelease; c
           </h2>
           <p className="mt-4 max-w-[34em] text-lede text-faded">{t("lede")}</p>
         </div>
-        <dl className="border-b border-thermal lg:col-span-12">
-          {rows.map(({ what, name, address }) => (
-            <Row key={`${what}:${address}`} what={what} name={name}>
-              <Address chainId={chainId} address={address} />
-            </Row>
-          ))}
-          <Row what={t("digest")} name="">
-            {shortHex(release.releaseDigest)}
-          </Row>
-        </dl>
+        <div className="lg:col-span-12">
+          <FactList>
+            {rows.map(({ what, name, address }) => (
+              <Fact key={`${what}:${address}`} what={what} note={name}>
+                <ExplorerAddress chainId={chainId} address={address} />
+              </Fact>
+            ))}
+            <Fact what={t("digest")}>{shortHex(release.releaseDigest)}</Fact>
+          </FactList>
+        </div>
       </div>
     </section>
-  );
-}
-
-function Row({ what, name, children }: { what: string; name: string; children: React.ReactNode }) {
-  return (
-    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-columns border-t border-thermal py-3">
-      <dt>
-        {what} {name ? <span className="text-note text-faded max-sm:block">{name}</span> : null}
-      </dt>
-      <dd className="font-semibold tabular-nums">{children}</dd>
-    </div>
-  );
-}
-
-function Address({ chainId, address }: { chainId: number; address?: string }) {
-  const href = getExplorerAddressUrl(chainId, address);
-  if (!href) return shortHex(address);
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer noopener"
-      className={`text-ink ${LINK} ${FOCUS_ON_PAPER}`}
-    >
-      {shortHex(address)}
-    </a>
   );
 }

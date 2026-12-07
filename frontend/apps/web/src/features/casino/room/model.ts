@@ -7,8 +7,6 @@ export type GameMeta = {
   maxBetCount?: number;
 };
 
-export type BetStatus = "won" | "lost" | "pending" | "settled" | "cancelled" | "voided";
-
 export function toGameMeta(raw: unknown): GameMeta {
   const source = raw as {
     gameId?: unknown;
@@ -25,22 +23,6 @@ export function toGameMeta(raw: unknown): GameMeta {
     module: source.module as `0x${string}`,
     maxBetCount: source.maxBetCount
   };
-}
-
-export function shortHex(value?: string) {
-  if (!value) return "—";
-  return `${value.slice(0, 6)}…${value.slice(-4)}`;
-}
-
-export function mapBetState(state?: string): BetStatus {
-  if (!state) return "pending";
-  const normalized = state.toLowerCase();
-  if (normalized === "voided") return "voided";
-  if (normalized.includes("won")) return "won";
-  if (normalized.includes("lost")) return "lost";
-  if (normalized.includes("final") || normalized.includes("settled")) return "settled";
-  if (normalized.includes("refund")) return "cancelled";
-  return "pending";
 }
 
 // Keno gain factors live in the SSOT package (`KENO_GAIN_TABLE` /

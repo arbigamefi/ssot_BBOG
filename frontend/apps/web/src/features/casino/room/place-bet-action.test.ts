@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
   toastError: vi.fn()
 }));
 
-vi.mock("@ssot/ui", () => ({
+vi.mock("../../../components/toaster", () => ({
   toast: {
     error: mocks.toastError
   }

@@ -1,9 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { ReadOnlyBanner } from "@ssot/ui";
-import { AppShell as AppShellFrame } from "@ssot/ui/patterns";
-import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { useRelease } from "../ssot/release/ReleaseProvider";
@@ -20,40 +17,36 @@ import { InstallPrompt } from "./pwa/InstallPrompt";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
-/** Every page runs edge to edge in Carbon copy but Operations, the last on the old tokens. */
-export function isCarbonCopyPage(pathname: string) {
-  return pathname !== "/ops";
-}
-
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-  const t = useTranslations();
+  const t = useTranslations("app");
   const { readOnly, selectedChainName, chainId, walletChainMismatch } = useRelease();
 
   return (
     <MobileWalletEntryProvider>
-      <AppShellFrame
-        skipLinkLabel={t("app.skipToContent")}
-        fullBleed={isCarbonCopyPage(pathname)}
-        footer={<SiteFooter />}
-        header={<SiteHeader />}
-        readOnlyBanner={
-          readOnly ? (
-            walletChainMismatch ? (
-              <ReadOnlyBanner
-                title={t("app.walletMenu.mismatch.title")}
-                reason={t("app.walletMenu.mismatch.description", {
-                  target: selectedChainName ?? String(chainId)
-                })}
-              />
-            ) : (
-              <ReadOnlyBanner title={t("app.readOnlyTitle")} reason={t("app.writesDisabled")} />
-            )
-          ) : undefined
-        }
-      >
-        <SelfExclusionGate>{children}</SelfExclusionGate>
-      </AppShellFrame>
+      <div className="min-h-screen bg-carbon text-paper">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-print focus:bg-paper focus:px-5 focus:py-3 focus:font-semibold focus:text-ink focus:outline-2 focus:outline-offset-2 focus:outline-ink"
+        >
+          {t("skipToContent")}
+        </a>
+        <SiteHeader />
+        {!readOnly ? null : walletChainMismatch ? (
+          <ReadOnlyBanner
+            title={t("walletMenu.mismatch.title")}
+            reason={t("walletMenu.mismatch.description", {
+              target: selectedChainName ?? String(chainId)
+            })}
+          />
+        ) : (
+          <ReadOnlyBanner title={t("readOnlyTitle")} reason={t("writesDisabled")} />
+        )}
+        {/* Pages run edge to edge; each section keeps its own page width. */}
+        <main id="main-content" tabIndex={-1} className="relative z-10 w-full focus:outline-none">
+          <SelfExclusionGate>{children}</SelfExclusionGate>
+        </main>
+        <SiteFooter />
+      </div>
 
       {/* Compliance surfaces — render above the shell, ordered by priority:
           age/terms gate blocks everything; cookie banner + RG dialog sit on
@@ -64,5 +57,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <RealityCheckTimer />
       <InstallPrompt />
     </MobileWalletEntryProvider>
+  );
+}
+
+/** A strip under the site header: the site can be read but takes no bets. */
+function ReadOnlyBanner({ title, reason }: { title: string; reason: string }) {
+  return (
+    <div role="status" className="border-b border-rule-carbon bg-carbon-deep font-text text-note">
+      <div className="mx-auto box-content max-w-page px-gutter py-3">
+        <p className="font-semibold text-paper">{title}</p>
+        <p className="text-on-carbon-muted">{reason}</p>
+      </div>
+    </div>
   );
 }

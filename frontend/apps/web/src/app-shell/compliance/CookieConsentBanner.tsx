@@ -12,7 +12,7 @@ import { useCompliance } from "./ComplianceProvider";
 /**
  * GDPR / CCPA cookie consent. Shown only after the age/terms gate clears, and only until the visitor
  * makes a choice; both answers weigh the same. Analytics stays dark until consent is "accepted"
- * (wired in AnalyticsProvider via useCompliance). The privacy policy changes the answer later.
+ * (wired in AnalyticsPageViews via useCompliance). The privacy policy changes the answer later.
  */
 export function CookieConsentBanner() {
   const t = useTranslations("compliance.cookies");

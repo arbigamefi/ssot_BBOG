@@ -117,9 +117,6 @@ jobs:
       - name: E2E and accessibility smoke
         run: PLAYWRIGHT_USE_EXISTING_BUILD=1 pnpm e2e
 
-      - name: Build Storybook
-        run: pnpm storybook:build
-
   bank-sdk-integration:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

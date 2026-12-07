@@ -2,40 +2,20 @@
 
 | Owner | Frontend Lead + Design Lead |
 | Status | Active |
-| Last Updated | 2026-11-09 |
+| Last Updated | 2026-12-07 |
 | Depends on | `01-brand.md`, `11-component-library.md` |
 | Supersedes | Draft v1 duplicated token spec |
 
-Design tokens are a code contract. The source files are:
+Design tokens are a code contract. The source files are in `frontend/apps/web/src/styles`:
 
-- `frontend/packages/ui/src/tokens/carbon-copy.css`: the brand (`01-brand.md`);
-- `frontend/packages/ui/src/tokens/arbi-dark.css` and `arbi-light.css`: the old dark palette,
-  kept only for pages not yet rebuilt;
-- `frontend/packages/ui/src/styles/globals.css`: the Tailwind v4 `@theme inline` block that
-  maps the CSS variables onto utilities.
+- `carbon-copy.css`: the brand's values (`01-brand.md`) as CSS variables, the source of truth;
+- `globals.css`: the Tailwind v4 `@theme inline` block that maps the variables onto utilities such as
+  `bg-paper`, `text-display` and `rounded-sheet`, and the `@utility` materials.
 
-## 1. Source Of Truth
+There is no `tailwind.config.ts` and no preset. Do not create another token system in app routes,
+feature folders or TypeScript class-string exports.
 
-CSS variables in `frontend/packages/ui/src/tokens/*` are the source of truth. The project is
-CSS-first Tailwind v4: there is no `tailwind.config.ts` and no preset. `globals.css` consumes the
-variables through one `@theme inline { … }` block, which generates utilities such as `bg-paper`,
-`text-display` and `rounded-sheet`. Named transition durations (`duration-fast/base/slow`) are
-explicit `@utility` rules in the same file.
-
-Do not create another token system in app routes, feature folders, or TypeScript class-string
-exports.
-
-## 2. Two Palettes During The Rebuild
-
-Pages move to Carbon copy one at a time (`01-brand.md` §11).
-
-- A rebuilt page uses only Carbon copy utilities. Its utilities have their own names, so it
-  cannot pick up `surface-*`, `fg-*`, `brand` or `accent` by accident.
-- A page not yet rebuilt keeps the old palette. Fixes there may use it; new work may not.
-- When the last page moves, `arbi-dark.css`, `arbi-light.css`, the old `@theme` entries and
-  `THEME_TOKEN_NAMES` are deleted in the same change.
-
-## 3. Colour
+## 1. Colour
 
 Values are HSL channels, so utilities can add alpha (`hsl(var(--ink) / 0.4)`).
 
@@ -51,7 +31,7 @@ Values are HSL channels, so utilities can add alpha (`hsl(var(--ink) / 0.4)`).
 | `on-carbon-muted` | `--on-carbon-muted` | `#C3C6E6` | Secondary text on carbon                 |
 | `rule-carbon`     | paper at 22%        |           | Separating lines on carbon               |
 
-Contrast (WCAG 2.1), checked by `tokens/carbon-copy.test.ts`:
+Contrast (WCAG 2.1), checked by `styles/carbon-copy.test.ts`:
 
 | Pair                      | Ratio | Use                                         |
 | ------------------------- | ----- | ------------------------------------------- |
@@ -63,7 +43,7 @@ Contrast (WCAG 2.1), checked by `tokens/carbon-copy.test.ts`:
 | thermal on paper          | 1.73  | separating lines only, never a control edge |
 | ink on carbon             | 1.43  | never used                                  |
 
-There are no success, warning or danger colours on a rebuilt page. A failure is stated in words
+There are no success, warning or danger colours. A failure is stated in words
 above the action that fixes it (`02-voice-and-copy.md` §4).
 
 ### The table layer
@@ -71,25 +51,25 @@ above the action that fixes it (`02-voice-and-copy.md` §4).
 A game table (`01-brand.md` §2) has its own materials. They are used only on a table, never on a
 page surface or on paper.
 
-| Utility / token      | Token                                 | Value                           | Role                                                                                     |
-| -------------------- | ------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------- |
-| `felt`               | `--felt`                              | `#2A2F82`                       | Felt under the lamp                                                                      |
-| `felt-edge`          | `--felt-edge`                         | `#161950`                       | Felt away from the lamp                                                                  |
-| `rail`               | `--rail`                              | `#0C0E30`                       | The padded rail                                                                          |
-| (in `table-felt`)    | `--rail-hi`, `--rail-lo`              | `#262A66`, `#06071F`            | The rail's top edge and underside                                                        |
-| (in `table-groove`)  | `--groove-hi`, `--groove-lo`          | `#1E2268`, `#0F1244`            | The lane's lit and shaded sides                                                          |
-| `print`              | paper at 92%                          |                                 | Figures and print on the felt                                                            |
-| `print-soft`         | paper at 60%                          |                                 | Labels, the scale, the rule, spot edges                                                  |
-| `print-faint`        | paper at 24%                          |                                 | Minor ticks and empty chip rings only, no text                                           |
-| (in `table-ball`)    | `--ivory-hi`, `--ivory`, `--ivory-lo` | `#FFFDF7`, `#E9E2D0`, `#B3A88E` | The ball's highlight, body and shade                                                     |
-| `lamp`               | `--lamp` at 17%                       | `#FFEECE`                       | The lamp's pool of light; the warm glow of a win                                         |
-| `chip`, `chip-inlay` | ink, paper                            |                                 | A chip's segments and inlay                                                              |
-| (shadows only)       | `--table-shade`, `--table-sheen`      | black, white                    | Shadows on the table; light on the rail and lip                                          |
-| `pocket-red`         | `--pocket-red`                        | `#A8333A`                       | Roulette, slots, keno, plinko, the coin's tails, red suits, the dice's one and four pips |
-| `pocket-black`       | `--pocket-black`                      | `#0D0F2E`                       | Roulette's black pockets; the slots' navy ink                                            |
-| `pocket-green`       | `--pocket-green`                      | `#1E6A4F`                       | Roulette's zero                                                                          |
+| Utility / token     | Token                                 | Value                           | Role                                                                                     |
+| ------------------- | ------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------- |
+| `felt`              | `--felt`                              | `#2A2F82`                       | Felt under the lamp                                                                      |
+| `felt-edge`         | `--felt-edge`                         | `#161950`                       | Felt away from the lamp                                                                  |
+| `rail`              | `--rail`                              | `#0C0E30`                       | The padded rail                                                                          |
+| (in `table-felt`)   | `--rail-hi`, `--rail-lo`              | `#262A66`, `#06071F`            | The rail's top edge and underside                                                        |
+| (in `table-groove`) | `--groove-hi`, `--groove-lo`          | `#1E2268`, `#0F1244`            | The lane's lit and shaded sides                                                          |
+| `print`             | paper at 92%                          |                                 | Figures and print on the felt                                                            |
+| `print-soft`        | paper at 60%                          |                                 | Labels, the scale, the rule, spot edges                                                  |
+| `print-faint`       | paper at 24%                          |                                 | Minor ticks and empty chip rings only, no text                                           |
+| (in `table-ball`)   | `--ivory-hi`, `--ivory`, `--ivory-lo` | `#FFFDF7`, `#E9E2D0`, `#B3A88E` | The ball's highlight, body and shade                                                     |
+| `lamp`              | `--lamp` at 17%                       | `#FFEECE`                       | The lamp's pool of light; the warm glow of a win                                         |
+| `chip`              | ink                                   |                                 | A chip's segments, inlaid with paper                                                     |
+| (shadows only)      | `--table-shade`, `--table-sheen`      | black, white                    | Shadows on the table; light on the rail and lip                                          |
+| `pocket-red`        | `--pocket-red`                        | `#A8333A`                       | Roulette, slots, keno, plinko, the coin's tails, red suits, the dice's one and four pips |
+| `pocket-black`      | `--pocket-black`                      | `#0D0F2E`                       | Roulette's black pockets; the slots' navy ink                                            |
+| `pocket-green`      | `--pocket-green`                      | `#1E6A4F`                       | Roulette's zero                                                                          |
 
-Print on the felt (checked by `tokens/carbon-copy.test.ts`): `print` 7:1 or more on felt and
+Print on the felt (checked by `styles/carbon-copy.test.ts`): `print` 7:1 or more on felt and
 felt-edge, `print-soft` 4.5:1 or more; `print-faint` is under 3:1 and never sets text. Paper on
 each pocket colour is 4.5:1 or more. The pocket colours are the game's own (red, black, zero),
 not win or lose colours, and appear only on the roulette, slots, keno, plinko and coin toss tables
@@ -137,7 +117,7 @@ area of the layout: your chip with `aria-pressed`, a true area with `data-hit`, 
 with `data-paid`). `table-result` is a result in a table's history, brighter with
 `data-paid`. Product UI uses these and the tokens, never hex.
 
-## 4. Typography
+## 2. Typography
 
 | Utility        | Phone | From 48rem | Line height         | Use                                |
 | -------------- | ----- | ---------- | ------------------- | ---------------------------------- |
@@ -164,7 +144,7 @@ with `data-paid`). `table-result` is a result in a table's history, brighter wit
   Extended, 58 kB); Doto is Latin at 800 (4 kB). A build never fetches fonts from Google, and
   Chinese loads no web font: a CJK web font costs megabytes, and every platform ships one.
 
-## 5. Space And Grid
+## 3. Space And Grid
 
 - Spacing is a multiple of 8px; small components use 4 and 12 inside.
 - `py-section`: 64 on phones, 96 from 48rem. `mb-head` (title to content): 32, then 48.
@@ -173,7 +153,7 @@ with `data-paid`). `table-result` is a result in a table's history, brighter wit
   section sits on the same columns. A spacing token is never named after a display value: Tailwind
   makes `inline-<token>` an inline size, so a token named `grid` would size every `inline-grid`.
 
-## 6. Radius, Lines And Elevation
+## 4. Radius, Lines And Elevation
 
 - `rounded-print` (4px): inputs, stubs and small printed parts. `rounded-sheet` (8px):
   receipts, slips and buttons. `rounded-spot` (16px): a betting spot printed on a table's felt.
@@ -186,12 +166,12 @@ border-dotted`, and a 2px ring. No other widths or styles.
 - A game table is a physical object and casts and holds real shadows (the rail, the lane, the
   ball, the puck, chips, the docked phone slip). They live only in the `table-*` utilities.
 
-## 7. Theme
+## 5. Theme
 
 Carbon copy has one fixed scheme: carbon and paper both appear on every page. There is no light
 or dark toggle, and components never branch on `dark:` variants.
 
-## 8. Do Not Do
+## 6. Do Not Do
 
 - Do not use `bg-[#...]`, `text-[#...]`, `border-[#...]`, or `shadow-[...]`; a table's
   shadows are `table-*` utilities.
@@ -199,15 +179,14 @@ or dark toggle, and components never branch on `dark:` variants.
 - Do not reintroduce `visual-system.ts` or `--ag-*` variables.
 - Do not add per-game colour maps.
 - Do not add `rounded-[...]` or one-off radii.
-- Do not mix old palette utilities into a rebuilt page.
 - Do not add third-party decorative background URLs.
 
-## 9. Verification
+## 7. Verification
 
 ```bash
-pnpm -C frontend/packages/ui exec vitest run -c vitest.config.ts src/tokens
-rg -nE "bg-\\[#|text-\\[#|border-\\[#|shadow-\\[" frontend/apps/web/src frontend/packages/ui/src
-rg -nE "visual-system|--ag-" frontend/apps/web/src frontend/packages/ui/src
-rg -nE "rounded-(2xl|3xl|\\[)" frontend/apps/web/src frontend/packages/ui/src
-rg -nE "\\bdark:" frontend/apps/web/src frontend/packages/ui/src
+pnpm -C frontend/apps/web exec vitest run src/styles
+rg -nE "bg-\\[#|text-\\[#|border-\\[#|shadow-\\[" frontend/apps/web/src
+rg -nE "visual-system|--ag-" frontend/apps/web/src
+rg -nE "rounded-(2xl|3xl|\\[)" frontend/apps/web/src
+rg -nE "\\bdark:" frontend/apps/web/src
 ```

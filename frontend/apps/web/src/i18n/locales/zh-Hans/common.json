@@ -38,11 +38,6 @@
         "ops": "运维"
       }
     },
-    "connectWalletActionDescription": "连接钱包以{action}。",
-    "connectWalletButton": "连接钱包",
-    "connectWalletDescription": "连接钱包以使用此功能。",
-    "indexerWorkerFailed": "索引器 worker 启动失败",
-    "walletRequired": "需要钱包",
     "writesDisabled": "你仍可浏览各个页面。",
     "errors": {
       "boundaryTitle": "页面没能打开。",
@@ -122,7 +117,7 @@
       },
       "casinoRoom": {
         "title": "{game}",
-        "description": "游玩 {game}，查看可验证随机数、VRF 状态和链上结果凭证。"
+        "description": "在 Base 上用 USDC 玩{game}。每个结果都由 Chainlink VRF 决定，每一注结算后都有公开凭证。"
       },
       "casinoReceipt": {
         "title": "投注凭证 #{betId}",
@@ -154,7 +149,7 @@
       },
       "ops": {
         "title": "运维",
-        "description": "监控 release proof、keeper 健康、索引器状态和运维收据。"
+        "description": "供运维人员查看 keeper、庄池和治理。"
       },
       "support": {
         "title": "帮助",
@@ -1552,202 +1547,112 @@
     }
   },
   "ops": {
-    "hero": {
-      "eyebrow": "运维证明",
-      "title": "Release 与 Worker 脉搏。",
-      "description": "在一个紧凑的运营界面里核验 release 身份、索引器健康和 worker 新鲜度，不把生产控制混进玩家页面。",
-      "summaryLabel": "运行时摘要",
-      "summaryDescription": "本地浏览器索引会话"
+    "title": "运维",
+    "lede": "供运维人员查看 {chain} 上的 keeper、庄池和治理。玩家看<status>系统状态</status>就够了。",
+    "verdict": {
+      "loading": "正在读取 keeper 的报告…",
+      "clear": "没有需要处理的事。",
+      "attention": "有 {count} 件事需要处理。"
     },
-    "metrics": {
-      "releaseDigest": {
-        "label": "Release 摘要",
-        "detail": "当前前端正在提供的规范 bundle。"
-      },
-      "indexerLag": {
-        "label": "索引器延迟",
-        "healthyWindow": "{count} 秒内为健康。",
-        "unavailable": "确认窗口不可用。"
-      },
-      "safeHead": {
-        "label": "安全头",
-        "detail": "房间界面使用的 worker 确认事件边界。"
-      },
-      "workerState": {
-        "label": "Worker 状态",
-        "polling": "每 {seconds}s 轮询一次。",
-        "unavailable": "Worker 轮询配置不可用。"
-      },
-      "keeperState": {
-        "label": "Keeper 状态"
+    "attention": {
+      "keeperUnread": "没能读到 keeper 的报告。",
+      "keeperMissing": "这条网络上没有 keeper 在报告。",
+      "keeperStopped": "keeper 已停止。",
+      "keeperStarting": "keeper 正在启动。",
+      "keeperLate": "keeper 上次报告是在{age}。",
+      "accounts": "{symbol} 庄池的账对不上。",
+      "capacity": "{symbol} 庄池已放不下新的未结下注。",
+      "checksUnread": "没能完成系统检查。",
+      "betIndex": "读不到下注记录。",
+      "release": "网站的合约清单没有通过检查。",
+      "changesUnread": "没能读到治理变更。",
+      "changesStale": "治理变更可能不全：索引落后超过一小时。",
+      "changesReady": "有 {count} 项治理变更可以执行。",
+      "source": {
+        "scan": "keeper 读取新下注失败或落后。",
+        "ledger": "keeper 读取流动性存取失败或落后。",
+        "finalize": "keeper 有一注没能结算。",
+        "recovery": "keeper 查找未完成的下注失败。",
+        "pools": "有庄池读取失败，或账目需要核对。",
+        "payables": "keeper 支付欠款失败，或无法核对欠款。",
+        "void": "有一注无法结算，keeper 也没能将它作废。",
+        "unbookedResult": "有一注的结果到了一个多小时还没结算。",
+        "governance": "keeper 读取治理变更失败或落后。",
+        "stalled": "keeper 已有几分钟没读到新区块。"
       }
     },
-    "releaseRows": {
-      "network": "网络",
-      "chainId": "链 ID",
-      "releaseDigest": "Release 摘要",
-      "gameHub": "GameHub",
-      "vrfHub": "VRFHub",
-      "poolRegistry": "PoolRegistry",
-      "primaryBank": "主 Bank",
-      "manifest": "Manifest"
+    "slip": {
+      "label": "keeper 报告",
+      "keeper": "keeper",
+      "queue": "排队的下注",
+      "block": "已读到区块",
+      "reported": "{age}报告",
+      "notReported": "没有报告",
+      "refresh": "重新读取"
     },
-    "workerRows": {
-      "health": {
-        "label": "健康",
-        "currentLag": "当前延迟 {count} 秒。",
-        "unavailable": "延迟数据不可用。"
-      },
-      "confirmations": {
-        "label": "确认数",
-        "detail": "UI 反映已结算状态前使用的最终性窗口。"
-      },
-      "rewindWindow": {
-        "label": "回放窗口",
-        "detail": "用于从临时漏扫中恢复的回放缓冲。"
-      },
-      "batchSize": {
-        "label": "批大小",
-        "detail": "每次日志查询的区块数，不超过 RPC 的单次范围上限。"
-      },
-      "latestBlock": {
-        "label": "最新区块",
-        "detail": "Worker public client 观察到的最新区块。"
-      },
-      "lastError": {
-        "label": "最近错误",
-        "none": "无",
-        "detail": "运行时 provider 暴露的最近 worker 错误。"
-      },
-      "casinoKeeper": {
-        "label": "结算 Keeper"
-      },
-      "keeperRole": {
-        "label": "Keeper 角色",
-        "detail": "EOA {eoa}，链 {chainId}。",
-        "unavailable": "快照不可用。"
-      },
-      "keeperQueue": {
-        "label": "Keeper 队列",
-        "lastScannedBlock": "最近扫描区块 {block}。",
-        "unavailable": "扫描游标不可用。"
-      },
-      "lastKeeperSuccess": {
-        "label": "最近 Keeper 成功",
-        "detail": "投注 {betId}；tx {tx}；{latencyMs}ms。",
-        "none": "当前快照里没有 keeper finalize 成功记录。"
-      },
-      "lastKeeperFailure": {
-        "label": "最近 Keeper 失败",
-        "none": "快照里没有 keeper 失败记录。"
-      }
-    },
-    "releasePanel": {
-      "eyebrow": "Release bundle",
-      "title": "规范 release 证明",
-      "description": "前端当前呈现的精确链、合约和 manifest 界面。",
-      "sync": "同步索引器",
-      "refresh": "刷新"
-    },
-    "workerPanel": {
-      "eyebrow": "Worker 健康",
-      "title": "运维焦点",
-      "description": "房间界面依赖健康的索引器和 keeper。这些摘要在漂移影响玩家视图前先暴露出来。"
-    },
-    "eventTrail": {
-      "eyebrow": "Worker 事件轨迹",
-      "title": "近期运维回执",
-      "description": "紧凑展示 worker 与 release 事实的表格：对运营足够精确，对审计也足够可读。",
-      "headers": {
-        "timeBlock": "时间 / 区块",
-        "event": "事件",
-        "status": "状态",
-        "context": "上下文",
-        "flow": "流"
-      },
-      "flowLabel": "实时",
-      "mobileBlockLabel": "区块"
-    },
-    "status": {
-      "running": "运行中",
-      "stopped": "已停止",
-      "completed": "已完成",
-      "paused": "已暂停",
-      "locked": "已锁定"
-    },
-    "health": {
-      "unknown": "未知",
-      "healthy": "健康",
-      "behind": "滞后",
-      "stalled": "停滞"
-    },
-    "keeperHealth": {
-      "unavailable": "不可用",
-      "unavailableDefault": "尚未发布 keeper 健康快照。",
-      "stale": "过期",
-      "invalidTimestamp": "Keeper 快照时间戳无效。",
-      "staleAge": "Keeper 快照已过期 {seconds}s。",
-      "degraded": "降级",
-      "degradedDefault": "Keeper 报告降级状态。",
-      "stopped": "已停止",
-      "stoppedDetail": "Keeper 进程报告已停止。",
+    "state": {
       "starting": "启动中",
-      "startingDetail": "Keeper {role} 正在启动。",
-      "healthy": "健康",
-      "healthyDetail": "Keeper {role} 于 {seconds}s 前更新。"
+      "running": "运行中",
+      "degraded": "需要处理",
+      "stopped": "已停止",
+      "unknown": "未知"
     },
-    "trail": {
-      "recent": "最近",
-      "live": "实时",
-      "release": "Release",
-      "events": {
-        "indexerSweep": "索引器扫描",
-        "safeHeadAdvance": "安全头推进",
-        "casinoKeeper": "结算 Keeper",
-        "releaseIdentity": "Release 身份"
-      },
-      "context": {
-        "blocksPerQuery": "每次日志查询 {count} 个区块",
-        "awaitingWorkerConfig": "等待 worker 配置",
-        "lagSeconds": "延迟 {count} 秒",
-        "lagUnknown": "延迟未知",
-        "embeddedRelease": "内置 release"
+    "keeper": {
+      "title": "keeper",
+      "lede": "它替没有自动结算的下注收尾，支付欠款，并把链上记录抄进本站。",
+      "wallet": "钱包",
+      "since": "运行自",
+      "picked": "最近接手的下注",
+      "settled": "最近结算的下注",
+      "failed": "最近没能结算的下注",
+      "none": "启动以来没有",
+      "bet": "第 {betId} 注",
+      "unsettled": "无法结算的结果",
+      "calls": "最近一分钟的链上调用",
+      "callsValue": "{failed, plural, =0 {{count} 次，无失败} other {{count} 次，{failed} 次失败}}",
+      "data": "查看原始报告",
+      "role": {
+        "primary": "主 keeper",
+        "backup": "备用 keeper"
       }
     },
-    "units": {
-      "blocks": "{count} 个区块",
-      "seconds": "{count} 秒",
-      "pending": "{count} 待处理"
+    "pools": {
+      "title": "庄池",
+      "lede": "keeper 最近一次检查时合约报告的数据。",
+      "pool": "{symbol} 庄池",
+      "deposits": "流动性存款",
+      "vault": "LiquidityVault",
+      "held": "为玩家、奖励和费用持有",
+      "bank": "Bank",
+      "reserved": "未结下注最多会花掉",
+      "openBets": "未结下注",
+      "openBetsValue": "{open} / {max}",
+      "betting": "下注",
+      "open": "开放",
+      "paused": "暂停",
+      "accounts": "账目",
+      "balanced": "对得上",
+      "broken": "对不上",
+      "contract": "合约"
+    },
+    "scans": {
+      "title": "区块读取",
+      "lede": "keeper 的每项工作各读到了哪个区块。",
+      "bets": "新下注",
+      "recovery": "未完成的下注",
+      "payouts": "待付款项",
+      "liquidity": "流动性存款",
+      "governance": "治理变更",
+      "behind": "落后 {blocks} 个区块"
     },
     "governance": {
-      "eyebrow": "治理与风险",
-      "title": "时间锁操作与风险控制",
-      "description": "治理时间锁上排过的每一项操作，以及 GameHub 记录的作废窗口和停用游戏。",
-      "timelock": "时间锁 {address}",
-      "indexedThrough": "已索引至区块 {block}（{time}）",
-      "notIndexed": "尚未索引",
-      "loading": "正在读取治理历史…",
-      "unavailable": "无法读取治理历史：投注索引或链不可用。",
-      "stale": "时间锁索引落后超过一小时，最近的操作可能缺失。",
-      "tx": "交易",
-      "operations": {
-        "title": "操作",
-        "empty": "尚未排过任何操作。",
-        "readyAt": "{time} 就绪",
-        "states": {
-          "waiting": "等待中",
-          "ready": "可执行",
-          "executed": "已执行",
-          "cancelled": "已撤销"
-        },
-        "scheduledTx": "排队",
-        "executedTx": "执行",
-        "cancelledTx": "撤销"
-      },
+      "title": "治理记录",
+      "empty": "从未排过任何变更。",
+      "all": "显示全部 {count} 项变更",
       "voidWindows": {
         "title": "作废窗口",
         "empty": "尚未开启过作废窗口。",
-        "row": "资金池 #{pool}：在 {cohortEnd} 之前请求的投注，可在请求 24 小时后作废。开启者 {caller}。"
+        "row": "庄池 #{pool}：在 {cohortEnd} 之前请求的下注，可在请求 24 小时后作废。开启者 {caller}。"
       },
       "disabledGames": {
         "title": "已停用的游戏",
@@ -2447,7 +2352,12 @@
       "executableFrom": "{time} 起可执行",
       "scheduledTx": "排队交易 {tx}",
       "critical": "关键",
-      "sendsValue": "（同时转出 {amount} ETH）"
+      "sendsValue": "（同时转出 {amount} ETH）",
+      "executed": "已执行",
+      "cancelled": "已撤销",
+      "executedTx": "执行交易 {tx}",
+      "cancelledTx": "撤销交易 {tx}",
+      "tx": "交易 {tx}"
     },
     "contracts": {
       "poolRegistry": "资金池注册表",

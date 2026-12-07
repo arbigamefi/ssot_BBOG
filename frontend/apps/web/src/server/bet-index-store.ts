@@ -24,7 +24,3 @@ export function getServerBetIndexStore(): BetIndexStore | null {
         });
   return store;
 }
-
-export function resetServerBetIndexStore() {
-  store = undefined;
-}

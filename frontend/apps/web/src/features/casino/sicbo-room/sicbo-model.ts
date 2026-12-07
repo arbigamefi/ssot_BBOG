@@ -10,7 +10,6 @@ import { SIC_BO_FACTOR_TABLE, SIC_BO_TOTAL_COUNTS, sicBoWinChance } from "../roo
 // floor(stake × factor / 10000) gross, and GameHub takes the release's house edge off that.
 
 export type SicBoOutcome = Extract<CasinoOutcome, { kind: "sic-bo" }>;
-export type SicBoRoll = SicBoOutcome["rolls"][number];
 export type Dice = readonly [number, number, number];
 
 /** An area of the layout: what you bet on. */
@@ -124,6 +123,3 @@ export function areaChance({ kind, value }: Area) {
 }
 
 export const diceTotal = (dice: Dice) => dice[0] + dice[1] + dice[2];
-
-/** The rolls of an outcome, as dice. */
-export const diceOf = (outcome: SicBoOutcome): Dice[] => outcome.rolls.map((roll) => roll.dice);

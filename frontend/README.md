@@ -2,7 +2,7 @@
 
 This package is the current prelaunch frontend for ArbiGameFi.
 
-- **UI stack**: Next.js + Tailwind CSS + `@ssot/ui`
+- **UI stack**: Next.js + Tailwind CSS
 - **Protocol stack**: embedded release artifact -> `@ssot/ssot` SDK -> feature data layer
 - **Design governance**: `../docs/design/` and `../docs/frontend/`
 
@@ -11,12 +11,6 @@ This package is the current prelaunch frontend for ArbiGameFi.
 ```bash
 pnpm install
 pnpm dev
-```
-
-Storybook:
-
-```bash
-pnpm storybook
 ```
 
 ## Release Artifact Sync

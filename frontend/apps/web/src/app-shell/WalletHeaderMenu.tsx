@@ -15,7 +15,8 @@ import {
 
 import { useActiveChain } from "./ActiveChainProvider";
 import { getExplorerAddressUrl } from "./chain-registry";
-import { FOCUS_ON_CARBON, MENU_PANEL, MENU_ROW, WALLET_NAV } from "./site-nav";
+import { FOCUS_ON_CARBON } from "../features/casino/table-room/styles";
+import { MENU_PANEL, MENU_ROW, WALLET_NAV } from "./site-nav";
 import { useHeaderMenu } from "./use-header-menu";
 import { useConnectModal } from "./wallet-entry-context";
 

@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   canPoolHoldBet,
   computePoolMaxStakeForReserve,
-  computePoolFreeLiquidity,
   deriveGameRoomLimits
 } from "./presentation";
 
@@ -12,11 +11,6 @@ const exact = (stake: bigint, p: bigint, q: bigint, G: bigint, R: bigint, b: num
   G + stake - R - (stake * p) / q >= ((G + stake) * BigInt(b)) / 10000n;
 
 describe("exact room capacity", () => {
-  it("uses G including pending principal and subtracts the complete reserve R", () => {
-    expect(computePoolFreeLiquidity({ G: 100n, R: 10n, riskReserveBps: 0 })).toBe(90n);
-    expect(computePoolFreeLiquidity(undefined)).toBeUndefined();
-    expect(computePoolFreeLiquidity({ G: 100n, R: 1000n })).toBe(0n);
-  });
   it.each([
     [2n, 1n],
     [100n, 99n],

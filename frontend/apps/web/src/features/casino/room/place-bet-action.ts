@@ -2,7 +2,7 @@ import { isBetSubmissionUnconfirmed, type StepperDisplayError } from "./feedback
 import type { PoolAvailability } from "./hooks";
 import type { PlaceBetInput, PlaceBetPlan } from "@ssot/ssot";
 import type { Address } from "@ssot/ssot/sdk";
-import { toast } from "@ssot/ui";
+import { toast } from "../../../components/toaster";
 
 import { isCasinoRiskInEnabledForChain } from "../../../app-shell/casino-access";
 export { isCasinoRiskInEnabledForChain } from "../../../app-shell/casino-access";

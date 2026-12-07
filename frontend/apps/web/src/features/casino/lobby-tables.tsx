@@ -2,7 +2,6 @@ import * as React from "react";
 import Link from "next/link";
 
 import type { GameStub } from "./game-stubs";
-import { inLobbyOrder } from "./lobby-order";
 import { TableVignette, TableVignetteDefs } from "./table-vignettes";
 
 export type LobbyTable = GameStub & {
@@ -50,7 +49,7 @@ export function LobbyTables({
     <>
       <TableVignetteDefs />
       <ul className="table-floor grid grid-cols-2 gap-3 min-[561px]:gap-[22px] min-[1101px]:grid-cols-4 lg:col-span-12">
-        {inLobbyOrder(tables).map((table) => (
+        {tables.map((table) => (
           <li key={table.slug} data-slug={table.slug} className="flex min-w-0">
             <Link
               href={table.href}

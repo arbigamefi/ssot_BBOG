@@ -1,0 +1,3227 @@
+/*
+ * Tailwind v4 entry, CSS-first. `carbon-copy.css` declares the brand's tokens; the `@theme inline`
+ * block maps them onto utilities (`bg-paper`, `text-ink`, `text-display`, `font-print`). See
+ * docs/design/10-design-tokens.md.
+ */
+
+@import "tailwindcss";
+@import "@rainbow-me/rainbowkit/styles.css";
+@import "./carbon-copy.css";
+
+@source "../**/*.{ts,tsx}";
+
+@theme inline {
+  --color-carbon: hsl(var(--carbon));
+  --color-carbon-deep: hsl(var(--carbon-deep));
+  --color-paper: hsl(var(--paper));
+  --color-ink: hsl(var(--ink));
+  --color-ink-bright: hsl(var(--ink-bright));
+  --color-faded: hsl(var(--faded));
+  --color-thermal: hsl(var(--thermal));
+  --color-on-carbon-muted: hsl(var(--on-carbon-muted));
+  --color-rule-carbon: hsl(var(--paper) / 0.22);
+
+  /* The table layer (01-brand.md §2): only on a game table. */
+  --color-felt: hsl(var(--felt));
+  --color-felt-edge: hsl(var(--felt-edge));
+  --color-rail: hsl(var(--rail));
+  --color-print: hsl(var(--paper) / 0.92);
+  --color-print-soft: hsl(var(--paper) / 0.6);
+  --color-print-faint: hsl(var(--paper) / 0.24);
+  --color-chip: hsl(var(--ink));
+  --color-lamp: hsl(var(--lamp) / 0.17);
+  --color-pocket-red: hsl(var(--pocket-red));
+  --color-pocket-black: hsl(var(--pocket-black));
+  --color-pocket-green: hsl(var(--pocket-green));
+
+  /* Schibsted Grotesk at 400, 600 and 800 sets every word; Doto 800 prints
+     figures only. The next/font variables are set on <html> by the root
+     layout (apps/web features/home/fonts.ts), so these stacks stay inline
+     and resolve on each element. The names after each variable
+     are the fallbacks; every var() needs a fallback or the
+     whole list is void. Chinese uses the system's Chinese face (PingFang SC,
+     Microsoft YaHei, Noto Sans CJK SC, …). Schibsted has no Cyrillic, so
+     Russian falls through to Inter, which the root layout loads. */
+  --font-text:
+    var(--font-schibsted, "Schibsted Grotesk"), "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", var(--font-inter, "Inter"),
+    ui-sans-serif, system-ui, sans-serif;
+  --font-print:
+    var(--font-doto, "Doto"), var(--font-schibsted, "Schibsted Grotesk"), "PingFang SC",
+    "Microsoft YaHei", var(--font-inter, "Inter"), ui-sans-serif, system-ui, sans-serif;
+
+  --text-note: var(--type-note);
+  --text-note--line-height: 1.45;
+  --text-body: var(--type-body);
+  --text-body--line-height: var(--line-body);
+  --text-lede: var(--type-lede);
+  --text-lede--line-height: var(--line-lede);
+  --text-heading: var(--type-heading);
+  --text-heading--line-height: var(--line-heading);
+  --text-heading--letter-spacing: var(--track-heading);
+  --text-display: var(--type-display);
+  --text-display--line-height: var(--line-display);
+  --text-display--letter-spacing: var(--track-display);
+  --text-price: var(--type-price);
+  --text-price--line-height: 1;
+  --text-total: var(--type-total);
+  --text-total--line-height: 1;
+
+  --spacing-section: var(--space-section);
+  --spacing-head: var(--space-head);
+  --spacing-gutter: var(--space-gutter);
+  --spacing-columns: var(--grid-gap);
+  --container-page: var(--page-max);
+
+  --radius-print: var(--corner-print);
+  --radius-sheet: var(--corner-sheet);
+  --radius-spot: var(--corner-spot);
+
+  /* Printing (docs/design/12-motion.md §3). Use with motion-safe: only. */
+  --animate-print: print var(--print-time, 2.4s) steps(16, end) var(--print-delay, 0.5s) both;
+  --animate-stamp: stamp 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.4)
+    calc(var(--print-delay, 0.5s) + var(--print-time, 2.4s) + 0.1s) both;
+  --animate-tear: tear 0.34s ease-in forwards;
+  /* The feed bar of a slip that waits for its random number. */
+  --animate-feed: feed 1.8s steps(30, end) infinite;
+
+  /* The table (12-motion.md §5). A net win only: the winning print glows, the
+     lamp warms (more for 10x or more) and the net amount comes in; the
+     result tag settles; the printer's light blinks while it waits or prints. */
+  --animate-print-glow: print-glow 1.6s ease-out both;
+  --animate-lamp-warm: lamp-warm 1.6s ease-out both;
+  --animate-lamp-warm-big: lamp-warm-big 2.6s ease-out both;
+  --animate-pay-in: pay-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  --animate-pay-pulse:
+    pay-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both, pay-pulse 1.2s ease-in-out 0.5s 2;
+  --animate-settle: settle 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+  --animate-led-wait: led-blink 1.1s ease-in-out infinite;
+  --animate-led-print: led-blink 0.28s steps(2, jump-none) infinite;
+}
+
+@keyframes print {
+  from {
+    transform: translateY(-101%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes stamp {
+  from {
+    transform: rotate(-14deg) scale(1.6);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(-14deg) scale(1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes tear {
+  to {
+    transform: translateY(24px) rotate(1.6deg);
+    opacity: 0;
+  }
+}
+
+@keyframes feed {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes print-glow {
+  0% {
+    filter: none;
+  }
+  25% {
+    filter: brightness(2) drop-shadow(0 0 6px hsl(var(--paper) / 0.5));
+  }
+  100% {
+    filter: brightness(1.3);
+  }
+}
+
+@keyframes reel-glow {
+  0% {
+    box-shadow:
+      0 0 0 1px hsl(var(--table-shade) / 0.5),
+      0 0 0 3px hsl(var(--paper)),
+      0 0 0 0 hsl(var(--lamp) / 0);
+  }
+  30% {
+    box-shadow:
+      0 0 0 1px hsl(var(--table-shade) / 0.5),
+      0 0 0 3px hsl(var(--paper)),
+      0 0 40px 10px hsl(var(--lamp) / 0.8);
+  }
+}
+
+@keyframes cup-glow {
+  0% {
+    fill: hsl(var(--lamp) / 0);
+  }
+  30% {
+    fill: hsl(var(--lamp) / 0.5);
+  }
+}
+
+@keyframes blower-air {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes pick-hit {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes pick-drawn {
+  from {
+    background-color: hsl(var(--paper) / 0.3);
+  }
+}
+
+@keyframes lamp-warm {
+  30% {
+    transform: scale(1.12);
+    filter: brightness(2.2);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes lamp-warm-big {
+  25% {
+    transform: scale(1.3);
+    filter: brightness(3.6);
+  }
+  60% {
+    transform: scale(1.15);
+    filter: brightness(2.2);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1.4);
+  }
+}
+
+@keyframes pay-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+}
+
+@keyframes pay-pulse {
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes settle {
+  from {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes led-blink {
+  50% {
+    opacity: 0.25;
+    box-shadow: none;
+  }
+}
+
+@layer base {
+  html {
+    min-height: 100%;
+    overflow-x: clip;
+    background: hsl(var(--carbon));
+    color-scheme: dark;
+    scrollbar-color: hsl(var(--faded)) transparent;
+    @media (max-width: 767px) {
+      overscroll-behavior-y: none;
+    }
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: clip;
+    background: hsl(var(--carbon));
+    color: hsl(var(--paper));
+    font-family: var(--font-text);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    @media (max-width: 767px) {
+      overscroll-behavior-y: none;
+    }
+  }
+
+  /* Ink on paper, paper on carbon: the ring takes the colour of the text. */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+/* ── Carbon copy printed objects (docs/design/01-brand.md §5–6) ─────── */
+
+/* Paper a receipt or slip is printed on: ink text, faint shading at the edges. */
+@utility print-sheet {
+  background:
+    linear-gradient(
+      90deg,
+      hsl(var(--carbon) / 0.06),
+      transparent 8%,
+      transparent 92%,
+      hsl(var(--carbon) / 0.06)
+    ),
+    hsl(var(--paper));
+  color: hsl(var(--ink));
+}
+
+/* The slot a receipt prints out of: a recess in the carbon. */
+@utility print-slot {
+  border-radius: var(--corner-sheet);
+  background: hsl(var(--carbon-deep));
+  box-shadow:
+    inset 0 3px 6px hsl(var(--slot-shade) / 0.55),
+    0 1px 0 hsl(var(--paper) / 0.08);
+}
+
+/* A finished receipt: the bottom edge is torn in a zigzag. Leave 16px of padding for it. */
+@utility print-torn {
+  --edge: 16px;
+  mask: conic-gradient(from -45deg at bottom, transparent, black 1deg 89deg, transparent 90deg)
+    50% / var(--edge) 100%;
+}
+
+/* A dotted leader between a receipt label and its amount. */
+@utility print-leader {
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 2px dotted hsl(var(--thermal));
+  transform: translateY(-4px);
+}
+
+/* The settled stamp: a double ring pressed at an angle. */
+@utility print-stamp {
+  border: 2px solid hsl(var(--ink));
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 4px hsl(var(--paper)),
+    inset 0 0 0 6px hsl(var(--ink));
+  color: hsl(var(--ink));
+  transform: rotate(-14deg);
+  opacity: 0.8;
+  mix-blend-mode: multiply;
+}
+
+/* One row of ink dots: the feed bar of a receipt that is still printing. */
+@utility print-feed {
+  background: radial-gradient(circle, hsl(var(--ink)) 1.3px, transparent 1.7px) 0 50% / 6px 12px
+    repeat-x;
+}
+
+/* A ticket stub's tear-off part: a dashed perforation with a half-disc notch at each end. */
+@utility print-perforation {
+  position: relative;
+  border-left: 2px dashed hsl(var(--thermal));
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: -12px;
+    width: 24px;
+    height: 12px;
+    border: 1px solid var(--stub-edge, hsl(var(--thermal)));
+    background: hsl(var(--paper));
+  }
+  &::before {
+    top: -1px;
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+  }
+  &::after {
+    bottom: -1px;
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+  }
+}
+
+/* ── The table layer (docs/design/01-brand.md §2, 10-design-tokens.md §3) ──
+ * A game table is a physical object: felt in a padded rail under one lamp,
+ * a carved lane, an ivory ball, chips. These materials are its only shadows
+ * and gradients; nothing on a page or on paper uses them.
+ * Sizes are variables on the felt so a phone can scale the whole table. */
+
+/* The felt inside its rail, lit from above. Holds the table's sizes. */
+@utility table-felt {
+  --rail-width: 20px;
+  --ball-size: 48px;
+  --groove-size: 62px;
+  --lane-top: 70px;
+  --chip-size: 34px;
+  border: var(--rail-width) solid transparent;
+  border-radius: 48px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+      padding-box,
+    radial-gradient(120% 90% at 50% 0%, hsl(var(--felt)) 0%, hsl(var(--felt-edge)) 100%) padding-box,
+    radial-gradient(140% 120% at 50% 0%, hsl(var(--table-sheen) / 0.08), transparent 40%) border-box,
+    linear-gradient(hsl(var(--rail-hi)), hsl(var(--rail)) 26%, hsl(var(--rail-lo))) border-box;
+  box-shadow:
+    inset 0 0 0 1px hsl(var(--table-shade) / 0.55),
+    inset 0 26px 40px -22px hsl(var(--table-shade) / 0.75),
+    inset 0 -18px 30px -24px hsl(var(--table-shade) / 0.6),
+    0 0 0 1px hsl(var(--table-sheen) / 0.07),
+    0 40px 80px -30px hsl(var(--table-shade) / 0.7);
+  color: hsl(var(--paper) / 0.92);
+  @media (max-width: 720px) {
+    --rail-width: 12px;
+    --ball-size: 34px;
+    --groove-size: 44px;
+    --lane-top: 58px;
+    --chip-size: 28px;
+    border-radius: 30px;
+  }
+}
+
+/* The pool of light from the lamp over the table. */
+@utility table-lamp {
+  background: radial-gradient(closest-side, hsl(var(--lamp) / 0.17), transparent);
+}
+
+/* The lights go down when a bet's number is in (12-motion.md §5): everything off the table dims
+ * while a table carries data-hushed, and on the felt only --hush-at stays lit. */
+@utility house-lights {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: filter 0.4s ease-out;
+    :root:has([data-hushed]) & {
+      filter: brightness(0.34);
+    }
+  }
+}
+
+@utility house-floor {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 0.4s ease-out;
+    :root:has([data-hushed]) & {
+      background-color: color-mix(in srgb, hsl(var(--carbon)) 34%, hsl(var(--table-shade)));
+    }
+  }
+}
+
+@utility table-hush {
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse var(--hush-size) at var(--hush-at),
+    transparent 45%,
+    hsl(var(--table-shade) / 0.38) 78%,
+    hsl(var(--table-shade) / 0.72) 130%
+  );
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 0.4s ease-out;
+    &[data-on] {
+      opacity: 1;
+    }
+  }
+}
+
+/* The lane carved into the felt that the ball rolls in. */
+@utility table-groove {
+  height: var(--groove-size);
+  border-radius: calc(var(--groove-size) / 2);
+  background: linear-gradient(hsl(var(--groove-lo)) 10%, hsl(var(--groove-hi)));
+  box-shadow:
+    inset 0 7px 12px hsl(var(--table-shade) / 0.65),
+    inset 0 -2px 0 hsl(var(--table-sheen) / 0.06),
+    0 0 0 4px hsl(var(--table-shade) / 0.18),
+    0 0 0 5px hsl(var(--paper) / 0.09),
+    0 2px 0 5px hsl(var(--table-sheen) / 0.04);
+}
+
+/* The winning numbers, printed in the lane as a field of dots. */
+@utility table-zone {
+  border-radius: calc(var(--groove-size) / 2 - 6px);
+  background: radial-gradient(circle, hsl(var(--paper) / 0.6) 1.3px, transparent 1.8px) 0 0 / 7px
+    7px;
+}
+
+/* The ivory ball: its shading stays under the lamp, its mark turns as it rolls. */
+@utility table-ball {
+  width: var(--ball-size);
+  height: var(--ball-size);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 28%,
+    hsl(var(--ivory-hi)) 0%,
+    hsl(var(--ivory)) 44%,
+    hsl(var(--ivory-lo)) 100%
+  );
+  box-shadow:
+    0 7px 9px -2px hsl(var(--table-shade) / 0.6),
+    inset 0 -3px 6px hsl(var(--table-shade) / 0.2);
+  &::after {
+    content: "";
+    position: absolute;
+    top: 12%;
+    left: 20%;
+    width: 26%;
+    height: 18%;
+    border-radius: 50%;
+    background: hsl(var(--table-sheen) / 0.85);
+    filter: blur(1.5px);
+    transform: rotate(-30deg);
+  }
+}
+
+/* The mark on the ball, so its roll can be seen. */
+@utility table-ball-mark {
+  border-radius: 50%;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: hsl(var(--ink));
+  }
+  &::before {
+    width: 20%;
+    height: 20%;
+    top: 11%;
+    left: 40%;
+    opacity: 0.85;
+  }
+  &::after {
+    width: 12%;
+    height: 12%;
+    bottom: 14%;
+    left: 44%;
+    opacity: 0.55;
+  }
+}
+
+/* The number under the ball. Once the ball stops it is printed on a paper tag. */
+@utility table-readout {
+  border-radius: 6px;
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    margin-left: -7px;
+    border: 7px solid transparent;
+    border-bottom: 0;
+  }
+  &[data-landed] {
+    background: hsl(var(--paper));
+    color: hsl(var(--ink));
+    box-shadow: 0 4px 8px hsl(var(--table-shade) / 0.35);
+  }
+  &[data-landed]::after {
+    border-top-color: hsl(var(--paper));
+  }
+}
+
+/* The paper puck that marks the line. */
+@utility table-puck {
+  border-radius: 50%;
+  background: hsl(var(--paper));
+  color: hsl(var(--ink));
+  box-shadow:
+    inset 0 0 0 3px hsl(var(--paper)),
+    inset 0 0 0 4.5px hsl(var(--ink)),
+    0 4px 6px hsl(var(--table-shade) / 0.5);
+}
+
+/* The 1–100 scale printed under the lane: a long tick every tenth, a short one
+   every fiftieth. */
+@utility table-ticks {
+  border-right: 1px solid hsl(var(--paper) / 0.6);
+  background:
+    linear-gradient(90deg, hsl(var(--paper) / 0.6) 1px, transparent 1px) 0 0 / 10% 10px repeat-x,
+    linear-gradient(90deg, hsl(var(--paper) / 0.24) 1px, transparent 1px) 0 0 / 2% 6px repeat-x;
+}
+
+/* A chip: ink and paper segments around a paper inlay, all in proportion to its size. */
+@utility table-chip {
+  width: var(--chip-size);
+  height: var(--chip-size);
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      hsl(var(--paper)) 0 calc(var(--chip-size) * 0.206),
+      transparent calc(var(--chip-size) * 0.22)
+    ),
+    repeating-conic-gradient(hsl(var(--ink)) 0 15deg, hsl(var(--paper)) 15deg 30deg);
+  box-shadow:
+    inset 0 0 0 calc(var(--chip-size) * 0.09) hsl(var(--paper)),
+    0 3px 4px hsl(var(--table-shade) / 0.5);
+}
+
+/* Roulette's wheel, drawn tilted inside its SVG (roulette-room/roulette-wheel.tsx). Parts are
+   marked with data-w, gradient stops with data-s, pockets with data-c and data-n. Once the ball
+   is in, the head is marked data-landed and the winning pocket data-lit; the rest dims. */
+@utility table-wheel {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 8% 0 -6%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, hsl(var(--table-shade) / 0.55), transparent);
+  }
+  & svg {
+    overflow: visible;
+  }
+  & [data-c="red"] {
+    fill: hsl(var(--pocket-red));
+  }
+  & [data-c="black"] {
+    fill: hsl(var(--pocket-black));
+  }
+  & [data-c="zero"] {
+    fill: hsl(var(--pocket-green));
+  }
+  & [data-w="floor"] {
+    opacity: 0.5;
+  }
+  & [data-w="num"] {
+    font-size: 10px;
+    font-weight: 700;
+    fill: hsl(var(--paper));
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  & [data-w="fret"] {
+    stroke: hsl(var(--ivory-hi) / 0.85);
+    stroke-width: 1.3;
+    stroke-linecap: round;
+  }
+  & [data-w="bowl"] {
+    fill: hsl(var(--rail-lo));
+    stroke: hsl(var(--table-shade) / 0.6);
+    stroke-width: 2;
+  }
+  & [data-w="glint"] {
+    fill: none;
+    stroke: hsl(var(--table-sheen) / 0.4);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  & [data-w="gloss"] {
+    fill: none;
+    stroke: hsl(var(--table-sheen) / 0.16);
+    stroke-width: 1.5;
+  }
+  & [data-w="band"] {
+    fill: none;
+    stroke: hsl(var(--ivory-lo));
+    stroke-width: 2.2;
+  }
+  & [data-w="band-inner"] {
+    fill: none;
+    stroke: hsl(var(--ivory) / 0.7);
+    stroke-width: 1.6;
+  }
+  & [data-w="line"] {
+    fill: none;
+    stroke: hsl(var(--ivory) / 0.45);
+    stroke-width: 1;
+  }
+  & [data-w="cone-line"] {
+    fill: none;
+    stroke: hsl(var(--ivory) / 0.18);
+    stroke-width: 1;
+  }
+  & [data-w="head-base"] {
+    fill: hsl(var(--rail-lo));
+  }
+  & [data-w="track"] {
+    fill: hsl(var(--groove-lo));
+  }
+  & [data-w="deflector"] {
+    fill: hsl(var(--ivory-lo));
+  }
+  & [data-w="arm"] {
+    stroke: hsl(var(--ivory-lo));
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  & [data-w="knob"] {
+    fill: hsl(var(--ivory));
+  }
+  & [data-w="turret"] {
+    stroke: hsl(var(--ivory-lo));
+    stroke-width: 1.5;
+  }
+  & [data-w="lamp"] {
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+  & [data-w="ball-shadow"] {
+    fill: hsl(var(--table-shade) / 0.55);
+  }
+  & [data-w="ball-glint"] {
+    fill: hsl(var(--table-sheen) / 0.9);
+  }
+  & [data-s="rail"] {
+    stop-color: hsl(var(--rail));
+  }
+  & [data-s="rail-hi"] {
+    stop-color: hsl(var(--rail-hi));
+  }
+  & [data-s="rail-lo"] {
+    stop-color: hsl(var(--rail-lo));
+  }
+  & [data-s="groove-hi"] {
+    stop-color: hsl(var(--groove-hi));
+  }
+  & [data-s="felt-edge"] {
+    stop-color: hsl(var(--felt-edge));
+  }
+  & [data-s="ivory-hi"] {
+    stop-color: hsl(var(--ivory-hi));
+  }
+  & [data-s="ivory"] {
+    stop-color: hsl(var(--ivory));
+  }
+  & [data-s="ivory-lo"] {
+    stop-color: hsl(var(--ivory-lo));
+  }
+  & [data-s="sheen"] {
+    stop-color: hsl(var(--table-sheen));
+  }
+  & [data-s="lamp"] {
+    stop-color: hsl(var(--lamp));
+  }
+  & [data-n] {
+    transition:
+      opacity 0.35s ease,
+      filter 0.35s ease;
+  }
+  & [data-landed] [data-n]:not([data-lit]) {
+    opacity: 0.4;
+  }
+  & [data-landed] [data-w="floor"]:not([data-lit]) {
+    opacity: 0.22;
+  }
+  & [data-landed] path[data-lit]:not([data-w="floor"]) {
+    filter: brightness(1.45);
+  }
+  & [data-w="lit-ring"] {
+    fill: none;
+    stroke: hsl(var(--paper));
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  & [data-landed] [data-w="lit-ring"] {
+    opacity: 1;
+    filter: drop-shadow(0 0 4px hsl(var(--lamp) / 0.9));
+  }
+}
+
+/* A roulette result: a ball in its pocket's colour with its number on it (data-c red, black or
+   zero). On the felt it is lit and casts a shadow; printed on paper (data-on="paper") it is flat.
+   The element sets its size. */
+@utility pocket-ball {
+  --c: var(--pocket-black);
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, hsl(var(--table-sheen) / 0.32), transparent 48%),
+    hsl(var(--c));
+  box-shadow:
+    inset 0 0 0 1.5px hsl(var(--paper) / 0.75),
+    0 2px 3px hsl(var(--table-shade) / 0.35);
+  color: hsl(var(--paper));
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  &[data-c="red"] {
+    --c: var(--pocket-red);
+  }
+  &[data-c="zero"] {
+    --c: var(--pocket-green);
+  }
+  &[data-latest] {
+    box-shadow:
+      inset 0 0 0 1.5px hsl(var(--paper) / 0.75),
+      0 0 0 2px hsl(var(--felt)),
+      0 0 0 3.5px hsl(var(--paper));
+  }
+  &[data-size="lg"] {
+    background:
+      radial-gradient(circle at 34% 28%, hsl(var(--table-sheen) / 0.38), transparent 46%),
+      hsl(var(--c));
+    box-shadow:
+      inset 0 0 0 3px hsl(var(--paper) / 0.85),
+      0 6px 12px hsl(var(--table-shade) / 0.5);
+  }
+  &[data-on="paper"] {
+    background: hsl(var(--c));
+    box-shadow: none;
+  }
+}
+
+/* A spot on the roulette layout, printed on the felt. Every cell draws its edges as an outline
+   centred on the line it shares, so shared edges stay one line thick; numbers sit on their pocket
+   colour (data-c), inset from the lines. The layout is marked data-chips once a chip is down. A
+   spot is data-covered when the bet covers its number, data-preview while a hover, focus or long
+   press shows what a spot covers, data-hit or data-paid when it won, data-dolly for the number
+   that came up. A pressed spot carries a chip, sized by --chip-size. */
+@utility table-spot {
+  --ring-gap: 4px;
+  --ring-line: 2px;
+  --ring-in: inset 0 0 0 var(--ring-gap) hsl(var(--felt));
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 0;
+  outline: 1.5px solid hsl(var(--paper) / 0.62);
+  outline-offset: -0.75px;
+  background: transparent;
+  color: hsl(var(--paper) / 0.92);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+  &[data-c="red"] {
+    background: hsl(var(--pocket-red)) content-box;
+  }
+  &[data-c="black"] {
+    background: hsl(var(--pocket-black)) content-box;
+  }
+  &[data-c="zero"] {
+    background: hsl(var(--pocket-green)) content-box;
+    color: hsl(var(--paper));
+  }
+  &:disabled {
+    cursor: default;
+  }
+  &:focus-visible {
+    z-index: 2;
+    box-shadow: inset 0 0 0 4px hsl(var(--paper));
+  }
+  &[data-c]:not([data-covered]):is([data-chips] *) {
+    color: hsl(var(--paper) / 0.24);
+  }
+  &[data-c="red"]:not([data-covered]):is([data-chips] *) {
+    background-color: color-mix(in srgb, hsl(var(--pocket-red)) 38%, hsl(var(--felt)));
+  }
+  &[data-c="black"]:not([data-covered]):is([data-chips] *) {
+    background-color: color-mix(in srgb, hsl(var(--pocket-black)) 45%, hsl(var(--felt)));
+  }
+  &[data-c="zero"]:not([data-covered]):is([data-chips] *) {
+    background-color: color-mix(in srgb, hsl(var(--pocket-green)) 40%, hsl(var(--felt)));
+  }
+  &[data-covered] {
+    box-shadow:
+      var(--ring-in),
+      inset 0 0 0 calc(var(--ring-gap) + var(--ring-line)) hsl(var(--paper));
+  }
+  &[data-preview] {
+    color: hsl(var(--paper));
+    filter: brightness(1.3);
+  }
+  &[data-preview]:not([data-c]) {
+    background-color: hsl(var(--paper) / 0.1);
+  }
+  &[data-preview][data-c="red"] {
+    background-color: hsl(var(--pocket-red));
+  }
+  &[data-preview][data-c="black"] {
+    background-color: hsl(var(--pocket-black));
+  }
+  &[data-preview][data-c="zero"] {
+    background-color: hsl(var(--pocket-green));
+  }
+  &[data-preview][data-c]:not([data-covered]) {
+    box-shadow:
+      var(--ring-in),
+      inset 0 0 0 calc(var(--ring-gap) + var(--ring-line)) hsl(var(--paper) / 0.6);
+  }
+  &[data-hit],
+  &[data-paid] {
+    z-index: 1;
+    filter: brightness(1.3);
+    box-shadow:
+      var(--ring-in),
+      inset 0 0 0 calc(var(--ring-gap) + var(--ring-line)) hsl(var(--paper)),
+      0 0 18px 4px hsl(var(--lamp) / 0.55);
+    @media (prefers-reduced-motion: no-preference) {
+      animation: print-glow 1.6s ease-out both;
+    }
+  }
+  &[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--chip-size);
+    height: var(--chip-size);
+    margin: calc(var(--chip-size) / -2) 0 0 calc(var(--chip-size) / -2);
+    border-radius: 50%;
+    background:
+      radial-gradient(
+        circle,
+        hsl(var(--paper)) 0 calc(var(--chip-size) * 0.206),
+        transparent calc(var(--chip-size) * 0.22)
+      ),
+      repeating-conic-gradient(hsl(var(--ink)) 0 15deg, hsl(var(--paper)) 15deg 30deg);
+    box-shadow:
+      inset 0 0 0 calc(var(--chip-size) * 0.1) hsl(var(--paper)),
+      0 2px 3px hsl(var(--table-shade) / 0.5);
+  }
+  /* A chip on a closed bet gets a fine ring: it cannot be moved. */
+  &[aria-pressed="true"]:disabled::after {
+    outline: 1.5px solid hsl(var(--paper) / 0.6);
+    outline-offset: 2px;
+  }
+  &[data-dolly]::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    z-index: 1;
+    width: calc(var(--chip-size) * 0.6);
+    height: calc(var(--chip-size) * 0.6);
+    border-radius: 50%;
+    background: hsl(var(--paper));
+    box-shadow:
+      inset 0 0 0 2px hsl(var(--paper)),
+      inset 0 0 0 3.5px hsl(var(--ink)),
+      0 2px 3px hsl(var(--table-shade) / 0.5);
+  }
+  /* A phone: thinner rings around taller numbers. */
+  @container felt (max-width: 460px) {
+    --ring-gap: 2px;
+    --ring-line: 1.5px;
+    padding: 2px;
+  }
+}
+
+/* The slot machine, set into the felt like the dice lane: a recessed window holding three ivory
+   drums. Holds the machine's sizes: a symbol cell, and how many cells show in the window. */
+@utility table-machine {
+  --cell: 104px;
+  --rows: 2.3;
+  position: relative;
+  padding: 14px;
+  border-radius: 26px;
+  background: linear-gradient(hsl(var(--groove-lo)), hsl(var(--groove-hi)));
+  box-shadow:
+    inset 0 10px 18px hsl(var(--table-shade) / 0.7),
+    inset 0 -2px 0 hsl(var(--table-sheen) / 0.06),
+    0 0 0 4px hsl(var(--table-shade) / 0.18),
+    0 0 0 5px hsl(var(--paper) / 0.12),
+    0 2px 0 5px hsl(var(--table-sheen) / 0.04);
+  @container felt (max-width: 460px) {
+    --cell: 72px;
+    --rows: 2.1;
+    padding: 10px;
+    border-radius: 20px;
+  }
+}
+
+/* One drum: ivory, dark towards its top and bottom where it curves away, a highlight just above
+   the line. Its strip moves by --m, the strip cell centred on the line. A drum that makes the win
+   is data-lit. */
+@utility table-reel {
+  position: relative;
+  overflow: hidden;
+  height: calc(var(--cell) * var(--rows));
+  border-radius: 12px;
+  background: hsl(var(--ivory));
+  box-shadow: 0 0 0 1px hsl(var(--table-shade) / 0.5);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        hsl(var(--rail-lo) / 0.78),
+        hsl(var(--rail-lo) / 0.18) 24%,
+        transparent 38%,
+        transparent 62%,
+        hsl(var(--rail-lo) / 0.18) 76%,
+        hsl(var(--rail-lo) / 0.8)
+      ),
+      linear-gradient(
+        90deg,
+        hsl(var(--table-shade) / 0.16),
+        transparent 18%,
+        transparent 82%,
+        hsl(var(--table-shade) / 0.16)
+      ),
+      linear-gradient(transparent 36%, hsl(var(--table-sheen) / 0.28) 41%, transparent 47%);
+  }
+  & [data-strip] {
+    position: absolute;
+    inset: 0 0 auto;
+    will-change: transform;
+    transform: translateY(calc(var(--cell) * (var(--rows) / 2 - var(--m, 4) - 0.5)));
+  }
+  & [data-cell] {
+    display: grid;
+    place-items: center;
+    height: var(--cell);
+  }
+  & [data-cell] svg {
+    width: calc(var(--cell) * 0.7);
+    height: calc(var(--cell) * 0.7);
+  }
+  &[data-lit] {
+    box-shadow:
+      0 0 0 1px hsl(var(--table-shade) / 0.5),
+      0 0 0 3px hsl(var(--paper)),
+      0 0 22px 4px hsl(var(--lamp) / 0.45);
+    @media (prefers-reduced-motion: no-preference) {
+      animation: reel-glow 1.4s ease-out both;
+    }
+  }
+}
+
+/* The pay line across the window: a paper pointer at each edge and a faint printed rule. */
+@utility table-payline {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: -14px;
+  right: -14px;
+  height: 0;
+  pointer-events: none;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: -1px;
+    height: 2px;
+    background: repeating-linear-gradient(
+      90deg,
+      hsl(var(--paper) / 0.55) 0 8px,
+      transparent 8px 14px
+    );
+    mix-blend-mode: difference;
+    opacity: 0.5;
+  }
+  & i {
+    position: absolute;
+    top: -9px;
+    width: 0;
+    height: 0;
+    border: 9px solid transparent;
+  }
+  & i:first-child {
+    left: -2px;
+    border-left: 12px solid hsl(var(--paper));
+    border-right: 0;
+  }
+  & i:last-child {
+    right: -2px;
+    border-right: 12px solid hsl(var(--paper));
+    border-left: 0;
+  }
+  @container felt (max-width: 460px) {
+    left: -10px;
+    right: -10px;
+    &::before {
+      left: 10px;
+      right: 10px;
+    }
+  }
+}
+
+/* A reel symbol, screen-printed in the table's two inks: rail navy and lacquer red, the colours of
+   the roulette pockets. Its parts are named by data-i. */
+@utility slot-glyph {
+  overflow: visible;
+  & [data-i="k"] {
+    fill: hsl(var(--pocket-black));
+  }
+  & [data-i="r"] {
+    fill: hsl(var(--pocket-red));
+  }
+  & [data-i="ks"] {
+    fill: none;
+    stroke: hsl(var(--pocket-black));
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+  & [data-i="hi"] {
+    fill: none;
+    stroke: hsl(var(--ivory-hi));
+    stroke-width: 4;
+    stroke-linecap: round;
+    opacity: 0.85;
+  }
+  & [data-i="facet"] {
+    fill: none;
+    stroke: hsl(var(--ivory-hi));
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    opacity: 0.8;
+  }
+  & [data-i="seven"] {
+    fill: hsl(var(--pocket-red));
+    stroke: hsl(var(--pocket-black));
+    stroke-width: 4;
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+  & [data-i="rim"] {
+    fill: none;
+    stroke: hsl(var(--ivory-hi));
+    stroke-width: 2;
+    opacity: 0.45;
+  }
+  & [data-i="bar"] {
+    fill: hsl(var(--ivory-hi));
+    font: 800 23px/1 var(--font-text);
+    letter-spacing: 0.06em;
+    text-anchor: middle;
+  }
+}
+
+/* A spin's three symbols on a small ivory tab: the status line, the last results, the slip and
+   the receipt. A paid spin has a red edge on the felt and an ink edge on paper (data-on="paper");
+   the newest result on the felt is ringed (data-latest). */
+@utility slot-trio {
+  display: inline-flex;
+  gap: 1px;
+  padding: 2px;
+  border-radius: 5px;
+  vertical-align: middle;
+  background: hsl(var(--ivory));
+  box-shadow: 0 1px 2px hsl(var(--table-shade) / 0.4);
+  &[data-paid] {
+    box-shadow:
+      0 0 0 1.5px hsl(var(--paper)),
+      0 0 0 3px hsl(var(--pocket-red));
+  }
+  &[data-latest] {
+    box-shadow:
+      0 0 0 2px hsl(var(--felt)),
+      0 0 0 3.5px hsl(var(--paper));
+  }
+  &[data-latest][data-paid] {
+    box-shadow:
+      0 0 0 1.5px hsl(var(--paper)),
+      0 0 0 3px hsl(var(--pocket-red)),
+      0 0 0 5px hsl(var(--felt)),
+      0 0 0 6.5px hsl(var(--paper));
+  }
+  &[data-on="paper"] {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px hsl(var(--thermal));
+  }
+  &[data-on="paper"][data-paid] {
+    box-shadow: inset 0 0 0 1.5px hsl(var(--ink));
+  }
+}
+
+/* A tile in the pay table printed on the felt: a symbol, a letter for any symbol, or a blank for
+   the reel that does not count (data-blank). */
+@utility slot-tile {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  background: hsl(var(--ivory));
+  color: hsl(var(--pocket-black));
+  font: 800 16px/1 var(--font-print);
+  &[data-blank] {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px hsl(var(--paper) / 0.24);
+  }
+  & svg {
+    width: 24px;
+    height: 24px;
+  }
+  @container felt (max-width: 460px) {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    font-size: 12px;
+    & svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+/* Keno's blower (keno-room/keno-blower.tsx): a glass globe with a chrome rim and two collars on a
+   stand, a glass tube over the top to a rack of five, and fifteen ivory balls. Parts are marked
+   with data-b, gradient stops with data-s. A ball that is one of the player's numbers is data-hit.
+   While the air is on the svg is data-mixing. */
+@utility table-blower {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  & [data-s="ivory-hi"] {
+    stop-color: hsl(var(--ivory-hi));
+  }
+  & [data-s="ivory"] {
+    stop-color: hsl(var(--ivory));
+  }
+  & [data-s="ivory-lo"] {
+    stop-color: hsl(var(--ivory-lo));
+  }
+  & [data-s="red-hi"] {
+    stop-color: color-mix(in srgb, hsl(var(--pocket-red)) 72%, hsl(var(--ivory-hi)));
+  }
+  & [data-s="red"] {
+    stop-color: hsl(var(--pocket-red));
+  }
+  & [data-s="red-lo"] {
+    stop-color: color-mix(in srgb, hsl(var(--pocket-red)) 62%, hsl(var(--rail-lo)));
+  }
+  & [data-s="rail-hi"] {
+    stop-color: hsl(var(--rail-hi));
+  }
+  & [data-s="rail"] {
+    stop-color: hsl(var(--rail));
+  }
+  & [data-s="rail-lo"] {
+    stop-color: hsl(var(--rail-lo));
+  }
+  & [data-s="glass-in"] {
+    stop-color: hsl(var(--ink-bright) / 0.22);
+  }
+  & [data-s="glass-mid"] {
+    stop-color: hsl(var(--rail) / 0.55);
+  }
+  & [data-s="glass-out"] {
+    stop-color: hsl(var(--rail-lo) / 0.8);
+  }
+  & [data-s="sheen"] {
+    stop-color: hsl(var(--table-sheen) / 0.16);
+  }
+  & [data-s="sheen-soft"] {
+    stop-color: hsl(var(--table-sheen) / 0.03);
+  }
+  & [data-s="clear"] {
+    stop-color: hsl(var(--table-sheen) / 0);
+  }
+  & [data-s="sheen-edge"] {
+    stop-color: hsl(var(--paper) / 0.14);
+  }
+  & [data-b="stand-hi"] {
+    fill: none;
+    stroke: hsl(var(--rail-hi));
+    stroke-width: 1.5;
+  }
+  & [data-b="chrome"] {
+    fill: none;
+    stroke-width: 7;
+  }
+  & :is([data-b="tube-edge"], [data-b="tube-floor"], [data-b="tube"]) {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  & [data-b="tube-edge"] {
+    stroke: hsl(var(--paper) / 0.34);
+    stroke-width: 41.5;
+  }
+  & [data-b="tube-floor"] {
+    stroke: hsl(var(--groove-lo));
+    stroke-width: 39;
+  }
+  & [data-b="tube"] {
+    stroke: hsl(var(--paper) / 0.07);
+    stroke-width: 39;
+  }
+  & [data-b="slot"] {
+    fill: none;
+    stroke: hsl(var(--paper) / 0.24);
+    stroke-width: 1.5;
+    stroke-dasharray: 2 4;
+  }
+  & [data-b="globe-front"] {
+    stroke: hsl(var(--paper) / 0.34);
+    stroke-width: 1.5;
+    pointer-events: none;
+  }
+  & [data-b="vent"] {
+    fill: hsl(var(--groove-lo));
+    stroke: hsl(var(--paper) / 0.34);
+    stroke-width: 1;
+  }
+  & [data-b="air"] {
+    fill: none;
+    stroke: hsl(var(--paper) / 0.16);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 7;
+    opacity: 0;
+  }
+  &[data-mixing] [data-b="air"] {
+    opacity: 1;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: blower-air 0.5s linear infinite;
+    }
+  }
+  & [data-b="glint"] {
+    fill: none;
+    stroke: hsl(var(--table-sheen) / 0.4);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  & [data-ball] [data-face="ivory"] {
+    stroke: hsl(var(--table-shade) / 0.35);
+    stroke-width: 0.8;
+  }
+  & [data-ball] [data-face="red"] {
+    opacity: 0;
+  }
+  & [data-ball] [data-face="ring"] {
+    fill: none;
+  }
+  & [data-ball] text {
+    fill: hsl(var(--ink));
+    font: 800 15px/1 var(--font-text);
+    font-variant-numeric: tabular-nums;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  & [data-ball][data-hit] [data-face="red"] {
+    opacity: 1;
+  }
+  & [data-ball][data-hit] [data-face="ring"] {
+    stroke: hsl(var(--paper));
+    stroke-width: 2;
+  }
+  & [data-ball][data-hit] text {
+    fill: hsl(var(--ivory-hi));
+  }
+}
+
+/* A number on keno's board, printed on the felt. A pick carries a chip (aria-pressed); a drawn
+   number gets a dashed printed ring (data-drawn); drawn and picked, it lights and its chip turns
+   red (data-hit). With five picks the others dim (data-dim). */
+@utility table-pick {
+  --pick-chip: 42px;
+  --pick-ink: var(--ink);
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 48px;
+  padding: 0;
+  border: 1.5px solid hsl(var(--paper) / 0.6);
+  border-radius: 10px;
+  background: transparent;
+  color: hsl(var(--paper) / 0.92);
+  font: 800 22px/1 var(--font-text);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+  & > span {
+    position: relative;
+    z-index: 1;
+  }
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--pick-chip);
+    height: var(--pick-chip);
+    margin: calc(var(--pick-chip) / -2) 0 0 calc(var(--pick-chip) / -2);
+    border-radius: 50%;
+    background:
+      radial-gradient(
+        circle,
+        hsl(var(--paper)) 0 calc(var(--pick-chip) * 0.357),
+        transparent calc(var(--pick-chip) * 0.37)
+      ),
+      repeating-conic-gradient(hsl(var(--pick-ink)) 0 15deg, hsl(var(--paper)) 15deg 30deg);
+    box-shadow:
+      inset 0 0 0 3px hsl(var(--paper)),
+      0 3px 4px hsl(var(--table-shade) / 0.45);
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
+  }
+  &[aria-pressed="true"] {
+    border-color: hsl(var(--paper) / 0.92);
+  }
+  &[aria-pressed="true"] > span {
+    color: hsl(var(--ink));
+  }
+  &[aria-pressed="true"]::before {
+    opacity: 1;
+    transform: none;
+  }
+  &:hover:not(:disabled) {
+    background-color: hsl(var(--paper) / 0.06);
+  }
+  &:focus-visible {
+    outline: 2px solid hsl(var(--paper));
+    outline-offset: 2px;
+  }
+  &:disabled {
+    cursor: default;
+  }
+  &[data-dim] {
+    opacity: 0.5;
+  }
+  &[data-drawn] {
+    border-color: hsl(var(--paper) / 0.92);
+    background-color: hsl(var(--paper) / 0.1);
+    @media (prefers-reduced-motion: no-preference) {
+      animation: pick-drawn 0.4s ease-out both;
+    }
+  }
+  &[data-drawn]::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1.5px dashed hsl(var(--paper) / 0.92);
+    border-radius: 7px;
+  }
+  &[data-hit] {
+    --pick-ink: var(--pocket-red);
+    box-shadow:
+      0 0 0 2px hsl(var(--paper)),
+      0 0 18px 2px hsl(var(--lamp) / 0.45);
+    @media (prefers-reduced-motion: no-preference) {
+      animation: pick-hit 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+    }
+  }
+  &[data-hit]::after {
+    display: none;
+  }
+  @container felt (max-width: 460px) {
+    --pick-chip: 36px;
+    height: 40px;
+    font-size: 19px;
+  }
+}
+
+/* A drawn number as a small ball: in the status line, the slip's head and the receipt. One of the
+   player's numbers is red (data-hit); on paper the ball is printed flat (data-on="paper"). */
+@utility keno-ball {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  vertical-align: middle;
+  background: radial-gradient(
+    circle at 34% 28%,
+    hsl(var(--ivory-hi)),
+    hsl(var(--ivory)) 55%,
+    hsl(var(--ivory-lo))
+  );
+  color: hsl(var(--ink));
+  font: 800 11px/1 var(--font-text);
+  font-variant-numeric: tabular-nums;
+  &[data-hit] {
+    background: radial-gradient(
+      circle at 34% 28%,
+      color-mix(in srgb, hsl(var(--pocket-red)) 72%, hsl(var(--ivory-hi))),
+      hsl(var(--pocket-red)) 60%,
+      color-mix(in srgb, hsl(var(--pocket-red)) 62%, hsl(var(--rail-lo)))
+    );
+    color: hsl(var(--ivory-hi));
+  }
+  &[data-on="paper"] {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px hsl(var(--thermal));
+    color: hsl(var(--ink));
+  }
+  &[data-on="paper"][data-hit] {
+    background: hsl(var(--ink));
+    box-shadow: none;
+    color: hsl(var(--paper));
+  }
+}
+
+/* A past result in a table's last results (a keno round's hits, a plinko ball's cup), brighter
+   when it paid more than the stake (data-paid), ringed when it is the latest (data-latest). */
+@utility table-result {
+  display: inline-grid;
+  place-items: center;
+  min-width: 38px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 13px;
+  box-shadow: inset 0 0 0 1.5px hsl(var(--paper) / 0.6);
+  color: hsl(var(--paper) / 0.6);
+  font: 800 13px/1 var(--font-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  &[data-paid] {
+    box-shadow: inset 0 0 0 1.5px hsl(var(--paper) / 0.92);
+    color: hsl(var(--paper) / 0.92);
+  }
+  &[data-latest] {
+    box-shadow:
+      inset 0 0 0 1.5px hsl(var(--paper) / 0.92),
+      0 0 0 2px hsl(var(--felt)),
+      0 0 0 3.5px hsl(var(--paper));
+    color: hsl(var(--paper) / 0.92);
+  }
+}
+
+/* Keno's pay strip, printed on the felt under the blower and the board: a column for each number
+   of hits, with what it pays and how often. A pay below the stake is printed soft (data-under);
+   the column a result hits lights (data-now), and glows for a net win (data-win). */
+@utility table-paystrip {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+  & :is(th, td) {
+    padding: 5px 6px;
+    border-top: 1.5px solid hsl(var(--paper) / 0.24);
+    text-align: center;
+    color: hsl(var(--paper) / 0.92);
+  }
+  & tr:last-child :is(th, td) {
+    border-bottom: 1.5px solid hsl(var(--paper) / 0.24);
+  }
+  & th {
+    width: 76px;
+    text-align: left;
+    font-weight: 400;
+    font-size: 14px;
+    color: hsl(var(--paper) / 0.6);
+  }
+  & [data-row="hits"] td {
+    font-weight: 800;
+  }
+  & [data-row="pays"] td b {
+    font: 800 22px/1 var(--font-print);
+  }
+  & [data-row="odds"] td {
+    font-size: 12px;
+    color: hsl(var(--paper) / 0.6);
+  }
+  & td[data-under] b {
+    color: hsl(var(--paper) / 0.6);
+    font-weight: 400;
+  }
+  & td[data-now] {
+    background: hsl(var(--paper) / 0.1);
+  }
+  & td[data-now][data-win] b {
+    text-shadow: 0 0 12px hsl(var(--lamp) / 0.6);
+    @media (prefers-reduced-motion: no-preference) {
+      animation: print-glow 1.6s ease-out both;
+    }
+  }
+  @container felt (max-width: 460px) {
+    & :is(th, td) {
+      padding: 5px 2px;
+    }
+    & th {
+      width: 46px;
+      font-size: 11px;
+    }
+    & [data-row="pays"] td b {
+      font-size: 14px;
+    }
+    & [data-row="odds"] td {
+      font-size: 10px;
+    }
+  }
+}
+
+/* The plinko board's well: set into the felt like the slots window. */
+@utility table-well {
+  position: relative;
+  padding: 12px 12px 6px;
+  border-radius: 24px;
+  background: linear-gradient(hsl(var(--groove-lo)), hsl(var(--groove-hi)));
+  box-shadow:
+    inset 0 10px 18px hsl(var(--table-shade) / 0.7),
+    inset 0 -2px 0 hsl(var(--table-sheen) / 0.06),
+    0 0 0 4px hsl(var(--table-shade) / 0.18),
+    0 0 0 5px hsl(var(--paper) / 0.12),
+    0 2px 0 5px hsl(var(--table-sheen) / 0.04);
+  @container felt (max-width: 460px) {
+    padding: 8px 8px 4px;
+    border-radius: 18px;
+  }
+}
+
+/* The plinko pin board (SVG), styled through data-b parts and data-s gradient stops. A pin a
+   ball hits lights for a moment (data-hit); the gate swings open (data-open on the board); the
+   cups a result landed in light (data-now) and a net win's cup glows (data-win). Each ball leaves
+   a dotted trace; earlier ones fade (data-old). */
+@utility table-pegs {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  & [data-s="ivory-hi"] {
+    stop-color: hsl(var(--ivory-hi));
+  }
+  & [data-s="ivory"] {
+    stop-color: hsl(var(--ivory));
+  }
+  & [data-s="ivory-lo"] {
+    stop-color: hsl(var(--ivory-lo));
+  }
+  & [data-s="red-hi"] {
+    stop-color: color-mix(in srgb, hsl(var(--pocket-red)) 72%, hsl(var(--ivory-hi)));
+  }
+  & [data-s="red"] {
+    stop-color: hsl(var(--pocket-red));
+  }
+  & [data-s="red-lo"] {
+    stop-color: color-mix(in srgb, hsl(var(--pocket-red)) 62%, hsl(var(--rail-lo)));
+  }
+  & [data-s="rail-hi"] {
+    stop-color: hsl(var(--rail-hi));
+  }
+  & [data-s="rail-lo"] {
+    stop-color: hsl(var(--rail-lo));
+  }
+  & [data-b="pin"] {
+    stroke: hsl(var(--table-shade) / 0.45);
+    stroke-width: 0.6;
+    transition: fill 0.4s ease;
+  }
+  & [data-b="pin"][data-hit] {
+    fill: hsl(var(--paper));
+    transition: none;
+    filter: drop-shadow(0 0 3px hsl(var(--lamp) / 0.95));
+  }
+  & [data-b="trough"] {
+    fill: none;
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+  & [data-b="gate"] {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    transition: transform 0.18s ease-in;
+  }
+  &[data-open] [data-b="gate"] {
+    transform: rotate(80deg);
+  }
+  & [data-b="cup"] {
+    fill: hsl(var(--table-shade) / 0.22);
+    transition: fill 0.3s ease;
+  }
+  & [data-b="cup"][data-now] {
+    fill: hsl(var(--paper) / 0.1);
+  }
+  & [data-b="cup"][data-win] {
+    fill: hsl(var(--lamp) / 0.24);
+    @media (prefers-reduced-motion: no-preference) {
+      animation: cup-glow 1.4s ease-out both;
+    }
+  }
+  & [data-b="trace"] {
+    fill: none;
+    stroke: hsl(var(--paper));
+    stroke-width: 1.6;
+    stroke-dasharray: 2.5 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.75;
+  }
+  & [data-b="trace"][data-old] {
+    opacity: 0.2;
+  }
+  & [data-b="tally"] {
+    fill: hsl(var(--paper));
+    font: 800 11px/1 var(--font-text);
+    text-anchor: middle;
+    font-variant-numeric: tabular-nums;
+  }
+  & [data-b="ball"] circle:first-child {
+    stroke: hsl(var(--table-shade) / 0.45);
+    stroke-width: 0.8;
+  }
+  & [data-b="ball"][data-gone] {
+    display: none;
+  }
+  & [data-b="shine"] {
+    fill: hsl(var(--table-sheen) / 0.55);
+  }
+}
+
+/* The plinko cups' pays, printed on the felt under the well, a column under each cup: what it
+   pays and how often a ball lands there. A pay below the stake is printed soft (data-under); the
+   cups a result landed in light (data-now), and a net win's glow (data-win). */
+@utility table-cups {
+  width: calc(100% - 24px);
+  margin: 10px 12px 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+  & td {
+    padding: 4px 0;
+    text-align: center;
+    color: hsl(var(--paper) / 0.92);
+  }
+  & td + td {
+    border-left: 1px dashed hsl(var(--paper) / 0.24);
+  }
+  & [data-row="pays"] td {
+    padding-top: 6px;
+  }
+  & [data-row="pays"] b {
+    font: 800 14px/1 var(--font-print);
+    white-space: nowrap;
+  }
+  & [data-row="odds"] td {
+    font-size: 11px;
+    color: hsl(var(--paper) / 0.6);
+  }
+  & td[data-under] b {
+    color: hsl(var(--paper) / 0.6);
+  }
+  & td[data-now] {
+    background: hsl(var(--paper) / 0.1);
+  }
+  & td[data-now][data-win] b {
+    text-shadow: 0 0 12px hsl(var(--lamp) / 0.6);
+    @media (prefers-reduced-motion: no-preference) {
+      animation: print-glow 1.6s ease-out both;
+    }
+  }
+  @container felt (max-width: 460px) {
+    width: calc(100% - 16px);
+    margin: 8px 8px 0;
+    & [data-row="pays"] :is(b, b span) {
+      font: 800 11.5px/1 var(--font-text);
+    }
+    & [data-row="pays"] [data-x] {
+      display: none;
+    }
+    & [data-row="odds"] td {
+      font-size: 9px;
+      letter-spacing: -0.04em;
+    }
+  }
+}
+
+/* A table's choice of three, printed on the felt; the chosen one is a paper tab (aria-pressed).
+   Locked while a bet is out, the others fade. */
+@utility table-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  & button {
+    height: 38px;
+    padding: 0 4px;
+    border: 1.5px solid hsl(var(--paper) / 0.6);
+    border-radius: 10px;
+    background: transparent;
+    color: hsl(var(--paper) / 0.92);
+    font: 800 14px/1 var(--font-text);
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      opacity 0.2s ease;
+  }
+  & button:hover:not(:disabled) {
+    background: hsl(var(--paper) / 0.06);
+  }
+  & button[aria-pressed="true"] {
+    background: hsl(var(--paper));
+    border-color: hsl(var(--paper));
+    color: hsl(var(--ink));
+    box-shadow: 0 3px 6px hsl(var(--table-shade) / 0.4);
+  }
+  & button:focus-visible {
+    outline: 2px solid hsl(var(--paper));
+    outline-offset: 2px;
+  }
+  & button:disabled {
+    cursor: default;
+  }
+  & button:disabled[aria-pressed="false"] {
+    opacity: 0.45;
+  }
+  @container felt (max-width: 460px) {
+    & button {
+      height: 34px;
+    }
+  }
+}
+
+/* A plinko ball's path as printed ticks, \ for a left and / for a right, in the current colour. */
+@utility plinko-path {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 3px;
+  vertical-align: middle;
+  & i {
+    display: block;
+    width: 2px;
+    height: 12px;
+    border-radius: 1px;
+    background: currentColor;
+    transform: rotate(-28deg);
+  }
+  & i[data-right] {
+    transform: rotate(28deg);
+  }
+}
+
+/* The coin toss stage: a ring printed on the felt and the coin over it, seen from above
+   (coin-room/coin-table.tsx). The coin is a thick token: two faces and a reeded edge of stacked
+   discs, turning about the table's horizontal axis. Height reads as size and a smaller, softer,
+   offset shadow, set by the room on data-c="coin" and data-c="shadow". Holds the coin's size;
+   set here, not on the felt, since a container query cannot restyle its own container. */
+@utility table-coin {
+  --coin: 184px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 300px;
+  perspective: 1100px;
+  & [data-c="ring"] {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--coin) + 46px);
+    aspect-ratio: 1;
+    border: 1.5px dashed hsl(var(--paper) / 0.6);
+    border-radius: 50%;
+    box-shadow:
+      inset 0 0 0 9px hsl(var(--paper) / 0.04),
+      0 0 0 9px hsl(var(--paper) / 0.03);
+    transform: translate(-50%, -50%);
+  }
+  & [data-c="ring"]::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px solid hsl(var(--paper) / 0.24);
+    border-radius: 50%;
+  }
+  & [data-c="shadow"],
+  & [data-c="coin"] {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--coin);
+    height: var(--coin);
+    margin: calc(var(--coin) / -2) 0 0 calc(var(--coin) / -2);
+    border-radius: 50%;
+    will-change: transform;
+  }
+  & [data-c="shadow"] {
+    background: radial-gradient(
+      closest-side,
+      hsl(var(--table-shade) / 0.55),
+      hsl(var(--table-shade) / 0.35) 70%,
+      transparent
+    );
+    opacity: 0.95;
+  }
+  & [data-c="coin"] {
+    transform-style: preserve-3d;
+  }
+  & [data-c="coin"] > * {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    backface-visibility: hidden;
+  }
+  & [data-c="edge"] {
+    background: repeating-conic-gradient(hsl(var(--ivory-lo)) 0 2deg, hsl(var(--ivory)) 2deg 4deg);
+    backface-visibility: visible;
+  }
+  @container felt (max-width: 620px) {
+    height: 260px;
+  }
+  @container felt (max-width: 460px) {
+    --coin: 140px;
+    height: 210px;
+  }
+}
+
+/* A face of the coin (coin-room/coin-face.tsx), on the stage, the spots and the last results:
+   heads ivory with a navy sun, tails lacquer red with an ivory moon. Gradient stops are data-s,
+   parts data-b. */
+@utility coin-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  & [data-s="ivory-hi"] {
+    stop-color: hsl(var(--ivory-hi));
+  }
+  & [data-s="ivory"] {
+    stop-color: hsl(var(--ivory));
+  }
+  & [data-s="ivory-lo"] {
+    stop-color: hsl(var(--ivory-lo));
+  }
+  & [data-s="red-hi"] {
+    stop-color: color-mix(in srgb, hsl(var(--pocket-red)) 72%, hsl(var(--ivory-hi)));
+  }
+  & [data-s="red"] {
+    stop-color: hsl(var(--pocket-red));
+  }
+  & [data-s="red-lo"] {
+    stop-color: color-mix(in srgb, hsl(var(--pocket-red)) 62%, hsl(var(--rail-lo)));
+  }
+  & [data-s="gloss"] {
+    stop-color: hsl(var(--table-sheen) / 0.35);
+  }
+  & [data-s="clear"] {
+    stop-color: hsl(var(--table-sheen) / 0);
+  }
+  & [data-b="rim"],
+  & [data-b="dots"] {
+    fill: none;
+    stroke: hsl(var(--ink));
+  }
+  & [data-b="rim"] {
+    stroke-width: 2.2;
+  }
+  & [data-b="dots"] {
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-dasharray: 0 5.2;
+  }
+  & [data-b="mark"] {
+    fill: hsl(var(--ink));
+  }
+  &[data-side="tails"] [data-b="rim"],
+  &[data-side="tails"] [data-b="dots"] {
+    stroke: hsl(var(--ivory-hi));
+  }
+  &[data-side="tails"] [data-b="mark"] {
+    fill: hsl(var(--ivory-hi));
+  }
+}
+
+/* A side of the coin as a printed mark, in the current colour: on the paper and the status line. */
+@utility coin-mark {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.35em;
+  vertical-align: -0.2em;
+}
+
+/* Your call: Heads or Tails, a spot printed on the felt with a small coin and what a match pays.
+   Your chip sits on the chosen spot (aria-pressed); the side that came up lights its spot
+   (data-up), and a match that won turns your chip red (data-won). A net win's chips are paid
+   beside your chip, on data-pay; on a phone your chip sits on the spot's corner. */
+@utility table-call {
+  --own: 44px;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 78px;
+  padding: 10px 18px 10px 12px;
+  border: 1.5px solid hsl(var(--paper) / 0.6);
+  border-radius: 16px;
+  background: transparent;
+  color: hsl(var(--paper) / 0.92);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+  &:hover:not(:disabled) {
+    background: hsl(var(--paper) / 0.06);
+  }
+  &:focus-visible {
+    outline: 2px solid hsl(var(--paper));
+    outline-offset: 2px;
+  }
+  &:disabled {
+    cursor: default;
+  }
+  &[aria-pressed="true"] {
+    border-color: hsl(var(--paper) / 0.92);
+    background: hsl(var(--paper) / 0.05);
+  }
+  &:disabled[aria-pressed="false"] {
+    opacity: 0.45;
+  }
+  &[data-up] {
+    border-color: hsl(var(--paper));
+    box-shadow:
+      0 0 0 1.5px hsl(var(--paper)),
+      0 0 22px 2px hsl(var(--lamp) / 0.3);
+  }
+  &[data-won] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: print-glow 1.6s ease-out both;
+    }
+  }
+  & [data-mini] {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    box-shadow: 0 3px 6px hsl(var(--table-shade) / 0.45);
+  }
+  & [data-name] {
+    display: block;
+    font: 800 22px/1.1 var(--font-text);
+  }
+  & [data-sub] {
+    display: block;
+    margin-top: 4px;
+    color: hsl(var(--paper) / 0.6);
+    font: 400 var(--text-note) / 1.3 var(--font-text);
+  }
+  & [data-chip] {
+    position: relative;
+    width: var(--own);
+    height: var(--own);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, hsl(var(--paper)) 0 34%, transparent 35%),
+      repeating-conic-gradient(hsl(var(--ink)) 0 15deg, hsl(var(--paper)) 15deg 30deg);
+    box-shadow:
+      inset 0 0 0 3px hsl(var(--paper)),
+      0 3px 4px hsl(var(--table-shade) / 0.45);
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
+  }
+  &[aria-pressed="true"] [data-chip] {
+    opacity: 1;
+    transform: none;
+  }
+  &[data-won] [data-chip] {
+    background:
+      radial-gradient(circle, hsl(var(--paper)) 0 34%, transparent 35%),
+      repeating-conic-gradient(hsl(var(--pocket-red)) 0 15deg, hsl(var(--paper)) 15deg 30deg);
+  }
+  & [data-pay] {
+    position: absolute;
+    top: calc(50% - var(--chip-size) / 2 + 4px);
+    right: calc(100% + 6px);
+    width: var(--chip-size);
+    height: var(--chip-size);
+  }
+  @container felt (max-width: 460px) {
+    --own: 34px;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+    min-height: 64px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    & [data-mini] {
+      width: 40px;
+      height: 40px;
+    }
+    & [data-name] {
+      font-size: 18px;
+    }
+    & [data-sub] {
+      font-size: 11px;
+    }
+    & [data-chip] {
+      position: absolute;
+      top: -10px;
+      right: -6px;
+    }
+    & [data-pay] {
+      right: calc(100% - var(--chip-size) * 0.4);
+    }
+  }
+}
+
+/* A last result: a small coin ringed in the felt, a stronger ring when it matched your call. */
+@utility table-minicoin {
+  display: inline-block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1.5px hsl(var(--felt)),
+    0 0 0 2.5px hsl(var(--paper) / 0.24);
+  &[data-paid] {
+    box-shadow:
+      0 0 0 1.5px hsl(var(--felt)),
+      0 0 0 3px hsl(var(--paper));
+  }
+}
+
+/* Baccarat's shoe at the dealer's right (baccarat-room/baccarat-table.tsx): rail-dark, turned a
+   little, its mouth showing the next card's back. */
+@utility table-shoe {
+  position: relative;
+  flex: none;
+  width: 92px;
+  height: 58px;
+  margin: 2px 4px 0 0;
+  border-radius: 10px 10px 6px 6px;
+  background: linear-gradient(hsl(var(--rail-hi)), hsl(var(--rail)) 40%, hsl(var(--rail-lo)));
+  box-shadow:
+    inset 0 1px 0 hsl(var(--table-sheen) / 0.12),
+    0 8px 14px hsl(var(--table-shade) / 0.5),
+    0 0 0 1px hsl(var(--table-shade) / 0.5);
+  transform: rotate(-8deg);
+  &::before {
+    content: "";
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    left: 10px;
+    height: 22px;
+    border-radius: 4px;
+    background: hsl(var(--groove-lo));
+    box-shadow: inset 0 4px 8px hsl(var(--table-shade) / 0.8);
+  }
+  & > span {
+    position: absolute;
+    right: 18px;
+    bottom: 11px;
+    left: 18px;
+    height: 14px;
+    border-radius: 3px 3px 0 0;
+    background:
+      repeating-linear-gradient(45deg, hsl(var(--paper) / 0.28) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(-45deg, hsl(var(--paper) / 0.28) 0 1px, transparent 1px 6px),
+      hsl(var(--ink));
+    box-shadow: inset 0 0 0 2px hsl(var(--paper));
+  }
+  @container felt (max-width: 460px) {
+    width: 70px;
+    height: 44px;
+    margin-top: 4px;
+    &::before {
+      right: 8px;
+      bottom: 6px;
+      left: 8px;
+      height: 16px;
+    }
+    & > span {
+      right: 14px;
+      bottom: 8px;
+      left: 14px;
+      height: 10px;
+    }
+  }
+}
+
+/* Baccarat's two hands side by side. Holds the cards' size: 72 × 100, 56 × 78 on a narrow felt,
+   where the third card goes under the first two, and 46 × 64 on a phone. */
+@utility table-hands {
+  --cw: 72px;
+  --ch: 100px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 14px;
+  &[data-tie] > * {
+    border-color: hsl(var(--paper) / 0.92);
+  }
+  @container felt (max-width: 620px) {
+    --cw: 56px;
+    --ch: 78px;
+    gap: 12px;
+  }
+  @container felt (max-width: 460px) {
+    --cw: 46px;
+    --ch: 64px;
+    gap: 8px;
+    margin-top: 10px;
+  }
+}
+
+/* A hand printed on the felt: its name, its total in dots and its card spots, the third spot
+   sideways as a drawn card is laid. The hand that won lights (data-win), the other dims
+   (data-lose); a tie lights both. */
+@utility table-hand {
+  position: relative;
+  padding: 10px 12px 14px;
+  border: 1.5px solid hsl(var(--paper) / 0.24);
+  border-radius: 18px;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.25s ease;
+  &[data-win] {
+    border-color: hsl(var(--paper));
+    box-shadow:
+      0 0 0 1.5px hsl(var(--paper)),
+      0 0 26px 2px hsl(var(--lamp) / 0.28);
+  }
+  &[data-lose] {
+    opacity: 0.72;
+  }
+  & [data-c="head"] {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  & [data-c="name"] {
+    font: 800 18px/1.1 var(--font-text);
+  }
+  & [data-c="total"] {
+    min-width: 1ch;
+    color: hsl(var(--paper) / 0.6);
+    font: 800 38px/0.9 var(--font-print);
+    text-align: right;
+  }
+  & [data-c="total"][data-on] {
+    color: hsl(var(--paper) / 0.92);
+  }
+  & [data-c="cards"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  & [data-c="slot"] {
+    position: relative;
+    flex: none;
+    width: var(--cw);
+    height: var(--ch);
+    border: 1.5px dashed hsl(var(--paper) / 0.24);
+    border-radius: 8px;
+  }
+  & [data-c="slot"][data-k="2"] {
+    width: var(--ch);
+    height: var(--cw);
+  }
+  & [data-c="slot"][data-k="2"]:not([data-filled])::after {
+    content: "3";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: hsl(var(--paper) / 0.6);
+    font: 800 13px/1 var(--font-text);
+  }
+  & [data-c="slot"][data-k="2"] .table-card {
+    transform: rotate(90deg);
+  }
+  @container felt (max-width: 620px) {
+    padding: 8px 8px 10px;
+    & [data-c="cards"] {
+      display: grid;
+      grid-template-columns: var(--cw) var(--cw);
+      justify-content: center;
+      gap: 6px;
+    }
+    & [data-c="slot"][data-k="0"] {
+      grid-area: 1 / 1;
+    }
+    & [data-c="slot"][data-k="1"] {
+      grid-area: 1 / 2;
+    }
+    & [data-c="slot"][data-k="2"] {
+      grid-area: 2 / 1 / 3 / 3;
+      justify-self: center;
+    }
+  }
+  @container felt (max-width: 460px) {
+    padding: 6px 6px 8px;
+    border-radius: 14px;
+    & [data-c="head"] {
+      margin-bottom: 6px;
+      padding: 0 4px;
+    }
+    & [data-c="name"] {
+      font-size: 15px;
+    }
+    & [data-c="total"] {
+      font-size: 28px;
+    }
+  }
+}
+
+/* A playing card (baccarat-room/playing-card.tsx): ivory with navy and lacquer-red ink, a navy
+   lattice back with a paper border. It lies face down until data-up turns it over; pictures show
+   only their letter in a printed frame. data-gone sweeps it. */
+@utility table-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--cw);
+  height: var(--ch);
+  margin: calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2);
+  perspective: 600px;
+  transition: opacity 0.2s ease;
+  will-change: transform;
+  &[data-gone] {
+    opacity: 0;
+  }
+  & [data-c="in"] {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+    transform-style: preserve-3d;
+    transition: transform 0.34s cubic-bezier(0.3, 0.7, 0.3, 1);
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+  &[data-up] [data-c="in"] {
+    transform: none;
+  }
+  & [data-c="in"] > * {
+    position: absolute;
+    inset: 0;
+    border-radius: 7px;
+    backface-visibility: hidden;
+  }
+  & [data-c="back"] {
+    transform: rotateY(180deg);
+    background:
+      repeating-linear-gradient(45deg, hsl(var(--paper) / 0.22) 0 1px, transparent 1px 7px),
+      repeating-linear-gradient(-45deg, hsl(var(--paper) / 0.22) 0 1px, transparent 1px 7px),
+      hsl(var(--ink));
+    box-shadow:
+      inset 0 0 0 calc(var(--cw) * 0.055) hsl(var(--paper)),
+      inset 0 0 0 calc(var(--cw) * 0.07) hsl(var(--table-shade) / 0.25),
+      0 3px 6px hsl(var(--table-shade) / 0.5);
+  }
+  & [data-c="face"] {
+    color: hsl(var(--carbon));
+    background: radial-gradient(
+      120% 90% at 30% 20%,
+      hsl(var(--ivory-hi)),
+      hsl(var(--ivory)) 70%,
+      hsl(var(--ivory-lo))
+    );
+    box-shadow:
+      inset 0 0 0 1px hsl(var(--table-shade) / 0.18),
+      0 3px 6px hsl(var(--table-shade) / 0.5);
+  }
+  & [data-c="face"][data-red] {
+    color: hsl(var(--pocket-red));
+  }
+  & [data-c="idx"] {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    font: 800 calc(var(--cw) * 0.25) / 1 var(--font-text);
+    letter-spacing: -0.03em;
+  }
+  & [data-c="idx"][data-end] {
+    top: auto;
+    right: 6px;
+    bottom: 6px;
+    left: auto;
+    transform: rotate(180deg);
+  }
+  & [data-c="idx"] svg {
+    display: block;
+    width: calc(var(--cw) * 0.17);
+    height: calc(var(--cw) * 0.17);
+  }
+  & .pip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 42%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+  }
+  & [data-c="frame"] {
+    position: absolute;
+    inset: 22% 20%;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid currentColor;
+    border-radius: 4px;
+    font: 800 calc(var(--cw) * 0.42) / 1 var(--font-text);
+  }
+  & [data-c="frame"]::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    opacity: 0.35;
+  }
+  & [data-c="frame"] svg {
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    width: calc(var(--cw) * 0.17);
+    height: calc(var(--cw) * 0.17);
+    margin-left: calc(var(--cw) * -0.085);
+  }
+  @container felt (max-width: 460px) {
+    & [data-c="idx"] {
+      top: 4px;
+      left: 4px;
+      gap: 1px;
+    }
+    & [data-c="idx"][data-end] {
+      right: 4px;
+      bottom: 4px;
+    }
+    & [data-c="frame"] {
+      inset: 24% 18%;
+    }
+    & [data-c="frame"] svg {
+      bottom: 2px;
+    }
+  }
+}
+
+/* A card as printed ink, its rank and suit, red for hearts and diamonds (data-red): the receipt's
+   last hand. */
+@utility card-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-weight: 800;
+  &[data-red] {
+    color: hsl(var(--pocket-red));
+  }
+  & svg {
+    width: 0.78em;
+    height: 0.78em;
+  }
+}
+
+/* Your bet: Player, Tie or Banker, a spot printed on the felt with what a win pays. Your chip
+   sits on the chosen spot's top-right corner (aria-pressed); the side that won the hand lights
+   its spot (data-up), and a net win on it turns your chip red (data-won). A net win's chips stack
+   half over your chip, leaning left, on data-pay. */
+@utility table-bet {
+  --own: 36px;
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  min-height: 74px;
+  padding: 10px 12px;
+  border: 1.5px solid hsl(var(--paper) / 0.6);
+  border-radius: var(--corner-spot);
+  background: transparent;
+  color: hsl(var(--paper) / 0.92);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+  &:hover:not(:disabled) {
+    background: hsl(var(--paper) / 0.06);
+  }
+  &:focus-visible {
+    outline: 2px solid hsl(var(--paper));
+    outline-offset: 2px;
+  }
+  &:disabled {
+    cursor: default;
+  }
+  &[aria-pressed="true"] {
+    border-color: hsl(var(--paper) / 0.92);
+    background: hsl(var(--paper) / 0.05);
+  }
+  &:disabled[aria-pressed="false"] {
+    opacity: 0.45;
+  }
+  &[data-up] {
+    border-color: hsl(var(--paper));
+    box-shadow:
+      0 0 0 1.5px hsl(var(--paper)),
+      0 0 22px 2px hsl(var(--lamp) / 0.3);
+    opacity: 1;
+  }
+  &[data-won] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: print-glow 1.6s ease-out both;
+    }
+  }
+  & [data-name] {
+    font: 800 21px/1.1 var(--font-text);
+  }
+  & [data-sub] {
+    color: hsl(var(--paper) / 0.6);
+    font: 400 var(--text-note) / 1.3 var(--font-text);
+  }
+  & [data-chip] {
+    position: absolute;
+    top: -12px;
+    right: -8px;
+    width: var(--own);
+    height: var(--own);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, hsl(var(--paper)) 0 33%, transparent 34.5%),
+      repeating-conic-gradient(hsl(var(--ink)) 0 15deg, hsl(var(--paper)) 15deg 30deg);
+    box-shadow:
+      inset 0 0 0 3px hsl(var(--paper)),
+      0 3px 4px hsl(var(--table-shade) / 0.45);
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
+  }
+  &[aria-pressed="true"] [data-chip] {
+    opacity: 1;
+    transform: none;
+  }
+  &[data-won] [data-chip] {
+    background:
+      radial-gradient(circle, hsl(var(--paper)) 0 33%, transparent 34.5%),
+      repeating-conic-gradient(hsl(var(--pocket-red)) 0 15deg, hsl(var(--paper)) 15deg 30deg);
+  }
+  & [data-pay] {
+    position: absolute;
+    top: calc((var(--own) - var(--chip-size)) / 2 - 2px);
+    left: calc(var(--chip-size) * -0.35);
+    width: var(--chip-size);
+    height: var(--chip-size);
+  }
+  @container felt (max-width: 460px) {
+    --own: 30px;
+    gap: 2px;
+    min-height: 58px;
+    padding: 6px 4px;
+    border-radius: 14px;
+    & [data-name] {
+      font-size: 17px;
+    }
+    & [data-sub] {
+      font-size: 12px;
+    }
+    & [data-chip] {
+      top: -10px;
+      right: -6px;
+    }
+  }
+}
+
+/* Baccarat's bead road: one bead a hand, top to bottom, then the next column, as at a real table.
+   Player is a blue bead, Banker red, a tie paper; the newest is ringed. */
+@utility table-road {
+  --bead: 16px;
+  display: grid;
+  grid-auto-columns: var(--bead);
+  grid-auto-flow: column;
+  grid-template-rows: repeat(6, var(--bead));
+  gap: 3px;
+  width: calc(12 * var(--bead) + 11 * 3px + 14px);
+  margin: 0;
+  padding: 6px;
+  overflow: hidden;
+  border: 1px solid hsl(var(--paper) / 0.24);
+  border-radius: 8px;
+  list-style: none;
+  & > li {
+    display: grid;
+    place-items: center;
+    width: var(--bead);
+    height: var(--bead);
+    border-radius: 50%;
+    font: 800 9px/1 var(--font-text);
+  }
+  & > li[data-side="none"] {
+    box-shadow: inset 0 0 0 1px hsl(var(--paper) / 0.08);
+  }
+  & > li[data-side="player"] {
+    background: hsl(var(--ink-bright));
+    box-shadow: inset 0 0 0 1px hsl(var(--paper) / 0.5);
+    color: hsl(var(--paper));
+  }
+  & > li[data-side="banker"] {
+    background: hsl(var(--pocket-red));
+    box-shadow: inset 0 0 0 1px hsl(var(--paper) / 0.4);
+    color: hsl(var(--paper));
+  }
+  & > li[data-side="tie"] {
+    background: hsl(var(--paper));
+    color: hsl(var(--ink));
+  }
+  & > li[data-new] {
+    outline: 1.5px solid hsl(var(--paper));
+    outline-offset: 1.5px;
+  }
+  @container felt (max-width: 460px) {
+    --bead: 11px;
+    gap: 2px;
+    width: calc(12 * var(--bead) + 11 * 2px + 10px);
+    padding: 4px;
+    & > li {
+      font-size: 7px;
+    }
+  }
+}
+
+/* Sic bo's dish, seen from above (sicbo-room/sicbo-table.tsx): a dark dish ringed by the rail with
+   three ivory dice on it, under a glass dome with a highlight, a bright rim and a knob on top. The
+   room turns the dice and shakes the bowl (data-c="bowl") with transforms; the dome lifts up and
+   to the right with data-open. Lengths in the dice's transforms are die widths. Holds the dish's
+   and the dice's size, since a container query cannot restyle its own container. */
+@utility table-dish {
+  --bowl: 212px;
+  --die: 40px;
+  position: relative;
+  width: var(--bowl);
+  height: var(--bowl);
+  & [data-c="bowl"] {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+  & [data-c="dish"] {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 50% 42%,
+      hsl(var(--groove-hi)),
+      hsl(var(--groove-lo)) 72%
+    );
+    box-shadow:
+      inset 0 10px 22px hsl(var(--table-shade) / 0.75),
+      inset 0 -2px 0 hsl(var(--table-sheen) / 0.06),
+      0 0 0 5px hsl(var(--rail)),
+      0 0 0 6px hsl(var(--paper) / 0.16),
+      0 10px 24px 4px hsl(var(--table-shade) / 0.45);
+  }
+  & [data-c="dish"]::after {
+    content: "";
+    position: absolute;
+    inset: 16px;
+    border: 1px dashed hsl(var(--paper) / 0.24);
+    border-radius: 50%;
+  }
+  & [data-c="dice"] {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+  }
+  & [data-c="die"],
+  & [data-c="shadow"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--die);
+    height: var(--die);
+    margin: calc(var(--die) / -2) 0 0 calc(var(--die) / -2);
+    will-change: transform;
+  }
+  & [data-c="shadow"] {
+    border-radius: 30%;
+    background: hsl(var(--table-shade) / 0.5);
+    filter: blur(4px);
+  }
+  & [data-c="die"] {
+    transform-style: preserve-3d;
+  }
+  & [data-c="core"] {
+    position: absolute;
+    inset: 3%;
+    background: hsl(var(--ivory-lo));
+  }
+  & [data-f] {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+    padding: 14%;
+    border-radius: 16%;
+    background: radial-gradient(
+      120% 120% at 30% 25%,
+      hsl(var(--ivory-hi)),
+      hsl(var(--ivory)) 65%,
+      hsl(var(--ivory-lo))
+    );
+    box-shadow: inset 0 0 0 1px hsl(var(--table-shade) / 0.12);
+    backface-visibility: hidden;
+  }
+  & [data-f="1"] {
+    transform: translateZ(calc(var(--die) / 2));
+  }
+  & [data-f="6"] {
+    transform: rotateY(180deg) translateZ(calc(var(--die) / 2));
+  }
+  & [data-f="3"] {
+    transform: rotateY(90deg) translateZ(calc(var(--die) / 2));
+  }
+  & [data-f="4"] {
+    transform: rotateY(-90deg) translateZ(calc(var(--die) / 2));
+  }
+  & [data-f="2"] {
+    transform: rotateX(90deg) translateZ(calc(var(--die) / 2));
+  }
+  & [data-f="5"] {
+    transform: rotateX(-90deg) translateZ(calc(var(--die) / 2));
+  }
+  & [data-pip] {
+    place-self: center;
+    width: 72%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: hsl(var(--carbon));
+    box-shadow: inset 0 1px 1px hsl(var(--table-shade) / 0.4);
+  }
+  & [data-f="1"] [data-pip],
+  & [data-f="4"] [data-pip] {
+    background: hsl(var(--pocket-red));
+  }
+  & [data-f="1"] [data-pip] {
+    width: 118%;
+  }
+  & [data-c="dome"] {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background:
+      radial-gradient(42% 30% at 34% 26%, hsl(var(--table-sheen) / 0.42), transparent 70%),
+      radial-gradient(
+        circle at 50% 50%,
+        transparent 58%,
+        hsl(var(--table-sheen) / 0.07) 70%,
+        hsl(var(--table-sheen) / 0.2) 97%,
+        transparent 100%
+      ),
+      hsl(var(--paper) / 0.1);
+    box-shadow:
+      inset 0 0 0 1.5px hsl(var(--table-sheen) / 0.3),
+      inset 0 -8px 18px hsl(var(--table-sheen) / 0.06);
+    pointer-events: none;
+    transition:
+      transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1),
+      opacity 0.45s ease;
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+  /* The knob on top */
+  & [data-c="dome"]::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 38% 34%,
+      hsl(var(--table-sheen) / 0.55),
+      hsl(var(--table-sheen) / 0.12) 60%,
+      hsl(var(--table-sheen) / 0.04)
+    );
+    box-shadow: 0 0 0 1px hsl(var(--table-sheen) / 0.28);
+  }
+  & [data-c="dome"][data-open] {
+    opacity: 0;
+    transform: translate(18%, -64%) scale(1.06);
+  }
+  @container felt (max-width: 460px) {
+    --bowl: 148px;
+    --die: 30px;
+    & [data-c="dish"]::after {
+      inset: 10px;
+    }
+    & [data-c="dome"]::after {
+      width: 24px;
+      height: 24px;
+      margin: -12px 0 0 -12px;
+    }
+  }
+}
+
+/* A die printed flat (sicbo-room/sicbo-die.tsx): ivory, navy pips with the one and the four
+   lacquer red. On the layout, the last results, the status line and the receipt. */
+@utility sicbo-die {
+  display: inline-grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  flex: none;
+  width: 16px;
+  height: 16px;
+  padding: 2px;
+  border-radius: 3px;
+  background: hsl(var(--ivory));
+  box-shadow: 0 1px 2px hsl(var(--table-shade) / 0.45);
+  vertical-align: middle;
+  & [data-pip] {
+    place-self: center;
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: hsl(var(--carbon));
+  }
+  &[data-n="1"] [data-pip],
+  &[data-n="4"] [data-pip] {
+    background: hsl(var(--pocket-red));
+  }
+  &[data-n="1"] [data-pip] {
+    width: 110%;
+  }
+}
+
+/* The layout, printed on the felt as at a real table: Small, Any triple and Big; the six doubles
+   and six triples; the totals 4 to 17; the single faces. Rows are data-row a to d. */
+@utility table-layout {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  & > [data-row] {
+    display: grid;
+    gap: 6px;
+  }
+  & > [data-row="a"] {
+    grid-template-columns: 1fr 1.15fr 1fr;
+  }
+  & > [data-row="b"] {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  & > [data-row="c"] {
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+  }
+  & > [data-row="d"] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  /* A gap between the doubles and the triples */
+  & [data-kind="specificTriple"][data-value="1"] {
+    margin-left: 8px;
+  }
+  @container felt (max-width: 620px) {
+    & > [data-row="b"] {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    & > [data-row="c"] {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+    & [data-kind="specificTriple"][data-value="1"] {
+      margin-left: 0;
+    }
+  }
+  @container felt (max-width: 460px) {
+    gap: 6px;
+    margin-top: 12px;
+    & > [data-row] {
+      gap: 4px;
+    }
+  }
+}
+
+/* One area of the layout: what it is and what it pays, printed. Your chip sits on its top-right
+   corner (aria-pressed). Every area the dice make true lights (data-hit); a net win turns your
+   chip red (data-won), and the chips paid on data-pay stack on it, the same size as your own. */
+@utility table-area {
+  --own: 26px;
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 6px 2px;
+  border: 1.5px solid hsl(var(--paper) / 0.24);
+  border-radius: 10px;
+  background: transparent;
+  color: hsl(var(--paper) / 0.92);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+  &:hover:not(:disabled) {
+    border-color: hsl(var(--paper) / 0.6);
+    background: hsl(var(--paper) / 0.06);
+  }
+  &:focus-visible {
+    z-index: 1;
+    outline: 2px solid hsl(var(--paper));
+    outline-offset: 2px;
+  }
+  &:disabled {
+    cursor: default;
+  }
+  &[aria-pressed="true"] {
+    border-color: hsl(var(--paper) / 0.92);
+    background: hsl(var(--paper) / 0.07);
+  }
+  &:disabled[aria-pressed="false"] {
+    opacity: 0.55;
+  }
+  &[data-hit] {
+    border-color: hsl(var(--paper));
+    background: hsl(var(--lamp) / 0.1);
+    box-shadow:
+      0 0 0 1px hsl(var(--paper)),
+      0 0 14px hsl(var(--lamp) / 0.28);
+    opacity: 1;
+  }
+  &[data-won] {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: print-glow 1.6s ease-out both;
+    }
+  }
+  & [data-name] {
+    font: 800 19px/1.05 var(--font-text);
+  }
+  & [data-sub] {
+    color: hsl(var(--paper) / 0.6);
+    font: 400 12px/1.2 var(--font-text);
+  }
+  & [data-p] {
+    color: hsl(var(--paper) / 0.6);
+    font: 600 11px/1 var(--font-text);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  &[data-hit] [data-sub],
+  &[data-hit] [data-p] {
+    color: hsl(var(--paper) / 0.92);
+  }
+  & [data-dd] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+    max-width: 38px;
+  }
+  & [data-dd] .sicbo-die {
+    width: 14px;
+    height: 14px;
+    padding: 2px;
+  }
+  & [data-tn] {
+    font: 800 20px/1 var(--font-print);
+  }
+  &[data-kind="small"],
+  &[data-kind="big"],
+  &[data-kind="anyTriple"] {
+    min-height: 64px;
+    & [data-p] {
+      font-size: 13px;
+    }
+  }
+  &[data-kind="specificDouble"],
+  &[data-kind="specificTriple"] {
+    min-height: 56px;
+  }
+  &[data-kind="total"] {
+    min-height: 52px;
+  }
+  &[data-kind="singleFace"] {
+    grid-auto-flow: column;
+    gap: 8px;
+    min-height: 46px;
+    & > .sicbo-die {
+      width: 24px;
+      height: 24px;
+      padding: 3.5px;
+      border-radius: 5px;
+    }
+  }
+  & [data-chip] {
+    position: absolute;
+    top: -9px;
+    right: -6px;
+    z-index: 2;
+    width: var(--own);
+    height: var(--own);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, hsl(var(--paper)) 0 31%, transparent 33%),
+      repeating-conic-gradient(hsl(var(--ink)) 0 15deg, hsl(var(--paper)) 15deg 30deg);
+    box-shadow:
+      inset 0 0 0 2px hsl(var(--paper)),
+      0 2px 4px hsl(var(--table-shade) / 0.5);
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
+  }
+  &[aria-pressed="true"] [data-chip] {
+    opacity: 1;
+    transform: none;
+  }
+  &[data-won] [data-chip] {
+    background:
+      radial-gradient(circle, hsl(var(--paper)) 0 31%, transparent 33%),
+      repeating-conic-gradient(hsl(var(--pocket-red)) 0 15deg, hsl(var(--paper)) 15deg 30deg);
+  }
+  & [data-pay] {
+    position: absolute;
+    top: 2px;
+    left: calc(var(--own) * -0.3);
+    width: var(--own);
+    height: var(--own);
+  }
+  @container felt (max-width: 460px) {
+    --own: 20px;
+    gap: 2px;
+    padding: 4px 1px;
+    border-radius: 8px;
+    & [data-name] {
+      font-size: 16px;
+    }
+    & [data-sub] {
+      font-size: 10.5px;
+    }
+    & [data-p] {
+      font-size: 9.5px;
+    }
+    &[data-kind="small"],
+    &[data-kind="big"],
+    &[data-kind="anyTriple"] {
+      min-height: 50px;
+      & [data-p] {
+        font-size: 11px;
+      }
+    }
+    &[data-kind="specificDouble"],
+    &[data-kind="specificTriple"] {
+      min-height: 44px;
+    }
+    & [data-dd] .sicbo-die {
+      width: 12px;
+      height: 12px;
+      padding: 1.5px;
+    }
+    &[data-kind="total"] {
+      min-height: 40px;
+    }
+    & [data-tn] {
+      font-size: 17px;
+    }
+    &[data-kind="singleFace"] {
+      grid-auto-flow: row;
+      gap: 3px;
+      min-height: 44px;
+      & > .sicbo-die {
+        width: 20px;
+        height: 20px;
+        padding: 3px;
+      }
+    }
+    & [data-chip] {
+      top: -7px;
+      right: -5px;
+    }
+  }
+}
+
+/* Sic bo's last results: a roll as three small dice, ringed when it paid (data-paid). */
+@utility table-dice-history {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  & > li {
+    display: flex;
+    flex: none;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px hsl(var(--paper) / 0.24);
+  }
+  & > li[data-paid] {
+    box-shadow: inset 0 0 0 1.5px hsl(var(--paper));
+  }
+  & > li[data-none] {
+    padding: 0;
+    box-shadow: none;
+    color: hsl(var(--paper) / 0.6);
+    font: 400 var(--text-note) / 1.4 var(--font-text);
+    white-space: nowrap;
+  }
+  & .sicbo-die {
+    width: 14px;
+    height: 14px;
+    padding: 2px;
+  }
+  @container felt (max-width: 460px) {
+    & > li:nth-child(n + 3) {
+      display: none;
+    }
+  }
+}
+
+/* The net amount of a win, lit on the felt; brighter for 10x or more. */
+@utility table-pay-glow {
+  text-shadow: 0 0 14px hsl(var(--lamp) / 0.45);
+  &[data-big] {
+    text-shadow: 0 0 22px hsl(var(--lamp) / 0.7);
+  }
+}
+
+/* The printer's status light, lit while it waits or prints. */
+@utility table-led {
+  border-radius: 50%;
+  background: hsl(var(--paper) / 0.22);
+  &[data-lit] {
+    background: hsl(var(--paper));
+    box-shadow: 0 0 6px 1px hsl(var(--paper) / 0.5);
+  }
+}
+
+/* On a phone the slip is a sheet docked to the bottom of the screen. */
+@utility table-sheet {
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -14px 34px hsl(var(--table-shade) / 0.5);
+}
+
+/* ── The lobby's tables ─────────────────────────────────────────────────
+ * Each game in the lobby is its room's table in miniature: the same rail and
+ * felt under its own lamp, the game's piece drawn at rest above the figures
+ * printed on the felt. A tile lifts toward the pointer and its lamp brightens. */
+@utility table-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 12px solid transparent;
+  border-radius: 32px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, hsl(var(--felt)) 0%, hsl(var(--felt-edge)) 100%) padding-box,
+    radial-gradient(140% 120% at 50% 0%, hsl(var(--table-sheen) / 0.08), transparent 40%) border-box,
+    linear-gradient(hsl(var(--rail-hi)), hsl(var(--rail)) 26%, hsl(var(--rail-lo))) border-box;
+  box-shadow:
+    inset 0 0 0 1px hsl(var(--table-shade) / 0.55),
+    inset 0 18px 30px -18px hsl(var(--table-shade) / 0.75),
+    0 0 0 1px hsl(var(--table-sheen) / 0.07),
+    0 26px 50px -26px hsl(var(--table-shade) / 0.75);
+  color: hsl(var(--paper) / 0.92);
+  transition:
+    translate 0.25s ease,
+    box-shadow 0.25s ease;
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -30% 6% 30%;
+    background: radial-gradient(closest-side, hsl(var(--lamp) / 0.17), transparent);
+    opacity: 0.85;
+    transition: opacity 0.25s ease;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      translate: 0 -3px;
+      box-shadow:
+        inset 0 0 0 1px hsl(var(--table-shade) / 0.55),
+        inset 0 18px 30px -18px hsl(var(--table-shade) / 0.75),
+        0 0 0 1px hsl(var(--table-sheen) / 0.12),
+        0 34px 60px -26px hsl(var(--table-shade) / 0.85);
+    }
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+  @media (max-width: 560px) {
+    border-width: 8px;
+    border-radius: 24px;
+  }
+}
+
+/* The floor the lobby's tables stand on: pointing at one dims the lights on the others. */
+@utility table-floor {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    & > li {
+      transition: filter 0.3s ease-out;
+    }
+    &:has(> li > a:hover) > li:not(:hover) {
+      filter: brightness(0.62);
+    }
+  }
+}
+
+/* A table seen from across the floor: its rail and felt, and its lamp lit where you are. */
+@utility table-mini {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 3px 5px;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, hsl(var(--felt)) 0%, hsl(var(--felt-edge)) 100%) padding-box,
+    linear-gradient(hsl(var(--rail-hi)), hsl(var(--rail)) 26%, hsl(var(--rail-lo))) border-box;
+  box-shadow: 0 0 0 1px hsl(var(--table-sheen) / 0.07);
+  filter: brightness(0.86);
+  transition: filter 0.2s ease-out;
+  :where(a:hover, a:focus-visible) & {
+    filter: none;
+  }
+  :where(a[aria-current]) & {
+    background:
+      radial-gradient(90% 100% at 50% 0%, hsl(var(--lamp) / 0.34), transparent) padding-box,
+      radial-gradient(120% 90% at 50% 0%, hsl(var(--felt)) 0%, hsl(var(--felt-edge)) 100%)
+        padding-box,
+      linear-gradient(hsl(var(--rail-hi)), hsl(var(--rail)) 26%, hsl(var(--rail-lo))) border-box;
+    box-shadow: 0 0 0 2px hsl(var(--paper));
+    filter: none;
+  }
+}
+
+/* A piece on a lobby table that moves when the pointer is over its tile: the roulette wheel turns
+   48deg, the sic bo dome lifts 6px. Still under reduced motion. */
+@utility table-tile-turn {
+  transform-box: fill-box;
+  transform-origin: center;
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    transition: rotate 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    :where(.table-tile:hover) & {
+      rotate: 48deg;
+    }
+  }
+}
+@utility table-tile-lift {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    transition: translate 0.5s cubic-bezier(0.3, 0.7, 0.3, 1);
+    :where(.table-tile:hover) & {
+      translate: 0 -6px;
+    }
+  }
+}

@@ -80,10 +80,7 @@ vi.mock("../../../../../ssot/release/ReleaseProvider", () => ({
     }
   })
 }));
-vi.mock("@ssot/ui", () => ({
-  cn: (...values: unknown[]) => values.filter(Boolean).join(" "),
-  toast: toastMock
-}));
+vi.mock("../../../../../components/toaster", () => ({ toast: toastMock }));
 
 import { BetDetailPageClient } from "./pageClient";
 

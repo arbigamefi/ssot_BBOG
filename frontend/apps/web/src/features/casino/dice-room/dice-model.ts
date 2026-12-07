@@ -12,10 +12,6 @@ export function diceWinRange(direction: DiceDirection, line: number): readonly [
   return direction === "under" ? [1, line] : [line + 1, 100];
 }
 
-export function diceLoseRange(direction: DiceDirection, line: number): readonly [number, number] {
-  return direction === "under" ? [line + 1, 100] : [1, line];
-}
-
 /** One winning round's payout, as DiceModule and GameHub compute it: the gross payout less the house edge. */
 export function dicePayout(perRound: bigint, wins: number, houseEdgeBps: number) {
   return payoutFor(perRound, 100, wins, houseEdgeBps);

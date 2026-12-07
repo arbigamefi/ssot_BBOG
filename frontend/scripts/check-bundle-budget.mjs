@@ -10,40 +10,24 @@ const appRoot = path.resolve(root, "apps/web");
 const buildRoot = path.resolve(appRoot, ".next");
 const manifestPath = path.resolve(buildRoot, "app-build-manifest.json");
 
+// Each page as measured on 2026-12-07 plus about 4 kB: the CI builder compresses a little larger.
 const budgets = [
-  // Accepted flagship hero baseline. Keep enough headroom for gzip variance
-  // across local and CI builders without loosening product-route budgets.
-  { route: "/(marketing)/page", publicPath: "/", maxKb: 162 },
-  // 2026-11-12: the lobby sets out one small felt table per game, each with its piece drawn as
-  // inline SVG (lobby concept v1); it still loads no game stage or SDK encoder. Measured 164.2 kB
-  // locally, up from 160.1 kB for the paper stubs.
-  { route: "/(product)/casino/page", publicPath: "/casino", maxKb: 166 },
-  // The casino room route manifest includes all dynamically imported game
-  // stages, not only the currently selected room's initial stage. Keep this
-  // budget tight, but allow the accepted 8-game mobile stage set.
-  { route: "/(product)/casino/[slug]/page", publicPath: "/casino/[slug]", maxKb: 205 },
-  // 2026-12-07: the liquidity page in Carbon copy measured 187.1 kB locally; the CI builder compresses
-  // about 0.5 kB larger.
-  { route: "/(product)/liquidity/page", publicPath: "/liquidity", maxKb: 192 },
-  // 2026-11-04: the receipt page in Carbon copy reads the bet's draw and randomness fee from the chain
-  // and carries the claim; measured 178.2 kB locally.
+  { route: "/(marketing)/page", publicPath: "/", maxKb: 157 },
+  { route: "/(product)/casino/page", publicPath: "/casino", maxKb: 161 },
+  // Every game's table, not only the one on screen.
+  { route: "/(product)/casino/[slug]/page", publicPath: "/casino/[slug]", maxKb: 185 },
+  { route: "/(product)/liquidity/page", publicPath: "/liquidity", maxKb: 182 },
   {
     route: "/(product)/casino/receipt/[chainId]/[betId]/page",
     publicPath: "/casino/receipt/[chainId]/[betId]",
-    maxKb: 181
+    maxKb: 175
   },
-  { route: "/(product)/ops/page", publicPath: "/ops", maxKb: 220 },
-  // 2026-12-07: the portfolio pages in Carbon copy measured 165.4, 157.2 and 160.9 kB locally.
-  { route: "/(product)/portfolio/page", publicPath: "/portfolio", maxKb: 169 },
-  {
-    route: "/(product)/portfolio/activity/page",
-    publicPath: "/portfolio/activity",
-    maxKb: 161
-  },
-  { route: "/(product)/portfolio/claims/page", publicPath: "/portfolio/claims", maxKb: 165 },
-  // 2026-12-07: the rewards page measured 165.9 kB locally.
-  { route: "/(product)/rewards/page", publicPath: "/rewards", maxKb: 169 },
-  { route: "/(legal)/legal/privacy/page", publicPath: "/legal/privacy", maxKb: 140 }
+  { route: "/(product)/ops/page", publicPath: "/ops", maxKb: 155 },
+  { route: "/(product)/portfolio/page", publicPath: "/portfolio", maxKb: 161 },
+  { route: "/(product)/portfolio/activity/page", publicPath: "/portfolio/activity", maxKb: 153 },
+  { route: "/(product)/portfolio/claims/page", publicPath: "/portfolio/claims", maxKb: 157 },
+  { route: "/(product)/rewards/page", publicPath: "/rewards", maxKb: 161 },
+  { route: "/(legal)/legal/privacy/page", publicPath: "/legal/privacy", maxKb: 130 }
 ];
 
 if (!fs.existsSync(manifestPath)) {

@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => ({
   recovery: vi.fn()
 }));
 vi.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
-vi.mock("@ssot/ui", () => ({ toast: { error: vi.fn() } }));
+vi.mock("../../../components/toaster", () => ({ toast: { error: vi.fn() } }));
 vi.mock("../../betting/usePlaceBetStepper", () => ({
   usePlaceBetStepper: () => ({ ...mocks, state: { status: "idle" } })
 }));

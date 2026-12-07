@@ -9,7 +9,6 @@ const state = {
   bets: [] as any[],
   betsLoading: false,
   betsError: null as Error | null,
-  indexerStatus: { lastSyncedBlock: 321, lagSeconds: 4 },
   account: null as string | null,
   sdkExtra: null as Record<string, unknown> | null
 };
@@ -40,12 +39,6 @@ vi.mock("../../../../features/betting/useRecentBets", () => ({
     data: state.bets,
     isLoading: state.betsLoading,
     error: state.betsError
-  })
-}));
-
-vi.mock("../../../../features/ops/useIndexer", () => ({
-  useIndexer: () => ({
-    indexerStatus: state.indexerStatus
   })
 }));
 
@@ -97,18 +90,6 @@ vi.mock("next-intl", () => ({
       "casino.table.action.telegram": "Join on Telegram",
       "casino.table.slip.label": "Bet slip"
     })[namespace ? `${namespace}.${relativeKey}` : relativeKey] ?? relativeKey
-}));
-
-vi.mock("@ssot/ui", () => ({
-  Button: ({ children, asChild }: any) =>
-    asChild ? children : <button type="button">{children}</button>,
-  Card: ({ children }: any) => <section>{children}</section>,
-  CardHeader: ({ children }: any) => <div>{children}</div>,
-  CardTitle: ({ children }: any) => <h2>{children}</h2>,
-  CardDescription: ({ children }: any) => <p>{children}</p>,
-  CardContent: ({ children }: any) => <div>{children}</div>,
-  CopyButton: ({ value }: any) => <button type="button">{value}</button>,
-  cn: (...values: Array<string | false | null | undefined>) => values.filter(Boolean).join(" ")
 }));
 
 import { GamePageClient, getCasinoRoomPendingStates } from "./pageClient";
@@ -205,7 +186,6 @@ describe("GamePageClient", () => {
     state.bets = [];
     state.betsLoading = false;
     state.betsError = null;
-    state.indexerStatus = { lastSyncedBlock: 321, lagSeconds: 4 };
     state.account = null;
     state.sdkExtra = null;
   });

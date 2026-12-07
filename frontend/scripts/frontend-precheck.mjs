@@ -10,9 +10,8 @@ const strict = args.has("--strict");
 const report = args.has("--report") || !strict;
 const maxExamples = Number(process.env.FRONTEND_PRECHECK_MAX_EXAMPLES ?? 20);
 
-const sourceRoots = [resolve(root, "apps/web/src"), resolve(root, "packages/ui/src")];
+const sourceRoots = [resolve(root, "apps/web/src")];
 const checks = [
-  checkTargetStructure(),
   checkForbiddenStyles(),
   checkForbiddenColorLiterals(),
   checkPrototypeRoutes(),
@@ -43,29 +42,6 @@ if (report) {
   console.log("[frontend-precheck] report complete");
 }
 
-function checkTargetStructure() {
-  const required = [
-    "packages/ui/src/tokens",
-    "packages/ui/src/primitives",
-    "packages/ui/src/patterns",
-    "packages/ui/src/motion",
-    "packages/ui/src/icons",
-    "packages/ui/src/utils"
-  ];
-  const missing = required
-    .map((path) => resolve(root, path))
-    .filter((path) => !existsSync(path))
-    .map(formatPath);
-
-  return {
-    id: "target-structure",
-    label: "Target UI package structure",
-    count: missing.length,
-    blocking: true,
-    examples: missing
-  };
-}
-
 function checkForbiddenStyles() {
   const pattern =
     /bg-\[#|text-\[#|border-\[#|shadow-\[|rounded-(?:2xl|3xl|\[)|transition-all|\bdark:/;
@@ -89,9 +65,7 @@ function checkForbiddenColorLiterals() {
     exclude: (file) => {
       const path = formatPath(file);
       return (
-        path.startsWith("packages/ui/src/tokens/") ||
-        path === "apps/web/src/app/og/render.tsx" ||
-        path === "apps/web/src/app/og/palette.ts"
+        path === "apps/web/src/styles/carbon-copy.css" || path === "apps/web/src/app/og/palette.ts"
       );
     },
     blocking: true

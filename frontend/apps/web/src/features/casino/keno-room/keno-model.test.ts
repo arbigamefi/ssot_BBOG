@@ -6,7 +6,6 @@ import {
   bestHits,
   hitMultiplier,
   hitOdds,
-  hitsOf,
   kenoChance,
   kenoGross,
   kenoPayout,
@@ -56,7 +55,6 @@ describe("the keno model", () => {
   it("gives the odds of each number of hits", () => {
     expect(hitOdds(3, 0)).toEqual({ kind: "percent", value: "26.4" });
     expect(hitOdds(5, 5)).toEqual({ kind: "oneIn", value: 3003 });
-    expect(hitsOf([4, 7, 11], [1, 4, 7, 9, 12])).toBe(2);
     expect(bestHits(3, [1, 3, 0])).toBe(3);
   });
 });

@@ -30,8 +30,6 @@ export function getSiteSection(pathname: string): SiteSection | null {
 }
 
 // Class strings the header and footer share. On carbon, what you can press is paper.
-export const FOCUS_ON_CARBON =
-  "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-paper";
 /** A paper menu row on carbon-deep: plain until the pointer or the keyboard reaches it. */
 export const MENU_ROW =
   "flex min-h-11 w-full items-center gap-3 px-4 text-left text-paper hover:bg-carbon focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-paper";

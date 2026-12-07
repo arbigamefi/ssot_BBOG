@@ -423,7 +423,12 @@ slip; what each check (settling bets, bet records, the contract list) means for 
 with its explorer page; the governance queue. It reads `/api/healthz` every minute and never shows a
 check's own message, which is written for operators.
 
-`/ops` is the operator's control room and may use denser terminology.
+`/ops` answers an operator's one question first: what needs a person now, worst first and in words,
+or nothing. Beside it is the keeper's last report on a printed slip. Below are the keeper, the house
+pools and how far each scan has read, then every governance change ever scheduled, newest first. A
+paused pool is not a fault: pausing is how betting is kept closed. Contract addresses stay on
+`/status`, and a service's own error text stays in the raw report
+(`/ops/casino-keeper-health.json`).
 
 ## 12. `/legal/*` and `/support`
 

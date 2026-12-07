@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { __resetRateLimitBucketsForTests } from "../../../../../../../server/http/rate-limit";
 
-const { queryBetReceiptMock, renderOgCardMock } = vi.hoisted(() => ({
+const { queryBetReceiptMock, renderReceiptCardMock } = vi.hoisted(() => ({
   queryBetReceiptMock: vi.fn(),
-  renderOgCardMock: vi.fn((args: any) => Response.json(args, { headers: args.headers }))
+  renderReceiptCardMock: vi.fn((args: any) => Response.json(args, { headers: args.headers }))
 }));
 
 vi.mock("../../../../../../og/render", () => ({
@@ -17,7 +17,7 @@ vi.mock("../../../../../../og/render", () => ({
     "CDN-Cache-Control": "no-store",
     "Cloudflare-CDN-Cache-Control": "no-store"
   },
-  renderOgCard: renderOgCardMock
+  renderReceiptCard: renderReceiptCardMock
 }));
 
 vi.mock("../../../../../../../server/betting/recent-bets", async () => {
@@ -45,7 +45,7 @@ describe("casino receipt OG route", () => {
     __resetRateLimitBucketsForTests();
     delete process.env.BETS_RECEIPT_OG_RATE_LIMIT_PER_MINUTE;
     queryBetReceiptMock.mockReset();
-    renderOgCardMock.mockClear();
+    renderReceiptCardMock.mockClear();
   });
 
   it("returns a short-lived cached 503 while the receipt is not durable yet", async () => {
@@ -78,7 +78,7 @@ describe("casino receipt OG route", () => {
     expect(response.headers.get("retry-after")).toBe("5");
     expect(response.headers.get("x-ratelimit-limit")).toBe("120");
     expect(body).toBe("Receipt not ready");
-    expect(renderOgCardMock).not.toHaveBeenCalled();
+    expect(renderReceiptCardMock).not.toHaveBeenCalled();
   });
 
   it("rate-limits receipt OG probes before querying receipt data", async () => {
@@ -144,8 +144,7 @@ describe("casino receipt OG route", () => {
     expect(response.headers.get("cloudflare-cdn-cache-control")).toBe(
       "public, max-age=31536000, immutable"
     );
-    expect(body.title).toContain("Settled");
-    expect(body.subtitle).toContain("postgres");
+    expect(body).toMatchObject({ result: "Settled", amount: "-2.5 USDC", betId: "286" });
   });
   it.each([undefined, "", "100000"])(
     "does not cache an incorrect OG amount for refund %s",
@@ -170,14 +169,13 @@ describe("casino receipt OG route", () => {
       });
       if (refundAmount === "100000") {
         expect(response.status).toBe(200);
-        expect(renderOgCardMock.mock.calls[0]?.[0]).toMatchObject({
-          title: "Won 0.09 USDC",
-          stat: "0.09 USDC",
-          tone: "success"
+        expect(renderReceiptCardMock.mock.calls[0]?.[0]).toMatchObject({
+          result: "Won",
+          amount: "0.09 USDC"
         });
       } else {
         expect(response.status).toBe(503);
-        expect(renderOgCardMock).not.toHaveBeenCalled();
+        expect(renderReceiptCardMock).not.toHaveBeenCalled();
       }
     }
   );
@@ -202,10 +200,9 @@ describe("casino receipt OG route", () => {
       params: Promise.resolve({ betId: "286", chainId: "84532" })
     });
     expect(response.status).toBe(200);
-    expect(renderOgCardMock.mock.calls[0]?.[0]).toMatchObject({
-      title: "Stake returned 2.5 USDC",
-      badge: "voided",
-      tone: "warning"
+    expect(renderReceiptCardMock.mock.calls[0]?.[0]).toMatchObject({
+      result: "Stake returned",
+      amount: "2.5 USDC"
     });
   });
 });

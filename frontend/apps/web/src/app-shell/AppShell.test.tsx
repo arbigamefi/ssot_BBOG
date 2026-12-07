@@ -3,7 +3,7 @@ import { render, screen, cleanup, fireEvent, within } from "@testing-library/rea
 import * as React from "react";
 
 import en from "../i18n/locales/en/common.json";
-import { AppShell, isCarbonCopyPage } from "./AppShell";
+import { AppShell } from "./AppShell";
 
 const state = {
   pathname: "/liquidity",
@@ -206,24 +206,11 @@ describe("AppShell", () => {
     expect(openRgDialog).toHaveBeenCalledOnce();
   });
 
-  it("runs a page rebuilt in Carbon copy edge to edge, with the footer", () => {
-    state.pathname = "/casino/dice";
+  it("runs a page edge to edge on carbon, between the header and the footer", () => {
     const { container } = renderShell();
     expect(container.firstElementChild?.className).toContain("bg-carbon");
-    expect(container.firstElementChild?.className).not.toContain("theme-dark");
-    expect(screen.getByRole("main").className).toContain("max-w-none");
-    expect(screen.getByRole("contentinfo")).toBeDefined();
-  });
-
-  it("runs every page edge to edge, a missing one too, and leaves Operations on the old tokens", () => {
-    for (const pathname of ["/", "/casino/dice", "/legal/terms", "/no-such-page"]) {
-      expect(isCarbonCopyPage(pathname), pathname).toBe(true);
-    }
-
-    state.pathname = "/ops";
-    const { container } = renderShell();
-    expect(container.firstElementChild?.className).toContain("theme-dark");
-    expect(screen.getByRole("banner").className).toContain("bg-carbon");
+    expect(screen.getByRole("main").className).not.toContain("max-w");
+    expect(screen.getByRole("banner")).toBeDefined();
     expect(screen.getByRole("contentinfo")).toBeDefined();
   });
 

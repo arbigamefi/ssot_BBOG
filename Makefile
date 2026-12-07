@@ -42,12 +42,6 @@ frontend-test:
 frontend-test-strict:
 	pnpm -C $(FRONTEND_DIR) test
 
-frontend-storybook:
-	pnpm -C $(FRONTEND_DIR) storybook
-
-frontend-storybook-build:
-	pnpm -C $(FRONTEND_DIR) storybook:build
-
 frontend-release-check:
 	pnpm -C $(FRONTEND_DIR) check:release
 

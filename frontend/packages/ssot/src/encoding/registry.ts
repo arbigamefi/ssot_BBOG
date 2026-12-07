@@ -31,8 +31,7 @@ export interface GameEncoder {
  * To add a new game:
  * 1. Create encode/decode functions in `packages/ssot/src/encoding/`
  * 2. Register them here with slug, label, defaults
- * 3. Add a ParamsForm component in `packages/ui`
- * 4. Add the form mapping in `pageClient.tsx` FORM_COMPONENTS
+ * 3. Add its room in `apps/web/src/features/casino`
  */
 const REGISTRY: ReadonlyMap<string, GameEncoder> = new Map<string, GameEncoder>([
   [

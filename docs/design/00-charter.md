@@ -68,7 +68,6 @@ If a feature pulls the UI toward any of these non-goals, it is rejected.
 | Brand consistency | hex literals in product UI             | 0 (CI fail)                            |
 | Brand consistency | per-game color families                | 0                                      |
 | Brand consistency | parallel shell components              | 1 (`AppShell` with variants)           |
-| Test coverage     | UI primitives                          | 100 % unit + storybook                 |
 | Test coverage     | feature modules                        | ≥ 70 % unit + integration              |
 | Visual regression | primary routes covered                 | 100 %                                  |
 | Wallet UX         | failed-bet recovery path               | every error has a documented next step |
@@ -101,7 +100,7 @@ These rules cannot be relaxed without amending the Charter:
 
 | #   | Rule                                                                                            | Rationale                                                         |
 | --- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| N1  | Single design-token source (CSS variables in `@ssot/ui`)                                        | Three-system drift was the root cause of the original chaos       |
+| N1  | Single design-token source (CSS variables in `apps/web/src/styles`)                             | Three-system drift was the root cause of the original chaos       |
 | N2  | No per-game color family                                                                        | Casino is one product, not eight                                  |
 | N3  | One AppShell with variants — no parallel shells                                                 | Five competing shells produced the previous mess                  |
 | N4  | No prototype routes in the production App Router                                                | Production and exploration must be physically separated           |
@@ -119,9 +118,6 @@ CI rules enforcing these live in `../frontend/24-testing.md` and
 
 | Term                | Meaning                                                                                                            |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| **Primitive**       | A `@ssot/ui` building block with no product semantics (Button, Input, Tabs, Table)                                 |
-| **Pattern**         | A `@ssot/ui` composite with product semantics (AppShell, BetSlip, WalletGate)                                      |
-| **Module**          | A `features/<vertical>/modules/<game>/` unit (DiceModule, PlinkoModule)                                            |
 | **Feature**         | An `apps/web/src/features/<name>/` slice that owns data + composition for one product area                         |
 | **Page**            | A file under `apps/web/src/app/.../page.tsx` that composes one route                                               |
 | **Surface**         | The visible background layer of a UI region (page background, panel, hover fill) — always a token, never a literal |
@@ -150,7 +146,7 @@ This document does not specify:
 ## 11. How To Enforce
 
 ```bash
-rg -nE "prototype|visual-system|cyber-|--ag-" frontend/apps/web/src frontend/packages/ui/src
+rg -nE "prototype|visual-system|cyber-|--ag-" frontend/apps/web/src
 pnpm -C frontend/apps/web typecheck
 pnpm -C frontend/apps/web test
 pnpm -C frontend/apps/web build
