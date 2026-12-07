@@ -2,7 +2,14 @@ import { describe, expect, it } from "vitest";
 import type { BetRow } from "@ssot/ssot/indexer";
 
 import type { CasinoTerminalRoundResult } from "../casino/room/resolution";
-import { exactAmount, receiptFromResult, receiptFromRow, shortId, splitAmount } from "./receipt";
+import {
+  exactAmount,
+  figureDigits,
+  receiptFromResult,
+  receiptFromRow,
+  shortId,
+  splitAmount
+} from "./receipt";
 
 const HUB = "0x00000000000000000000000000000000000000a6";
 const TX = "0x7e24000000000000000000000000000000000000000000000000000000af90";
@@ -240,6 +247,13 @@ describe("amounts", () => {
   it("prints a fee in wei exactly, with at least two decimals", () => {
     expect(exactAmount(12_345_678_901_234n, 18)).toBe("0.000012345678901234");
     expect(exactAmount(10n ** 18n, 18)).toBe("1.00");
+  });
+
+  it("never prints a small win or loss as zero", () => {
+    expect(figureDigits(-3_245n, 6)).toBe(6);
+    expect(figureDigits(9_600n, 6)).toBe(4);
+    expect(figureDigits(10_500n, 6)).toBe(2);
+    expect(figureDigits(0n, 6)).toBe(2);
   });
 
   it("keeps the ends of request ids and hashes", () => {
