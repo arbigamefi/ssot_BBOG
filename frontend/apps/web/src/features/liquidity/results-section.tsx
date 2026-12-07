@@ -119,7 +119,13 @@ export function ResultsSection({ pool }: { pool: LiquidityPool }) {
                     />
                   ) : (
                     <p role="status" className="mt-4 text-faded">
-                      {t(series.isPending ? "loading" : "noChart")}
+                      {t(
+                        series.isPending
+                          ? "loading"
+                          : series.data?.source === "postgres"
+                            ? "quiet"
+                            : "noChart"
+                      )}
                     </p>
                   )}
                 </>

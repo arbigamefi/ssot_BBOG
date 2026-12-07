@@ -461,7 +461,7 @@ export function PlinkoTable({
                       <span
                         data-paid={item.paid || undefined}
                         data-latest={index === 0 || undefined}
-                        className="table-tile min-w-11 px-[7px]"
+                        className="table-result min-w-11 px-[7px]"
                       >
                         <span className="sr-only">
                           {t("table.tileLabel", { m: item.multiple })}

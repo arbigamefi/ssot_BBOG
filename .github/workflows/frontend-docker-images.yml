@@ -98,7 +98,7 @@ jobs:
               WEB_BUILD_NODE_OPTIONS=--max-old-space-size=4096
               WEB_LOW_MEMORY_BUILD=1
               NEXT_SKIP_BUILD_VALIDATION=1
-              NEXT_PUBLIC_SITE_URL=https://arbigamefi.com
+              NEXT_PUBLIC_SITE_URL=${{ inputs.chain_id == '8453' && 'https://arbigamefi.com' || 'https://sepolia.arbigamefi.com' }}
               NEXT_PUBLIC_ENV=production
               NEXT_PUBLIC_CHAIN_ID=${{ inputs.chain_id || '84532' }}
               NEXT_PUBLIC_WC_PROJECT_ID=${{ vars.NEXT_PUBLIC_WC_PROJECT_ID || '6d44f31abf9391610c3a42e8e7a2d763' }}

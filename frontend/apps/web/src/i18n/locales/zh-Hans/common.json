@@ -125,8 +125,8 @@
         "description": "游玩 {game}，查看可验证随机数、VRF 状态和链上结果凭证。"
       },
       "casinoReceipt": {
-        "title": "赌场投注凭证 #{betId}",
-        "description": "赌场投注 #{betId} 的公开结算凭证,包含已索引的赔付、随机数、玩家及区块浏览器证明。"
+        "title": "投注凭证 #{betId}",
+        "description": "第 {betId} 注的公开凭证：结果、派彩、随机数和区块浏览器链接。"
       },
       "portfolio": {
         "title": "账户",
@@ -177,11 +177,11 @@
       },
       "names": {
         "dice": "骰子",
-        "roulette": "欧式轮盘",
+        "roulette": "轮盘",
         "coinToss": "抛硬币",
-        "keno": "Keno 选号",
-        "plinko": "Plinko 弹珠盘",
-        "slots": "Slots 拉霸",
+        "keno": "基诺",
+        "plinko": "弹珠台",
+        "slots": "老虎机",
         "baccarat": "百家乐",
         "sicBo": "骰宝"
       },
@@ -1494,6 +1494,7 @@
       "days": "{count} 天",
       "loading": "正在读取每日结果",
       "noChart": "暂时读不到每日结果。",
+      "quiet": "这段时间没有投注。",
       "note": "下注额减去赢取额，未扣费用和奖励。这不是任何一笔存款的收益：结果按下面的规则分配。每日数据可能滞后。不承诺任何回报。",
       "day": "日期",
       "dayTotal": "累计结果",
@@ -1620,7 +1621,7 @@
         "detail": "运行时 provider 暴露的最近 worker 错误。"
       },
       "casinoKeeper": {
-        "label": "赌场 Keeper"
+        "label": "结算 Keeper"
       },
       "keeperRole": {
         "label": "Keeper 角色",
@@ -1703,7 +1704,7 @@
       "events": {
         "indexerSweep": "索引器扫描",
         "safeHeadAdvance": "安全头推进",
-        "casinoKeeper": "赌场 Keeper",
+        "casinoKeeper": "结算 Keeper",
         "releaseIdentity": "Release 身份"
       },
       "context": {
@@ -1830,7 +1831,7 @@
           "desc": "设定一条线，选一边。中奖概率 2% 到 97%。"
         },
         "roulette": {
-          "name": "欧式轮盘",
+          "name": "轮盘",
           "desc": "单零轮盘。"
         },
         "baccarat": {
@@ -1842,15 +1843,15 @@
           "desc": "押三颗骰子的点数。"
         },
         "slots": {
-          "name": "Slots 拉霸",
+          "name": "老虎机",
           "desc": "三个转轴。对子、三连和三个 7 有赔付。"
         },
         "plinko": {
-          "name": "Plinko 弹珠盘",
+          "name": "弹珠台",
           "desc": "选一个风险档位，让小球落过八排钉子。"
         },
         "keno": {
-          "name": "Keno 选号",
+          "name": "基诺",
           "desc": "最多选五个号码，对上开奖号。"
         }
       }

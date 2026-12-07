@@ -99,6 +99,10 @@ describe("what the games have made", () => {
     show(<ResultsSection pool={pool()} />);
     expect(screen.getByText("The daily results cannot be read right now.")).toBeTruthy();
     cleanup();
+    series.value = { data: { source: "postgres", points: [] } };
+    show(<ResultsSection pool={pool()} />);
+    expect(screen.getByText("No bets in these days.")).toBeTruthy();
+    cleanup();
     show(
       <ResultsSection
         pool={pool({ snapshot: { totalTurnover: 0n, totalPayoutGross: 0n, totalBetsHeld: 0n } })}

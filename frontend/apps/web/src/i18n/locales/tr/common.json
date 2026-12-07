@@ -277,7 +277,7 @@
       },
       "casinoReceipt": {
         "title": "Bahis makbuzu #{betId}",
-        "description": "Kumarhane bahsi #{betId} için herkese açık ödeme makbuzu; dizinlenmiş ödeme, rastgelelik, oyuncu ve gezgin kanıtı dahil."
+        "description": "#{betId} numaralı bahsin herkese açık makbuzu: sonuç, ödeme, rastgelelik ve gezgin bağlantıları."
       },
       "portfolio": {
         "title": "Portföy",
@@ -391,7 +391,7 @@
           "desc": "Bir çizgi belirleyin ve bir taraf seçin. Kazanma şansı %2 ile %97 arası."
         },
         "roulette": {
-          "name": "Avrupa Ruleti",
+          "name": "Rulet",
           "desc": "Tek sıfırlı bir çark."
         },
         "baccarat": {
@@ -918,6 +918,7 @@
       "days": "{count} gün",
       "loading": "Günlük sonuçlar okunuyor",
       "noChart": "Günlük sonuçlar şu anda okunamıyor.",
+      "quiet": "Bu günlerde bahis yok.",
       "note": "Ücretler ve ödüllerden önce, bahisler eksi kazançlar. Tek bir yatırımın getirisi değildir: sonuçlar aşağıdaki kurallara göre bölüşülür. Günlük veriler gecikebilir. Hiçbir getiri vaat edilmez.",
       "day": "Gün",
       "dayTotal": "Birikimli sonuç",
@@ -1018,7 +1019,7 @@
     "room": {
       "names": {
         "dice": "Zar",
-        "roulette": "Avrupa Ruleti",
+        "roulette": "Rulet",
         "coinToss": "Yazı Tura",
         "keno": "Keno",
         "plinko": "Plinko",
