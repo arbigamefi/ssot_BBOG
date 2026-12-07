@@ -38,7 +38,7 @@ Carbon copy (`01-brand.md` §6) boxes only printed objects:
 | ---------- | -------------------------------------------------------------- | ------------------------------------------------- |
 | Receipt    | The record of a finished bet: leaders, stamp, torn edge        | `features/receipt`: home, rooms, the receipt page |
 | Slip       | The quote that prints into a receipt; it holds the main action | rooms, liquidity, claims, rewards                 |
-| TicketStub | A title and, past the perforation, one figure                  | home, portfolio                                   |
+| TicketStub | A title and, past the perforation, one figure                  | rooms, portfolio                                  |
 | Stamp      | A ring with a word or a number                                 | receipts, the steps of a bet                      |
 
 - Printed figures use `font-print` (`PrintedFigure`); everything else uses `font-text`.

@@ -81,7 +81,7 @@ export async function GET(
   const net = stake != null && payout != null ? payout - stake : undefined;
   const result =
     row.state === "finalized"
-      ? net != null && net >= 0n
+      ? net != null && net > 0n
         ? "Won"
         : "Settled"
       : row.state === "refunded"

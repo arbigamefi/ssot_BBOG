@@ -71,8 +71,9 @@ One navigation bar on every page, marketing and product alike:
 After connecting, the wallet button opens a menu with Portfolio, Bets, Claims and Disconnect.
 Those are the player's own things, not top-level sections.
 
-The footer groups links by reader: Play (Casino), Liquidity (Liquidity, Status),
-Help (Support, Terms, Privacy, Disclaimer), and the official channels. Ops is linked from the
+The footer groups links by reader: Play (Casino, Rewards), Liquidity (Liquidity, Status),
+Help (Support, Terms, Privacy, Disclaimer), and the official channels with the support
+address. Ops is linked from the
 footer only.
 
 ## 5. State Rules

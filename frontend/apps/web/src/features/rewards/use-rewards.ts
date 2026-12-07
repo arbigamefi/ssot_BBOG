@@ -58,7 +58,7 @@ export function useRewardPool() {
   }, [release]);
 }
 
-/** Who referred this wallet, and whose link it came through while nobody has. */
+/** Who referred this wallet, and whose link it, or a visitor without one, came through while nobody has. */
 export function useReferrer() {
   const t = useTranslations("rewards.slip");
   const { chainId } = useRelease();
@@ -79,7 +79,7 @@ export function useReferrer() {
     /** The chain says that this wallet has none. */
     none: Boolean(known && isZeroAddress(known)),
     failed: Boolean(query.error),
-    invited: known && isZeroAddress(known) ? invited : undefined,
+    invited: !account || (known && isZeroAddress(known)) ? invited : undefined,
     sending,
     bind: async () => {
       if (!sdk || !invited) return;

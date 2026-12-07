@@ -20,7 +20,7 @@ import { useLiquidityPool } from "../../../features/liquidity/use-liquidity-pool
  */
 export function LiquidityPageClient() {
   const t = useTranslations("liquidity");
-  const answers = useTranslations("home.liquidity");
+  const answers = useTranslations("liquidity.answers");
   const pool = useLiquidityPool();
   const { snapshot } = pool;
   const chainName = getAppChain(pool.chainId)?.name ?? String(pool.chainId);

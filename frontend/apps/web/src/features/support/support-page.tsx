@@ -29,7 +29,7 @@ import { SiteStrip } from "../../components/site-strip";
 
 /** Questions by the moment a player asks them (`support.groups` in every locale). */
 export const SUPPORT_GROUPS = [
-  { key: "play", items: ["start", "funds", "wallets", "fees"] },
+  { key: "play", items: ["start", "steps", "funds", "wallets", "fees"] },
   { key: "bet", items: ["waiting", "late", "another", "verify", "find"] },
   { key: "money", items: ["custody", "pool", "edge", "changes"] },
   { key: "control", items: ["limits"] }

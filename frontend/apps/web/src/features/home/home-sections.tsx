@@ -15,22 +15,9 @@ import {
   SECTION_GRID
 } from "../../components/styles";
 import { OFFICIAL_CHANNELS, SEPOLIA_CASINO_URL, TESTNET_USDC_FAUCET } from "../../config/site";
-import { GameStubList, type GameStub } from "../casino/game-stubs";
-import { PrintedFigure } from "../../components/printed-figure";
-import type { SignedAmount } from "../../lib/amount";
+import { LobbyTables } from "../casino/lobby-tables";
 
 const FOLLOW_ID = "home-follow";
-
-function SectionHead({ id, title, lede }: { id: string; title: string; lede?: string }) {
-  return (
-    <div className="mb-head lg:col-span-7">
-      <h2 id={id} className={HEADING}>
-        {title}
-      </h2>
-      {lede ? <p className="mt-4 max-w-[34em] text-lede text-faded">{lede}</p> : null}
-    </div>
-  );
-}
 
 export function HomeHero({
   access,
@@ -191,7 +178,12 @@ export function VerifyLedger({
   return (
     <section aria-labelledby="home-verify-title" className="bg-paper py-section text-carbon">
       <div className={SECTION_GRID}>
-        <SectionHead id="home-verify-title" title={t("title")} lede={t("lede")} />
+        <div className="mb-head lg:col-span-7">
+          <h2 id="home-verify-title" className={HEADING}>
+            {t("title")}
+          </h2>
+          <p className="mt-4 max-w-[34em] text-lede text-faded">{t("lede")}</p>
+        </div>
         <ul className="border-b border-thermal lg:col-span-12">
           {rows.map((row) => (
             <li
@@ -231,133 +223,20 @@ export function VerifyLedger({
   );
 }
 
-export function GameStubs({
-  stubs,
-  houseEdgeRate,
-  maxRounds
-}: {
-  stubs: readonly GameStub[];
-  houseEdgeRate: string;
-  maxRounds?: number;
-}) {
+/** The floor: every game as its table, where the lobby has them too. */
+export function GamesFloor() {
   const t = useTranslations("home.games");
   return (
     <section
       id="home-games"
       aria-labelledby="home-games-title"
-      className="scroll-mt-24 bg-paper pb-section text-carbon"
+      className="scroll-mt-6 bg-carbon pb-section text-paper"
     >
       <div className={SECTION_GRID}>
-        <SectionHead
-          id="home-games-title"
-          title={t("title")}
-          lede={t("lede", { rate: houseEdgeRate })}
-        />
-        <GameStubList
-          stubs={stubs}
-          title={(stub) => t(`items.${stub.key}.name`)}
-          detail={(stub) => t(`items.${stub.key}.desc`)}
-          pays={t("pays")}
-          upTo={t("upTo")}
-        />
-        {maxRounds ? (
-          <p className="mt-6 text-note text-faded lg:col-span-8">
-            {t("note", { rounds: maxRounds })}
-          </p>
-        ) : null}
-      </div>
-    </section>
-  );
-}
-
-export function BetSteps({ refundWait }: { refundWait?: string }) {
-  const t = useTranslations("home.steps");
-  return (
-    <section aria-labelledby="home-steps-title" className="bg-paper pb-section text-carbon">
-      <div className={SECTION_GRID}>
-        <SectionHead id="home-steps-title" title={t("title")} />
-        <ol className="grid grid-cols-1 gap-x-columns gap-y-8 lg:col-span-12 lg:grid-cols-3">
-          {([0, 1, 2] as const).map((index) => (
-            <li key={index} className="border-t border-thermal pt-6">
-              <span
-                aria-hidden="true"
-                className="mb-4 grid size-10 place-items-center rounded-full border-2 border-ink leading-none font-extrabold text-ink"
-              >
-                {index + 1}
-              </span>
-              <h3 className="mb-2 text-lede font-semibold">{t(`items.${index}.title`)}</h3>
-              <p className="text-faded">{t(`items.${index}.detail`)}</p>
-            </li>
-          ))}
-        </ol>
-        {refundWait ? (
-          <p className="mt-12 border-t border-thermal pt-6 text-faded lg:col-span-8">
-            {t.rich("late", {
-              wait: refundWait,
-              lead: (chunks) => <b className="font-semibold text-carbon">{chunks}</b>
-            })}
-          </p>
-        ) : null}
-      </div>
-    </section>
-  );
-}
-
-export type PoolFigures = {
-  symbol: string;
-  pool?: SignedAmount;
-  free?: SignedAmount;
-  turnover?: SignedAmount;
-};
-
-export function LiquiditySection({ figures }: { figures: readonly PoolFigures[] }) {
-  const t = useTranslations("home.liquidity");
-  return (
-    <section aria-labelledby="home-liquidity-title" className="bg-carbon py-section text-paper">
-      <div className={SECTION_GRID}>
-        <div className="mb-head lg:col-span-7">
-          <h2 id="home-liquidity-title" className={HEADING}>
-            {t("title")}
-          </h2>
-          <p className="mt-4 max-w-[34em] text-lede text-on-carbon-muted">{t("lede")}</p>
-        </div>
-        <dl className="grid grid-cols-1 gap-x-columns gap-y-8 lg:col-span-12 lg:grid-cols-3">
-          {(["earn", "lose", "leave"] as const).map((key) => (
-            <div key={key} className="border-t border-rule-carbon pt-6">
-              <dt className="mb-2 text-lede font-semibold">{t(`${key}.title`)}</dt>
-              <dd className="text-on-carbon-muted">{t(`${key}.detail`)}</dd>
-            </div>
-          ))}
-        </dl>
-        {figures.map((asset) => (
-          <dl
-            key={asset.symbol}
-            aria-label={t("figures.label", { symbol: asset.symbol })}
-            className="mt-12 grid grid-cols-1 gap-x-columns gap-y-6 sm:grid-cols-3 lg:col-span-12"
-          >
-            {(["pool", "free", "turnover"] as const).map((key) => (
-              <div key={key}>
-                <dt className="text-note text-on-carbon-muted">{t(`figures.${key}`)}</dt>
-                <dd className="mt-2 text-price">
-                  {asset[key] ? (
-                    <>
-                      <PrintedFigure value={asset[key]} />
-                      <small className="ml-2 text-note font-semibold">{asset.symbol}</small>
-                    </>
-                  ) : (
-                    "—"
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        ))}
-        <Link
-          href="/liquidity"
-          className={`mt-12 justify-self-start lg:col-span-12 ${LINK} ${FOCUS_ON_CARBON}`}
-        >
-          {t("more")}
-        </Link>
+        <h2 id="home-games-title" className={`mb-7 lg:col-span-12 ${HEADING}`}>
+          {t("title")}
+        </h2>
+        <LobbyTables heading="h3" />
       </div>
     </section>
   );

@@ -46,8 +46,8 @@ Rules:
 - Ink never sits on carbon (1.43:1). On carbon, links and buttons are paper.
 - Thermal is too light (1.73:1) to mark a control's edge. Inputs on paper use faded.
 - No other hue exists. Games, liquidity and portfolio get no colour families of their own.
-- A page alternates carbon and paper sections. The home page puts the hero and liquidity on
-  carbon, and verification, games and steps on paper.
+- A page alternates carbon and paper sections. The home page puts the hero, the games and the three ways in on
+  carbon, and verification on paper.
 
 The table layer has its own materials (`felt`, `rail`, `groove`, `print`, `ivory`, `lamp`,
 `chip`). They are used only on a game table, never on a page surface or on paper.
@@ -142,8 +142,8 @@ navigation of `03-information-architecture.md` §4), the home page (`app/(market
   one layout (`features/casino/table/table-room.tsx`).
 - **Lobby.** No paper: each game is its room's table in miniature
   (`features/casino/lobby-tables.tsx`, pieces in `features/casino/table-vignettes.tsx`, the
-  `table-tile` utilities). The home page prints the game stubs (`features/casino/game-stubs.tsx`),
-  and every stub is the one `TicketStub` (`components/ticket-stub.tsx`).
+  `table-tile` utilities). The home page shows the same tables. A bet in a list is a `TicketStub`
+  (`components/ticket-stub.tsx`).
 - **Receipt.** The home printer, the rooms and the receipt page print one receipt
   (`features/receipt`): its model, sheet and figures are shared, and the page adds each game's draw,
   the randomness fee and the claim.
@@ -155,8 +155,8 @@ navigation of `03-information-architecture.md` §4), the home page (`app/(market
   full list is plain rows on paper. A finished bet opens its receipt, an open one its own page.
 - **Rewards.** Two things are printed: the referral link, and one example bet with its house edge
   split at the rates read from the contracts.
-- **Help, status and legal.** Plain rows of a title and its text, all in the open. One thing is
-  printed: the latest status check.
+- **Help, status and legal.** Plain rows of a title and its text; help folds each answer under its
+  question. One thing is printed: the latest status check.
 - **Operations.** What needs a person now, in words, beside the keeper's printed report; everything
   else is plain rows.
 - **Share cards and the app icon.** A shared link shows a printed sheet on carbon (`app/og`). The mark

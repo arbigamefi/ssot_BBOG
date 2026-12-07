@@ -27,6 +27,7 @@
       },
       "links": {
         "casino": "Cassino",
+        "rewards": "Recompensas",
         "liquidity": "Liquidez",
         "status": "Status do sistema",
         "support": "Suporte",
@@ -182,6 +183,10 @@
         "q": "Como começo a jogar?",
         "a": "Conecte uma carteira, escolha um jogo e defina o valor da aposta. Você precisa de {symbol} na {chain} para apostar e de um pouco de ETH para a taxa de aleatoriedade e o gas. Não há cadastro: um prêmio vai direto para a sua carteira.",
         "closed": "As apostas ainda não abriram aqui. Até lá, você pode ler as regras e as chances de cada jogo, ou jogar com USDC de teste na Base Sepolia."
+      },
+      "steps": {
+        "q": "Como funciona uma aposta?",
+        "a": "Você vê o multiplicador, a chance de ganhar e as taxas antes de assinar qualquer coisa. Sua aposta vai para o contrato público do pool da casa, e o Chainlink recebe o pedido de um número aleatório. A aposta é liquidada quando o número chega. Um ganho vai direto para a sua carteira na mesma transação."
       },
       "funds": {
         "q": "Como consigo fundos de teste na {chain}?",
@@ -356,7 +361,7 @@
       },
       "houseEdge": {
         "title": "Vantagem da casa",
-        "detail": "Cada jogo fica com {rate} de um ganho. Isso já está nos multiplicadores abaixo.",
+        "detail": "Cada jogo fica com {rate} de um ganho. Todo pagamento que você vê já conta com isso.",
         "action": "Ver onde é definida"
       },
       "changes": {
@@ -371,88 +376,41 @@
       }
     },
     "games": {
-      "title": "Jogos e quanto pagam",
-      "lede": "O lado direito de cada canhoto é o máximo que uma aposta pode render, já com a vantagem da casa de {rate} descontada. O máximo ao vivo também depende do capital livre do pool da casa e aparece antes de você assinar.",
-      "pays": "paga",
-      "upTo": "até",
-      "note": "Uma transação pode jogar até {rounds} rodadas. A cotação que você assina mostra a aposta, o multiplicador, a chance de ganhar e as taxas.",
-      "items": {
-        "coinToss": {
-          "name": "Cara ou Coroa",
-          "desc": "Cara ou coroa."
+      "title": "Escolha um jogo"
+    },
+    "ways": {
+      "title": "Jogue, indique ou financie a casa.",
+      "titleClosed": "Jogue ou financie a casa.",
+      "play": {
+        "title": "Jogue",
+        "detail": "Conecte uma carteira, escolha um jogo e assine uma transação. Um ganho vai direto para a sua carteira.",
+        "action": "Escolher um jogo",
+        "look": "Ver os jogos"
+      },
+      "refer": {
+        "title": "Indique",
+        "detail": "Envie seu link a um amigo. Você recebe parte da vantagem da casa em cada aposta que ele liquidar, e ele recebe parte de volta.",
+        "action": "Pegar seu link"
+      },
+      "fund": {
+        "title": "Financie",
+        "detail": "Coloque USDC no pool da casa e fique do outro lado de cada aposta. Você divide metade da vantagem da casa, e seu depósito pode cair, no pior caso a zero.",
+        "action": "Sobre liquidez"
+      },
+      "sheet": {
+        "label": "Exemplo",
+        "bet": "Aposta",
+        "edge": "Vantagem da casa, {percent}",
+        "goes": "Para onde vão os {amount}",
+        "parts": {
+          "player": "Volta ao jogador",
+          "referrer": "Recompensas de indicação",
+          "pool": "Pool da casa",
+          "operator": "Operador"
         },
-        "dice": {
-          "name": "Dados",
-          "desc": "Defina uma linha e escolha um lado. Chance de ganhar de 2% a 97%."
-        },
-        "roulette": {
-          "name": "Roleta",
-          "desc": "Uma roda com um único zero."
-        },
-        "baccarat": {
-          "name": "Bacará",
-          "desc": "Aposte no jogador, na banca ou no empate."
-        },
-        "sicBo": {
-          "name": "Sic Bo",
-          "desc": "Aposte no lançamento de três dados."
-        },
-        "slots": {
-          "name": "Caça-níqueis",
-          "desc": "Três rolos. Pares, trincas e três setes pagam."
-        },
-        "plinko": {
-          "name": "Plinko",
-          "desc": "Escolha um nível de risco e solte a bola por oito fileiras."
-        },
-        "keno": {
-          "name": "Keno",
-          "desc": "Escolha até cinco números e acerte o sorteio."
-        }
+        "note": "Aposta de um jogador indicado, na média de longo prazo. Sem indicação, as duas recompensas ficam com o operador. O pool da casa também ganha ou perde em cada aposta.",
+        "noteClosed": "Na média de longo prazo. O pool da casa também ganha ou perde em cada aposta."
       }
-    },
-    "steps": {
-      "title": "Como funciona uma aposta",
-      "items": [
-        {
-          "title": "Escolha um jogo e um valor",
-          "detail": "Você vê o multiplicador, a chance de ganhar e as taxas antes de assinar qualquer coisa."
-        },
-        {
-          "title": "Assine uma transação",
-          "detail": "Sua aposta vai para o contrato público do pool da casa, e o Chainlink recebe o pedido de um número aleatório."
-        },
-        {
-          "title": "Receba e guarde o recibo",
-          "detail": "A aposta é liquidada quando o número chega. Um ganho vai direto para a sua carteira na mesma transação."
-        }
-      ],
-      "late": "<lead>Se o número aleatório nunca chegar,</lead> você pode recuperar sua aposta depois de {wait}. A taxa de aleatoriedade desse pedido não é devolvida.",
-      "hours": "{count, plural, one {uma hora} other {# horas}}",
-      "minutes": "{count, plural, one {um minuto} other {# minutos}}"
-    },
-    "liquidity": {
-      "title": "Ou fique do outro lado de cada aposta",
-      "lede": "Os provedores de liquidez financiam o pool da casa que paga os vencedores. Antes de depositar, estas são as três respostas que importam.",
-      "earn": {
-        "title": "O que você ganha",
-        "detail": "Uma parte da vantagem da casa em cada aposta liquidada, dividida pelo pool. Nenhum retorno é prometido."
-      },
-      "lose": {
-        "title": "O que você pode perder",
-        "detail": "Seu depósito paga os vencedores, então uma sequência de ganhos dos jogadores pode reduzi-lo, no pior caso a zero."
-      },
-      "leave": {
-        "title": "Com que rapidez você pode sair",
-        "detail": "Cada depósito é desbloqueado após 24 horas. Depois disso, você pode sacar até o capital livre do pool, por ordem de chegada."
-      },
-      "figures": {
-        "label": "Pool da casa em {symbol}",
-        "pool": "No pool da casa",
-        "free": "Livre para pagar vencedores",
-        "turnover": "Apostado desde o lançamento"
-      },
-      "more": "Como a liquidez funciona"
     }
   },
   "legal": {
@@ -679,6 +637,10 @@
       "binding": "Registrando…",
       "bound": "Quem indicou você está registrado na blockchain.",
       "rejected": "Esta carteira não pode ser registrada. Você talvez já tenha sido indicado, ou isso faria você indicar a si mesmo ou criaria um ciclo."
+    },
+    "invite": {
+      "text": "{wallet} convidou você. Você recebe de volta {percent} da vantagem da casa em cada aposta liquidada.",
+      "more": "Como funcionam as recompensas"
     },
     "earned": {
       "title": "Suas recompensas",
@@ -969,19 +931,31 @@
         "withdraw": "Pago a {receiver}",
         "transfer": "De {from} para {to}"
       }
+    },
+    "answers": {
+      "earn": {
+        "title": "O que você ganha",
+        "detail": "Uma parte da vantagem da casa em cada aposta liquidada, dividida pelo pool. Nenhum retorno é prometido."
+      },
+      "lose": {
+        "title": "O que você pode perder",
+        "detail": "Seu depósito paga os vencedores, então uma sequência de ganhos dos jogadores pode reduzi-lo, no pior caso a zero."
+      },
+      "leave": {
+        "title": "Com que rapidez você pode sair",
+        "detail": "Cada depósito é desbloqueado após 24 horas. Depois disso, você pode sacar até o capital livre do pool, por ordem de chegada."
+      }
     }
   },
   "casino": {
     "lobby": {
       "title": "Escolha um jogo.",
-      "lede": "Jogos de cassino na Base. O Chainlink VRF escolhe cada resultado, um ganho vai direto para a sua carteira e toda aposta liquidada tem um recibo que qualquer pessoa pode conferir.",
       "testnet": {
         "note": "As apostas na {chain} usam USDC de teste, que não tem valor, além de um pouco de ETH de teste para o gas.",
         "faucet": "Obter USDC de teste"
       },
       "noRelease": "Os jogos ainda não estão disponíveis nesta rede.",
       "games": {
-        "lede": "Cada mesa mostra a chance de ganhar e o máximo que uma aposta pode render, já com a vantagem da casa de {rate} descontada. O máximo ao vivo também depende do capital livre do pool da casa e aparece antes de você assinar.",
         "chance": "Chance de ganhar",
         "pays": "Paga",
         "upTo": "Até",
@@ -990,7 +964,6 @@
         "label": "{name}. {line} Chance de ganhar: {chance}. {pays}",
         "paysFixed": "Paga {multiplier} vezes a aposta.",
         "paysUpTo": "Paga até {multiplier} vezes a aposta.",
-        "note": "Uma transação pode jogar até {rounds} rodadas. A cotação que você assina mostra a aposta, o multiplicador, a chance de ganhar e as taxas.",
         "empty": "Nenhum jogo está aceitando apostas agora.",
         "items": {
           "coinToss": "Escolha cara ou coroa.",
@@ -1831,7 +1804,8 @@
       "testnet": "Recibo da rede de teste {chain}. Fundos de teste não têm valor.",
       "loading": "Imprimindo o recibo…",
       "details": {
-        "title": "De onde vêm esses fatos",
+        "title": "Detalhes técnicos",
+        "facts": "De onde vêm esses fatos",
         "lede": "Cada linha do recibo é lida da blockchain ou do índice de apostas que a copia. Nomes de contratos aparecem só aqui.",
         "player": "Jogador",
         "referrerL1": "Indicador direto",

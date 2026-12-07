@@ -4,6 +4,7 @@ import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { Fold, Folds } from "../../components/fold";
+import { LeaderLine } from "../../components/leader-line";
 import { DIVIDER, HEADING, SECTION_GRID } from "../../components/styles";
 import { useRelease } from "../../ssot/release/release-provider";
 import { exactAmount } from "../../lib/amount";
@@ -100,32 +101,32 @@ function ExampleSheet() {
         <span>{t("label")}</span>
       </header>
       <dl className="mt-4">
-        <Line label={t("bet")} value={money(stake)} />
-        <Line label={t("edge", { percent: percent(edgeBps) })} value={money(edge)} />
+        <LeaderLine label={t("bet")} value={money(stake)} />
+        <LeaderLine label={t("edge", { percent: percent(edgeBps) })} value={money(edge)} />
       </dl>
       <hr className={DIVIDER} />
       {data && !error ? (
         <>
           <p className="font-semibold">{t("of")}</p>
           <dl className="mt-2">
-            <Line
+            <LeaderLine
               label={t("you", { percent: percent(data.referrerBps) })}
               value={share(data.referrerBps)}
             />
-            <Line
+            <LeaderLine
               label={t("player", { percent: percent(data.playerBps) })}
               value={share(data.playerBps)}
             />
-            <Line
+            <LeaderLine
               label={t("second", { percent: percent(data.secondReferrerBps) })}
               value={share(data.secondReferrerBps)}
             />
           </dl>
           <hr className={DIVIDER} />
           <dl className="text-note">
-            <Line label={t("vesting")} value={percent(data.holdbackBps)} />
-            <Line label={t("over")} value={duration(Number(data.vestingSeconds), locale)} />
-            <Line label={t("unlock")} value={money(data.unlockTurnover)} />
+            <LeaderLine label={t("vesting")} value={percent(data.holdbackBps)} />
+            <LeaderLine label={t("over")} value={duration(Number(data.vestingSeconds), locale)} />
+            <LeaderLine label={t("unlock")} value={money(data.unlockTurnover)} />
           </dl>
         </>
       ) : error ? (
@@ -136,16 +137,6 @@ function ExampleSheet() {
         </p>
       )}
     </article>
-  );
-}
-
-function Line({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-baseline gap-2 py-1">
-      <dt>{label}</dt>
-      <span aria-hidden="true" className="print-leader" />
-      <dd className="text-right font-semibold whitespace-nowrap tabular-nums">{value}</dd>
-    </div>
   );
 }
 

@@ -27,6 +27,7 @@
       },
       "links": {
         "casino": "Casino",
+        "rewards": "Ödüller",
         "liquidity": "Likidite",
         "status": "Sistem durumu",
         "support": "Destek",
@@ -182,6 +183,10 @@
         "q": "Oynamaya nasıl başlarım?",
         "a": "Bir cüzdan bağlayın, bir oyun seçin ve bahis tutarınızı girin. Bahis için {chain} ağında {symbol}, rastgelelik ücreti ve gas için biraz ETH gerekir. Kayıt yok: kazanç doğrudan cüzdanınıza ödenir.",
         "closed": "Burada bahisler henüz açılmadı. Açılana kadar her oyunun kurallarını ve şanslarını okuyabilir veya Base Sepolia’da test USDC ile oynayabilirsiniz."
+      },
+      "steps": {
+        "q": "Bir bahis nasıl işler?",
+        "a": "Herhangi bir şey imzalamadan önce çarpanı, kazanma şansınızı ve ücretleri görürsünüz. Bahsiniz herkese açık casino havuzu sözleşmesine geçer ve Chainlink'ten rastgele bir sayı istenir. Sayı geldiğinde bahis sonuçlanır. Kazanç aynı işlemde doğrudan cüzdanınıza ödenir."
       },
       "funds": {
         "q": "{chain} ağında test parasını nasıl alırım?",
@@ -356,7 +361,7 @@
       },
       "houseEdge": {
         "title": "Casino avantajı",
-        "detail": "Her oyun bir kazancın {rate} kadarını tutar. Aşağıdaki çarpanlara zaten dahildir.",
+        "detail": "Her oyun bir kazancın {rate} kadarını tutar. Gördüğünüz her ödemede bu zaten düşülmüştür.",
         "action": "Nerede ayarlandığını gör"
       },
       "changes": {
@@ -371,88 +376,41 @@
       }
     },
     "games": {
-      "title": "Oyunlar ve ödedikleri",
-      "lede": "Her koçanın sağ tarafı, {rate} casino avantajı düşülmüş olarak tek bir bahsin döndürebileceği en yüksek tutardır. Anlık üst sınır casino havuzunun serbest sermayesine de bağlıdır ve imzalamadan önce gösterilir.",
-      "pays": "öder",
-      "upTo": "en çok",
-      "note": "Bir işlem en fazla {rounds} tur oynayabilir. İmzaladığınız teklif bahsi, çarpanı, kazanma şansınızı ve ücretleri gösterir.",
-      "items": {
-        "coinToss": {
-          "name": "Yazı Tura",
-          "desc": "Yazı ya da tura."
+      "title": "Bir oyun seçin"
+    },
+    "ways": {
+      "title": "Oynayın, davet edin ya da kasayı fonlayın.",
+      "titleClosed": "Oynayın ya da kasayı fonlayın.",
+      "play": {
+        "title": "Oyna",
+        "detail": "Bir cüzdan bağlayın, bir oyun seçin ve tek bir işlem imzalayın. Kazanç doğrudan cüzdanınıza ödenir.",
+        "action": "Bir oyun seç",
+        "look": "Oyunlara bak"
+      },
+      "refer": {
+        "title": "Davet et",
+        "detail": "Bağlantınızı bir arkadaşınıza gönderin. Sonuçlanan her bahsinden casino avantajının bir kısmını siz alırsınız, bir kısmı da ona döner.",
+        "action": "Bağlantını al"
+      },
+      "fund": {
+        "title": "Fonla",
+        "detail": "Casino havuzuna USDC yatırıp her bahsin karşı tarafı olun. Casino avantajının yarısını paylaşırsınız; yatırdığınız azalabilir, en kötü durumda sıfıra iner.",
+        "action": "Likidite hakkında"
+      },
+      "sheet": {
+        "label": "Örnek",
+        "bet": "Bahis",
+        "edge": "Casino avantajı, {percent}",
+        "goes": "{amount} nereye gider",
+        "parts": {
+          "player": "Oyuncuya iade",
+          "referrer": "Davet ödülleri",
+          "pool": "Casino havuzu",
+          "operator": "Operatör"
         },
-        "dice": {
-          "name": "Zar",
-          "desc": "Bir çizgi belirleyin ve bir taraf seçin. Kazanma şansı %2 ile %97 arası."
-        },
-        "roulette": {
-          "name": "Rulet",
-          "desc": "Tek sıfırlı bir çark."
-        },
-        "baccarat": {
-          "name": "Bakara",
-          "desc": "Oyuncuya, bankaya ya da beraberliğe oynayın."
-        },
-        "sicBo": {
-          "name": "Sic Bo",
-          "desc": "Üç zarın atışına bahis yapın."
-        },
-        "slots": {
-          "name": "Slot",
-          "desc": "Üç makara. İkililer, üçlüler ve üç yedi öder."
-        },
-        "plinko": {
-          "name": "Plinko",
-          "desc": "Bir risk seviyesi seçin ve topu sekiz sıradan bırakın."
-        },
-        "keno": {
-          "name": "Keno",
-          "desc": "En fazla beş sayı seçin ve çekilişi tutturun."
-        }
+        "note": "Davet edilmiş bir oyuncunun bahsi, uzun vadeli ortalamayla. Davet eden yoksa iki ödül de operatörde kalır. Casino havuzu ayrıca her bahiste kazanır ya da kaybeder.",
+        "noteClosed": "Uzun vadeli ortalamayla. Casino havuzu ayrıca her bahiste kazanır ya da kaybeder."
       }
-    },
-    "steps": {
-      "title": "Bir bahis nasıl işler",
-      "items": [
-        {
-          "title": "Bir oyun ve tutar seçin",
-          "detail": "Herhangi bir şey imzalamadan önce çarpanı, kazanma şansınızı ve ücretleri görürsünüz."
-        },
-        {
-          "title": "Tek bir işlem imzalayın",
-          "detail": "Bahsiniz herkese açık casino havuzu sözleşmesine geçer ve Chainlink'ten rastgele bir sayı istenir."
-        },
-        {
-          "title": "Ödemenizi alın, fişi saklayın",
-          "detail": "Sayı geldiğinde bahis sonuçlanır. Kazanç aynı işlemde doğrudan cüzdanınıza ödenir."
-        }
-      ],
-      "late": "<lead>Rastgele sayı hiç gelmezse,</lead> {wait} sonra bahsinizi geri alabilirsiniz. O isteğin rastgelelik ücreti iade edilmez.",
-      "hours": "{count, plural, one {bir saat} other {# saat}}",
-      "minutes": "{count, plural, one {bir dakika} other {# dakika}}"
-    },
-    "liquidity": {
-      "title": "Ya da her bahsin karşı tarafında olun",
-      "lede": "Likidite sağlayıcıları, kazananlara ödeme yapan casino havuzunu finanse eder. Yatırmadan önce önemli olan üç yanıt burada.",
-      "earn": {
-        "title": "Ne kazanırsınız",
-        "detail": "Sonuçlanan her bahisteki casino avantajından bir pay, havuz genelinde bölüştürülür. Hiçbir getiri vaat edilmez."
-      },
-      "lose": {
-        "title": "Ne kaybedebilirsiniz",
-        "detail": "Yatırdığınız tutar kazananlara ödeme yapar; oyuncuların art arda kazanması onu azaltabilir, en kötü durumda sıfıra indirebilir."
-      },
-      "leave": {
-        "title": "Ne kadar hızlı çıkabilirsiniz",
-        "detail": "Her yatırım 24 saat sonra kilitten çıkar. Sonra havuzun serbest sermayesine kadar, ilk gelen ilk alır usulüyle çekebilirsiniz."
-      },
-      "figures": {
-        "label": "{symbol} casino havuzu",
-        "pool": "Casino havuzunda",
-        "free": "Kazananlara ödemeye hazır",
-        "turnover": "Açılıştan beri yatırılan bahis"
-      },
-      "more": "Likidite nasıl işler"
     }
   },
   "legal": {
@@ -679,6 +637,10 @@
       "binding": "Ayarlanıyor…",
       "bound": "Sizi davet eden zincire kaydedildi.",
       "rejected": "Bu cüzdan sizi davet eden olamaz. Zaten bir davet edeniniz olabilir ya da bu, kendinizi davet etmenize veya bir döngüye yol açar."
+    },
+    "invite": {
+      "text": "Sizi {wallet} davet etti. Sonuçlanan her bahsinizde casino avantajının {percent} kadarı size döner.",
+      "more": "Ödüller nasıl işler"
     },
     "earned": {
       "title": "Ödülleriniz",
@@ -969,19 +931,31 @@
         "withdraw": "{receiver} adresine ödendi",
         "transfer": "{from} adresinden {to} adresine"
       }
+    },
+    "answers": {
+      "earn": {
+        "title": "Ne kazanırsınız",
+        "detail": "Sonuçlanan her bahisteki casino avantajından bir pay, havuz genelinde bölüştürülür. Hiçbir getiri vaat edilmez."
+      },
+      "lose": {
+        "title": "Ne kaybedebilirsiniz",
+        "detail": "Yatırdığınız tutar kazananlara ödeme yapar; oyuncuların art arda kazanması onu azaltabilir, en kötü durumda sıfıra indirebilir."
+      },
+      "leave": {
+        "title": "Ne kadar hızlı çıkabilirsiniz",
+        "detail": "Her yatırım 24 saat sonra kilitten çıkar. Sonra havuzun serbest sermayesine kadar, ilk gelen ilk alır usulüyle çekebilirsiniz."
+      }
     }
   },
   "casino": {
     "lobby": {
       "title": "Bir oyun seçin.",
-      "lede": "Base üzerinde casino oyunları. Her sonucu Chainlink VRF seçer, kazanç doğrudan cüzdanınıza ödenir ve sonuçlanan her bahsin herkesin kontrol edebileceği bir fişi vardır.",
       "testnet": {
         "note": "{chain} üzerindeki bahisler değeri olmayan test USDC ile yapılır; gas için biraz test ETH de gerekir.",
         "faucet": "Test USDC al"
       },
       "noRelease": "Bu ağda oyunlar henüz kullanılamıyor.",
       "games": {
-        "lede": "Her masada kazanma şansı ve tek bir bahsin döndürebileceği en yüksek tutar, {rate} casino avantajı düşülmüş olarak yazılıdır. Anlık üst sınır casino havuzunun serbest sermayesine de bağlıdır ve imzalamadan önce gösterilir.",
         "chance": "Kazanma şansı",
         "pays": "Öder",
         "upTo": "En çok",
@@ -990,7 +964,6 @@
         "label": "{name}. {line} Kazanma şansı {chance}. {pays}",
         "paysFixed": "Bahsin {multiplier} katını öder.",
         "paysUpTo": "Bahsin en çok {multiplier} katını öder.",
-        "note": "Bir işlem en fazla {rounds} tur oynayabilir. İmzaladığınız teklif bahsi, çarpanı, kazanma şansınızı ve ücretleri gösterir.",
         "empty": "Şu anda bahis kabul eden oyun yok.",
         "items": {
           "coinToss": "Yazı ya da tura seçin.",
@@ -1831,7 +1804,8 @@
       "testnet": "{chain} test ağı fişi. Test fonlarının değeri yoktur.",
       "loading": "Fiş yazdırılıyor…",
       "details": {
-        "title": "Bu bilgiler nereden geliyor",
+        "title": "Teknik ayrıntılar",
+        "facts": "Bu bilgiler nereden geliyor",
         "lede": "Fişin her satırı zincirden ya da onu kopyalayan bahis dizininden okunur. Sözleşme adları yalnızca burada görünür.",
         "player": "Oyuncu",
         "referrerL1": "Doğrudan referans",

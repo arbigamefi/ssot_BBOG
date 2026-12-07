@@ -14,6 +14,7 @@ import {
   PAPER_BUTTON,
   SECTION_GRID
 } from "../../components/styles";
+import { InviteStrip } from "../rewards/invite-strip";
 import { useSSOTSDK } from "../../ssot/sdk";
 import { useGameName } from "../casino/use-game-name";
 import { useShareReceipt } from "../share/share-receipt";
@@ -40,6 +41,7 @@ export function ReceiptPage({ view }: { view: ReceiptPageView }) {
 
   return (
     <div className="bg-carbon font-text text-body text-paper">
+      <InviteStrip />
       {access === "testnet" ? (
         <p className="border-b border-rule-carbon bg-carbon-deep py-2 text-note text-on-carbon-muted">
           <span className="mx-auto box-content block max-w-page px-gutter">
@@ -47,8 +49,8 @@ export function ReceiptPage({ view }: { view: ReceiptPageView }) {
           </span>
         </p>
       ) : null}
-      <div className={`${SECTION_GRID} gap-y-10 pt-4 pb-section`}>
-        <div className="lg:col-span-5">
+      <div className={`${SECTION_GRID} gap-y-10 pt-8 pb-section`}>
+        <div className="lg:col-span-5 lg:pt-8">
           <Link
             href={`/casino?chainId=${bet.chainId}`}
             className={`text-note text-on-carbon-muted hover:text-paper ${FOCUS_ON_CARBON}`}

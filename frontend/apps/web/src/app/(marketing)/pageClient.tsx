@@ -5,18 +5,11 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { getCasinoAccess, isBettingClosed } from "../../config/casino-access";
 import { getAppChain, getExplorerAddressUrl } from "../../config/chain-registry";
-import { useGameStubs } from "../../features/casino/game-stubs";
-import {
-  BetSteps,
-  ClosedDock,
-  GameStubs,
-  HomeHero,
-  LiquiditySection,
-  VerifyLedger
-} from "../../features/home/home-sections";
+import { ClosedDock, GamesFloor, HomeHero, VerifyLedger } from "../../features/home/home-sections";
 import { ReceiptPrinter } from "../../features/home/receipt-printer";
 import { useLatestReceipts } from "../../features/home/use-latest-receipts";
-import { usePoolFigures } from "../../features/home/use-pool-figures";
+import { WaysSection } from "../../features/home/ways-section";
+import { InviteStrip } from "../../features/rewards/invite-strip";
 import { useRelease } from "../../ssot/release/release-provider";
 
 export function HomePageClient() {
@@ -33,19 +26,11 @@ export function HomePageClient() {
   }).format(houseEdgeBps / 10_000);
 
   const latest = useLatestReceipts();
-  const poolFigures = usePoolFigures();
-  const stubs = useGameStubs(release?.gamesMeta, houseEdgeBps);
-  const maxRounds = release?.gamesMeta.reduce((max, game) => Math.max(max, game.maxBetCount), 0);
-
-  const refundWait = release?.refundTimeoutSeconds
-    ? release.refundTimeoutSeconds % 3600 === 0
-      ? t("steps.hours", { count: release.refundTimeoutSeconds / 3600 })
-      : t("steps.minutes", { count: Math.ceil(release.refundTimeoutSeconds / 60) })
-    : undefined;
   const diceModule = release?.gamesMeta.find((game) => game.slug === "dice")?.module;
 
   return (
     <div className="bg-paper font-text text-body text-carbon">
+      <InviteStrip />
       <HomeHero
         access={access}
         chainName={chainName}
@@ -61,6 +46,7 @@ export function HomePageClient() {
           />
         }
       />
+      <GamesFloor />
       <VerifyLedger
         houseEdgeRate={houseEdgeRate}
         links={{
@@ -70,9 +56,7 @@ export function HomePageClient() {
           changes: getExplorerAddressUrl(chainId, release?.contracts.governanceTimelock)
         }}
       />
-      <GameStubs stubs={stubs} houseEdgeRate={houseEdgeRate} maxRounds={maxRounds || undefined} />
-      <BetSteps refundWait={refundWait} />
-      <LiquiditySection figures={poolFigures} />
+      <WaysSection closed={isBettingClosed(access)} />
       {isBettingClosed(access) ? <ClosedDock access={access} /> : null}
     </div>
   );
