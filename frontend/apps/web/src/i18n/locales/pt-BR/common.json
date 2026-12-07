@@ -270,8 +270,8 @@
         "description": "Jogue {game} na Base com USDC. O Chainlink VRF sorteia cada resultado, e cada aposta liquidada tem um recibo público."
       },
       "casinoReceipt": {
-        "title": "Comprovante de aposta #{betId}",
-        "description": "O comprovante público da aposta #{betId}: resultado, pagamento, aleatoriedade e links do explorador."
+        "title": "Recibo da aposta #{betId}",
+        "description": "O recibo público da aposta #{betId}: resultado, pagamento, aleatoriedade e links do explorador."
       },
       "portfolio": {
         "title": "Portfólio",
@@ -668,7 +668,7 @@
       "copyFailed": "Não foi possível copiar o link. Selecione-o acima e copie.",
       "telegram": "Telegram",
       "x": "X",
-      "shareText": "Jogos de cassino na Base. Cada aposta imprime um comprovante que qualquer um pode conferir.",
+      "shareText": "Jogos de cassino na Base. Cada aposta imprime um recibo que qualquer um pode conferir.",
       "referrer": "Quem indicou você",
       "none": "Ninguém",
       "checking": "Verificando…",

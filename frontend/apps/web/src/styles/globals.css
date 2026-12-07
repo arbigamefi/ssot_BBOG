@@ -123,6 +123,12 @@
     }
   }
 
+  /* Chinese titles keep their phrases whole (break-keep): one longer than the line still wraps. */
+  h1,
+  h2 {
+    overflow-wrap: anywhere;
+  }
+
   body {
     min-height: 100vh;
     overflow-x: clip;
