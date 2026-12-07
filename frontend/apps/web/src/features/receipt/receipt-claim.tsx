@@ -8,7 +8,7 @@ import type { Address } from "@ssot/ssot/sdk";
 import { requestWalletConnect } from "../../app-shell/wallet-connect-events";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
 import { useSSOTSDK } from "../../ssot/sdk";
-import { useClaimPlayerPayable, usePlayerPayable } from "../portfolio/claims/player-payable-claim";
+import { useClaimPlayerPayable, usePlayerPayable } from "../portfolio/usePlayerPayable";
 import { RECEIPT_LINK } from "./printed-receipt";
 import { exactAmount } from "./receipt";
 

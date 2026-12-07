@@ -1,257 +1,121 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import "@testing-library/jest-dom/vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { NextIntlClientProvider } from "next-intl";
 import * as React from "react";
 
-const state = {
-  release: {
-    name: "Base Sepolia",
-    releaseDigest: "0x7ad0f2cb0000000000000000000000000000000000000000000000000000e1349f",
-    assets: [{ address: "0x0000000000000000000000000000000000000001", symbol: "USDC", decimals: 6 }]
-  } as any,
-  readOnly: false,
-  readOnlyReason: null as string | null,
-  chainId: 84532,
+import en from "../../../i18n/locales/en/common.json";
+
+const ACCOUNT = "0xc8ec9920d573893e888db5d30b2b3b3824b1b684";
+const USDC = "0x0000000000000000000000000000000000000001";
+const WETH = "0x0000000000000000000000000000000000000002";
+const GAME_ID = `0x${"1".repeat(64)}`;
+
+const state = vi.hoisted(() => ({
+  release: null as any,
   sdk: null as any,
-  ready: false,
-  flowError: undefined as any
-};
+  bets: { data: [] as any[], isLoading: false, error: null as unknown }
+}));
 
-vi.mock("next-intl", async () => {
-  const messages = (await import("../../../i18n/locales/en/common.json")).default as Record<
-    string,
-    unknown
-  >;
-
-  function resolveMessage(key: string) {
-    return key.split(".").reduce<unknown>((current, part) => {
-      if (current && typeof current === "object" && part in current) {
-        return (current as Record<string, unknown>)[part];
-      }
-      return undefined;
-    }, messages);
-  }
-
-  function translate(key: string, values?: Record<string, string | number>) {
-    const message = resolveMessage(key);
-    if (typeof message !== "string") return key;
-    return Object.entries(values ?? {}).reduce(
-      (text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
-      message
-    );
-  }
-
-  return {
-    useTranslations: () => translate
-  };
-});
-
+vi.mock("next/navigation", () => ({ usePathname: () => "/portfolio" }));
 vi.mock("../../../ssot/release/ReleaseProvider", () => ({
-  useRelease: () => ({
-    release: state.release,
-    readOnly: state.readOnly,
-    readOnlyReason: state.readOnlyReason,
-    chainId: state.chainId
-  })
+  useRelease: () => ({ chainId: 84532, readOnly: false, release: state.release })
 }));
-
 vi.mock("../../../ssot/sdk", () => ({
-  useSSOTSDK: () => ({
-    sdk: state.sdk,
-    ready: state.ready
-  })
+  useSSOTSDK: () => ({ sdk: state.sdk, ready: true, wrongNetwork: false })
 }));
-
-vi.mock("../../../components/PageTransition", () => ({
-  PageTransition: ({ children }: { children: React.ReactNode }) => <div>{children}</div>
-}));
-
-vi.mock("../../../components/ProductStateCard", () => ({
-  ProductStateCard: ({ title, description }: any) => (
-    <div>
-      <h1>{title}</h1>
-      <p>{description}</p>
-    </div>
-  )
-}));
-
-vi.mock("../../../features/portfolio/overview/useTxJournal", () => ({
-  useTxJournal: () => ({ data: [] })
-}));
-
-vi.mock("../../../features/tx/useDirectTxAction", () => ({
-  useDirectTxAction: () => ({
-    status: state.flowError ? "failed" : "idle",
-    steps: [],
-    hasActivity: Boolean(state.flowError),
-    error: state.flowError,
-    txHash: undefined,
-    journalEntry: undefined,
-    busy: false,
-    reset: vi.fn(),
-    execute: vi.fn()
-  })
-}));
-
+vi.mock("../../../features/betting/usePlayerBets", () => ({ usePlayerBets: () => state.bets }));
 vi.mock("@ssot/ui", () => ({
-  ErrorCallout: ({ title, message }: any) => (
-    <div>
-      <strong>{title}</strong>
-      <span>{message}</span>
-    </div>
-  ),
-  TxStatusChip: ({ status }: any) => <span>{status}</span>,
-  TxStepper: ({ title, subtitle }: any) => (
-    <div>
-      <span>{title}</span>
-      <span>{subtitle}</span>
-    </div>
-  ),
-  toast: {
-    success: vi.fn(),
-    error: vi.fn()
-  }
+  cn: (...values: unknown[]) => values.filter(Boolean).join(" "),
+  toast: { success: vi.fn(), error: vi.fn() }
 }));
 
 import { PortfolioPageClient } from "./pageClient";
 
-function renderWithQueryClient(ui: React.ReactElement) {
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: { retry: false },
-      mutations: { retry: false }
-    }
-  });
-  return render(<QueryClientProvider client={queryClient}>{ui}</QueryClientProvider>);
+function connect({
+  complete = true,
+  payable = async () => 0n,
+  balance = async () => 37_920_000n
+} = {}) {
+  state.sdk = {
+    account: ACCOUNT,
+    release: { chainId: 84532 },
+    bank: {
+      getAssetBalance: vi.fn(balance),
+      getPlayerPayable: vi.fn(payable),
+      getXPBuckets: vi.fn(async () => ({
+        accrued: 0n,
+        locked: 0n,
+        holdback: 0n,
+        holdbackReleasable: 0n
+      }))
+    },
+    vault: {
+      getDeposits: vi.fn(async () => ({
+        nftCount: complete ? 1n : 26n,
+        complete,
+        items: [{ assets: 10_000_000n }]
+      }))
+    },
+    vrfHub: { getRefundCredit: vi.fn(async () => 0n) }
+  };
+}
+
+function bet(betId: string, overrides: Record<string, unknown> = {}) {
+  return {
+    id: `84532:${betId}`,
+    chainId: 84532,
+    gameHub: "0x00000000000000000000000000000000000000bb",
+    betId,
+    state: "placed",
+    gameId: GAME_ID,
+    asset: USDC,
+    stake: "2500000",
+    updatedAt: 1_765_000_000_000,
+    ...overrides
+  };
+}
+
+function show() {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    <NextIntlClientProvider
+      locale="en"
+      messages={en}
+      timeZone="UTC"
+      onError={(error) => {
+        throw error;
+      }}
+    >
+      <QueryClientProvider client={client}>
+        <PortfolioPageClient />
+      </QueryClientProvider>
+    </NextIntlClientProvider>
+  );
+}
+
+/** The figure printed under a heading of "Your money". */
+async function figure(title: string) {
+  const heading = await screen.findByText(title);
+  return heading.parentElement!;
 }
 
 describe("PortfolioPageClient", () => {
-  afterEach(() => {
-    cleanup();
-    localStorage.clear();
-    state.release = {
-      name: "Base Sepolia",
-      releaseDigest: "0x7ad0f2cb0000000000000000000000000000000000000000000000000000e1349f",
-      assets: [
-        { address: "0x0000000000000000000000000000000000000001", symbol: "USDC", decimals: 6 }
-      ]
-    };
-    state.readOnly = false;
-    state.readOnlyReason = null;
-    state.chainId = 84532;
+  beforeEach(() => {
     state.sdk = null;
-    state.ready = false;
-    state.flowError = undefined;
-  });
-
-  it("frames portfolio as a wallet profile and ledger console", () => {
-    renderWithQueryClient(<PortfolioPageClient />);
-
-    expect(screen.getByRole("heading", { name: /Wallet profile/i })).toBeDefined();
-    expect(screen.getByText("Wallet identity")).toBeDefined();
-    expect(screen.getByText("Wallet access")).toBeDefined();
-    expect(screen.queryByText("Connected", { exact: true })).toBeNull();
-    expect(screen.getAllByText("Refund balance").length).toBeGreaterThan(0);
-    expect(screen.getByText("Wallet assets")).toBeDefined();
-    expect(screen.getByText("Recent activity")).toBeDefined();
-    expect(
-      screen.getAllByText("Connect a wallet to inspect account state.").length
-    ).toBeGreaterThan(0);
-  });
-
-  it("states the wallet requirement once instead of stamping it into every value slot", () => {
-    renderWithQueryClient(<PortfolioPageClient />);
-
-    // Disconnected, this page used to print "Wallet required" five times: once
-    // in the hero and once in each of the four figure slots, in the monospace
-    // face reserved for numbers. It read as five separate faults rather than
-    // one thing to do. The hero states it, next to the button that fixes it.
-    expect(screen.getAllByText("Wallet required")).toHaveLength(1);
-
-    // Wallet balance, bank position, refund credit and the refund card all
-    // stand empty instead of repeating the sentence.
-    expect(screen.getAllByText("\u2014")).toHaveLength(4);
-  });
-
-  it.each([true, false])(
-    "only shows complete NFT position totals per asset (complete=%s)",
-    async (complete) => {
-      const account = "0xc8ec9920d573893e888db5d30b2b3b3824b1b684";
-      state.release = {
-        ...state.release,
-        assets: [
-          {
-            address: "0x0000000000000000000000000000000000000001",
-            symbol: "USDC",
-            decimals: 6
-          },
-          {
-            address: "0x0000000000000000000000000000000000000002",
-            symbol: "WETH",
-            decimals: 18
-          }
-        ],
-        pools: [
-          {
-            poolId: 1,
-            asset: "0x0000000000000000000000000000000000000001",
-            bank: "0x0000000000000000000000000000000000000101",
-            vault: "0x0000000000000000000000000000000000000201",
-            symbol: "USDC",
-            decimals: 6
-          },
-          {
-            poolId: 2,
-            asset: "0x0000000000000000000000000000000000000002",
-            bank: "0x0000000000000000000000000000000000000102",
-            vault: "0x0000000000000000000000000000000000000202",
-            symbol: "WETH",
-            decimals: 18
-          }
-        ]
-      };
-      state.ready = true;
-      state.sdk = {
-        account,
-        bank: {
-          getAssetBalance: vi.fn(async (asset: string) =>
-            asset.endsWith("0001") ? 37_920_000n : 2_000_000_000_000_000_000n
-          )
-        },
-        vault: {
-          getAllowance: vi.fn().mockResolvedValue(0n),
-          getDeposits: vi.fn(async (poolId: number) => ({
-            nftCount: complete ? 1n : 26n,
-            complete,
-            items: [{ assets: poolId === 1 ? 10_000_000n : 500_000_000_000_000_000n }]
-          }))
-        },
-        vrfHub: {
-          getRefundCredit: vi.fn().mockResolvedValue(73_170_000_000_000n)
-        }
-      };
-
-      renderWithQueryClient(<PortfolioPageClient />);
-
-      await waitFor(() => {
-        expect(screen.getByText("37.92 USDC / 2 WETH")).toBeDefined();
-      });
-      if (complete) expect(screen.getByText("10 USDC / 0.5 WETH")).toBeDefined();
-      else {
-        expect(screen.queryByText("10 USDC / 0.5 WETH")).toBeNull();
-        expect(screen.getAllByText("Open Earn for the complete position")).toHaveLength(2);
-        expect(screen.queryByText("26 USDC")).toBeNull();
-      }
-    }
-  );
-  it("shows failed reads and a failed refund claim as copy, never provider text", async () => {
-    const raw = "HTTP request failed. URL: https://rpc.example/key-123";
+    state.bets = { data: [], isLoading: false, error: null };
     state.release = {
-      ...state.release,
+      releaseDigest: "0x7ad0",
+      assets: [
+        { address: USDC, symbol: "USDC", decimals: 6 },
+        { address: WETH, symbol: "WETH", decimals: 18 }
+      ],
+      gamesMeta: [{ gameId: GAME_ID, slug: "dice", label: "Dice" }],
       pools: [
         {
           poolId: 1,
-          asset: "0x0000000000000000000000000000000000000001",
+          asset: USDC,
           bank: "0x0000000000000000000000000000000000000101",
           vault: "0x0000000000000000000000000000000000000201",
           symbol: "USDC",
@@ -259,28 +123,109 @@ describe("PortfolioPageClient", () => {
         }
       ]
     };
-    state.ready = true;
-    state.flowError = { code: "USER_REJECTED", message: raw, severity: "info" };
-    state.sdk = {
-      account: "0xc8ec9920d573893e888db5d30b2b3b3824b1b684",
-      bank: { getAssetBalance: vi.fn().mockRejectedValue(new Error(raw)) },
-      vault: {
-        getAllowance: vi.fn().mockResolvedValue(0n),
-        getDeposits: vi.fn().mockResolvedValue({ nftCount: 0n, complete: true, items: [] })
-      },
-      vrfHub: { getRefundCredit: vi.fn().mockRejectedValue(new Error(raw)) }
-    };
+  });
+  afterEach(cleanup);
 
-    renderWithQueryClient(<PortfolioPageClient />);
+  it("asks for a wallet once, with nothing else on the page", () => {
+    show();
+    expect(screen.getByRole("heading", { level: 1, name: "Portfolio" })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: "Connect wallet" })).toHaveLength(1);
+    expect(screen.queryByText("Your money")).toBeNull();
+  });
 
-    expect(await screen.findByText("Asset query failed")).toBeDefined();
-    expect(await screen.findByText("Refund query failed")).toBeDefined();
+  it("says so on a chain without a release, and asks for no wallet", () => {
+    state.release = null;
+    show();
+    expect(screen.getByText("Unavailable on this chain.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Connect wallet" })).toBeNull();
+  });
+
+  it("prints the wallet, the deposits and the open stakes", async () => {
+    connect();
+    state.bets.data = [
+      bet("42"),
+      bet("41", { state: "finalized", payout: "0", refundAmount: "0" })
+    ];
+    show();
+    expect(await figure("In your wallet")).toHaveTextContent("37.92 USDC");
+    expect(await figure("In the house pool")).toHaveTextContent("10.00 USDC");
+    const open = await figure("In open bets");
+    expect(open).toHaveTextContent("2.50 USDC");
+    expect(open).toHaveTextContent("1 bet is waiting for its result.");
+  });
+
+  it("shows no total for deposits it could not list in full", async () => {
+    connect({ complete: false });
+    show();
+    const pool = await figure("In the house pool");
+    expect(pool).toHaveTextContent("so no total is shown");
+    expect(pool).not.toHaveTextContent("10.00");
+  });
+
+  it("does not call the open stakes zero while the bets cannot be read", async () => {
+    connect();
+    state.bets.error = new Error("provider text");
+    show();
+    const open = await figure("In open bets");
+    expect(open).toHaveTextContent("—");
+    expect(open).not.toHaveTextContent("0.00");
+    expect(screen.getByText(/full list of bets cannot be read/)).toBeInTheDocument();
+    expect(screen.queryByText(/provider text/)).toBeNull();
+  });
+
+  it("shows a failed balance read as copy, never as zero", async () => {
+    connect({
+      balance: async () => {
+        throw new Error("provider text");
+      }
+    });
+    show();
     expect(
-      screen.getAllByText(
+      await screen.findByText(
         "This could not be read from the chain just now. It is not assumed to be zero; check again shortly."
       )
-    ).toHaveLength(2);
-    expect(screen.getByText("You canceled the request in your wallet.")).toBeDefined();
-    expect(screen.queryByText(raw)).toBeNull();
+    ).toBeInTheDocument();
+    expect(screen.queryByText("In your wallet")).toBeNull();
+    expect(screen.queryByText(/provider text/)).toBeNull();
+  });
+
+  it("sums up what waits to be claimed, and leads to it", async () => {
+    connect({ payable: async () => 1_000_000n });
+    show();
+    const paper = within(await screen.findByTestId("claim-slip"));
+    expect(await paper.findByText("1.00 USDC")).toBeInTheDocument();
+    expect(paper.getByRole("link", { name: "Open claims" })).toHaveAttribute(
+      "href",
+      "/portfolio/claims"
+    );
+  });
+
+  it("calls nothing claimable only when every balance was read", async () => {
+    connect();
+    const { unmount } = show();
+    expect(await screen.findByText(/^Nothing to claim/)).toBeInTheDocument();
+    unmount();
+    connect({
+      payable: async () => {
+        throw new Error("offline");
+      }
+    });
+    show();
+    expect(await screen.findByText(/there may be more to claim/)).toBeInTheDocument();
+    expect(screen.queryByText(/^Nothing to claim/)).toBeNull();
+  });
+
+  it("prints the six newest bets and leads to the rest", async () => {
+    connect();
+    state.bets.data = Array.from({ length: 8 }, (_, index) => bet(String(50 - index)));
+    show();
+    const recent = within(
+      (await screen.findByRole("heading", { name: "Latest bets" })).closest("section")!
+    );
+    expect(recent.getAllByRole("listitem")).toHaveLength(6);
+    expect(recent.getByRole("link", { name: "See all bets" })).toHaveAttribute(
+      "href",
+      "/portfolio/activity"
+    );
   });
 });

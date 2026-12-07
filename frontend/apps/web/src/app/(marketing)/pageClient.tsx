@@ -7,7 +7,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { getCasinoAccess, isBettingClosed } from "../../app-shell/casino-access";
 import { getAppChain, getExplorerAddressUrl } from "../../app-shell/chain-registry";
 import { useRecentBets } from "../../features/betting/useRecentBets";
-import { gameKey, useGameStubs } from "../../features/casino/game-stubs";
+import { gameKey } from "../../features/casino/game-key";
+import { useGameStubs } from "../../features/casino/game-stubs";
 import { isCasinoModuleSlug } from "../../features/casino/modules";
 import {
   BetSteps,

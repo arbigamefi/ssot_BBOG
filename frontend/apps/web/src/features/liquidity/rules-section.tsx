@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 
 import { FOCUS_ON_CARBON, LINK } from "../casino/table-room/styles";
 import { GovernanceQueue } from "../governance/governance-queue";
-import { HEADING, SECTION_GRID } from "./styles";
+import { HEADING, SECTION_GRID } from "../../components/page-styles";
 
 /** What a deposit accepts (`liquidity.rules.items` in every locale); the disclaimer has the full text. */
 export const POOL_RULES = ["sharing", "pause", "stuck", "changes", "guardian", "windDown"] as const;

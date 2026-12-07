@@ -21,9 +21,3 @@ export function formatTokenAmount(
   const body = `${negative ? "-" : ""}${integer}${fraction ? `.${fraction}` : ""}`;
   return symbol ? `${body} ${symbol}` : body;
 }
-
-export function formatHoldPercent(grossRevenue: bigint, turnover: bigint): string | null {
-  if (turnover === 0n) return null;
-  const bps = Number((grossRevenue * 10000n) / turnover) / 100;
-  return `${bps.toFixed(2)}%`;
-}

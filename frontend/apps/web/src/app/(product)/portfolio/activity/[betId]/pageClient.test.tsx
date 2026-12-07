@@ -1,549 +1,360 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import "@testing-library/jest-dom/vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { NextIntlClientProvider } from "next-intl";
 import * as React from "react";
 
-const gameId = "0x1111111111111111111111111111111111111111111111111111111111111111";
-const asset = "0x0000000000000000000000000000000000000001";
-const player = "0x0000000000000000000000000000000000000002";
-const bank = "0x0000000000000000000000000000000000000003";
+import en from "../../../../../i18n/locales/en/common.json";
 
-const state = {
-  chainId: 84532,
+const GAME_ID = `0x${"1".repeat(64)}`;
+const ASSET = "0x0000000000000000000000000000000000000001";
+const PLAYER = "0x0000000000000000000000000000000000000002";
+const BANK = "0x0000000000000000000000000000000000000003";
+const HUB = "0x00000000000000000000000000000000000000bb";
+const TX = `0x${"a".repeat(64)}`;
+
+const state = vi.hoisted(() => ({
+  account: undefined as string | undefined,
+  wrongNetwork: false,
   readOnly: false,
-  release: {
-    releaseDigest: "0x7ad0f2cb0000000000000000000000000000000000000000000000000000e1349f",
-    assets: [{ address: asset, symbol: "USDC", decimals: 6 }],
-    pools: [{ poolId: 1, asset, bank, symbol: "USDC", decimals: 6 }],
-    gamesMeta: [{ gameId, label: "Dice" }]
-  } as any,
-  localBet: null as any,
-  onChainBet: null as any,
-  timeline: [] as any[],
-  sdkAccount: null as string | null,
+  bet: null as any,
+  events: [] as any[],
   voidStatus: null as any,
-  payable: 0n,
-  flowError: undefined as any
-};
-
-const sdkCalls = vi.hoisted(() => ({
+  payable: 0n
+}));
+const calls = vi.hoisted(() => ({
+  refund: vi.fn(),
+  finalize: vi.fn(),
   voidBet: vi.fn(),
-  claimPlayerPayable: vi.fn()
+  claimPlayerPayable: vi.fn(),
+  switchNetwork: vi.fn()
 }));
 const toastMock = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
 
-vi.mock("next-intl", async () => {
-  const messages = (await import("../../../../../i18n/locales/en/common.json")).default as Record<
-    string,
-    unknown
-  >;
-
-  function resolveMessage(key: string) {
-    return key.split(".").reduce<unknown>((current, part) => {
-      if (current && typeof current === "object" && part in current) {
-        return (current as Record<string, unknown>)[part];
-      }
-      return undefined;
-    }, messages);
-  }
-
-  function translate(key: string, values?: Record<string, string | number>) {
-    const message = resolveMessage(key);
-    if (typeof message !== "string") return key;
-    return Object.entries(values ?? {}).reduce(
-      (text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
-      message
-    );
-  }
-
-  return {
-    useLocale: () => "en",
-    useTranslations:
-      (namespace?: string) => (key: string, values?: Record<string, string | number>) =>
-        translate(namespace ? `${namespace}.${key}` : key, values)
+vi.mock("next/navigation", () => ({ usePathname: () => "/portfolio/activity/42" }));
+vi.mock("../../../../../ssot/runtime", () => {
+  const db = {
+    bets: { get: async () => undefined },
+    gameHubEvents: { where: () => ({ equals: () => ({ toArray: async () => state.events }) }) }
   };
+  return { useSSOTRuntime: () => ({ db }) };
 });
-
-function createDb() {
-  return {
-    bets: {
-      get: vi.fn(async () => state.localBet)
-    },
-    gameHubEvents: {
-      where: vi.fn(() => ({
-        equals: vi.fn(() => ({
-          toArray: vi.fn(async () => state.timeline)
-        }))
-      }))
-    }
-  };
-}
-
-function createSdk() {
-  return {
-    account: state.sdkAccount,
-    release: { chainId: 84532 },
-    gameHub: {
-      getBet: vi.fn(async () => state.onChainBet),
-      refund: vi.fn(async () => ({ ok: true, txHash: "0xabc" })),
-      finalize: vi.fn(async () => ({ ok: true, txHash: "0xdef" })),
-      getVoidStatus: vi.fn(async () => {
-        if (!state.voidStatus) throw new Error("no void status");
-        return state.voidStatus;
-      }),
-      voidBet: sdkCalls.voidBet
-    },
-    bank: {
-      getPlayerPayable: vi.fn(async () => state.payable),
-      claimPlayerPayable: sdkCalls.claimPlayerPayable
-    }
-  };
-}
-
-vi.mock("../../../../../ssot/runtime", () => ({
-  useSSOTRuntime: () => ({ db: createDb() })
-}));
-
 vi.mock("../../../../../ssot/sdk", () => ({
-  useSSOTSDK: () => ({ sdk: createSdk() })
+  useSSOTSDK: () => ({
+    sdk: {
+      account: state.account,
+      release: { chainId: 84532, contracts: { gameHub: HUB } },
+      gameHub: {
+        getBet: async () => {
+          if (!state.bet) throw new Error("provider text");
+          return state.bet;
+        },
+        getVoidStatus: async () => {
+          if (!state.voidStatus) throw new Error("no void status");
+          return state.voidStatus;
+        },
+        refund: calls.refund,
+        finalize: calls.finalize,
+        voidBet: calls.voidBet
+      },
+      bank: {
+        getPlayerPayable: async () => state.payable,
+        claimPlayerPayable: calls.claimPlayerPayable
+      }
+    },
+    ready: true,
+    wrongNetwork: state.wrongNetwork,
+    switchNetwork: calls.switchNetwork
+  })
 }));
-
 vi.mock("../../../../../ssot/release/ReleaseProvider", () => ({
   useRelease: () => ({
-    chainId: state.chainId,
+    chainId: 84532,
     readOnly: state.readOnly,
-    release: state.release
+    release: {
+      contracts: { gameHub: HUB },
+      assets: [{ address: ASSET, symbol: "USDC", decimals: 6 }],
+      pools: [{ poolId: 1, asset: ASSET, bank: BANK, symbol: "USDC", decimals: 6 }],
+      gamesMeta: [{ gameId: GAME_ID, slug: "dice", label: "Dice" }]
+    }
   })
 }));
-
-vi.mock("../../../../../components/PageTransition", () => ({
-  PageTransition: ({ children }: { children: React.ReactNode }) => <div>{children}</div>
-}));
-
-vi.mock("../../../../../features/tx/useDirectTxAction", () => ({
-  useDirectTxAction: () => ({
-    status: state.flowError ? "failed" : "idle",
-    steps: [],
-    hasActivity: Boolean(state.flowError),
-    error: state.flowError,
-    txHash: undefined,
-    journalEntry: undefined,
-    busy: false,
-    reset: vi.fn(),
-    execute: vi.fn()
-  })
-}));
-
 vi.mock("@ssot/ui", () => ({
-  ErrorCallout: ({ title, message }: any) => (
-    <div>
-      <strong>{title}</strong>
-      <span>{message}</span>
-    </div>
-  ),
-  TxStatusChip: ({ status }: any) => <span>{status}</span>,
-  TxStepper: ({ title, subtitle }: any) => (
-    <div>
-      <span>{title}</span>
-      <span>{subtitle}</span>
-    </div>
-  ),
+  cn: (...values: unknown[]) => values.filter(Boolean).join(" "),
   toast: toastMock
-}));
-
-vi.mock("next/link", () => ({
-  default: ({ href, children, ...props }: any) => (
-    <a href={href} {...props}>
-      {children}
-    </a>
-  )
 }));
 
 import { BetDetailPageClient } from "./pageClient";
 
-function renderWithQueryClient(ui: React.ReactElement) {
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: { retry: false },
-      mutations: { retry: false }
-    }
-  });
-  return render(<QueryClientProvider client={queryClient}>{ui}</QueryClientProvider>);
-}
-
-function seedBet(overrides: Record<string, unknown> = {}) {
-  state.localBet = {
-    id: "84532:42",
-    chainId: 84532,
-    betId: "42",
-    state: "placed",
-    gameId,
-    asset,
-    player,
-    updatedBlock: 10,
-    lastTxHash: "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
-    lastEventName: "BetPlaced",
-    updatedAt: Date.now(),
-    ...overrides
-  };
-  state.onChainBet = {
+function seed(overrides: Record<string, unknown> = {}) {
+  state.bet = {
     betId: 42n,
     chainId: 84532,
-    gameId,
-    asset,
-    bank: "0x0000000000000000000000000000000000000003",
-    player,
+    gameId: GAME_ID,
+    asset: ASSET,
+    bank: BANK,
+    player: PLAYER,
     stake: 1_000_000n,
-    reserved: 1_980_000n,
-    amountPerRoll: 1_000_000n,
-    betCount: 1,
-    stopGain: 0n,
-    stopLoss: 0n,
-    houseEdgeBps: 200,
     vrfFeePaid: 10_000n,
     vrfFeeCharged: 0n,
-    vrfCallbackGasLimit: 220_000,
     requestId: 0n,
-    randomHash: "0x0000000000000000000000000000000000000000000000000000000000000000",
-    state: state.localBet.state,
+    randomHash: `0x${"0".repeat(64)}`,
+    state: "placed",
     placedAt: 1_765_000_000,
     ...overrides
   };
-  state.timeline = [
-    {
-      id: "84532:0x123:0",
-      chainId: 84532,
-      gameHub: player,
-      blockNumber: 100,
-      txHash: "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
-      logIndex: 0,
-      eventName: "BetPlaced",
-      argsJson: JSON.stringify({ positionId: "42" }),
-      createdAt: 1_765_000_000
-    }
-  ];
 }
 
+function event(eventName: string, args: Record<string, unknown> = {}, blockNumber = 100) {
+  return {
+    chainId: 84532,
+    gameHub: HUB,
+    blockNumber,
+    txHash: TX,
+    logIndex: 0,
+    eventName,
+    argsJson: JSON.stringify({ positionId: "42", ...args })
+  };
+}
+
+function voidStatus(overrides: Record<string, unknown> = {}) {
+  return {
+    betId: 42n,
+    voidable: false,
+    eligibleAt: 1_765_604_800,
+    inWindow: false,
+    resultReceived: false,
+    blockNumber: 1n,
+    blockTimestamp: 1_765_000_000,
+    ...overrides
+  };
+}
+
+function show(betId = "42") {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    <NextIntlClientProvider
+      locale="en"
+      messages={en}
+      timeZone="UTC"
+      onError={(error) => {
+        throw error;
+      }}
+    >
+      <QueryClientProvider client={client}>
+        <BetDetailPageClient betId={betId} />
+      </QueryClientProvider>
+    </NextIntlClientProvider>
+  );
+}
+
+const sheet = async () => within(await screen.findByRole("article", { name: "Bet 42" }));
+
 describe("BetDetailPageClient", () => {
-  afterEach(() => {
-    cleanup();
+  beforeEach(() => {
+    state.account = PLAYER;
+    state.wrongNetwork = false;
     state.readOnly = false;
-    state.localBet = null;
-    state.onChainBet = null;
-    state.timeline = [];
-    state.sdkAccount = null;
-    state.voidStatus = null;
+    state.bet = null;
+    state.events = [event("BetPlaced")];
+    state.voidStatus = voidStatus();
     state.payable = 0n;
-    state.flowError = undefined;
-    sdkCalls.voidBet.mockReset();
-    sdkCalls.claimPlayerPayable.mockReset();
+    for (const call of Object.values(calls)) {
+      call.mockReset();
+      call.mockResolvedValue({ ok: true, txHash: TX });
+    }
     toastMock.success.mockReset();
     toastMock.error.mockReset();
+  });
+  afterEach(() => {
+    cleanup();
     vi.unstubAllGlobals();
   });
 
-  it("frames a ticket as a receipt dossier", async () => {
-    seedBet();
-
-    renderWithQueryClient(<BetDetailPageClient betId="42" />);
-
-    expect(await screen.findByRole("heading", { name: /Dice receipt/i })).toBeDefined();
-    expect(screen.getByText("Receipt dossier")).toBeDefined();
-    expect(screen.getByText("Receipt matrix")).toBeDefined();
-    expect(screen.getByText("Lifecycle proof")).toBeDefined();
-    expect(screen.getByText("Indexed lifecycle events")).toBeDefined();
-    expect(screen.getAllByText("1 USDC").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("BetPlaced").length).toBeGreaterThan(0);
+  it("shows an open bet's stake and how far it has come", async () => {
+    seed({ refundDeadline: Math.floor(Date.now() / 1000) + 3600 });
+    show();
+    const paper = await sheet();
+    expect(paper.getByText("Dice")).toBeInTheDocument();
+    expect(paper.getByText("1.00 USDC")).toBeInTheDocument();
+    expect(paper.getByRole("status")).toHaveTextContent("Waiting for randomness");
+    expect(await paper.findByText(/If no result arrives by/)).toBeInTheDocument();
+    expect(paper.queryByRole("button")).toBeNull();
+    expect(screen.queryByRole("link", { name: "Open the receipt" })).toBeNull();
+    const steps = screen.getAllByRole("listitem").map((item) => item.textContent);
+    expect(steps.some((text) => /Bet placed.*View transaction/.test(text ?? ""))).toBe(true);
+    expect(steps.some((text) => /Bet settled.*Not yet/.test(text ?? ""))).toBe(true);
   });
 
-  it("matches positionId events in the lifecycle timeline", async () => {
-    seedBet();
-
-    renderWithQueryClient(<BetDetailPageClient betId="42" />);
-
-    expect((await screen.findAllByText("BetPlaced")).length).toBeGreaterThan(0);
-    expect(screen.queryByText("No indexed lifecycle events yet.")).toBeNull();
-  });
-
-  it("shows finalized VRF and settlement proof using native fee units", async () => {
-    seedBet({
+  it("shows a settled bet's result and its proof, the fees in ETH", async () => {
+    seed({
       state: "finalized",
-      vrfFeePaid: 73_169_600_001_705n,
+      vrfFeePaid: 80_000_000_000_000n,
       vrfFeeCharged: 73_169_600_001_700n,
       requestId: 88900432683796515367687110441888685110385694721876547794792857014691553370968n,
       randomHash: "0xc1dd6522ffc33603f07c9f43cc35e6ad9f0fd8228b7715f072787026f04f5894",
-      vrfRequestedAt: 1_765_000_020,
-      resolvedAt: 1_765_000_120,
-      settledAt: 1_765_000_120
+      resolvedAt: 1_765_000_120
     });
-    state.timeline.push({
-      id: "84532:0x456:1",
-      chainId: 84532,
-      gameHub: player,
-      blockNumber: 120,
-      txHash: "0x4564567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
-      logIndex: 1,
-      eventName: "BetFinalized",
-      argsJson: JSON.stringify({
-        positionId: "42",
-        payoutGross: "1800000",
-        payoutNet: "1780000",
-        refundAmount: "0",
-        feeOnPayout: "20000",
-        protocolFeeAccrual: "20000"
-      }),
-      createdAt: 1_765_000_120
-    });
-
-    renderWithQueryClient(<BetDetailPageClient betId="42" />);
-
-    expect((await screen.findAllByText("Won")).length).toBeGreaterThan(0);
-    expect(screen.getAllByText("0.00007316 ETH").length).toBeGreaterThan(0);
-    expect(screen.queryByText(/0\.00007316 USDC/)).toBeNull();
-    expect(screen.getByText("VRF request id")).toBeDefined();
-    expect(
-      screen.getByText(
-        "88900432683796515367687110441888685110385694721876547794792857014691553370968"
-      )
-    ).toBeDefined();
-    expect(screen.getByText("0xc1dd...5894")).toBeDefined();
-    expect(screen.getAllByText("BetFinalized").length).toBeGreaterThan(0);
-    expect(screen.getByText("1.78 USDC")).toBeDefined();
-    expect(screen.getByText("0.78 USDC")).toBeDefined();
+    state.events.push(event("BetFinalized", { payoutNet: "1780000", refundAmount: "0" }, 120));
+    show();
+    const paper = await sheet();
+    expect(await paper.findByText("1.78 USDC")).toBeInTheDocument();
+    expect(paper.getByText("+0.78 USDC")).toBeInTheDocument();
+    expect(screen.getByText("0.0000731696000017 ETH")).toBeInTheDocument();
+    expect(screen.getByText("0xc1dd…5894")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Open the receipt" })).toHaveAttribute(
+      "href",
+      expect.stringContaining("/casino/receipt/84532/42")
+    );
+    expect(paper.queryByRole("button")).toBeNull();
   });
 
-  it("handles clipboard rejection without throwing a receipt console error", async () => {
+  it("says when a bet cannot be shown, without the provider's text", async () => {
+    show();
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Bet 42 cannot be shown" })
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/provider text/)).toBeNull();
+    cleanup();
+    show("not-a-number");
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Bet not-a-number cannot be shown" })
+    ).toBeInTheDocument();
+  });
+
+  it("reports a clipboard that refuses", async () => {
     const writeText = vi.fn().mockRejectedValue(new Error("clipboard denied"));
     vi.stubGlobal("navigator", { clipboard: { writeText } });
-    seedBet();
-
-    renderWithQueryClient(<BetDetailPageClient betId="42" />);
-
-    const copyButtons = await screen.findAllByRole("button", { name: "Copy" });
-    expect(copyButtons[0]).toBeDefined();
-    fireEvent.click(copyButtons[0]!);
-
-    expect(await screen.findByText("Failed")).toBeDefined();
-    expect(writeText).toHaveBeenCalledWith("42");
+    seed();
+    show();
+    fireEvent.click(await screen.findByRole("button", { name: "Copy: Player" }));
+    expect(await screen.findByText("Copy failed")).toBeInTheDocument();
+    expect(writeText).toHaveBeenCalledWith(PLAYER);
   });
 
-  it("shows finalize action only when random is ready and wallet is connected", async () => {
-    state.sdkAccount = player;
-    seedBet({ state: "randomReady" });
-
-    renderWithQueryClient(<BetDetailPageClient betId="42" />);
-
-    expect(await screen.findByRole("button", { name: /Finalize bet/i })).toBeDefined();
-    expect(screen.queryByRole("button", { name: /Refund stake/i })).toBeNull();
-  });
-
-  it("explains a voided bet, shows the returned stake and offers the claim", async () => {
-    state.sdkAccount = player;
-    state.payable = 1_000_000n;
-    sdkCalls.claimPlayerPayable.mockResolvedValue({ ok: true, txHash: `0x${"1".repeat(64)}` });
-    seedBet({
-      state: "voided",
-      requestId: 7n,
-      randomHash: "0xc1dd6522ffc33603f07c9f43cc35e6ad9f0fd8228b7715f072787026f04f5894"
-    });
-    state.timeline.push({
-      id: "84532:0x789:2",
-      chainId: 84532,
-      gameHub: player,
-      blockNumber: 130,
-      txHash: "0x7894567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
-      logIndex: 2,
-      eventName: "BetVoided",
-      argsJson: JSON.stringify({ positionId: "42", caller: player, stake: "1000000" }),
-      createdAt: 1_765_100_000
+  describe("the refund", () => {
+    it("opens once the result is late", async () => {
+      seed({ refundDeadline: 1_765_000_000 });
+      show();
+      fireEvent.click(await screen.findByRole("button", { name: "Refund the stake" }));
+      await waitFor(() => expect(calls.refund).toHaveBeenCalledWith(42n));
+      await waitFor(() => expect(toastMock.success).toHaveBeenCalled());
     });
 
-    renderWithQueryClient(<BetDetailPageClient betId="42" />);
-
-    expect(await screen.findByText("Your stake was returned")).toBeDefined();
-    expect(
-      screen.getByText(
-        "The result was received but could not be settled, so your stake was returned to you as a claimable balance. The VRF fee is not refunded."
-      )
-    ).toBeDefined();
-    // The seed stays visible as for any other bet.
-    expect(screen.getByText("0xc1dd...5894")).toBeDefined();
-    expect(screen.getAllByText("Voided").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Returned stake").length).toBeGreaterThan(0);
-    const claim = await screen.findByRole("button", { name: "Claim 1 USDC" });
-    fireEvent.click(claim);
-    await waitFor(() => expect(sdkCalls.claimPlayerPayable).toHaveBeenCalledWith(1, player));
-  });
-
-  it("says when a stuck bet becomes voidable", async () => {
-    state.sdkAccount = player;
-    state.voidStatus = {
-      betId: 42n,
-      voidable: false,
-      eligibleAt: 1_765_604_800,
-      inWindow: false,
-      resultReceived: true,
-      blockNumber: 1n,
-      blockTimestamp: 1_765_000_000
-    };
-    seedBet({ state: "randomReady" });
-
-    renderWithQueryClient(<BetDetailPageClient betId="42" />);
-
-    expect(
-      await screen.findByText("The result arrived, but this bet is not settled")
-    ).toBeDefined();
-    const when = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" }).format(
-      new Date(1_765_604_800_000)
-    );
-    expect(
-      screen.getByText(
-        `If settlement keeps failing, this bet can be voided and your stake returned from ${when}.`
-      )
-    ).toBeDefined();
-    expect(screen.queryByRole("button", { name: "Void and refund" })).toBeNull();
-  });
-
-  it("voids an eligible stuck bet and reports the outcome", async () => {
-    state.sdkAccount = player;
-    state.voidStatus = {
-      betId: 42n,
-      voidable: true,
-      eligibleAt: 1_765_086_400,
-      inWindow: true,
-      resultReceived: true,
-      blockNumber: 1n,
-      blockTimestamp: 1_765_100_000
-    };
-    sdkCalls.voidBet.mockResolvedValue({
-      ok: true,
-      txHash: `0x${"2".repeat(64)}`,
-      outcome: "voided"
+    it("is gone once the result was received", async () => {
+      state.voidStatus = voidStatus({ resultReceived: true, voidable: true });
+      seed();
+      show();
+      expect(await screen.findByRole("button", { name: "Void and refund" })).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Refund the stake" })).toBeNull();
     });
-    seedBet({ state: "randomReady" });
 
-    renderWithQueryClient(<BetDetailPageClient betId="42" />);
-
-    fireEvent.click(await screen.findByRole("button", { name: "Void and refund" }));
-    await waitFor(() => expect(sdkCalls.voidBet).toHaveBeenCalledWith(42n));
-    expect(toastMock.success).toHaveBeenCalledWith(
-      "Bet voided. Your stake is now a claimable balance."
-    );
-    expect(
-      screen.getByText(
-        "The operator's keeper voids eligible bets too, so waiting is fine. Some smart-contract wallets cannot send this transaction because it needs about 11 million gas."
-      )
-    ).toBeDefined();
-  });
-
-  it("explains a void a smart wallet could not send", async () => {
-    state.sdkAccount = player;
-    state.voidStatus = {
-      betId: 42n,
-      voidable: true,
-      eligibleAt: 1_765_086_400,
-      inWindow: true,
-      resultReceived: true,
-      blockNumber: 1n,
-      blockTimestamp: 1_765_100_000
-    };
-    sdkCalls.voidBet.mockResolvedValue({
-      ok: false,
-      txHash: "0x0",
-      error: { code: "VOID_GAS_TOO_LOW", message: "raw SDK text", severity: "error" }
+    it("explains a refusal by its code, never the SDK's message", async () => {
+      calls.refund.mockResolvedValue({
+        ok: false,
+        error: { code: "REFUND_NOT_READY", message: "raw SDK text", severity: "warning" }
+      });
+      seed();
+      show();
+      fireEvent.click(await screen.findByRole("button", { name: "Refund the stake" }));
+      await waitFor(() =>
+        expect(toastMock.error).toHaveBeenCalledWith(
+          "This bet cannot be refunded yet. The refund opens only if the draw has not arrived by the refund time."
+        )
+      );
     });
-    seedBet({ state: "randomReady" });
 
-    renderWithQueryClient(<BetDetailPageClient betId="42" />);
-
-    fireEvent.click(await screen.findByRole("button", { name: "Void and refund" }));
-    await waitFor(() =>
-      expect(toastMock.error).toHaveBeenCalledWith(
-        "Your wallet could not send the gas a void needs (about 11 million). The operator's keeper voids eligible bets too, so you can wait."
-      )
-    );
+    it("needs a wallet on the right network, and a site that can send", async () => {
+      seed();
+      state.account = undefined;
+      show();
+      const paper = await sheet();
+      expect(await paper.findByRole("button", { name: "Connect wallet" })).toBeInTheDocument();
+      cleanup();
+      state.account = PLAYER;
+      state.wrongNetwork = true;
+      show();
+      fireEvent.click(await screen.findByRole("button", { name: "Switch to Base Sepolia" }));
+      expect(calls.switchNetwork).toHaveBeenCalled();
+      cleanup();
+      state.wrongNetwork = false;
+      state.readOnly = true;
+      show();
+      expect(await screen.findByRole("button", { name: "Refund the stake" })).toBeDisabled();
+    });
   });
 
-  it("drops the timeout refund once the result was received", async () => {
-    state.sdkAccount = player;
-    state.voidStatus = {
-      betId: 42n,
-      voidable: true,
-      eligibleAt: 1_765_086_400,
-      inWindow: true,
-      resultReceived: true,
-      blockNumber: 1n,
-      blockTimestamp: 1_765_100_000
-    };
-    seedBet({ state: "placed" });
-
-    renderWithQueryClient(<BetDetailPageClient betId="42" />);
-
-    expect(await screen.findByRole("button", { name: "Void and refund" })).toBeDefined();
-    expect(screen.queryByRole("button", { name: /Refund stake/i })).toBeNull();
+  it("lets a player settle once the random number is there", async () => {
+    seed({ state: "randomReady" });
+    show();
+    fireEvent.click(await screen.findByRole("button", { name: "Settle the bet" }));
+    await waitFor(() => expect(calls.finalize).toHaveBeenCalledWith(42n));
+    expect(screen.queryByRole("button", { name: "Refund the stake" })).toBeNull();
+    expect(screen.queryByTestId("bet-void-status")).toBeNull();
   });
 
-  it("keeps the timeout refund while the result has not arrived", async () => {
-    state.sdkAccount = player;
-    state.voidStatus = {
-      betId: 42n,
-      voidable: false,
-      eligibleAt: 1_765_604_800,
-      inWindow: false,
-      resultReceived: false,
-      blockNumber: 1n,
-      blockTimestamp: 1_765_000_000
-    };
-    seedBet({ state: "placed" });
+  describe("the void", () => {
+    it("says when a stuck bet can be voided", async () => {
+      state.voidStatus = voidStatus({ resultReceived: true });
+      seed({ state: "randomReady" });
+      show();
+      expect(
+        await screen.findByText("The result arrived, but this bet is not settled")
+      ).toBeInTheDocument();
+      const when = new Intl.DateTimeFormat("en", {
+        dateStyle: "medium",
+        timeStyle: "short"
+      }).format(new Date(1_765_604_800_000));
+      expect(
+        screen.getByText(
+          `If settlement keeps failing, this bet can be voided and your stake returned from ${when}.`
+        )
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Void and refund" })).toBeNull();
+    });
 
-    renderWithQueryClient(<BetDetailPageClient betId="42" />);
+    it("reports how it came out", async () => {
+      state.voidStatus = voidStatus({ resultReceived: true, voidable: true });
+      calls.voidBet.mockResolvedValue({ ok: true, txHash: TX, outcome: "voided" });
+      seed({ state: "randomReady" });
+      show();
+      fireEvent.click(await screen.findByRole("button", { name: "Void and refund" }));
+      await waitFor(() => expect(calls.voidBet).toHaveBeenCalledWith(42n));
+      await waitFor(() =>
+        expect(toastMock.success).toHaveBeenCalledWith(
+          "Bet voided. Your stake is now a claimable balance."
+        )
+      );
+      expect(screen.getByText(/needs about 11 million gas/)).toBeInTheDocument();
+    });
 
-    expect(await screen.findByRole("button", { name: /Refund stake/i })).toBeDefined();
-    expect(screen.queryByRole("button", { name: "Void and refund" })).toBeNull();
-  });
+    it("explains one a smart wallet could not send", async () => {
+      state.voidStatus = voidStatus({ resultReceived: true, voidable: true });
+      calls.voidBet.mockResolvedValue({
+        ok: false,
+        error: { code: "VOID_GAS_TOO_LOW", message: "raw SDK text", severity: "error" }
+      });
+      seed({ state: "randomReady" });
+      show();
+      fireEvent.click(await screen.findByRole("button", { name: "Void and refund" }));
+      await waitFor(() =>
+        expect(toastMock.error).toHaveBeenCalledWith(
+          "Your wallet could not send the gas a void needs (about 11 million). The operator's keeper voids eligible bets too, so you can wait."
+        )
+      );
+    });
 
-  it("offers no void for a request that never received its result", async () => {
-    state.voidStatus = {
-      betId: 42n,
-      voidable: false,
-      eligibleAt: 1_765_604_800,
-      inWindow: false,
-      resultReceived: false,
-      blockNumber: 1n,
-      blockTimestamp: 1_765_000_000
-    };
-    seedBet({ state: "placed" });
-
-    renderWithQueryClient(<BetDetailPageClient betId="42" />);
-
-    expect(await screen.findByRole("heading", { name: /Dice receipt/i })).toBeDefined();
-    await waitFor(() => expect(screen.queryByTestId("bet-void-status")).toBeNull());
-  });
-  it("explains a refused refund by its code, never the SDK's English message", async () => {
-    state.sdkAccount = player;
-    state.voidStatus = {
-      betId: 42n,
-      voidable: false,
-      eligibleAt: 1_765_604_800,
-      inWindow: false,
-      resultReceived: false,
-      blockNumber: 1n,
-      blockTimestamp: 1_765_000_000
-    };
-    state.flowError = {
-      code: "REFUND_NOT_READY",
-      message: "Refund is not ready yet (timeout not reached).",
-      severity: "warning"
-    };
-    seedBet({ state: "placed" });
-
-    renderWithQueryClient(<BetDetailPageClient betId="42" />);
-
-    expect(
-      await screen.findByText(
-        "This bet cannot be refunded yet. The refund opens only if the draw has not arrived by the refund time."
-      )
-    ).toBeDefined();
-    expect(screen.queryByText("Refund is not ready yet (timeout not reached).")).toBeNull();
+    it("returned the stake, which is claimed on the spot", async () => {
+      state.payable = 1_000_000n;
+      seed({ state: "voided", requestId: 7n });
+      state.events.push(event("BetVoided", { stake: "1000000" }, 130));
+      show();
+      const paper = await sheet();
+      expect(paper.getByText("Returned to you")).toBeInTheDocument();
+      expect(paper.getByText(/The randomness fee is not refunded/)).toBeInTheDocument();
+      fireEvent.click(await paper.findByRole("button", { name: "Claim 1.00 USDC" }));
+      await waitFor(() => expect(calls.claimPlayerPayable).toHaveBeenCalledWith(1, PLAYER));
+    });
   });
 });
