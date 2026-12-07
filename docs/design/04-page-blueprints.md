@@ -411,13 +411,22 @@ steps; the terms beside the example sheet on carbon.
 
 ## 11. `/status` and `/ops`
 
-`/status` is public proof: release, contracts, keeper and index health, governance queue.
+`/status` is public proof for the active chain: whether things work, in one sentence and on a printed
+slip; what each check (settling bets, bet records, the contract list) means for a bet; every contract
+with its explorer page; the governance queue. It reads `/api/healthz` every minute and never shows a
+check's own message, which is written for operators.
+
 `/ops` is the operator's control room and may use denser terminology.
 
 ## 12. `/legal/*` and `/support`
 
 Static pages: a simple text layout, no wallet requirement, no marketing claims the protocol does
-not support. Support links the official channels.
+not support.
+
+- `/support` groups its questions by the moment a player asks them and shows every answer in the
+  open. How to start follows the site state; the faucets appear on a test network only. Its only
+  contacts are the official channels.
+- `/legal/*` sets the key points on carbon beside the title and the full text on paper.
 
 ## 13. Cross-Page Requirements
 

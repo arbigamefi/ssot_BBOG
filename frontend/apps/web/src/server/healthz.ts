@@ -144,14 +144,15 @@ export async function getHealthzSnapshot({
         ? undefined
         : "durable Postgres bet index is required for this chain but is not serving reads"
     };
-  } catch (error) {
+  } catch {
+    // The cause can name a database or RPC URL, and this snapshot is public.
     betIndexCheck = {
       status: "degraded",
       source: "unavailable",
       rows: 0,
       durableRequired,
       durableConfigured,
-      message: error instanceof Error ? error.message : "Failed to query bet index"
+      message: "Failed to query bet index"
     };
   }
 

@@ -33,6 +33,9 @@ export function isCarbonCopyPage(pathname: string) {
     pathname === "/casino" ||
     pathname === "/liquidity" ||
     pathname === "/rewards" ||
+    pathname === "/support" ||
+    pathname === "/status" ||
+    pathname.startsWith("/legal/") ||
     pathname === "/portfolio" ||
     pathname.startsWith("/portfolio/") ||
     pathname.startsWith("/casino/receipt/") ||

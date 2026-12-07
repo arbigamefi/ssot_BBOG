@@ -229,6 +229,9 @@ describe("AppShell", () => {
       "/casino",
       "/liquidity",
       "/rewards",
+      "/support",
+      "/status",
+      "/legal/terms",
       "/portfolio",
       "/portfolio/activity",
       "/portfolio/activity/42",
@@ -239,7 +242,7 @@ describe("AppShell", () => {
     }
     expect(isCarbonCopyPage("/casino/no-such-game")).toBe(false);
 
-    state.pathname = "/support";
+    state.pathname = "/ops";
     const { container } = renderShell();
     expect(container.firstElementChild?.className).toContain("theme-dark");
     expect(screen.getByRole("banner").className).toContain("bg-carbon");

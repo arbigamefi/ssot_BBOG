@@ -11,7 +11,6 @@ import { LEGAL_LAYOUT, LEGAL_SLUGS, type LegalSlug } from "./content";
 import { LegalPage } from "./legal-page";
 
 type LegalPageCopy = {
-  eyebrow: string;
   title: string;
   description: string;
   highlights: Record<string, string>;
@@ -35,10 +34,6 @@ vi.mock("next/link", () => ({
       {children}
     </a>
   )
-}));
-
-vi.mock("@ssot/ui", () => ({
-  cn: (...values: Array<string | false | null | undefined>) => values.filter(Boolean).join(" ")
 }));
 
 vi.mock("next-intl", async () => {
@@ -123,7 +118,6 @@ describe("LegalPage", () => {
         expect(Object.keys(page.highlights)).toEqual(keys(LEGAL_LAYOUT[slug].highlights));
         expect(Object.keys(page.sections)).toEqual(keys(LEGAL_LAYOUT[slug].sections));
         const texts = [
-          page.eyebrow,
           page.title,
           page.description,
           ...Object.values(page.highlights),

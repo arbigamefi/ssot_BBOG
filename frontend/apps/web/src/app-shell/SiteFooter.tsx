@@ -11,10 +11,7 @@ import { FOCUS_ON_CARBON } from "./site-nav";
 const LINK = `inline-flex min-h-11 items-center text-on-carbon-muted decoration-1 underline-offset-4 hover:text-paper hover:underline ${FOCUS_ON_CARBON}`;
 const INLINE_LINK = `font-semibold text-paper underline decoration-1 underline-offset-4 ${FOCUS_ON_CARBON}`;
 
-/**
- * Footer links grouped by reader (03-information-architecture.md §4). Liquidity keeps
- * its current route until that page moves.
- */
+/** Footer links grouped by reader (03-information-architecture.md §4). */
 export const FOOTER_GROUPS = [
   { key: "play", links: [{ key: "casino", href: "/casino" }] },
   {
