@@ -139,15 +139,17 @@ Liquidity, Portfolio, the receipt page, the entry card and the other game rooms.
 not moved keeps the old dark tokens, and nothing new is built on them. The old tokens are
 deleted with the last page.
 
-Moved so far: the home page (`app/(marketing)`, `features/home`), the casino lobby
-(`app/(product)/casino/pageClient.tsx`) and every game room (`features/casino/*-room`); the dice
-room's table is the reference for the others. Every room reads the same controller
-(`features/casino/room/use-game-room.ts`) and renders its own table and slip. The lobby has no
-paper: each game is its room's table in miniature (`features/casino/lobby-tables.tsx`, pieces in
-`features/casino/table-vignettes.tsx`, the `table-tile` utilities). The home page prints the game
-stubs (`features/casino/game-stubs.tsx`), and every stub is the one `TicketStub`
-(`features/casino/ticket-stub.tsx`). The site header and footer still use the old tokens and move with the
-navigation change (`03-information-architecture.md`).
+Moved so far: the site header and footer (`app-shell/SiteHeader.tsx`, `SiteFooter.tsx`, with the one
+navigation of `03-information-architecture.md` §4), the home page (`app/(marketing)`,
+`features/home`), the casino lobby (`app/(product)/casino/pageClient.tsx`) and every game room
+(`features/casino/*-room`); the dice room's table is the reference for the others. The header sits
+on carbon above every page, including pages that have not moved; the root layout loads the Carbon
+copy faces for it. `isCarbonCopyPage` in `app-shell/AppShell.tsx` lists the moved pages. Every room
+reads the same controller (`features/casino/room/use-game-room.ts`) and renders its own table and
+slip. The lobby has no paper: each game is its room's table in miniature
+(`features/casino/lobby-tables.tsx`, pieces in `features/casino/table-vignettes.tsx`, the
+`table-tile` utilities). The home page prints the game stubs (`features/casino/game-stubs.tsx`), and
+every stub is the one `TicketStub` (`features/casino/ticket-stub.tsx`).
 
 ## 12. Verification
 

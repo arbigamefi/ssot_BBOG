@@ -30,7 +30,10 @@ test.describe("current route smoke", () => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await gotoReady(page, "/");
-    await page.getByRole("button", { name: "Connect Wallet", exact: true }).click();
+    await page
+      .getByRole("banner")
+      .getByRole("button", { name: "Connect wallet", exact: true })
+      .click();
     const dialog = page.getByRole("dialog");
     // Use the built-in download flow: it exercises the same real QR renderer
     // as live pairing, without depending on a relay or requesting accounts.
@@ -50,13 +53,17 @@ test.describe("current route smoke", () => {
     await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
   });
 
-  test("product header points only at current product routes", async ({ page }) => {
+  test("the header carries the one site navigation", async ({ page }) => {
     await gotoReady(page, "/casino");
-    const header = page.locator("header").first();
-
-    for (const href of ["/casino", "/portfolio/activity", "/earn", "/portfolio/claims"]) {
-      await expect(header.locator(`a[href="${href}"]`).first()).toBeVisible();
+    const nav = page.getByRole("banner").getByRole("navigation", { name: "Main" });
+    const links = nav.getByRole("link");
+    await expect(links).toHaveText(["Casino", "Liquidity", "Rewards", "Help"]);
+    for (const [index, href] of ["/casino", "/earn", "/affiliate", "/support"].entries()) {
+      await expect(links.nth(index)).toHaveAttribute("href", href);
     }
+    // Ops is linked from the footer only.
+    await expect(page.getByRole("banner").locator('a[href="/ops"]')).toHaveCount(0);
+    await expect(page.getByRole("contentinfo").locator('a[href="/ops"]')).toBeVisible();
   });
 
   test("casino lobby requires a release before setting out the game tables", async ({ page }) => {
