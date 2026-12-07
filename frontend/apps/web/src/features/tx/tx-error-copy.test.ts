@@ -45,12 +45,8 @@ describe("transaction error copy", () => {
 
   it("uses a page override for a code whose meaning depends on the call", () => {
     expect(
-      txErrorMessage(
-        t,
-        { code: "INVALID_CONFIG" },
-        { INVALID_CONFIG: "portfolio.referral.errors.rejected" }
-      )
-    ).toBe(en.portfolio.referral.errors.rejected);
+      txErrorMessage(t, { code: "INVALID_CONFIG" }, { INVALID_CONFIG: "rewards.slip.rejected" })
+    ).toBe(en.rewards.slip.rejected);
     expect(txErrorMessage(t, undefined)).toBe(en.app.txErrors.unknown);
   });
 

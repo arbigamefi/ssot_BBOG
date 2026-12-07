@@ -17,15 +17,3 @@ export function normalizeReferralAddress(
   if (account && normalized.toLowerCase() === account.toLowerCase()) return undefined;
   return normalized as Address;
 }
-
-export function buildCasinoReferralLink({
-  origin,
-  referrer,
-  gameSlug = "dice"
-}: {
-  origin: string;
-  referrer: Address;
-  gameSlug?: string;
-}) {
-  return `${origin}/casino/${gameSlug}?ref=${referrer}`;
-}

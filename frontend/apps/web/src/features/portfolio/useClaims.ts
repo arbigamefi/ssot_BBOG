@@ -10,7 +10,7 @@ import { getPoolAssetContext } from "../assets/pool-asset";
 import { useSendTx } from "../tx/useSendTx";
 import { CLAIM_REFETCH_MS, PLAYER_PAYABLE_KEY } from "./usePlayerPayable";
 
-const REWARDS_KEY = ["ssot", "rewards"] as const;
+export const REWARDS_KEY = ["ssot", "rewards"] as const;
 const FEE_REFUND_KEY = ["ssot", "feeRefund"] as const;
 /** A balance read from the chain. A failed read is never zero. */
 export type ClaimAmount = { value?: bigint; failed: boolean };

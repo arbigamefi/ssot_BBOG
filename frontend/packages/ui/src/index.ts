@@ -35,7 +35,6 @@ export * from "./components/protocol/read-only-banner";
 export * from "./components/protocol/tx-stepper";
 export * from "./components/protocol/tx-status-chip";
 export * from "./components/protocol/error-callout";
-export * from "./components/protocol/asset-selector";
 
 // New Refactored Domain Components
 export * from "./components/ui/room-strip";

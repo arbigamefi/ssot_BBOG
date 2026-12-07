@@ -6,6 +6,9 @@ import type {
   DepositCursor,
   DomainBet,
   DomainError,
+  DomainLockedReward,
+  DomainReferralRates,
+  DomainRewardRules,
   DomainXPBuckets
 } from "../domain";
 import type { PlayerPaymentProof } from "@ssot/bet-index/player-payment";
@@ -305,6 +308,14 @@ export interface SSOTBankAPI {
     receiver: Address
   ): Promise<TxResult & { claimed?: bigint }>;
   getXPBuckets(poolId: number, payee: Address): Promise<DomainXPBuckets>;
+  /** When a referral reward becomes claimable in this pool. */
+  getRewardRules(poolId: number): Promise<DomainRewardRules>;
+  /** The payee's rewards still locked for each of these players, and what each has bet so far. */
+  getLockedRewards(
+    poolId: number,
+    payee: Address,
+    sourcePlayers: readonly Address[]
+  ): Promise<DomainLockedReward[]>;
   unlockXPLocked(poolId: number, payee: Address, sourcePlayer: Address): Promise<TxResult>;
   syncXPHoldback(poolId: number, payee: Address): Promise<TxResult>;
 }
@@ -320,6 +331,8 @@ export interface SSOTReferralAPI {
   bind(referrer: Address): Promise<TxResult>;
   /** Zero address when no referrer is bound. */
   referrerOf(player: Address): Promise<Address>;
+  /** The rates new bets take (GameHub's active referral config), in bps of the house edge. */
+  getRates(): Promise<DomainReferralRates>;
 }
 
 export interface SSOTGovernanceAPI {

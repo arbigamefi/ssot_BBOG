@@ -254,13 +254,9 @@
         "title": "Talepler",
         "description": "Geri dönen bahis tutarlarını, ödülleri ve rastgelelik ücreti iadelerini alın."
       },
-      "portfolioReferral": {
-        "title": "Referans",
-        "description": "Bir referans bağlantısı oluşturun, yönlendirilen bahisleri ve talep edilebilir ortaklık ödüllerini izleyin."
-      },
-      "affiliate": {
-        "title": "Ortaklar",
-        "description": "Casino odalarını referans bağlantınızla paylaşın ve yönlendirdiğiniz oyunculardan gelen ödülleri takip edin."
+      "rewards": {
+        "title": "Ödüller",
+        "description": "Davet bağlantınızı paylaşın: davet bahisleri ne öder, ne kazandınız ve nasıl alırsınız."
       },
       "liquidity": {
         "title": "Likidite",
@@ -561,100 +557,128 @@
       }
     }
   },
-  "affiliate": {
-    "hero": {
-      "eyebrow": "Ortak büyümesi",
-      "title": "Oyuncu gönderin. Her bahsi takip edin.",
-      "description": "Cüzdan tabanlı bir referans bağlantısı oluşturun, kitlenizle paylaşın ve yönlendirilen oyuncuları ve ödülleri referans konsolundan izleyin.",
-      "primary": "Bağlantı oluştur",
-      "secondary": "Referans konsolu"
-    },
-    "linkCard": {
-      "eyebrow": "Referans bağlantısı",
-      "title": "Odaya tek bağlantı",
-      "connect": "Referans bağlantınızı oluşturmak için bir cüzdan bağlayın.",
+  "rewards": {
+    "title": "Oyuncu davet edin, casino avantajını paylaşın",
+    "lede": "Birine bağlantınızı gönderin. Sonuçlanan her bahsi size casino avantajının bir kısmını {symbol} olarak öder, bir kısmını da ona iade eder.",
+    "closed": "Bahisler henüz açılmadı; şimdilik hiçbir şey ödül kazandırmıyor.",
+    "noRelease": "Bu ağda kullanılamıyor.",
+    "slip": {
+      "label": "Davet bağlantısı",
+      "connect": "Bağlantınızı almak için cüzdan bağlayın.",
+      "address": "Bağlantı cüzdan adresinizi içerir.",
       "copy": "Bağlantıyı kopyala",
-      "copied": "Kopyalandı",
-      "share": "Bağlantıyı paylaş",
-      "shareText": "Zincir üstü casino turları, cüzdan tabanlı ödemeler ve herkese açık makbuzlar için ArbiGameFi'ye referans bağlantımla katılın.",
-      "wallet": "Cüzdan {wallet}",
-      "walletPending": "Cüzdan bağlı değil"
+      "copied": "Bağlantı kopyalandı.",
+      "copyFailed": "Bağlantı kopyalanamadı. Yukarıdan seçip kendiniz kopyalayın.",
+      "telegram": "Telegram",
+      "x": "X",
+      "shareText": "Base üzerinde casino oyunları. Her bahis, herkesin kontrol edebileceği bir fiş basar.",
+      "referrer": "Sizi davet eden",
+      "none": "Yok",
+      "checking": "Kontrol ediliyor…",
+      "unavailable": "Okunamadı",
+      "invited": "{wallet} bağlantısıyla geldiniz. İlk bahsiniz onu kalıcı olarak davet edeniniz yapar; bunu şimdi de yapabilirsiniz.",
+      "bind": "Davet edenim olarak ayarla",
+      "binding": "Ayarlanıyor…",
+      "bound": "Sizi davet eden zincire kaydedildi.",
+      "rejected": "Bu cüzdan sizi davet eden olamaz. Zaten bir davet edeniniz olabilir ya da bu, kendinizi davet etmenize veya bir döngüye yol açar."
     },
-    "proof": {
-      "eyebrow": "Takip kanıtı",
-      "title": "Bağlantı ölçülebilir.",
-      "body": "Yönlendirilen oyuncular casino bahsi yaptığında, indekslenen ledger cüzdanınız için aktivite göstermeye başlar. Platform dışı tablo gerekmez.",
-      "pendingSource": "beklemede",
-      "ledgerValue": "{source} · chain {chainId}",
-      "status": {
-        "connect": "Bağlan",
-        "loading": "Senkronize",
-        "unavailable": "Kullanılamaz",
-        "ready": "Hazır",
-        "active": "Aktif"
+    "earned": {
+      "title": "Ödülleriniz",
+      "claim": "Ödüllerinizi alın",
+      "claimable": {
+        "title": "Şimdi alınabilir",
+        "detail": "Kendi bahislerinizin iadeleri ve davet ettiğiniz bahislerden payınız."
       },
-      "metrics": {
-        "status": "Takip",
-        "bets": "Yönlendirilen bahisler",
-        "ledger": "Ledger kaynağı"
+      "vesting": {
+        "title": "Kademeli açılan",
+        "detail": "Azar azar alınabilir hale gelir.",
+        "ready": "{amount} hazır. Talepler sayfasında alınabilir yapın."
+      },
+      "locked": {
+        "title": "Kilitli",
+        "detail": "Davet ettiğiniz ve o sırada henüz yeterince bahis yapmamış oyunculardan."
+      },
+      "players": {
+        "title": "Oyuncuya göre kilitli ödüller",
+        "loading": "Kilitli ödülleriniz okunuyor…",
+        "bet": "Şimdiye kadar {amount} bahis yaptı",
+        "progress": "Gereken {needed} tutarın {amount} kadarını oynadı",
+        "unlock": "Kilidi aç",
+        "unlocking": "Açılıyor…",
+        "unlockAmount": "{amount} kilidini aç",
+        "unlocked": "{amount} kilidi açıldı. Şimdi alabilirsiniz.",
+        "rest": "{amount}, en yeni davet bahislerinizde olmayan oyunculardan geliyor."
       }
     },
-    "kit": {
-      "eyebrow": "Kampanya kiti",
-      "title": "Önemli kanallar için kopyalanabilir gönderiler.",
-      "body": "Bir oda bağlantısıyla başlayın, sonra metni topluluğunuza göre ayarlayın. Paylaşılan her URL ref parametresini taşır.",
-      "copy": "Gönderiyi kopyala",
-      "copied": "Kopyalandı",
-      "pendingLink": "referans bağlantınız",
-      "channels": {
-        "x": {
-          "title": "X / Twitter",
-          "text": "Zincir üstü casino turları, cüzdan tabanlı ödemeler ve herkese açık makbuzlar. Buradan oynayın: {link}",
-          "pending": "Zincir üstü casino turları, cüzdan tabanlı ödemeler ve herkese açık makbuzlar. Buradan oynayın: {link}"
+    "referred": {
+      "title": "Davet ettiğiniz bahisler",
+      "lede": "Davet edeni sizin cüzdanınız olan oyuncuların bahisleri. Onların davet ettikleri listelenmez.",
+      "bets": "Davet bahisleri",
+      "turnover": "Toplam bahis tutarı",
+      "player": "Oyuncu",
+      "loading": "Davet bahisleri okunuyor…",
+      "empty": "Henüz davet bahsi yok. Biri bağlantınızla bahis yaptığında burada görünür.",
+      "failed": "Davet bahisleri şu anda okunamıyor. Ödülleriniz zincirde ve değişen bir şey yok."
+    },
+    "how": {
+      "title": "Nasıl çalışır",
+      "share": {
+        "title": "Bağlantınızı paylaşın",
+        "detail": "Henüz davet edeni olmayan herkes için geçerlidir."
+      },
+      "bet": {
+        "title": "Bahis yaparlar",
+        "detail": "İlk bahisleri sizi kalıcı olarak davet eden olarak kaydeder. O zamana kadar tarayıcıları bağlantınızı 30 gün hatırlar."
+      },
+      "claim": {
+        "title": "Siz alırsınız",
+        "detail": "Sonuçlanan her bahis ödüllerinizi artırır. Aldığınızda {symbol} olarak ödenir."
+      }
+    },
+    "terms": {
+      "title": "Ödüller nasıl ödenir",
+      "items": {
+        "cost": {
+          "title": "Casino öder",
+          "detail": "Ödüller, casino avantajının operatöre düşen yarısından gelir. Casino havuzu kendi yarısını korur; oyuncunun şansı ve ödemeleri değişmez."
         },
-        "telegram": {
-          "title": "Telegram",
-          "text": "Doğrulanabilir casino odaları için ArbiGameFi'yi paylaşıyorum: saklama gerektirmeyen bahisler, Chainlink VRF rastgeleliği ve inceleyebileceğiniz makbuzlar. {link}",
-          "pending": "Doğrulanabilir casino odaları için ArbiGameFi'yi paylaşıyorum: saklama gerektirmeyen bahisler, Chainlink VRF rastgeleliği ve inceleyebileceğiniz makbuzlar. {link}"
+        "result": {
+          "title": "Kazansa da kaybetse de",
+          "detail": "Casino avantajı bahis tutarı üzerinden hesaplanır; kazanan ve kaybeden bahis aynı ödülü getirir. İade edilen veya geçersiz kılınan bahis ödül getirmez."
         },
-        "whatsapp": {
-          "title": "WhatsApp",
-          "text": "ArbiGameFi'yi bağlantımla deneyin. Her turun herkese açık makbuzu vardır ve ödemeler cüzdanınıza döner: {link}",
-          "pending": "ArbiGameFi'yi bağlantımla deneyin. Her turun herkese açık makbuzu vardır ve ödemeler cüzdanınıza döner: {link}"
+        "rebate": {
+          "title": "Kendi bahisleriniz",
+          "detail": "Sizi biri davet ettiyse kendi bahislerinizdeki casino avantajının bir kısmı size geri döner. Davet eden yoksa iade de yoktur."
+        },
+        "second": {
+          "title": "Bir seviye daha",
+          "detail": "Davet ettiğiniz oyuncu başkasını davet ederse onun bahislerinden daha küçük bir pay alırsınız. Orada biter."
+        },
+        "vesting": {
+          "title": "Kademeli açılma",
+          "detail": "Her davet ödülünün bir kısmı azar azar alınabilir hale gelir. Kendi bahislerinizin iadeleri hiç beklemez."
+        },
+        "locked": {
+          "title": "Yeni oyuncular",
+          "detail": "Davet ettiğiniz oyuncu yeterince bahis yapana kadar bahislerinden gelen ödülün kalanı kilitlidir. Sonra kilidini bu sayfada açabilirsiniz."
+        },
+        "rates": {
+          "title": "Oranlar",
+          "detail": "Bu oranlar sözleşmelerden okunur. Yönetişim bunları değiştirebilir; bir bahis, yapıldığı andaki oranlarla kalır."
         }
-      }
-    },
-    "pillars": {
-      "firstTouch": {
-        "title": "Tek bağlantıyla takip",
-        "body": "Geçerli bir referans bağlantısı casino bahisleriyle taşınır. Oyuncu bağlantınızdan geldiğinde sonraki yönlendirilmiş oyun takip edilebilir kalır."
       },
-      "xp": {
-        "title": "Ödül durumu",
-        "body": "Talep edilebilir, bekleyen ve tutulan ödülleri referans konsolundan takip edin."
-      },
-      "chain": {
-        "title": "Denetlenebilir ödeme",
-        "body": "Referans değeri platform dışı raporlama yerine zincir üstü oyuna, ödemeye ve talep durumuna bağlanır."
-      }
-    },
-    "flow": {
-      "eyebrow": "Nasıl çalışır",
-      "title": "Ortaklık büyümesi için tasarlandı.",
-      "body": "Büyüme döngüsü basit kalır: bir oda paylaşın, yönlendirilen bahisleri izleyin ve kullanılabilir ödülleri talep edin.",
-      "steps": {
-        "0": {
-          "title": "Paylaş",
-          "body": "Cüzdanınızdan bir casino bağlantısı oluşturun ve oyuncuları doğrudan bir odaya gönderin."
-        },
-        "1": {
-          "title": "Takip et",
-          "body": "Oyuncu bağlantınızı açıp bahis yaptığında referans otomatik olarak eklenir."
-        },
-        "2": {
-          "title": "Talep et",
-          "body": "Ortaklık ödüllerini inceleyin ve portföy alanından kullanılabilir bakiyeleri talep edin."
-        }
+      "sheet": {
+        "label": "Örnek",
+        "bet": "Bahis",
+        "edge": "Casino avantajı, {percent}",
+        "of": "Bunun içinden",
+        "you": "Siz, {percent}",
+        "player": "Oyuncu, {percent}",
+        "second": "Sizi davet eden, {percent}",
+        "vesting": "Ödülünüzün kademeli açılan kısmı",
+        "over": "En geç açılma süresi",
+        "unlock": "Yeni oyuncudan gereken bahis",
+        "loading": "Oranlar okunuyor…"
       }
     }
   },
@@ -915,15 +939,6 @@
           "shareToTelegram": "Telegram'da paylaş",
           "shareToWhatsApp": "WhatsApp'ta paylaş",
           "linkCopied": "Bağlantı kopyalandı"
-        }
-      },
-      "receipt": {
-        "status": {
-          "placed": "Yapıldı",
-          "randomReady": "Rastgelelik hazır",
-          "finalized": "Finalize edildi",
-          "refunded": "İade edildi",
-          "voided": "Geçersiz kılındı"
         }
       },
       "errors": {
@@ -1995,7 +2010,7 @@
         },
         "rewards": {
           "title": "Ödüller",
-          "detail": "Kendi bahislerinizin iadeleri ve davet ettiğiniz oyuncular için ödüller."
+          "detail": "Davet ettiğiniz oyuncular için ödüller ve sizi biri davet ettiyse kendi bahislerinizin iadeleri."
         },
         "fee": {
           "title": "Rastgelelik ücreti iadesi",
@@ -2025,79 +2040,6 @@
         "unavailable": "Talep edilebilir bakiye okunamadı. Sıfır kabul edilmez.",
         "openClaims": "Talepler sayfasından alın"
       }
-    },
-    "referral": {
-      "common": {
-        "pending": "Beklemede",
-        "notConnected": "Bağlı değil"
-      },
-      "state": {
-        "noRelease": {
-          "title": "Referans",
-          "description": "Bu ağda kullanılamıyor."
-        }
-      },
-      "errors": {
-        "walletUnavailable": "Cüzdan kullanılamıyor",
-        "poolUnavailable": "Havuz kullanılamıyor",
-        "rejected": "Bu davet eden bağlanamıyor. Cüzdanınızın zaten bir davet edeni olabilir ya da bağlantı sizi kendinize yönlendirir veya bir döngü oluşturur."
-      },
-      "hero": {
-        "eyebrow": "Ortak hesabı",
-        "title": "Referans ödülleri.",
-        "description": "Bir casino bağlantısı oluşturun, değişmez ilk ilişkilendirmenizi inceleyin ve aktif kasa defteri tarafından ödenen ödülleri görün.",
-        "connected": "Cüzdan"
-      },
-      "link": {
-        "title": "Referans bağlantınız",
-        "description": "Bu bağlantıyı oyuncularla paylaşın. Casino bahsi yaptıklarında sözleşme, ilişkilendirme ve ödüller için referans ilişkisini kaydeder.",
-        "learn": "Model",
-        "connect": "Referans bağlantısı oluşturmak için bir cüzdan bağlayın.",
-        "copy": "Bağlantıyı kopyala",
-        "copied": "Kopyalandı"
-      },
-      "metrics": {
-        "accrued": {
-          "label": "Birikmiş",
-          "detail": "Kasa defterinden şu anda talep edilebilir ortaklık ödülleri."
-        },
-        "locked": {
-          "label": "Kilitli",
-          "detail": "Çıkarmadan önce kilit açma koşullarını bekleyen XP."
-        },
-        "holdback": {
-          "label": "Geri tutma",
-          "detail": "Senkronizasyondan sonra serbest bırakılabilir hale gelebilen ödül tamponu."
-        }
-      },
-      "activity": {
-        "title": "Referanslı oyun",
-        "description": "Ortak adresinizi kalıcı bahis indeksinden taşıyan casino bahislerini takip edin.",
-        "loading": "Referanslı bahisler yükleniyor...",
-        "empty": "Henüz indekslenmiş referanslı casino bahsi yok.",
-        "stats": {
-          "bets": "Bahisler",
-          "turnover": "Ciro",
-          "settled": "Ödendi"
-        }
-      },
-      "binding": {
-        "eyebrow": "İlk dokunuş",
-        "title": "Bağlama durumu",
-        "description": "Bir oyuncu yalnızca bir kez bağlanabilir. Bu sayfada geçerli bir ref parametresi varsa ve henüz bir referansçı bağlı değilse, cüzdan bunu açıkça bağlayabilir.",
-        "current": "Mevcut",
-        "pending": "Beklemede",
-        "none": "Yok",
-        "noPending": "Bekleyen ref yok",
-        "bind": "Referansçıyı bağla",
-        "binding": "Bağlanıyor",
-        "claims": "Açık talepler"
-      },
-      "toast": {
-        "bound": "Referansçı bağlandı",
-        "bindFailed": "Referansçı bağlanamadı"
-      },
-      "loading": "Referanslar yükleniyor…"
     }
   },
   "statusPage": {

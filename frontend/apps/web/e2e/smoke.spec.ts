@@ -58,7 +58,7 @@ test.describe("current route smoke", () => {
     const nav = page.getByRole("banner").getByRole("navigation", { name: "Main" });
     const links = nav.getByRole("link");
     await expect(links).toHaveText(["Casino", "Liquidity", "Rewards", "Help"]);
-    for (const [index, href] of ["/casino", "/liquidity", "/affiliate", "/support"].entries()) {
+    for (const [index, href] of ["/casino", "/liquidity", "/rewards", "/support"].entries()) {
       await expect(links.nth(index)).toHaveAttribute("href", href);
     }
     // Ops is linked from the footer only.

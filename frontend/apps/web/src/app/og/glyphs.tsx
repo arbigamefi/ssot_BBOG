@@ -21,7 +21,7 @@ export type OgGlyphKind =
   | "baccarat"
   | "sic-bo"
   | "liquidity"
-  | "affiliate"
+  | "rewards"
   | "status"
   | "support"
   | "receipt";
@@ -41,7 +41,7 @@ export function OgGlyph({
   if (kind === "baccarat") return <BaccaratGlyph size={size} />;
   if (kind === "sic-bo") return <SicBoGlyph size={size} />;
   if (kind === "liquidity") return <LiquidityGlyph size={size} />;
-  if (kind === "affiliate") return <AffiliateGlyph size={size} />;
+  if (kind === "rewards") return <RewardsGlyph size={size} />;
   if (kind === "status") return <StatusGlyph size={size} />;
   if (kind === "support") return <SupportGlyph size={size} />;
   return <ReceiptGlyph size={size} tone={tone} />;
@@ -688,7 +688,7 @@ function LiquidityGlyph({ size }: OgGlyphProps) {
   );
 }
 
-function AffiliateGlyph({ size }: OgGlyphProps) {
+function RewardsGlyph({ size }: OgGlyphProps) {
   const nodes = [
     { cx: 96, cy: 176, color: OG_COLORS.green, shape: "link" },
     { cx: 202, cy: 98, color: OG_COLORS.brand, shape: "chip" },

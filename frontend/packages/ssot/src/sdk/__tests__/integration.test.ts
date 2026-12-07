@@ -1129,6 +1129,45 @@ describe("createSSOTSDK", () => {
       );
     });
 
+    it("reads the rates new bets take from GameHub's active config", async () => {
+      pub.readContract.mockResolvedValueOnce(3).mockResolvedValueOnce([1000, 2000, 500, 3000]);
+      expect(await sdk.referral.getRates()).toEqual({
+        playerBps: 1000,
+        referrerBps: 2000,
+        secondReferrerBps: 500,
+        holdbackBps: 3000
+      });
+      expect(pub.readContract).toHaveBeenLastCalledWith(
+        expect.objectContaining({ functionName: "getReferralConfig", args: [3] })
+      );
+    });
+
+    it("reads a pool's reward rules and what is locked for each player from its Bank", async () => {
+      const reads: Record<string, bigint> = {
+        minPlayerTurnoverForUnlock: 20n,
+        holdbackVestingSeconds: 86_400n,
+        xpLockedBySource: 7n,
+        playerTurnover: 12n
+      };
+      pub.readContract.mockImplementation(
+        async ({ functionName }: { functionName: string }) => reads[functionName]
+      );
+      expect(await sdk.bank.getRewardRules(1)).toEqual({
+        unlockTurnover: 20n,
+        vestingSeconds: 86_400n
+      });
+      expect(await sdk.bank.getLockedRewards(1, ACCOUNT, [REFERRER])).toEqual([
+        { player: REFERRER, locked: 7n, turnover: 12n }
+      ]);
+      expect(pub.readContract).toHaveBeenCalledWith(
+        expect.objectContaining({
+          address: getAddress(BANK),
+          functionName: "xpLockedBySource",
+          args: [ACCOUNT, REFERRER]
+        })
+      );
+    });
+
     it("decodes a refused bind from real revert bytes before any wallet prompt", async () => {
       const abi = getContractAbis().ReferralRegistryAbi;
       pub.simulateContract.mockRejectedValueOnce(

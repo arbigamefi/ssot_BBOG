@@ -1,7 +1,15 @@
 import type { PublicClient, WalletClient } from "viem";
 import { getAddress, getAbiItem, type AbiEvent, type Address, type Hex } from "viem";
 import type { SSOTRelease } from "../release/schema";
-import type { DomainBankSnapshot, DomainBet, DomainError, DomainXPBuckets } from "../domain";
+import type {
+  DomainBankSnapshot,
+  DomainBet,
+  DomainError,
+  DomainLockedReward,
+  DomainReferralRates,
+  DomainRewardRules,
+  DomainXPBuckets
+} from "../domain";
 import { decodeStakeSpec } from "../encoding/stakeSpec";
 import { ERC20_ABI } from "../abis/erc20";
 import { decodeVaultProviderEvent } from "@ssot/bet-index/vault-ledger";
@@ -1619,6 +1627,50 @@ export function createSSOTSDK(params: CreateSSOTSDKParams): SSOTSDK {
       return { payee, accrued, locked, holdback, holdbackReleasable: releasable };
     },
 
+    async getRewardRules(poolId: number): Promise<DomainRewardRules> {
+      const { bank: address } = resolveBankPool(poolId);
+      const [unlockTurnover, vestingSeconds] = await Promise.all([
+        publicClient.readContract({
+          address,
+          abi: BANK_ABI,
+          functionName: "minPlayerTurnoverForUnlock"
+        }) as Promise<bigint>,
+        publicClient.readContract({
+          address,
+          abi: BANK_ABI,
+          functionName: "holdbackVestingSeconds"
+        }) as Promise<bigint>
+      ]);
+      return { unlockTurnover, vestingSeconds };
+    },
+
+    async getLockedRewards(
+      poolId: number,
+      payee: AddressT,
+      sourcePlayers: readonly AddressT[]
+    ): Promise<DomainLockedReward[]> {
+      const { bank: address } = resolveBankPool(poolId);
+      return Promise.all(
+        sourcePlayers.map(async (player) => {
+          const [locked, turnover] = await Promise.all([
+            publicClient.readContract({
+              address,
+              abi: BANK_ABI,
+              functionName: "xpLockedBySource",
+              args: [payee, player]
+            }) as Promise<bigint>,
+            publicClient.readContract({
+              address,
+              abi: BANK_ABI,
+              functionName: "playerTurnover",
+              args: [player]
+            }) as Promise<bigint>
+          ]);
+          return { player, locked, turnover };
+        })
+      );
+    },
+
     async unlockXPLocked(
       poolId: number,
       payee: AddressT,
@@ -1952,6 +2004,22 @@ export function createSSOTSDK(params: CreateSSOTSDKParams): SSOTSDK {
         functionName: "referrerOf",
         args: [player]
       })) as AddressT;
+    },
+
+    async getRates(): Promise<DomainReferralRates> {
+      const id = (await publicClient.readContract({
+        address: gameHubAddress,
+        abi: GAME_HUB_ABI,
+        functionName: "activeReferralConfigId"
+      })) as number;
+      const [playerBps, referrerBps, secondReferrerBps, holdbackBps] =
+        (await publicClient.readContract({
+          address: gameHubAddress,
+          abi: GAME_HUB_ABI,
+          functionName: "getReferralConfig",
+          args: [id]
+        })) as readonly [number, number, number, number];
+      return { playerBps, referrerBps, secondReferrerBps, holdbackBps };
     }
   };
 

@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import type { AssetOption } from "@ssot/ui";
 
 import { useRelease } from "../../ssot/release/ReleaseProvider";
 import {
@@ -12,6 +11,13 @@ import {
 
 /** Per-chain persisted choice so switching chains restores that chain's asset. */
 const STORAGE_PREFIX = "arbigamefi.casinoAsset.v1";
+
+type AssetOption = {
+  address: `0x${string}`;
+  symbol: string;
+  decimals?: number;
+  label?: string;
+};
 
 export type CasinoPoolAssetSelection = {
   /** Every casino pool asset of the current release, as selector options. */
@@ -42,8 +48,7 @@ function isSupported(options: AssetOption[], address?: string | null) {
  *
  * Lists every casino pool asset of the current release, tracks the
  * selection (persisted per chain), and resolves it to a pool id + decimals +
- * symbol. Shared by the earn console and the casino room so both present the
- * same set of assets and write to the same pool. Reads the release from
+ * symbol. Every game room uses it. Reads the release from
  * `ReleaseProvider`, so it follows chain switches automatically.
  */
 export function useCasinoPoolAssetSelection(): CasinoPoolAssetSelection {

@@ -1,5 +1,4 @@
 export * from "./app-shell";
-export * from "../components/protocol/asset-selector";
 export * from "../components/protocol/audit-tabs";
 export * from "../components/protocol/error-callout";
 export * from "../components/protocol/read-only-banner";

@@ -143,9 +143,9 @@ Moved so far: the site header and footer (`app-shell/SiteHeader.tsx`, `SiteFoote
 navigation of `03-information-architecture.md` §4), the home page (`app/(marketing)`,
 `features/home`), the casino lobby (`app/(product)/casino/pageClient.tsx`), every game room
 (`features/casino/*-room`), the receipt page (`app/(product)/casino/receipt`), the liquidity page
-(`app/(product)/liquidity`, `features/liquidity`) and the player's portfolio, bets and claims
-(`app/(product)/portfolio`, `features/portfolio`). `/portfolio/referral` moves with `/rewards`. The
-header sits on carbon above every page, including pages that have not moved; the root layout loads the Carbon copy
+(`app/(product)/liquidity`, `features/liquidity`), the player's portfolio, bets and claims
+(`app/(product)/portfolio`, `features/portfolio`) and the rewards page (`app/(product)/rewards`,
+`features/rewards`). The header sits on carbon above every page, including pages that have not moved; the root layout loads the Carbon copy
 faces for it. `isCarbonCopyPage` in `app-shell/AppShell.tsx` lists the moved pages.
 
 - **Rooms.** The dice room's table is the reference for the others. Every room reads the same
@@ -163,6 +163,8 @@ faces for it. `isCarbonCopyPage` in `app-shell/AppShell.tsx` lists the moved pag
 - **Portfolio.** The three wallet pages share one carbon head (`features/portfolio/portfolio-head.tsx`)
   with the wallet menu's links. What can be claimed is a paper slip; the newest bets are stubs; the
   full list is plain rows on paper. A finished bet opens its receipt, an open one its own page.
+- **Rewards.** Two things are printed: the referral link, and one example bet with its house edge
+  split at the rates read from the contracts.
 
 ## 12. Verification
 

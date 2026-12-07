@@ -254,13 +254,9 @@
         "title": "Resgates",
         "description": "Resgate apostas devolvidas, recompensas e reembolsos da taxa de aleatoriedade."
       },
-      "portfolioReferral": {
-        "title": "Indicação",
-        "description": "Crie um link de indicação, acompanhe apostas indicadas e veja recompensas resgatáveis."
-      },
-      "affiliate": {
-        "title": "Afiliados",
-        "description": "Compartilhe salas de cassino com seu link de indicação e acompanhe recompensas de jogadores indicados."
+      "rewards": {
+        "title": "Recompensas",
+        "description": "Compartilhe seu link de indicação: quanto as apostas indicadas pagam, quanto você ganhou e como resgatar."
       },
       "liquidity": {
         "title": "Liquidez",
@@ -561,100 +557,128 @@
       }
     }
   },
-  "affiliate": {
-    "hero": {
-      "eyebrow": "Crescimento de afiliados",
-      "title": "Envie jogadores. Acompanhe cada aposta.",
-      "description": "Crie um link de indicação nativo de carteira, compartilhe com sua audiência e acompanhe jogadores indicados e recompensas no console.",
-      "primary": "Gerar link",
-      "secondary": "Console de indicações"
-    },
-    "linkCard": {
-      "eyebrow": "Link de indicação",
-      "title": "Um link para a sala",
-      "connect": "Conecte uma carteira para gerar seu link de indicação.",
+  "rewards": {
+    "title": "Indique jogadores e divida a vantagem da casa",
+    "lede": "Envie seu link a alguém. Cada aposta liquidada dessa pessoa paga a você uma parte da vantagem da casa em {symbol} e devolve outra parte a ela.",
+    "closed": "As apostas ainda não abriram, então nada gera recompensas por enquanto.",
+    "noRelease": "Indisponível nesta rede.",
+    "slip": {
+      "label": "Link de indicação",
+      "connect": "Conecte uma carteira para obter seu link.",
+      "address": "O link contém o endereço da sua carteira.",
       "copy": "Copiar link",
-      "copied": "Copiado",
-      "share": "Compartilhar link",
-      "shareText": "Entre no ArbiGameFi pelo meu link de indicação para rodadas de cassino on-chain, pagamentos nativos de carteira e recibos públicos.",
-      "wallet": "Carteira {wallet}",
-      "walletPending": "Carteira não conectada"
+      "copied": "Link copiado.",
+      "copyFailed": "Não foi possível copiar o link. Selecione-o acima e copie.",
+      "telegram": "Telegram",
+      "x": "X",
+      "shareText": "Jogos de cassino na Base. Cada aposta imprime um comprovante que qualquer um pode conferir.",
+      "referrer": "Quem indicou você",
+      "none": "Ninguém",
+      "checking": "Verificando…",
+      "unavailable": "Não foi possível ler",
+      "invited": "Você veio pelo link de {wallet}. Sua primeira aposta registra essa carteira como quem indicou você, em definitivo; ou faça isso agora.",
+      "bind": "Registrar quem me indicou",
+      "binding": "Registrando…",
+      "bound": "Quem indicou você está registrado na blockchain.",
+      "rejected": "Esta carteira não pode ser registrada. Você talvez já tenha sido indicado, ou isso faria você indicar a si mesmo ou criaria um ciclo."
     },
-    "proof": {
-      "eyebrow": "Prova de rastreamento",
-      "title": "O link é mensurável.",
-      "body": "Quando jogadores indicados apostam no cassino, o ledger indexado começa a mostrar atividade para sua carteira. Não precisa de planilha fora da plataforma.",
-      "pendingSource": "pendente",
-      "ledgerValue": "{source} · chain {chainId}",
-      "status": {
-        "connect": "Conectar",
-        "loading": "Sincronizando",
-        "unavailable": "Indisponível",
-        "ready": "Pronto",
-        "active": "Ativo"
+    "earned": {
+      "title": "Suas recompensas",
+      "claim": "Resgatar recompensas",
+      "claimable": {
+        "title": "Resgatável agora",
+        "detail": "Cashback das suas próprias apostas e sua parte das apostas indicadas."
       },
-      "metrics": {
-        "status": "Rastreamento",
-        "bets": "Apostas indicadas",
-        "ledger": "Fonte do ledger"
+      "vesting": {
+        "title": "Em liberação",
+        "detail": "Torna-se resgatável aos poucos.",
+        "ready": "{amount} já estão prontos. Torne-os resgatáveis na página Resgates."
+      },
+      "locked": {
+        "title": "Bloqueado",
+        "detail": "De jogadores indicados que ainda não tinham apostado o suficiente."
+      },
+      "players": {
+        "title": "Recompensas bloqueadas por jogador",
+        "loading": "Lendo suas recompensas bloqueadas…",
+        "bet": "Apostou {amount} até agora",
+        "progress": "Apostou {amount} dos {needed} necessários",
+        "unlock": "Desbloquear",
+        "unlocking": "Desbloqueando…",
+        "unlockAmount": "Desbloquear {amount}",
+        "unlocked": "{amount} desbloqueados. Você já pode resgatar.",
+        "rest": "{amount} vêm de jogadores que não estão nas suas apostas indicadas mais recentes."
       }
     },
-    "kit": {
-      "eyebrow": "Kit de campanha",
-      "title": "Posts prontos para copiar nos canais certos.",
-      "body": "Comece com um link de sala e ajuste o texto para sua comunidade. Cada URL compartilhada leva o parâmetro ref.",
-      "copy": "Copiar post",
-      "copied": "Copiado",
-      "pendingLink": "seu link de indicação",
-      "channels": {
-        "x": {
-          "title": "X / Twitter",
-          "text": "Rodadas de cassino on-chain, pagamentos nativos de carteira e recibos públicos. Jogue aqui: {link}",
-          "pending": "Rodadas de cassino on-chain, pagamentos nativos de carteira e recibos públicos. Jogue aqui: {link}"
+    "referred": {
+      "title": "Apostas que você indicou",
+      "lede": "Apostas de jogadores indicados pela sua carteira. Quem eles indicaram não aparece aqui.",
+      "bets": "Apostas indicadas",
+      "turnover": "Total apostado",
+      "player": "Jogador",
+      "loading": "Lendo as apostas indicadas…",
+      "empty": "Ainda não há apostas indicadas. Elas aparecem aqui quando alguém apostar pelo seu link.",
+      "failed": "Não é possível ler as apostas indicadas agora. Suas recompensas estão na blockchain e nada mudou nelas."
+    },
+    "how": {
+      "title": "Como funciona",
+      "share": {
+        "title": "Compartilhe seu link",
+        "detail": "Ele vale para quem ainda não foi indicado por ninguém."
+      },
+      "bet": {
+        "title": "A pessoa aposta",
+        "detail": "A primeira aposta registra você como quem indicou, em definitivo. Até lá, o navegador dela guarda seu link por 30 dias."
+      },
+      "claim": {
+        "title": "Você resgata",
+        "detail": "Cada aposta liquidada aumenta suas recompensas. Elas são pagas em {symbol} quando você resgata."
+      }
+    },
+    "terms": {
+      "title": "Como as recompensas são pagas",
+      "items": {
+        "cost": {
+          "title": "A casa paga",
+          "detail": "As recompensas saem da metade da vantagem da casa que cabe ao operador. O pool da casa mantém a metade dele, e as chances e os pagamentos do jogador não mudam."
         },
-        "telegram": {
-          "title": "Telegram",
-          "text": "Estou compartilhando o ArbiGameFi para salas de cassino verificáveis: apostas sem custódia, aleatoriedade Chainlink VRF e recibos que você pode inspecionar. {link}",
-          "pending": "Estou compartilhando o ArbiGameFi para salas de cassino verificáveis: apostas sem custódia, aleatoriedade Chainlink VRF e recibos que você pode inspecionar. {link}"
+        "result": {
+          "title": "Ganhando ou perdendo",
+          "detail": "A vantagem da casa é calculada sobre o valor apostado, então uma aposta ganha e uma perdida geram a mesma recompensa. Uma aposta reembolsada ou anulada não gera nenhuma."
         },
-        "whatsapp": {
-          "title": "WhatsApp",
-          "text": "Experimente o ArbiGameFi pelo meu link. Cada rodada tem recibo público e os pagamentos voltam para sua carteira: {link}",
-          "pending": "Experimente o ArbiGameFi pelo meu link. Cada rodada tem recibo público e os pagamentos voltam para sua carteira: {link}"
+        "rebate": {
+          "title": "Suas próprias apostas",
+          "detail": "Se alguém indicou você, parte da vantagem da casa nas suas apostas volta para você. Sem indicação não há cashback."
+        },
+        "second": {
+          "title": "Um nível adiante",
+          "detail": "Quando um jogador que você indicou indica outra pessoa, você recebe uma parte menor das apostas dela. Para por aí."
+        },
+        "vesting": {
+          "title": "Liberação",
+          "detail": "Uma parte de cada recompensa de indicação se torna resgatável aos poucos. O cashback das suas apostas nunca espera."
+        },
+        "locked": {
+          "title": "Jogadores novos",
+          "detail": "Até que um jogador indicado aposte o suficiente, o restante da recompensa das apostas dele fica bloqueado. Depois, você pode desbloqueá-lo nesta página."
+        },
+        "rates": {
+          "title": "As taxas",
+          "detail": "Estas taxas são lidas dos contratos. A governança pode mudá-las, e cada aposta mantém as taxas de quando foi feita."
         }
-      }
-    },
-    "pillars": {
-      "firstTouch": {
-        "title": "Rastreamento por link",
-        "body": "Um link de indicação válido acompanha as apostas do cassino. Quando um jogador entra pelo seu link, as apostas indicadas continuam rastreáveis."
       },
-      "xp": {
-        "title": "Status das recompensas",
-        "body": "Acompanhe recompensas resgatáveis, pendentes e retidas no console de indicações."
-      },
-      "chain": {
-        "title": "Liquidação auditável",
-        "body": "O valor de indicação fica atrelado ao jogo, pagamento e estado de resgate on-chain, não a relatórios fora da plataforma."
-      }
-    },
-    "flow": {
-      "eyebrow": "Como funciona",
-      "title": "Criado para crescimento com afiliados.",
-      "body": "O ciclo de crescimento fica simples: compartilhe uma sala, acompanhe apostas indicadas e resgate recompensas disponíveis.",
-      "steps": {
-        "0": {
-          "title": "Compartilhar",
-          "body": "Gere um link de cassino a partir da sua carteira e envie os jogadores direto para uma sala."
-        },
-        "1": {
-          "title": "Acompanhar",
-          "body": "Quando um jogador abre seu link e aposta, a indicação é anexada automaticamente."
-        },
-        "2": {
-          "title": "Resgatar",
-          "body": "Revise recompensas de afiliado e resgate saldos disponíveis na área de portfólio."
-        }
+      "sheet": {
+        "label": "Exemplo",
+        "bet": "Aposta",
+        "edge": "Vantagem da casa, {percent}",
+        "of": "Desse valor",
+        "you": "Você, {percent}",
+        "player": "O jogador, {percent}",
+        "second": "Quem indicou você, {percent}",
+        "vesting": "Parte da sua recompensa em liberação",
+        "over": "Liberada em até",
+        "unlock": "Jogador novo conta após apostar",
+        "loading": "Lendo as taxas…"
       }
     }
   },
@@ -915,15 +939,6 @@
           "shareToTelegram": "Compartilhar no Telegram",
           "shareToWhatsApp": "Compartilhar no WhatsApp",
           "linkCopied": "Link copiado"
-        }
-      },
-      "receipt": {
-        "status": {
-          "placed": "Apostado",
-          "randomReady": "Aleatoriedade pronta",
-          "finalized": "Finalizado",
-          "refunded": "Reembolsado",
-          "voided": "Anulado"
         }
       },
       "errors": {
@@ -1995,7 +2010,7 @@
         },
         "rewards": {
           "title": "Recompensas",
-          "detail": "Cashback das suas próprias apostas e recompensas pelos jogadores que você indicou."
+          "detail": "Recompensas pelos jogadores que você indicou e, se alguém indicou você, cashback das suas próprias apostas."
         },
         "fee": {
           "title": "Reembolso da taxa de aleatoriedade",
@@ -2025,79 +2040,6 @@
         "unavailable": "Não foi possível ler o saldo a resgatar. Ele não é considerado zero.",
         "openClaims": "Resgate na página Resgates"
       }
-    },
-    "referral": {
-      "common": {
-        "pending": "Pendente",
-        "notConnected": "Não conectado"
-      },
-      "state": {
-        "noRelease": {
-          "title": "Indicação",
-          "description": "Indisponível nesta rede."
-        }
-      },
-      "errors": {
-        "walletUnavailable": "Carteira indisponível",
-        "poolUnavailable": "Pool indisponível",
-        "rejected": "Não é possível vincular este indicador. Sua carteira pode já ter um indicador, ou o link faria você indicar a si mesmo ou criaria um ciclo."
-      },
-      "hero": {
-        "eyebrow": "Conta de afiliado",
-        "title": "Recompensas de indicação.",
-        "description": "Crie um link de cassino, revise sua atribuição inicial imutável e veja recompensas pagas pelo livro do cofre ativo.",
-        "connected": "Carteira"
-      },
-      "link": {
-        "title": "Seu link de indicação",
-        "description": "Compartilhe este link com jogadores. Quando apostarem no cassino, o contrato registra a relação de indicação para atribuição e recompensas.",
-        "learn": "Modelo",
-        "connect": "Conecte uma carteira para gerar um link de indicação.",
-        "copy": "Copiar link",
-        "copied": "Copiado"
-      },
-      "metrics": {
-        "accrued": {
-          "label": "Acumulado",
-          "detail": "Recompensas de afiliado atualmente resgatáveis do livro do cofre."
-        },
-        "locked": {
-          "label": "Bloqueado",
-          "detail": "XP aguardando condições de desbloqueio antes da extração."
-        },
-        "holdback": {
-          "label": "Retenção",
-          "detail": "Reserva de recompensa que pode tornar-se liberável após a sincronização."
-        }
-      },
-      "activity": {
-        "title": "Jogo indicado",
-        "description": "Acompanhe as apostas de cassino que levaram seu endereço de afiliado pelo índice durável de apostas.",
-        "loading": "Carregando apostas indicadas...",
-        "empty": "Nenhuma aposta de cassino indicada indexada ainda.",
-        "stats": {
-          "bets": "Apostas",
-          "turnover": "Movimentação",
-          "settled": "Liquidadas"
-        }
-      },
-      "binding": {
-        "eyebrow": "Primeiro toque",
-        "title": "Estado do vínculo",
-        "description": "Um jogador só pode vincular uma vez. Se esta página tiver um parâmetro ref válido e nenhum indicador vinculado, a carteira pode vinculá-lo explicitamente.",
-        "current": "Atual",
-        "pending": "Pendente",
-        "none": "Nenhum",
-        "noPending": "Sem ref pendente",
-        "bind": "Vincular indicador",
-        "binding": "Vinculando",
-        "claims": "Resgates abertos"
-      },
-      "toast": {
-        "bound": "Indicador vinculado",
-        "bindFailed": "Falha ao vincular indicador"
-      },
-      "loading": "Carregando indicações…"
     }
   },
   "statusPage": {

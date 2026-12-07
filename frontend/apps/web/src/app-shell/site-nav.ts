@@ -1,12 +1,11 @@
 // The site's one navigation (docs/design/03-information-architecture.md §4).
-// Rewards keeps its current route until that page moves.
 
 export type SiteSection = "casino" | "liquidity" | "rewards" | "help";
 
 export const SITE_NAV: ReadonlyArray<{ section: SiteSection; href: string }> = [
   { section: "casino", href: "/casino" },
   { section: "liquidity", href: "/liquidity" },
-  { section: "rewards", href: "/affiliate" },
+  { section: "rewards", href: "/rewards" },
   { section: "help", href: "/support" }
 ];
 
@@ -25,7 +24,7 @@ function within(pathname: string, root: string) {
 export function getSiteSection(pathname: string): SiteSection | null {
   if (within(pathname, "/casino")) return "casino";
   if (within(pathname, "/liquidity")) return "liquidity";
-  if (within(pathname, "/affiliate") || pathname === "/portfolio/referral") return "rewards";
+  if (within(pathname, "/rewards")) return "rewards";
   if (within(pathname, "/support")) return "help";
   return null;
 }

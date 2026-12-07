@@ -42,9 +42,8 @@ portfolio, liquidity, and ops surfaces accessible. Names follow the terms in
 /legal/disclaimer
 ```
 
-`/affiliate` and `/portfolio/referral` become `/rewards`, the referral and rebate rewards page, when
-they move to Carbon copy, with no redirect from the old paths. `/liquidity` replaced `/earn` the same
-way.
+`/rewards` replaced `/affiliate` and `/portfolio/referral`, and `/liquidity` replaced `/earn`, with no
+redirect from the old paths.
 
 ## 3. Primary Journeys
 
