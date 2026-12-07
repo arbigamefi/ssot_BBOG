@@ -1,11 +1,5 @@
 # 15 · Forms, Numbers & Validation
 
-| Owner | Frontend Lead |
-| Status | Active |
-| Last Updated | 2026-05-18 |
-| Depends on | `02-voice-and-copy.md`, `11-component-library.md`, `13-web3-ux.md`, `14-data-and-state.md` |
-| Supersedes | Draft v1 form platform spec |
-
 Forms exist to help users complete money-moving actions without ambiguity. They
 are not a separate framework project.
 
@@ -75,7 +69,7 @@ edit -> validate -> quote -> approve if needed -> simulate/preflight
 Casino adds the round states from `casino-placebet-ux.md`:
 
 ```text
-placing -> waiting_vrf -> settling -> settled | refundable | failed
+placing -> waiting -> revealing -> settling -> done, or refundable, unbooked or failed
 ```
 
 The result receipt is shown only after terminal chain state is known. A

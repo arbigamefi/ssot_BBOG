@@ -2,7 +2,7 @@
  * JSON shapes of the governance API routes. Calls are decoded on the server with the release ABIs
  * (`decodeGovernanceCall`), so pages render them without contract code.
  */
-export type GovernanceContractName =
+type GovernanceContractName =
   | "PoolRegistry"
   | "GameHub"
   | "Bank"
@@ -28,7 +28,7 @@ export type GovernanceCallView = {
   roleName?: string;
 };
 
-export type GovernanceOperationState = "waiting" | "ready" | "executed" | "cancelled";
+type GovernanceOperationState = "waiting" | "ready" | "executed" | "cancelled";
 
 /** One call of a scheduled operation; a batch has one row per call, sharing operationId. */
 export type GovernanceOperationView = {

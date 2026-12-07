@@ -3,17 +3,23 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { getCasinoAccess } from "../../app-shell/casino-access";
-import { getAppChain } from "../../app-shell/chain-registry";
-import { HEADING, SECTION_GRID } from "../../components/page-styles";
+import { getCasinoAccess } from "../../config/casino-access";
+import { getAppChain } from "../../config/chain-registry";
+import {
+  DIVIDER,
+  FOCUS_ON_PAPER,
+  HEADING,
+  LINE_BUTTON,
+  LINK,
+  SECTION_GRID
+} from "../../components/styles";
 import { formatAgo } from "../../i18n/format";
 import type { HealthzSnapshot } from "../../server/healthz";
-import { useRelease } from "../../ssot/release/ReleaseProvider";
-import { RoomStrip } from "../casino/table-room/room-strip";
-import { DIVIDER, FOCUS_ON_PAPER, LINE_BUTTON, LINK } from "../casino/table-room/styles";
+import { useRelease } from "../../ssot/release/release-provider";
+import { SiteStrip } from "../../components/site-strip";
 import { GovernanceQueue } from "../governance/governance-queue";
 import { ContractsSection } from "./contracts-section";
-import { CHECKS, useSystemStatus } from "./useSystemStatus";
+import { CHECKS, useSystemStatus } from "./use-system-status";
 
 /**
  * The status page in Carbon copy: whether things work, in one sentence and on a printed slip; what
@@ -30,7 +36,7 @@ export function StatusPage() {
 
   return (
     <div className="bg-paper font-text text-body text-carbon">
-      <RoomStrip
+      <SiteStrip
         access={getCasinoAccess(chainId)}
         chainName={chainName}
         symbol={release?.pools[0]?.symbol ?? "USDC"}

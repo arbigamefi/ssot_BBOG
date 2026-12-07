@@ -5,12 +5,12 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { Address } from "@ssot/ssot/sdk";
 
-import { requestWalletConnect } from "../../app-shell/wallet-connect-events";
-import { useRelease } from "../../ssot/release/ReleaseProvider";
+import { requestWalletConnect } from "../../lib/wallet-connect-events";
+import { useRelease } from "../../ssot/release/release-provider";
 import { useSSOTSDK } from "../../ssot/sdk";
-import { useClaimPlayerPayable, usePlayerPayable } from "../portfolio/usePlayerPayable";
+import { useClaimPlayerPayable, usePlayerPayable } from "../portfolio/use-player-payable";
 import { RECEIPT_LINK } from "./printed-receipt";
-import { exactAmount } from "./receipt";
+import { exactAmount } from "../../lib/amount";
 
 const CLAIM_BUTTON =
   "mt-3 flex min-h-12 w-full items-center justify-center rounded-print border border-transparent bg-ink px-4 text-center font-semibold text-paper hover:bg-ink-bright disabled:cursor-default disabled:border-faded disabled:bg-transparent disabled:text-faded focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink";

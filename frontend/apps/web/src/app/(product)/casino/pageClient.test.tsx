@@ -16,16 +16,16 @@ const state = {
   stats: undefined as any
 };
 
-vi.mock("../../../ssot/release/ReleaseProvider", () => ({
+vi.mock("../../../ssot/release/release-provider", () => ({
   useRelease: () => ({ release: state.release, chainId: state.chainId })
 }));
 
-vi.mock("../../../features/casino/useDisabledGames", async (importActual) => ({
-  ...(await importActual<typeof import("../../../features/casino/useDisabledGames")>()),
+vi.mock("../../../features/casino/use-disabled-games", async (importActual) => ({
+  ...(await importActual<typeof import("../../../features/casino/use-disabled-games")>()),
   useDisabledGameIds: () => state.disabled
 }));
 
-vi.mock("../../../features/casino/useCasinoStats", () => ({
+vi.mock("../../../features/casino/use-casino-stats", () => ({
   useCasinoStats: () => ({ data: state.stats })
 }));
 

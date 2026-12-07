@@ -1,4 +1,4 @@
-import { resolvePublicRpcUrl } from "../app-shell/rpc";
+import { resolvePublicRpcUrl } from "../config/rpc";
 
 type ServerRpcEnv = Record<string, string | undefined>;
 

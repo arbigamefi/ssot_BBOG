@@ -4,20 +4,26 @@ import * as React from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 
-import { getCasinoAccess } from "../../app-shell/casino-access";
-import { getAppChain } from "../../app-shell/chain-registry";
-import { HEADING, SECTION_GRID } from "../../components/page-styles";
+import { getCasinoAccess } from "../../config/casino-access";
+import { getAppChain } from "../../config/chain-registry";
+import {
+  DIVIDER,
+  FOCUS_ON_CARBON,
+  HEADING,
+  LINE_BUTTON,
+  LINK,
+  SECTION_GRID
+} from "../../components/styles";
 import { formatAgo } from "../../i18n/format";
 import type { KeeperHealthSnapshot } from "../../server/ops/keeper-health";
-import { useRelease } from "../../ssot/release/ReleaseProvider";
-import { RoomStrip } from "../casino/table-room/room-strip";
-import { DIVIDER, FOCUS_ON_CARBON, LINE_BUTTON, LINK } from "../casino/table-room/styles";
-import { useOpsGovernance } from "../governance/useGovernance";
-import { useSystemStatus } from "../status/useSystemStatus";
+import { useRelease } from "../../ssot/release/release-provider";
+import { SiteStrip } from "../../components/site-strip";
+import { useOpsGovernance } from "../governance/use-governance";
+import { useSystemStatus } from "../status/use-system-status";
 import { needsAttention } from "./attention";
 import { GovernanceRecord } from "./governance-record";
 import { KeeperSection, PoolsSection, ScansSection } from "./keeper-sections";
-import { useKeeperHealth } from "./useKeeperHealth";
+import { useKeeperHealth } from "./use-keeper-health";
 
 /**
  * The operator's page in Carbon copy (docs/design/04-page-blueprints.md §11): what needs a person
@@ -54,7 +60,7 @@ export function OpsPage() {
 
   return (
     <div className="bg-paper font-text text-body text-carbon">
-      <RoomStrip access={getCasinoAccess(chainId)} chainName={chainName} symbol={symbol} />
+      <SiteStrip access={getCasinoAccess(chainId)} chainName={chainName} symbol={symbol} />
       <header className="bg-carbon text-paper">
         <div className={`${SECTION_GRID} gap-y-10 pt-12 pb-section md:pt-16`}>
           <div className="lg:col-span-6">

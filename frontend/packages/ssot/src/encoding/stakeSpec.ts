@@ -18,17 +18,21 @@ export function encodeStakeSpec(spec: StakeSpec): Hex {
   if (spec.betCount < 0 || spec.betCount > 0xffffffff) {
     throw new Error(`betCount out of uint32 range: ${spec.betCount}`);
   }
-  return encodeAbiParameters(StakeSpecAbi, [spec.amountPerRoll, spec.betCount, spec.stopGain, spec.stopLoss]);
+  return encodeAbiParameters(StakeSpecAbi, [
+    spec.amountPerRoll,
+    spec.betCount,
+    spec.stopGain,
+    spec.stopLoss
+  ]);
 }
 
 export function decodeStakeSpec(encoded: Hex): StakeSpec {
-  const [amountPerRoll, betCountRaw, stopGain, stopLoss] = decodeAbiParameters(StakeSpecAbi, encoded) as unknown as [
-    bigint,
-    bigint,
-    bigint,
-    bigint
-  ];
+  const [amountPerRoll, betCountRaw, stopGain, stopLoss] = decodeAbiParameters(
+    StakeSpecAbi,
+    encoded
+  ) as unknown as [bigint, bigint, bigint, bigint];
   const betCount = Number(betCountRaw);
-  if (!Number.isSafeInteger(betCount) || betCount < 0) throw new Error(`Decoded betCount invalid: ${betCountRaw.toString()}`);
+  if (!Number.isSafeInteger(betCount) || betCount < 0)
+    throw new Error(`Decoded betCount invalid: ${betCountRaw.toString()}`);
   return { amountPerRoll, betCount, stopGain, stopLoss };
 }

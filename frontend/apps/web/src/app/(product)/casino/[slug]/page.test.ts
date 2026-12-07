@@ -65,15 +65,12 @@ describe("GameRoomPage", () => {
     notFoundMock.mockClear();
   });
 
-  it.each(["roulette", "coin-toss", "plinko", "slots", "baccarat"])(
-    "renders %s through the shared game page client",
-    async (slug) => {
-      const page = await GameRoomPage({ params: Promise.resolve({ slug }) });
-      const client = findGameClient(page);
-      expect(client).toBeDefined();
-      expect(client?.props.slug).toBe(slug);
-    }
-  );
+  it.each(["roulette", "coin-toss", "plinko", "slots", "baccarat"])("renders %s", async (slug) => {
+    const page = await GameRoomPage({ params: Promise.resolve({ slug }) });
+    const client = findGameClient(page);
+    expect(client).toBeDefined();
+    expect(client?.props.slug).toBe(slug);
+  });
 
   it("emits game-room JSON-LD structured data", async () => {
     const page = await GameRoomPage({ params: Promise.resolve({ slug: "dice" }) });

@@ -2,15 +2,14 @@
 
 import * as React from "react";
 
-import type { SignedAmount } from "../receipt/receipt";
-import { gameKey } from "./game-key";
-import { ticketMultiplier } from "./game-multipliers";
-import { CASINO_MODULE_SLUGS, type CasinoModuleSlug } from "./modules";
-import { TicketStub } from "./ticket-stub";
-import { useDisabledGameIds } from "./useDisabledGames";
+import type { SignedAmount } from "../../lib/amount";
+import { GAME_SLUGS, gameKey, type GameSlug } from "./games";
+import { topMultiplier } from "./lobby-odds";
+import { TicketStub } from "../../components/ticket-stub";
+import { useDisabledGameIds } from "./use-disabled-games";
 
 export type GameStub = {
-  slug: CasinoModuleSlug;
+  slug: GameSlug;
   /** The game's i18n key, such as `coinToss`. */
   key: string;
   href: string;
@@ -29,12 +28,12 @@ export function useGameStubs(
   const disabled = useDisabledGameIds();
   return React.useMemo(
     () =>
-      CASINO_MODULE_SLUGS.filter((slug) => {
+      GAME_SLUGS.filter((slug) => {
         if (!gamesMeta?.length) return true;
         const game = gamesMeta.find((item) => item.slug === slug);
         return game && !disabled?.has(game.gameId.toLowerCase());
       }).map((slug) => {
-        const { value, fixed } = ticketMultiplier(slug, houseEdgeBps);
+        const { value, fixed } = topMultiplier(slug, houseEdgeBps);
         return { slug, key: gameKey(slug), href: `/casino/${slug}`, multiplier: value, fixed };
       }),
     [disabled, gamesMeta, houseEdgeBps]

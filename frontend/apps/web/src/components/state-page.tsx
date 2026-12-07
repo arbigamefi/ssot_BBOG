@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { SECTION_GRID } from "./page-styles";
+import { SECTION_GRID } from "./styles";
 
 /**
  * A page that has nothing to show but a message: what happened, and where to go. What it can print

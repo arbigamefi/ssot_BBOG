@@ -1,9 +1,9 @@
 import type { useTranslations } from "next-intl";
 import type { CasinoOutcome } from "@ssot/ssot/domain";
 
-import { diceWinRange } from "../casino/dice-room/dice-model";
-import { outsideBet } from "../casino/roulette-room/outside-bet";
-import { SYMBOLS } from "../casino/slots-room/slots-model";
+import { diceWinRange } from "../casino/dice/dice-rules";
+import { outsideBet } from "../casino/roulette/roulette-rules";
+import { SYMBOLS } from "../casino/slots/slots-rules";
 
 type Translate = ReturnType<typeof useTranslations>;
 

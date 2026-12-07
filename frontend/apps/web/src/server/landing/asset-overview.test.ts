@@ -44,7 +44,7 @@ describe("landing LP capital", () => {
     expect(mocks.snapshot).toHaveBeenCalledWith(1, { blockNumber: 12n });
     expect(result).toMatchObject({
       source: "rpc",
-      rows: [{ lpCapital: "100", lockedCapital: "10", turnover: "1000", protocolFee: "5" }]
+      rows: [{ lpCapital: "100", lockedCapital: "10", turnover: "1000" }]
     });
   });
   it.each(["mismatch", "invalid", "offline"])(

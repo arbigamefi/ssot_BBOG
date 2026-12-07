@@ -1,11 +1,5 @@
 # 12 · Motion
 
-| Owner | Frontend Lead |
-| Status | Active |
-| Last Updated | 2026-12-07 |
-| Depends on | `10-design-tokens.md`, `../architecture/overview.md` |
-| Supersedes | Draft v1 motion catalog |
-
 Motion is functional. It should clarify state, not decorate the product.
 
 ## 1. Allowed Motion
@@ -134,7 +128,7 @@ The dice table's ball is the reference:
   from 10×), the winning print glows (`animate-print-glow`) and the lamp warms
   (`animate-lamp-warm`, `animate-lamp-warm-big` from 10×). Each runs once.
 
-The roulette wheel follows the same rules (`roulette-room/wheel-motion.ts`, a controller with no
+The roulette wheel follows the same rules (`roulette/wheel-motion.ts`, a controller with no
 DOM, tested on its own):
 
 - **Between spins:** the wheel turns slowly (9°/s) only while the felt is on screen, and stands
@@ -150,7 +144,7 @@ DOM, tested on its own):
   chips slide onto the winning spot as on the dice table.
 - **Reduced motion:** the ball is placed in the pocket directly; the wheel does not turn.
 
-The slot reels follow them too (`slots-room/reel-motion.ts`, a controller with no DOM, tested on
+The slot reels follow them too (`slots/reel-motion.ts`, a controller with no DOM, tested on
 its own):
 
 - **Waiting for randomness:** the three reels wind up and spin at 15 symbols a second, with a
@@ -164,7 +158,7 @@ its own):
   that line as on the dice table.
 - **Reduced motion:** the reels show the symbols directly, with no spin or blur.
 
-The keno blower follows them too (`keno-room/blower-motion.ts`, a controller with no DOM, tested
+The keno blower follows them too (`keno/blower-motion.ts`, a controller with no DOM, tested
 on its own):
 
 - **Waiting for randomness:** the air comes on and the fifteen balls tumble in the globe on 2D
@@ -178,7 +172,7 @@ on its own):
   the dice table.
 - **Reduced motion:** the balls do not move; each round's five are placed in the rack at once.
 
-The plinko drop follows them too (`plinko-room/drop-motion.ts`, a controller with no DOM, tested
+The plinko drop follows them too (`plinko/drop-motion.ts`, a controller with no DOM, tested
 on its own):
 
 - **Waiting for randomness:** the cups empty and the ball rocks in its cradle along the cradle's
@@ -192,7 +186,7 @@ on its own):
   as on the dice table.
 - **Reduced motion:** no rocking and no fall; every ball is placed in its cup at once.
 
-The coin follows them too (`coin-room/flip-motion.ts`, a controller with no DOM, tested on its
+The coin follows them too (`coin-toss/flip-motion.ts`, a controller with no DOM, tested on its
 own):
 
 - **Waiting for randomness:** placing the bet tosses the coin (0.38s up), and it spins over the
@@ -206,7 +200,7 @@ own):
   chips slide in beside it as on the dice table.
 - **Reduced motion:** the coin is never tossed; it is shown flat on the last side.
 
-The baccarat cards follow them too (`baccarat-room/deal-motion.ts`, a controller with no DOM,
+The baccarat cards follow them too (`baccarat/deal-motion.ts`, a controller with no DOM,
 tested on its own):
 
 - **Waiting for randomness:** placing the bet deals four blank cards face down out of the shoe, P,
@@ -222,7 +216,7 @@ tested on its own):
   slide in, stacked half over it.
 - **Reduced motion:** nothing slides or turns; the last hand is shown face up.
 
-The sic bo dice follow them too (`sicbo-room/roll-motion.ts`, a controller with no DOM, tested on
+The sic bo dice follow them too (`sic-bo/roll-motion.ts`, a controller with no DOM, tested on
 its own):
 
 - **Waiting for randomness:** placing the bet brings the dome down over the dice and shakes it;
@@ -245,7 +239,7 @@ its own):
 - No confetti, fireworks, particle systems, mascot motion, or parallax, on the table or off it.
 - No looping decorative glow.
 - No animation that blocks screen-reader output or delays actionable status.
-- No new keyframes in feature code: they live in `apps/web/src/styles/globals.css`.
+- No keyframes in a component: they live in the stylesheets (`10-design-tokens.md`).
 
 ## 7. Verification
 
@@ -253,5 +247,5 @@ its own):
 rg -nE "transition-all|animate-(pulse|bounce|spin|ping)" frontend/apps/web/src \
   | rg -v "// motion-allow"
 
-rg -lE "@keyframes" frontend/apps/web/src -g '!globals.css'
+rg -lE "@keyframes" frontend/apps/web/src -g '!*.css'
 ```

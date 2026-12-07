@@ -36,7 +36,7 @@ const localeAliases: Record<string, AppLocale> = {
   "tr-tr": "tr"
 };
 
-export function isAppLocale(value: string | undefined | null): value is AppLocale {
+function isAppLocale(value: string | undefined | null): value is AppLocale {
   return appLocales.includes(value as AppLocale);
 }
 

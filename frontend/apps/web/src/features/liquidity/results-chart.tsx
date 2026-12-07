@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { formatTokenAmount } from "../assets/format";
+import { formatTokenAmount } from "../../lib/format";
 
 export type ResultsDay = { date: string; staked: bigint; result: bigint; total: bigint };
 

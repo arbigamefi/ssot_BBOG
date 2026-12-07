@@ -22,7 +22,7 @@ import { getServerBetIndexStore } from "../bet-index-store";
 import { createServerPublicClient } from "../rpc-client";
 
 /** An index this far behind may miss a schedule: the page says the list may be incomplete. */
-export const GOVERNANCE_COVERAGE_STALE_MS = 60 * 60_000;
+const GOVERNANCE_COVERAGE_STALE_MS = 60 * 60_000;
 const RESPONSE_TTL_MS = 15_000;
 const TIMELOCK_TTL_MS = 5 * 60_000;
 const OPERATOR_EVENT_LIMIT = 200;

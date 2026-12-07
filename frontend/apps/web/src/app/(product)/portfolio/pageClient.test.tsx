@@ -19,13 +19,13 @@ const state = vi.hoisted(() => ({
 }));
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/portfolio" }));
-vi.mock("../../../ssot/release/ReleaseProvider", () => ({
+vi.mock("../../../ssot/release/release-provider", () => ({
   useRelease: () => ({ chainId: 84532, readOnly: false, release: state.release })
 }));
 vi.mock("../../../ssot/sdk", () => ({
   useSSOTSDK: () => ({ sdk: state.sdk, ready: true, wrongNetwork: false })
 }));
-vi.mock("../../../features/betting/usePlayerBets", () => ({ usePlayerBets: () => state.bets }));
+vi.mock("../../../features/betting/use-player-bets", () => ({ usePlayerBets: () => state.bets }));
 vi.mock("../../../components/toaster", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 import { PortfolioPageClient } from "./pageClient";

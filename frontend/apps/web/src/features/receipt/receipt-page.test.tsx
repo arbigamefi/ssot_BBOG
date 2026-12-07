@@ -28,8 +28,8 @@ vi.mock("next/link", () => ({
 }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 vi.mock("../../ssot/sdk", () => ({ useSSOTSDK: () => ({ sdk, ready: true }) }));
-vi.mock("../../ssot/release/ReleaseProvider", () => ({ useRelease: () => ({ readOnly: false }) }));
-vi.mock("../../app-shell/wallet-connect-events", () => ({ requestWalletConnect: vi.fn() }));
+vi.mock("../../ssot/release/release-provider", () => ({ useRelease: () => ({ readOnly: false }) }));
+vi.mock("../../lib/wallet-connect-events", () => ({ requestWalletConnect: vi.fn() }));
 vi.mock("../casino/room/outcome", () => ({
   readCasinoOutcome: async () => ({
     kind: "dice",

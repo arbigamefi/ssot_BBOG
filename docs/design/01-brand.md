@@ -1,11 +1,5 @@
 # 01 · Brand
 
-| Owner | Frontend Lead + Product |
-| Status | Active |
-| Last Updated | 2026-12-07 |
-| Depends on | `../strategy/fullstack-product-architecture.md`, `10-design-tokens.md` |
-| Supersedes | The 2026-05-18 dark-dashboard direction |
-
 The ArbiGameFi brand is **Carbon copy** (复写联). The owner adopted it on 2026-11-03 after
 reviewing the home page and dice room concepts, and added the table layer on 2026-11-09 after
 the receipt-only dice room "didn't feel like a game".
@@ -134,26 +128,26 @@ the table tokens, never as pictures.
 
 ## 11. Where It Lives
 
-Every page is in Carbon copy: the site header and footer (`app-shell/SiteHeader.tsx`, `SiteFooter.tsx`, with the one
+Every page is in Carbon copy: the site header and footer (`app-shell/site-header.tsx`, `site-footer.tsx`, with the one
 navigation of `03-information-architecture.md` §4), the home page (`app/(marketing)`,
-`features/home`), the casino lobby (`app/(product)/casino/pageClient.tsx`), every game room
-(`features/casino/*-room`), the receipt page (`app/(product)/casino/receipt`), the liquidity page
+`features/home`), the casino lobby (`app/(product)/casino/pageClient.tsx`), every game room (`features/casino`), the receipt page (`app/(product)/casino/receipt`), the liquidity page
 (`app/(product)/liquidity`, `features/liquidity`), the player's portfolio, bets and claims
 (`app/(product)/portfolio`, `features/portfolio`), the rewards page (`app/(product)/rewards`,
 `features/rewards`), help (`features/support`), system status (`features/status`), operations (`features/ops`), the legal pages
-(`features/legal`), the dialogs (`components/overlay`, `app-shell/compliance`) and the error pages
+(`features/legal`), the dialogs (`components/overlay`, `features/compliance`) and the error pages
 (`components/state-page.tsx`).
 
-- **Rooms.** The dice room's table is the reference for the others. Every room reads the same
-  controller (`features/casino/room/use-game-room.ts`) and renders its own table and slip in one layout (`features/casino/table-room/table-room.tsx`).
+- **Rooms.** The dice room's table is the reference for the others. One hook
+  (`features/casino/room/use-game-room.ts`) runs every room; each game draws its own table and slip in
+  one layout (`features/casino/table/table-room.tsx`).
 - **Lobby.** No paper: each game is its room's table in miniature
   (`features/casino/lobby-tables.tsx`, pieces in `features/casino/table-vignettes.tsx`, the
   `table-tile` utilities). The home page prints the game stubs (`features/casino/game-stubs.tsx`),
-  and every stub is the one `TicketStub` (`features/casino/ticket-stub.tsx`).
+  and every stub is the one `TicketStub` (`components/ticket-stub.tsx`).
 - **Receipt.** The home printer, the rooms and the receipt page print one receipt
   (`features/receipt`): its model, sheet and figures are shared, and the page adds each game's draw,
   the randomness fee and the claim.
-- **Liquidity.** The page reads one controller (`features/liquidity/useLiquidityPool.ts`). What a
+- **Liquidity.** The page reads one controller (`features/liquidity/use-liquidity-pool.ts`). What a
   deposit earns, loses and how it leaves stand on carbon beside the paper slip; each deposit NFT is
   a stub on the withdrawal slip.
 - **Portfolio.** The three wallet pages share one carbon head (`features/portfolio/portfolio-head.tsx`)

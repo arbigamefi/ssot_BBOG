@@ -3,13 +3,13 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { OUTLINE_ON_CARBON } from "../../components/page-styles";
+import { OUTLINE_ON_CARBON } from "../../components/styles";
 import { formatLocalDateTime } from "../../i18n/format";
-import { useRelease } from "../../ssot/release/ReleaseProvider";
-import { shortHex } from "../assets/format";
+import { useRelease } from "../../ssot/release/release-provider";
+import { shortHex } from "../../lib/format";
 import { useGameName } from "../casino/use-game-name";
 import { ChangeList, TxLink } from "../governance/change-list";
-import { groupOperations, type useOpsGovernance } from "../governance/useGovernance";
+import { groupOperations, type useOpsGovernance } from "../governance/use-governance";
 
 /** How many changes are printed before the button that prints the rest. */
 const FIRST = 5;

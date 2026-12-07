@@ -1,15 +1,15 @@
-import { formatUnits } from "../betting/model/units";
+import { formatUnits } from "../../lib/units";
 import type { GovernanceArgValue, GovernanceCallView } from "./types";
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
-export type GovernanceReleaseContext = {
+type GovernanceReleaseContext = {
   pools: readonly { poolId: number; asset: string; symbol?: string; decimals?: number }[];
   assets: readonly { address: string; symbol: string; decimals: number }[];
   gamesMeta?: readonly { gameId: string; label: string }[];
 };
 
-export type GovernanceLine = {
+type GovernanceLine = {
   text: string;
   /**
    * Changes who controls the protocol or how long LPs get to react (governance, roles, delay,

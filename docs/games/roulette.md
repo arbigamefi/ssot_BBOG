@@ -43,5 +43,5 @@ The module always normalizes the decoded parameters into a single numbers bitmas
 
 The roulette room (`docs/design/04-page-blueprints.md` §4) lets the player put chips on any spots
 of the layout; the numbers under all chips are one bet, sent as a single numbers bitmask
-(`buildRouletteBitmask` in `apps/web/src/features/casino/room/params.ts`). The room quotes the
+(`apps/web/src/features/casino/roulette/roulette-game.ts`). The room quotes the
 same `amountPerRoll × 37 / k`, less the release's house edge, that `GameHub` pays.

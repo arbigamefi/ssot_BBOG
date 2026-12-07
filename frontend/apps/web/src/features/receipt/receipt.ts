@@ -3,27 +3,16 @@ import type { PlayerPaymentProof } from "@ssot/bet-index/player-payment";
 import type { CasinoOutcome } from "@ssot/ssot/domain";
 import type { BetRow } from "@ssot/ssot/bets";
 
-import { getExplorerTxUrl } from "../../app-shell/chain-registry";
-import type { CasinoRoundResult } from "../casino/room/resolution";
+import { getExplorerTxUrl } from "../../config/chain-registry";
+import type { CasinoRoundResult } from "../casino/room/use-result";
+import { fractionDigits, joined, splitAmount, type SignedAmount } from "../../lib/amount";
 import { buildReceiptPath } from "./receipt-path";
 
 // The receipt every bet prints, as data (docs/design/04-page-blueprints.md §1). The home page's
 // printer, the dice slip and the receipt page all print it. Receipts are exact: every amount keeps
 // the token's full decimals and nothing is rounded (02-voice-and-copy.md §6).
 
-export type SignedAmount = { sign: "+" | "−" | ""; whole: string; fraction: string };
-
-/** A figure as text: "2.19". */
-export const figureText = ({ whole, fraction }: SignedAmount) =>
-  fraction ? `${whole}.${fraction}` : whole;
-
-/** Text as a figure: "48.6". */
-export const figureOf = (text: string): SignedAmount => {
-  const [whole = "", fraction = ""] = text.split(".");
-  return { sign: "", whole, fraction };
-};
-
-export type ReceiptLine = {
+type ReceiptLine = {
   key:
     | "stake"
     | "won"
@@ -67,51 +56,6 @@ function toBigInt(value?: string) {
   } catch {
     return undefined;
   }
-}
-
-/** Fraction digits needed to show `value` exactly. */
-export function fractionDigits(value: bigint, decimals: number) {
-  const abs = value < 0n ? -value : value;
-  let digits = decimals;
-  while (digits > 0 && abs % 10n ** BigInt(decimals - digits + 1) === 0n) digits -= 1;
-  return digits;
-}
-
-/** An amount cut to `digits` decimals (never rounded up), split at the decimal point. */
-export function splitAmount(value: bigint, decimals: number, digits: number): SignedAmount {
-  const abs = value < 0n ? -value : value;
-  const base = 10n ** BigInt(decimals);
-  const fraction = (abs % base).toString().padStart(decimals, "0").slice(0, digits);
-  return {
-    sign: value > 0n ? "+" : value < 0n ? "−" : "",
-    whole: (abs / base).toLocaleString("en-US"),
-    fraction
-  };
-}
-
-/** An amount as text, without its sign. */
-export function joined(amount: SignedAmount) {
-  return amount.fraction ? `${amount.whole}.${amount.fraction}` : amount.whole;
-}
-
-/** Two decimals, or every decimal of an amount that two would print as zero. */
-export function figureDigits(value: bigint, decimals: number) {
-  const two = Math.min(2, decimals);
-  const abs = value < 0n ? -value : value;
-  return abs < 10n ** BigInt(decimals - two) ? Math.max(two, fractionDigits(value, decimals)) : two;
-}
-
-/** An amount exactly, with at least two decimals: `0.000012345678901234` for a fee in wei. */
-export function exactAmount(value: bigint, decimals: number) {
-  return joined(
-    splitAmount(value, decimals, Math.min(decimals, Math.max(2, fractionDigits(value, decimals))))
-  );
-}
-
-/** `8657…5639` for a VRF request id, `0x1f63…1013` for a hash. */
-export function shortId(value: string) {
-  const head = value.startsWith("0x") ? 6 : 4;
-  return value.length > head + 6 ? `${value.slice(0, head)}…${value.slice(-4)}` : value;
 }
 
 type Printed = Pick<Receipt, "net" | "lines">;

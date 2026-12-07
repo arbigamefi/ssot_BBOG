@@ -1,12 +1,4 @@
-import {
-  decodeEventLog,
-  getAddress,
-  type AbiEvent,
-  type Address,
-  type Hex,
-  type PublicClient
-} from "viem";
-import type { BetIndexEvent } from "@ssot/bet-index";
+import { type AbiEvent, type Address, type Hex, type PublicClient } from "viem";
 
 import { GAME_HUB_KEEPER_ABI } from "./abi.js";
 

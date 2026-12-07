@@ -3,9 +3,9 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import { HEADING } from "../../components/page-styles";
+import { HEADING } from "../../components/styles";
 import { ChangeList } from "./change-list";
-import { groupOperations, useGovernanceQueue } from "./useGovernance";
+import { groupOperations, useGovernanceQueue } from "./use-governance";
 
 /**
  * For liquidity providers: every change waiting in the 72-hour timelock or ready to execute, so one

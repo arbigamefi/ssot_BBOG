@@ -4,16 +4,16 @@ import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { NFT_WITHDRAWAL_ONE, type DomainDepositPosition } from "@ssot/ssot/domain";
 
-import { getAppChain } from "../../app-shell/chain-registry";
-import { requestWalletConnect } from "../../app-shell/wallet-connect-events";
+import { getAppChain } from "../../config/chain-registry";
+import { requestWalletConnect } from "../../lib/wallet-connect-events";
 import { formatLocalDateTime } from "../../i18n/format";
-import { formatUnits } from "../betting/model/units";
-import { DIVIDER, LINE_BUTTON, LINK, MAIN_BUTTON } from "../casino/table-room/styles";
-import { PrintedFigure } from "../receipt/printed-figure";
-import { splitAmount } from "../receipt/receipt";
-import { formatTokenAmount } from "../assets/format";
+import { formatUnits } from "../../lib/units";
+import { DIVIDER, LINE_BUTTON, LINK, MAIN_BUTTON } from "../../components/styles";
+import { PrintedFigure } from "../../components/printed-figure";
+import { splitAmount } from "../../lib/amount";
+import { formatTokenAmount } from "../../lib/format";
 import type { DepositBlock } from "./slip-model";
-import type { LiquidityPool, SlipMode } from "./useLiquidityPool";
+import type { LiquidityPool, SlipMode } from "./use-liquidity-pool";
 
 const MODES: readonly SlipMode[] = ["deposit", "withdraw"];
 const FOCUS_INSIDE =

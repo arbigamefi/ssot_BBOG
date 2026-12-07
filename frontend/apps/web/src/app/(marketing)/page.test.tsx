@@ -32,11 +32,11 @@ vi.mock("@tanstack/react-query", () => ({
   })
 }));
 
-vi.mock("../../ssot/release/ReleaseProvider", () => ({
+vi.mock("../../ssot/release/release-provider", () => ({
   useRelease: () => ({ release: state.release, chainId: state.chainId })
 }));
 
-vi.mock("../../features/betting/useRecentBets", () => ({
+vi.mock("../../features/betting/use-recent-bets", () => ({
   useRecentBets: () => ({
     data: state.bets,
     isPending: state.betsPending,
@@ -44,8 +44,8 @@ vi.mock("../../features/betting/useRecentBets", () => ({
   })
 }));
 
-vi.mock("../../features/casino/useDisabledGames", async (importActual) => ({
-  ...(await importActual<typeof import("../../features/casino/useDisabledGames")>()),
+vi.mock("../../features/casino/use-disabled-games", async (importActual) => ({
+  ...(await importActual<typeof import("../../features/casino/use-disabled-games")>()),
   useDisabledGameIds: () => state.disabled
 }));
 
@@ -276,8 +276,7 @@ describe("home page", () => {
         decimals: 6,
         lpCapital: 1_000_000n,
         lockedCapital: 250_000n,
-        turnover: 12_500_000n,
-        protocolFee: 0n
+        turnover: 12_500_000n
       },
       {
         address: USDC,
@@ -285,11 +284,10 @@ describe("home page", () => {
         decimals: 6,
         lpCapital: 500_000n,
         lockedCapital: 0n,
-        turnover: 0n,
-        protocolFee: 0n
+        turnover: 0n
       }
     ];
-    state.overview = { assets: rows };
+    state.overview = rows;
     const { rerender } = renderHome();
     const figures = screen.getByLabelText("House pool in USDC");
     expect(figures).toHaveTextContent("In the house pool1.50USDC");

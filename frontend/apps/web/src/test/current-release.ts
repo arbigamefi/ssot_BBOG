@@ -1,3 +1,4 @@
+// eslint-disable-next-line no-restricted-imports -- a test fixture the package does not publish
 import fixture from "../../../../packages/ssot/src/fixtures/release-v16.fixture.json";
 import type { ReleaseLoadResult, SSOTRelease } from "@ssot/ssot/release";
 

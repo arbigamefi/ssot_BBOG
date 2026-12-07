@@ -1,15 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { BetRow } from "@ssot/ssot/bets";
 
-import type { CasinoRoundResult } from "../casino/room/resolution";
-import {
-  exactAmount,
-  figureDigits,
-  receiptFromResult,
-  receiptFromRow,
-  shortId,
-  splitAmount
-} from "./receipt";
+import type { CasinoRoundResult } from "../casino/room/use-result";
+import { exactAmount, figureDigits, splitAmount } from "../../lib/amount";
+import { shortId } from "../../lib/format";
+import { receiptFromResult, receiptFromRow } from "./receipt";
 
 const HUB = "0x00000000000000000000000000000000000000a6";
 const TX = "0x7e24000000000000000000000000000000000000000000000000000000af90";

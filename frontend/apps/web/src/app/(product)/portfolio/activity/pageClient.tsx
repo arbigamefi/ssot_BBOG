@@ -4,8 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { SECTION_GRID } from "../../../../components/page-styles";
-import { FOCUS_ON_PAPER, LINK } from "../../../../features/casino/table-room/styles";
+import { FOCUS_ON_PAPER, LINK, SECTION_GRID } from "../../../../components/styles";
 import {
   BET_FILTERS,
   inBetFilter,
@@ -14,7 +13,7 @@ import {
 } from "../../../../features/portfolio/bet-line";
 import { BetList } from "../../../../features/portfolio/bet-list";
 import { PortfolioHead, useChainName } from "../../../../features/portfolio/portfolio-head";
-import { usePlayerBetLines } from "../../../../features/portfolio/usePlayerBetLines";
+import { usePlayerBetLines } from "../../../../features/portfolio/use-player-bet-lines";
 import { useSSOTSDK } from "../../../../ssot/sdk";
 
 /** The most bets the index returns for one player. */

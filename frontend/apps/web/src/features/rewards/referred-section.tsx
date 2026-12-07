@@ -5,15 +5,15 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import type { BetRow } from "@ssot/ssot/bets";
 
-import { HEADING, SECTION_GRID } from "../../components/page-styles";
-import { useRelease } from "../../ssot/release/ReleaseProvider";
+import { FOCUS_ON_PAPER, HEADING, SECTION_GRID } from "../../components/styles";
+import { useRelease } from "../../ssot/release/release-provider";
 import type { AffiliateBetsResponse } from "../betting/responses";
-import { FOCUS_ON_PAPER } from "../casino/table-room/styles";
 import { useGameName } from "../casino/use-game-name";
 import { betLine, isOpenBet, type BetStatus } from "../portfolio/bet-line";
 import { useLocalTime } from "../portfolio/portfolio-head";
-import { PrintedFigure } from "../receipt/printed-figure";
-import { exactAmount, shortId, splitAmount } from "../receipt/receipt";
+import { PrintedFigure } from "../../components/printed-figure";
+import { exactAmount, splitAmount } from "../../lib/amount";
+import { shortId } from "../../lib/format";
 
 const SHOWN = 10;
 const ROW =

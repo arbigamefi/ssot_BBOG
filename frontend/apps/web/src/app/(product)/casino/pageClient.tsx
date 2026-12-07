@@ -3,20 +3,19 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { getCasinoAccess, isBettingClosed } from "../../../app-shell/casino-access";
-import { getAppChain } from "../../../app-shell/chain-registry";
-import { SECTION_GRID } from "../../../components/page-styles";
+import { getCasinoAccess, isBettingClosed } from "../../../config/casino-access";
+import { getAppChain } from "../../../config/chain-registry";
+import { FOCUS_ON_CARBON, SECTION_GRID } from "../../../components/styles";
 import { TESTNET_USDC_FAUCET } from "../../../config/site";
-import { getDefaultCasinoPoolAssetContext } from "../../../features/assets/pool-asset";
+import { getDefaultCasinoPoolAssetContext } from "../../../ssot/release/pool-asset";
 import { useGameStubs } from "../../../features/casino/game-stubs";
+import { formatWinChance, winChanceRange } from "../../../features/casino/lobby-odds";
 import { LobbyTables, type LobbyTable } from "../../../features/casino/lobby-tables";
-import { FOCUS_ON_CARBON } from "../../../features/casino/table-room/styles";
-import { useCasinoStats } from "../../../features/casino/useCasinoStats";
-import { formatWinChance, winChanceRange } from "../../../features/casino/win-chances";
+import { useCasinoStats } from "../../../features/casino/use-casino-stats";
 import { BettingClosed, ClosedDock } from "../../../features/home/home-sections";
-import { PrintedFigure } from "../../../features/receipt/printed-figure";
-import { splitAmount, type SignedAmount } from "../../../features/receipt/receipt";
-import { useRelease } from "../../../ssot/release/ReleaseProvider";
+import { PrintedFigure } from "../../../components/printed-figure";
+import { splitAmount, type SignedAmount } from "../../../lib/amount";
+import { useRelease } from "../../../ssot/release/release-provider";
 
 /**
  * The casino lobby in Carbon copy, all on carbon. The tables are the page: one small felt table per

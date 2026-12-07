@@ -4,17 +4,17 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 import type { Address } from "@ssot/ssot/sdk";
 
-import { getCasinoAccess, isBettingClosed } from "../../../app-shell/casino-access";
-import { SECTION_GRID } from "../../../components/page-styles";
-import { useAffiliateBets } from "../../../features/betting/useAffiliateBets";
-import { RoomStrip } from "../../../features/casino/table-room/room-strip";
+import { getCasinoAccess, isBettingClosed } from "../../../config/casino-access";
+import { SECTION_GRID } from "../../../components/styles";
+import { useAffiliateBets } from "../../../features/betting/use-affiliate-bets";
+import { SiteStrip } from "../../../components/site-strip";
 import { useChainName } from "../../../features/portfolio/portfolio-head";
 import { EarnedSection } from "../../../features/rewards/earned-section";
 import { LinkSlip } from "../../../features/rewards/link-slip";
 import { ReferredSection } from "../../../features/rewards/referred-section";
 import { HowSection, TermsSection } from "../../../features/rewards/terms-section";
-import { useRewardPool } from "../../../features/rewards/useRewards";
-import { useRelease } from "../../../ssot/release/ReleaseProvider";
+import { useRewardPool } from "../../../features/rewards/use-rewards";
+import { useRelease } from "../../../ssot/release/release-provider";
 import { useSSOTSDK } from "../../../ssot/sdk";
 
 /** Referred bets read for the newest of them and for the players rewards may be locked for. */
@@ -40,7 +40,7 @@ export function RewardsPageClient() {
 
   return (
     <div className="bg-paper font-text text-body text-carbon">
-      <RoomStrip access={access} chainName={useChainName()} symbol={symbol} />
+      <SiteStrip access={access} chainName={useChainName()} symbol={symbol} />
       <header className="bg-carbon text-paper">
         <div className={`${SECTION_GRID} gap-y-10 pt-12 pb-section md:pt-16`}>
           <div className="lg:col-span-6">

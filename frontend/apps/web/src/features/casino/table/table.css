@@ -1,0 +1,239 @@
+/* ── The table layer (docs/design/01-brand.md §2, 10-design-tokens.md §3) ──
+ * A game table is a physical object: felt in a padded rail under one lamp,
+ * a carved lane, an ivory ball, chips. These materials are its only shadows
+ * and gradients; nothing on a page or on paper uses them.
+ * Sizes are variables on the felt so a phone can scale the whole table. */
+
+/* The felt inside its rail, lit from above. Holds the table's sizes. */
+@utility table-felt {
+  --rail-width: 20px;
+  --ball-size: 48px;
+  --groove-size: 62px;
+  --lane-top: 70px;
+  --chip-size: 34px;
+  border: var(--rail-width) solid transparent;
+  border-radius: 48px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+      padding-box,
+    radial-gradient(120% 90% at 50% 0%, hsl(var(--felt)) 0%, hsl(var(--felt-edge)) 100%) padding-box,
+    radial-gradient(140% 120% at 50% 0%, hsl(var(--table-sheen) / 0.08), transparent 40%) border-box,
+    linear-gradient(hsl(var(--rail-hi)), hsl(var(--rail)) 26%, hsl(var(--rail-lo))) border-box;
+  box-shadow:
+    inset 0 0 0 1px hsl(var(--table-shade) / 0.55),
+    inset 0 26px 40px -22px hsl(var(--table-shade) / 0.75),
+    inset 0 -18px 30px -24px hsl(var(--table-shade) / 0.6),
+    0 0 0 1px hsl(var(--table-sheen) / 0.07),
+    0 40px 80px -30px hsl(var(--table-shade) / 0.7);
+  color: hsl(var(--paper) / 0.92);
+  @media (max-width: 720px) {
+    --rail-width: 12px;
+    --ball-size: 34px;
+    --groove-size: 44px;
+    --lane-top: 58px;
+    --chip-size: 28px;
+    border-radius: 30px;
+  }
+}
+
+/* The pool of light from the lamp over the table. */
+@utility table-lamp {
+  background: radial-gradient(closest-side, hsl(var(--lamp) / 0.17), transparent);
+}
+
+/* The lights go down when a bet's number is in (12-motion.md §5): everything off the table dims
+ * while a table carries data-hushed, and on the felt only --hush-at stays lit. */
+@utility house-lights {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: filter 0.4s ease-out;
+    :root:has([data-hushed]) & {
+      filter: brightness(0.34);
+    }
+  }
+}
+
+@utility house-floor {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 0.4s ease-out;
+    :root:has([data-hushed]) & {
+      background-color: color-mix(in srgb, hsl(var(--carbon)) 34%, hsl(var(--table-shade)));
+    }
+  }
+}
+
+@utility table-hush {
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse var(--hush-size) at var(--hush-at),
+    transparent 45%,
+    hsl(var(--table-shade) / 0.38) 78%,
+    hsl(var(--table-shade) / 0.72) 130%
+  );
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 0.4s ease-out;
+    &[data-on] {
+      opacity: 1;
+    }
+  }
+}
+
+/* A chip: ink and paper segments around a paper inlay, all in proportion to its size. */
+@utility table-chip {
+  width: var(--chip-size);
+  height: var(--chip-size);
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      hsl(var(--paper)) 0 calc(var(--chip-size) * 0.206),
+      transparent calc(var(--chip-size) * 0.22)
+    ),
+    repeating-conic-gradient(hsl(var(--ink)) 0 15deg, hsl(var(--paper)) 15deg 30deg);
+  box-shadow:
+    inset 0 0 0 calc(var(--chip-size) * 0.09) hsl(var(--paper)),
+    0 3px 4px hsl(var(--table-shade) / 0.5);
+}
+
+/* A past result in a table's last results (a keno round's hits, a plinko ball's cup), brighter
+   when it paid more than the stake (data-paid), ringed when it is the latest (data-latest). */
+@utility table-result {
+  display: inline-grid;
+  place-items: center;
+  min-width: 38px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 13px;
+  box-shadow: inset 0 0 0 1.5px hsl(var(--paper) / 0.6);
+  color: hsl(var(--paper) / 0.6);
+  font: 800 13px/1 var(--font-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  &[data-paid] {
+    box-shadow: inset 0 0 0 1.5px hsl(var(--paper) / 0.92);
+    color: hsl(var(--paper) / 0.92);
+  }
+  &[data-latest] {
+    box-shadow:
+      inset 0 0 0 1.5px hsl(var(--paper) / 0.92),
+      0 0 0 2px hsl(var(--felt)),
+      0 0 0 3.5px hsl(var(--paper));
+    color: hsl(var(--paper) / 0.92);
+  }
+}
+
+/* The net amount of a win, lit on the felt; brighter for 10x or more. */
+@utility table-pay-glow {
+  text-shadow: 0 0 14px hsl(var(--lamp) / 0.45);
+  &[data-big] {
+    text-shadow: 0 0 22px hsl(var(--lamp) / 0.7);
+  }
+}
+
+/* The printer's status light, lit while it waits or prints. */
+@utility table-led {
+  border-radius: 50%;
+  background: hsl(var(--paper) / 0.22);
+  &[data-lit] {
+    background: hsl(var(--paper));
+    box-shadow: 0 0 6px 1px hsl(var(--paper) / 0.5);
+  }
+}
+
+/* On a phone the slip is a sheet docked to the bottom of the screen. */
+@utility table-sheet {
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -14px 34px hsl(var(--table-shade) / 0.5);
+}
+
+/* A table seen from across the floor: its rail and felt, and its lamp lit where you are. */
+@utility table-mini {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 3px 5px;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, hsl(var(--felt)) 0%, hsl(var(--felt-edge)) 100%) padding-box,
+    linear-gradient(hsl(var(--rail-hi)), hsl(var(--rail)) 26%, hsl(var(--rail-lo))) border-box;
+  box-shadow: 0 0 0 1px hsl(var(--table-sheen) / 0.07);
+  filter: brightness(0.86);
+  transition: filter 0.2s ease-out;
+  :where(a:hover, a:focus-visible) & {
+    filter: none;
+  }
+  :where(a[aria-current]) & {
+    background:
+      radial-gradient(90% 100% at 50% 0%, hsl(var(--lamp) / 0.34), transparent) padding-box,
+      radial-gradient(120% 90% at 50% 0%, hsl(var(--felt)) 0%, hsl(var(--felt-edge)) 100%)
+        padding-box,
+      linear-gradient(hsl(var(--rail-hi)), hsl(var(--rail)) 26%, hsl(var(--rail-lo))) border-box;
+    box-shadow: 0 0 0 2px hsl(var(--paper));
+    filter: none;
+  }
+}
+
+@keyframes print-glow {
+  0% {
+    filter: none;
+  }
+  25% {
+    filter: brightness(2) drop-shadow(0 0 6px hsl(var(--paper) / 0.5));
+  }
+  100% {
+    filter: brightness(1.3);
+  }
+}
+
+@keyframes lamp-warm {
+  30% {
+    transform: scale(1.12);
+    filter: brightness(2.2);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes lamp-warm-big {
+  25% {
+    transform: scale(1.3);
+    filter: brightness(3.6);
+  }
+  60% {
+    transform: scale(1.15);
+    filter: brightness(2.2);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1.4);
+  }
+}
+
+@keyframes pay-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+}
+
+@keyframes pay-pulse {
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes settle {
+  from {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes led-blink {
+  50% {
+    opacity: 0.25;
+    box-shadow: none;
+  }
+}

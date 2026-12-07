@@ -27,4 +27,4 @@ for module in Dice CoinToss Roulette Keno Plinko Slots Baccarat SicBo; do
 done
 export MODULE_ORACLE_RPC="$BANK_ANVIL_RPC"
 export MODULE_ORACLE_ARTIFACTS="$ARTIFACTS"
-pnpm -C frontend/apps/web test src/features/casino/room/reserve-ratio.anvil.test.ts
+pnpm -C frontend/apps/web test src/features/casino/module-oracle.anvil.test.ts

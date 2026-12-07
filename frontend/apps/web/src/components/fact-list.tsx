@@ -1,8 +1,8 @@
 import * as React from "react";
 
-import { getExplorerAddressUrl } from "../app-shell/chain-registry";
-import { shortHex } from "../features/assets/format";
-import { FOCUS_ON_PAPER, LINK } from "../features/casino/table-room/styles";
+import { getExplorerAddressUrl } from "../config/chain-registry";
+import { shortHex } from "../lib/format";
+import { FOCUS_ON_PAPER, LINK } from "./styles";
 
 /** Facts on paper, one ruled line each: what it is, and its value at the right. */
 export function FactList({ children }: { children: React.ReactNode }) {

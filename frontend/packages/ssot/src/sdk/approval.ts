@@ -10,10 +10,10 @@
  * When such tokens are introduced, extend the release manifest to include an approvePolicy
  * per asset and implement reset-then-approve in the pipeline.
  */
-export function planExactApproval(params: {
-  allowance: bigint;
-  required: bigint;
-}): { needsApproval: boolean; approveAmount?: bigint } {
+export function planExactApproval(params: { allowance: bigint; required: bigint }): {
+  needsApproval: boolean;
+  approveAmount?: bigint;
+} {
   const { allowance, required } = params;
   if (allowance >= required) return { needsApproval: false };
   return { needsApproval: true, approveAmount: required };

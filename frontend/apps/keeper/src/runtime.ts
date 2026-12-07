@@ -12,8 +12,7 @@ import {
   webSocket,
   type Address,
   type Hex,
-  type PublicClient,
-  type WalletClient
+  type PublicClient
 } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import {

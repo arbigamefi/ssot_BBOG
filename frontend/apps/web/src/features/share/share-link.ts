@@ -1,6 +1,6 @@
 import { normalizeReferralAddress } from "../referral/referral-link";
 
-export type SharePlatform = "telegram" | "x";
+type SharePlatform = "telegram" | "x";
 
 const DEFAULT_ORIGIN = "https://arbigamefi.invalid";
 

@@ -4,15 +4,18 @@ import * as React from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { getCasinoAccess, isBettingClosed } from "../../app-shell/casino-access";
-import { getAppChain } from "../../app-shell/chain-registry";
-import { useCompliance } from "../../app-shell/compliance";
+import { getCasinoAccess, isBettingClosed } from "../../config/casino-access";
+import { getAppChain } from "../../config/chain-registry";
+import { useCompliance } from "../compliance";
 import {
+  FOCUS_ON_CARBON,
+  FOCUS_ON_PAPER,
   HEADING,
+  LINK,
   OUTLINE_ON_CARBON,
   PAPER_BUTTON,
   SECTION_GRID
-} from "../../components/page-styles";
+} from "../../components/styles";
 import {
   OFFICIAL_CHANNELS,
   SEPOLIA_CASINO_URL,
@@ -20,9 +23,8 @@ import {
   TESTNET_ETH_FAUCET,
   TESTNET_USDC_FAUCET
 } from "../../config/site";
-import { useRelease } from "../../ssot/release/ReleaseProvider";
-import { RoomStrip } from "../casino/table-room/room-strip";
-import { FOCUS_ON_CARBON, FOCUS_ON_PAPER, LINK } from "../casino/table-room/styles";
+import { useRelease } from "../../ssot/release/release-provider";
+import { SiteStrip } from "../../components/site-strip";
 
 /** Questions by the moment a player asks them (`support.groups` in every locale). */
 export const SUPPORT_GROUPS = [
@@ -70,7 +72,7 @@ export function SupportPage() {
 
   return (
     <div className="bg-paper font-text text-body text-carbon">
-      <RoomStrip access={access} chainName={chain} symbol={symbol} />
+      <SiteStrip access={access} chainName={chain} symbol={symbol} />
       <header className="bg-carbon text-paper">
         <div className={`${SECTION_GRID} gap-y-10 pt-12 pb-section md:pt-16`}>
           <div className="lg:col-span-6">

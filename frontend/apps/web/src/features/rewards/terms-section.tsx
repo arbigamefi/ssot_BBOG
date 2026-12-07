@@ -3,11 +3,10 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { HEADING, SECTION_GRID } from "../../components/page-styles";
-import { useRelease } from "../../ssot/release/ReleaseProvider";
-import { DIVIDER } from "../casino/table-room/styles";
-import { exactAmount } from "../receipt/receipt";
-import { useRewardPool, useRewardTerms } from "./useRewards";
+import { DIVIDER, HEADING, SECTION_GRID } from "../../components/styles";
+import { useRelease } from "../../ssot/release/release-provider";
+import { exactAmount } from "../../lib/amount";
+import { useRewardPool, useRewardTerms } from "./use-rewards";
 
 const STEPS = ["share", "bet", "claim"] as const;
 /** What a reward depends on (`rewards.terms.items` in every locale). */

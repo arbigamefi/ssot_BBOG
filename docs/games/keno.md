@@ -68,7 +68,7 @@ Note: for `played=5`, the all-hit max factor is 500.5x gross before fee-on-payou
 
 ## Frontend
 
-The room is a Carbon copy table (`frontend/apps/web/src/features/casino/keno-room/`;
+The room is a Carbon copy table (`frontend/apps/web/src/features/casino/keno/`;
 `docs/design/04-page-blueprints.md` §4, `12-motion.md` §5). Its pays come from the gain table in
 `@ssot/ssot/keno-gains`: one round pays `floor(stake * gainFactor / 10000)` gross, less the
 release's house edge (`keno-model.ts`). The pay strip and the slip round quotes down to two

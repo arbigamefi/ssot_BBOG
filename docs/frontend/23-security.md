@@ -29,7 +29,7 @@ capture host; it still permits inline scripts/styles. Keep these allowances
 explicit when reviewing changes rather than treating CSP as complete XSS protection.
 
 The mainnet casino and LP deposit switches in
-[casino-access.ts](../../frontend/apps/web/src/app-shell/casino-access.ts) control
+[casino-access.ts](../../frontend/apps/web/src/config/casino-access.ts) control
 website availability. They do not pause contracts or confer deployment authority.
 
 Review wallet/dependency and lockfile changes together. Preserve the checked-in

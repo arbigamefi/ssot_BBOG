@@ -9,8 +9,8 @@ import en from "../../i18n/locales/en/common.json";
 
 const state = vi.hoisted(() => ({ release: undefined as any }));
 
-vi.mock("../../app-shell/casino-access", () => ({ getCasinoAccess: () => "testnet" }));
-vi.mock("../../ssot/release/ReleaseProvider", () => ({
+vi.mock("../../config/casino-access", () => ({ getCasinoAccess: () => "testnet" }));
+vi.mock("../../ssot/release/release-provider", () => ({
   useRelease: () => ({ chainId: 84532, release: state.release })
 }));
 

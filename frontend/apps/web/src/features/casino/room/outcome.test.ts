@@ -11,7 +11,7 @@ import {
 import type { DomainBet } from "@ssot/ssot";
 import { describe, expect, it } from "vitest";
 
-import { deriveCasinoOutcome } from "./outcome";
+import { deriveCasinoOutcome } from "@ssot/ssot/domain";
 
 const baseBet: DomainBet = {
   betId: 11n,

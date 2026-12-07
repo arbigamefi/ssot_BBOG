@@ -1,4 +1,4 @@
-import { parseDecimalToUnits } from "../../betting/model/units";
+import { parseDecimalToUnits } from "../../../lib/units";
 
 const DECIMAL_INPUT_PATTERN = /[^\d.]/g;
 
@@ -20,9 +20,4 @@ export function betAmountInputToRaw(input: string, decimals: number): bigint {
     normalized.endsWith(".") ? normalized.slice(0, -1) : normalized,
     decimals
   );
-}
-
-export function betAmountInputToNumber(input: string): number {
-  const value = Number(input);
-  return Number.isFinite(value) ? value : 0;
 }

@@ -5,15 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
-import { getCasinoAccess } from "../../app-shell/casino-access";
-import { getAppChain } from "../../app-shell/chain-registry";
-import { WALLET_NAV } from "../../app-shell/site-nav";
-import { requestWalletConnect } from "../../app-shell/wallet-connect-events";
-import { PAPER_BUTTON, SECTION_GRID } from "../../components/page-styles";
-import { useRelease } from "../../ssot/release/ReleaseProvider";
+import { getCasinoAccess } from "../../config/casino-access";
+import { getAppChain } from "../../config/chain-registry";
+import { WALLET_NAV } from "../../config/site-nav";
+import { requestWalletConnect } from "../../lib/wallet-connect-events";
+import { FOCUS_ON_CARBON, PAPER_BUTTON, SECTION_GRID } from "../../components/styles";
+import { useRelease } from "../../ssot/release/release-provider";
 import { useSSOTSDK } from "../../ssot/sdk";
-import { RoomStrip } from "../casino/table-room/room-strip";
-import { FOCUS_ON_CARBON } from "../casino/table-room/styles";
+import { SiteStrip } from "../../components/site-strip";
 
 export function useChainName() {
   const { chainId } = useRelease();
@@ -48,7 +47,7 @@ export function PortfolioHead({
 
   return (
     <>
-      <RoomStrip
+      <SiteStrip
         access={getCasinoAccess(chainId)}
         chainName={chainName}
         symbol={release?.assets[0]?.symbol ?? "USDC"}

@@ -3,18 +3,7 @@ import { getContractAbis } from "../../abis/index.mjs";
 import { describe, expect, it } from "vitest";
 import { encodeStakeSpec } from "../../encoding/stakeSpec";
 import { quoteNftWithdrawal, MAX_TREE_CAPITAL } from "../liquidityVault";
-import {
-  nftFixture,
-  OWNER,
-  VAULT,
-  BANK,
-  ASSET,
-  OTHER,
-  HASH,
-  GAME,
-  FIRST_ID,
-  ONE
-} from "./fixtures/nft";
+import { nftFixture, OWNER, VAULT, ASSET, OTHER, HASH, GAME, FIRST_ID, ONE } from "./fixtures/nft";
 
 describe("NFT liquidity SDK", () => {
   it("enumerates NFT IDs at one pinned block, keeping NFT count separate from assets", async () => {

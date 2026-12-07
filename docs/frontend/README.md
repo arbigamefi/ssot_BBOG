@@ -1,7 +1,7 @@
 # Frontend architecture and release data
 
-The workspace contains the Next.js web app, permissionless keeper, shared UI,
-contract SDK (`@ssot/ssot`), and durable Postgres bet index (`@ssot/bet-index`).
+The workspace contains the Next.js web app, permissionless keeper, contract SDK
+(`@ssot/ssot`), and durable Postgres bet index (`@ssot/bet-index`).
 See the [workspace scripts](../../frontend/package.json) and [engineering index](INDEX.md).
 
 ## Release metadata

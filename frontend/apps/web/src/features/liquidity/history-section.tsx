@@ -4,11 +4,10 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 import type { VaultProviderLedgerEntry } from "@ssot/ssot/sdk";
 
-import { getExplorerTxUrl } from "../../app-shell/chain-registry";
-import { FOCUS_ON_PAPER, LINK } from "../casino/table-room/styles";
-import { formatTokenAmount, shortHex } from "../assets/format";
-import { HEADING, SECTION_GRID } from "../../components/page-styles";
-import type { LiquidityPool } from "./useLiquidityPool";
+import { getExplorerTxUrl } from "../../config/chain-registry";
+import { FOCUS_ON_PAPER, HEADING, LINK, SECTION_GRID } from "../../components/styles";
+import { formatTokenAmount, shortHex } from "../../lib/format";
+import type { LiquidityPool } from "./use-liquidity-pool";
 
 /** The connected wallet's deposits, withdrawals and NFT transfers in this pool. */
 export function HistorySection({ pool }: { pool: LiquidityPool }) {

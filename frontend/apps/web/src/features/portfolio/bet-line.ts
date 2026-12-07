@@ -49,7 +49,7 @@ function unsigned(value?: string) {
   }
 }
 
-export function betStatus(row: Pick<BetRow, "state" | "stake" | "payout" | "refundAmount">) {
+function betStatus(row: Pick<BetRow, "state" | "stake" | "payout" | "refundAmount">) {
   if (row.state !== "finalized") return row.state satisfies BetStatus;
   const net = getCasinoFinancials(row)?.net;
   if (net == null) return "settled";

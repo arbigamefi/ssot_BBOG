@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
-import { gameKey } from "./game-key";
+import { gameKey } from "./games";
 
 /** A game's name in the reader's language, else the release's own label for it. */
 export function useGameName() {

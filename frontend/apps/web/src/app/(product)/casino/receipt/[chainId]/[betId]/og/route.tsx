@@ -9,7 +9,7 @@ import {
 import { parseStrictRequestChainId } from "../../../../../../../server/chain";
 import { queryBetReceipt } from "../../../../../../../server/betting/bet-receipt";
 import { parseBetId, parseReceiptHub } from "../../../../../../../server/params";
-import { formatTokenAmount } from "../../../../../../../features/assets/format";
+import { formatTokenAmount } from "../../../../../../../lib/format";
 import {
   mergeHeaders,
   publicReadRateLimit

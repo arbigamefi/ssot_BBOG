@@ -5,7 +5,9 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { PrintedReceipt, RECEIPT_LINK } from "../receipt/printed-receipt";
-import { joined as joinedAmount, type Receipt as PrintedData } from "../receipt/receipt";
+import { joined } from "../../lib/amount";
+import { reducedMotion } from "../../lib/reduced-motion";
+import type { Receipt as PrintedData } from "../receipt/receipt";
 
 export type PrintableReceipt = PrintedData & { game: string; symbol: string };
 
@@ -13,9 +15,7 @@ type Phase = "first" | "tearing" | "again";
 
 const REPRINT_TIMING = { "--print-time": "1.5s", "--print-delay": "0.05s" } as React.CSSProperties;
 
-function joined(receipt: PrintableReceipt) {
-  return `${receipt.net.sign}${joinedAmount(receipt.net)}`;
-}
+const signed = ({ net }: PrintableReceipt) => `${net.sign}${joined(net)}`;
 
 /**
  * The hero's receipt printer. It prints the latest settled bets, wins and losses alike;
@@ -51,13 +51,13 @@ export function ReceiptPrinter({
     if (!next) return;
     setShownId(next.betId);
     setAnnouncement(
-      t("announce", { id: next.betId, game: next.game, net: joined(next), symbol: next.symbol })
+      t("announce", { id: next.betId, game: next.game, net: signed(next), symbol: next.symbol })
     );
   };
 
   const reprint = () => {
     if (phase === "tearing") return;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? true) {
+    if (reducedMotion()) {
       printNext();
       return;
     }
@@ -126,7 +126,6 @@ function Receipt({
   phase: Phase;
   onAnimationEnd: (event: React.AnimationEvent<HTMLElement>) => void;
 }) {
-  const t = useTranslations("home.receipt");
   const tReceipt = useTranslations("receipt");
 
   return (

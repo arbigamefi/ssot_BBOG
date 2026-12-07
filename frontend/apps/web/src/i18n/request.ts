@@ -10,7 +10,7 @@ import {
 } from "./config";
 import { getMessages } from "./messages";
 
-export async function resolveRequestLocale(): Promise<AppLocale> {
+async function resolveRequestLocale(): Promise<AppLocale> {
   const cookieLocale = normalizeLocale((await cookies()).get(ARBI_LOCALE_COOKIE)?.value);
   if (cookieLocale) return cookieLocale;
 

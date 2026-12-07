@@ -23,7 +23,7 @@ const state = vi.hoisted(() => ({
 const toastMock = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/portfolio/claims" }));
-vi.mock("../../../../ssot/release/ReleaseProvider", () => ({
+vi.mock("../../../../ssot/release/release-provider", () => ({
   useRelease: () => ({
     chainId: 84532,
     readOnly: state.readOnly,

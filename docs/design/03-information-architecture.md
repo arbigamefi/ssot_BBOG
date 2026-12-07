@@ -1,11 +1,5 @@
 # 03 · Information Architecture
 
-| Owner | Product + Frontend |
-| Status | Active |
-| Last Updated | 2026-12-07 |
-| Depends on | `02-voice-and-copy.md`, `../strategy/fullstack-product-architecture.md`, `../architecture/overview.md` |
-| Supersedes | Draft v1 IA matrix |
-
 The IA supports a B2C casino product on a protocol-grade settlement
 kernel. It should make the primary betting loop obvious while keeping proof,
 portfolio, liquidity, and ops surfaces accessible. Names follow the terms in

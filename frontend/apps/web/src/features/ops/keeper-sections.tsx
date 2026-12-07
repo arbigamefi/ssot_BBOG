@@ -5,11 +5,10 @@ import { useLocale, useTranslations } from "next-intl";
 import type { SSOTRelease } from "@ssot/ssot/release";
 
 import { ExplorerAddress, Fact, FactList } from "../../components/fact-list";
-import { HEADING, SECTION_GRID } from "../../components/page-styles";
+import { FOCUS_ON_PAPER, HEADING, LINK, SECTION_GRID } from "../../components/styles";
 import { formatLocalDateTime } from "../../i18n/format";
 import type { KeeperHealthSnapshot, KeeperPoolHealth } from "../../server/ops/keeper-health";
-import { formatTokenAmount } from "../assets/format";
-import { FOCUS_ON_PAPER, LINK } from "../casino/table-room/styles";
+import { formatTokenAmount } from "../../lib/format";
 import { buildReceiptPath } from "../receipt/receipt-path";
 
 function Section({
