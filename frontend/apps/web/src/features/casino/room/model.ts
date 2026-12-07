@@ -3,6 +3,8 @@ export type GameMeta = {
   slug: string;
   label: string;
   module: `0x${string}`;
+  /** The most rounds the release gives the game; the chain's own limit wins once it is read. */
+  maxBetCount?: number;
 };
 
 export type BetStatus = "won" | "lost" | "pending" | "settled" | "cancelled" | "voided";
@@ -13,13 +15,15 @@ export function toGameMeta(raw: unknown): GameMeta {
     slug?: unknown;
     label?: unknown;
     module?: unknown;
+    maxBetCount?: number;
   };
 
   return {
     gameId: source.gameId as `0x${string}`,
     slug: String(source.slug),
     label: String(source.label),
-    module: source.module as `0x${string}`
+    module: source.module as `0x${string}`,
+    maxBetCount: source.maxBetCount
   };
 }
 
