@@ -183,10 +183,6 @@ export type ReconcilePlaceBetTxResult =
   | { ok: true; betId: bigint; source: "receipt" }
   | { ok: false; error: DomainError };
 
-export type BindPlaceBetTxResult =
-  | { ok: true; betId: bigint; source: "manual" }
-  | { ok: false; error: DomainError };
-
 export interface SSOTGameHubAPI {
   getGameConfig(gameId: Hex, opts?: { blockNumber?: bigint }): Promise<GameConfig>;
   isGameDisabled(gameId: Hex, opts?: { blockNumber?: bigint }): Promise<boolean>;
@@ -203,12 +199,6 @@ export interface SSOTGameHubAPI {
    * This is a pure read operation: it will NOT send any transaction.
    */
   reconcilePlaceBetTx(txHash: Hex): Promise<ReconcilePlaceBetTxResult>;
-
-  /**
-   * Manual bind for when reconciliation is unavailable (or the user already knows the betId).
-   * MUST verify that bet.player equals the connected wallet account.
-   */
-  bindPlaceBetTx(txHash: Hex, betId: bigint): Promise<BindPlaceBetTxResult>;
 
   refund(betId: bigint): Promise<TxResult>;
 
@@ -284,9 +274,6 @@ export interface SSOTBankAPI {
   /** Permissionless trigger; payment goes only to the specified player. */
   claimPlayerPayable(poolId: number, player?: Address): Promise<TxResult>;
 
-  /** Player's cumulative turnover (used for XP unlock eligibility check). */
-  playerTurnover(poolId: number, player: Address): Promise<bigint>;
-
   /** The player's open holds in this pool's Bank and MAX_OPEN_HOLDS_PER_PLAYER, at one block. */
   getOpenHolds(
     poolId: number,
@@ -294,19 +281,8 @@ export interface SSOTBankAPI {
     opts?: { blockNumber?: bigint }
   ): Promise<{ open: bigint; max: bigint }>;
 
-  // Protocol fee claim (governance only)
-  claimProtocolFees(
-    poolId: number,
-    amount: bigint,
-    receiver: Address
-  ): Promise<TxResult & { claimed?: bigint }>;
-
   // XP claim + bucket management
-  claimXPAccrued(
-    poolId: number,
-    amount: bigint,
-    receiver: Address
-  ): Promise<TxResult & { claimed?: bigint }>;
+  claimXPAccrued(poolId: number, amount: bigint, receiver: Address): Promise<TxResult>;
   getXPBuckets(poolId: number, payee: Address): Promise<DomainXPBuckets>;
   /** When a referral reward becomes claimable in this pool. */
   getRewardRules(poolId: number): Promise<DomainRewardRules>;

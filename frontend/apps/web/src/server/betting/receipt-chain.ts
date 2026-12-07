@@ -1,20 +1,13 @@
-import {
-  getAddress,
-  parseEventLogs,
-  type AbiEvent,
-  type Address,
-  type Hex,
-  type PublicClient
-} from "viem";
+import { getAddress, type AbiEvent, type Hex, type PublicClient } from "viem";
 import { getCasinoFinancials } from "@ssot/bet-index/financials";
-import { decodeHouseEdgeLog } from "@ssot/bet-index/house-edge";
+import { foldBetIndexEvents, TERMINAL_GAMEHUB_EVENTS } from "@ssot/bet-index/lifecycle";
 import { extractPlayerPaymentProof } from "@ssot/bet-index/player-payment";
+import { readTerminalBet } from "@ssot/bet-index/terminal-bet";
 import { readSettledBetRefund } from "@ssot/bet-index/terminal-refund";
+import type { BetIndexEvent, BetRow, GameHubEventName } from "@ssot/bet-index/types";
 import { getContractAbis } from "@ssot/ssot/abis";
-import { applyGameHubEventToBet, type BetRow, type GameHubEventName } from "@ssot/ssot/bets";
 import { loadEmbeddedRelease } from "@ssot/ssot/release";
 
-import { TERMINAL_GAMEHUB_EVENTS } from "../../features/betting/bet-state";
 import { lastBlockAtOrBefore } from "../block-time";
 import { createServerPublicClient } from "../rpc-client";
 
@@ -84,7 +77,7 @@ async function getBetLogs(
   return found;
 }
 
-/** The bet's row after its logs, oldest first, with chain times and a settlement's unused stake. */
+/** The bet's row after its logs, with chain times and a settlement's unused stake. */
 async function rowFromLogs({ betId, client, gameHub }: GameHub, chainId: number, logs: BetLog[]) {
   const times = new Map<bigint, number>();
   await Promise.all(
@@ -96,35 +89,29 @@ async function rowFromLogs({ betId, client, gameHub }: GameHub, chainId: number,
       }
     })
   );
-  let row: BetRow | undefined;
-  for (const log of logs.sort(
-    (a, b) => Number(a.blockNumber - b.blockNumber) || a.logIndex - b.logIndex
-  )) {
-    let { args } = log;
-    if (log.eventName === "BetFinalized") {
+  const events = await Promise.all(
+    logs.map(async ({ args, blockNumber, eventName, logIndex, transactionHash }) => {
+      const event: BetIndexEvent = {
+        args,
+        blockNumber,
+        blockTimestamp: times.get(blockNumber),
+        chainId,
+        eventName,
+        gameHub,
+        logIndex,
+        txHash: transactionHash
+      };
+      if (eventName !== "BetFinalized") return event;
       try {
-        args = {
-          ...args,
-          refundAmount: await readSettledBetRefund({ client, gameHub, betId, args })
-        };
+        const refundAmount = await readSettledBetRefund({ client, gameHub, betId, args });
+        return { ...event, args: { ...args, refundAmount } };
       } catch {
         // Preserve lifecycle facts; missing refund remains unknown to financial views.
+        return event;
       }
-    }
-    row = applyGameHubEventToBet(row, {
-      args,
-      blockNumber: Number(log.blockNumber),
-      chainId,
-      eventName: log.eventName,
-      gameHub,
-      txHash: log.transactionHash
-    });
-    const time = times.get(log.blockNumber);
-    if (time == null) continue;
-    if (log.eventName === "BetPlaced") row.placedAt = time;
-    row.updatedAt = time;
-  }
-  return row;
+    })
+  );
+  return foldBetIndexEvents(events)[0];
 }
 
 /**
@@ -214,6 +201,7 @@ export async function findBetOnChain(
 
   const row = await rowFromLogs(hub, query.chainId, logs);
   if (!row) return null;
+  row.placedAt = Number(placedAt) * 1000;
   return chainState && row.state !== chainState
     ? { row: { ...row, state: chainState }, incomplete: true }
     : { row, incomplete: false };
@@ -222,129 +210,27 @@ export async function findBetOnChain(
 /** A finished bet's row and payment, from its terminal transaction and the bet in storage. */
 export async function proveTerminalTx({ txHash, ...query }: Query & { txHash: Hex }) {
   const { betId, client, gameHub } = loadGameHub(query);
-  const read = (functionName: "getBet" | "getBetReferralPayees") =>
-    client.readContract({ address: gameHub, abi: GameHubAbi, functionName, args: [betId] });
-  const [bet, receipt, referrers] = await Promise.all([
-    read("getBet") as Promise<any>,
-    client.getTransactionReceipt({ hash: txHash }),
-    read("getBetReferralPayees") as Promise<readonly [Address, Address]>
-  ]);
-  const terminal = (
-    parseEventLogs({
-      abi: GameHubAbi,
-      eventName: [...TERMINAL_GAMEHUB_EVENTS],
-      logs: receipt.logs
-    }) as unknown as Array<BetLog & { address: Address }>
-  ).find(
-    (log) =>
-      log.address.toLowerCase() === gameHub.toLowerCase() &&
-      BigInt(log.args.positionId as bigint) === betId
-  );
-  if (!terminal) return null;
-
-  const { timestamp } = await client.getBlock({ blockNumber: receipt.blockNumber });
-  const row: BetRow = {
-    asset: getAddress(bet.asset),
-    betId: query.betId,
+  const terminal = await readTerminalBet({
+    abi: GameHubAbi,
+    betId,
     chainId: query.chainId,
+    client,
     gameHub,
-    gameId: bet.gameId as Hex,
-    id: `${query.chainId}:${gameHub.toLowerCase()}:${query.betId}`,
-    lastEventName: terminal.eventName,
-    lastTxHash: txHash,
-    placedAt: secondsToMs(bet.placedAt),
-    refundDeadline: secondsToMs(bet.refundDeadline),
-    player: getAddress(bet.player),
-    referrerL1: getAddress(referrers[0]),
-    referrerL2: getAddress(referrers[1]),
-    randomHash: bet.randomHash as Hex,
-    requestId: String(bet.requestId),
-    stake: String(bet.stake),
-    terminalTxHash: txHash,
-    updatedAt: Number(timestamp) * 1000,
-    updatedBlock: Number(receipt.blockNumber),
-    ...(await terminalFacts({ betId, client, gameHub, terminal, txHash }))
-  };
-  const edge =
-    terminal.eventName === "BetFinalized"
-      ? decodeHouseEdgeLog({
-          betId,
-          blockTimestamp: row.updatedAt,
-          chainId: query.chainId,
-          gameHub,
-          receipt
-        })
-      : null;
-  if (edge) row.houseEdge = houseEdgeFromEvent(edge.args);
+    txHash
+  });
+  if (!terminal) return null;
+  const { bank, logs, row } = terminal;
   const amount = getCasinoFinancials(row)?.returned;
   const payment =
     amount == null
       ? undefined
       : extractPlayerPaymentProof({
-          logs: receipt.logs,
-          bank: getAddress(bet.bank),
-          asset: getAddress(bet.asset),
-          player: getAddress(bet.player),
+          logs,
+          bank,
+          asset: row.asset!,
+          player: row.player!,
           betId,
           amount
         });
   return { row, payment };
-}
-
-async function terminalFacts({
-  betId,
-  client,
-  gameHub,
-  terminal: { args, eventName },
-  txHash
-}: {
-  betId: bigint;
-  client: PublicClient;
-  gameHub: Address;
-  terminal: BetLog;
-  txHash: Hex;
-}): Promise<Pick<BetRow, "state"> & Partial<BetRow>> {
-  if (eventName === "BetFinalized")
-    return {
-      state: "finalized",
-      finalizedTxHash: txHash,
-      payoutGross: String(args.payoutGross),
-      payout: String(args.payoutNet),
-      refundAmount: String(await readSettledBetRefund({ client, gameHub, betId, args }))
-    };
-  // ADR-0037 §7.4: the whole stake became a player payable; nothing was paid out.
-  if (eventName === "BetVoided")
-    return {
-      state: "voided",
-      voidedTxHash: txHash,
-      refundAmount: String(args.stake),
-      payout: "0",
-      payoutGross: "0",
-      voidCaller: getAddress(args.caller as string),
-      voidSettlementErrorPrefix: args.settlementErrorPrefix as Hex
-    };
-  return {
-    state: "refunded",
-    refundedTxHash: txHash,
-    refundAmount: String(args.refundAmount),
-    payout: String(args.refundAmount)
-  };
-}
-
-function houseEdgeFromEvent(args: Record<string, unknown>): BetRow["houseEdge"] {
-  return {
-    edge: String(args.edge),
-    houseEdgeBps: Number(args.houseEdgeBps),
-    lpRetained: String(args.lpRetained),
-    operatorShare: String(args.operatorShare),
-    protocolFee: String(args.protocolFee),
-    r0: String(args.r0),
-    r1: String(args.r1),
-    r2: String(args.r2),
-    usedTurnover: String(args.usedTurnover)
-  };
-}
-
-function secondsToMs(value: unknown) {
-  return Number(value ?? 0) > 0 ? Number(value) * 1000 : undefined;
 }

@@ -11,7 +11,8 @@ import {
 } from "viem";
 import { BANK_KEEPER_ABI, GAME_HUB_KEEPER_ABI } from "./abi.js";
 import { createMemoryBetIndexStore, type BetIndexStore } from "@ssot/bet-index";
-import { CASINO_TRANSACTION_GAS, createKeeperRuntime, type KeeperRuntime } from "./runtime.js";
+import { CASINO_TRANSACTION_GAS } from "./contracts.js";
+import { createKeeperRuntime, type KeeperRuntime } from "./runtime.js";
 import type { KeeperConfig, KeeperLogger } from "./types.js";
 
 const mock = vi.hoisted(() => ({

@@ -119,10 +119,10 @@ describe.skipIf(!url)("PostgreSQL recovery integration", () => {
       blockNumber: 200n
     });
     const query = { chainId: 8453, gameHub: HUB, afterBetId: 0n, limit: 1 };
-    expect(await second.getRandomReadyBetIds(query)).toEqual([1n]);
-    expect(await second.getRandomReadyBetIds({ ...query, afterBetId: 1n })).toEqual([10n]);
-    expect(await second.getRandomReadyBetIds({ ...query, gameHub: OTHER })).toEqual([99n]);
-    expect(await second.getRandomReadyBetIds({ ...query, chainId: 84532 })).toEqual([]);
+    expect(await second.getUnresolvedBetIds(query)).toEqual([1n]);
+    expect(await second.getUnresolvedBetIds({ ...query, afterBetId: 1n })).toEqual([10n]);
+    expect(await second.getUnresolvedBetIds({ ...query, gameHub: OTHER })).toEqual([99n]);
+    expect(await second.getUnresolvedBetIds({ ...query, chainId: 84532 })).toEqual([]);
   });
 
   it("recovers pending VRF across connections without duplicating ready bets or resurrecting terminal bets", async () => {
@@ -156,7 +156,6 @@ describe.skipIf(!url)("PostgreSQL recovery integration", () => {
     const query = { chainId: 31337, gameHub: HUB, afterBetId: 0n, limit: 2 };
     expect(await second.getUnresolvedBetIds(query)).toEqual([2n, 10n]);
     expect(await second.getUnresolvedBetIds({ ...query, afterBetId: 10n })).toEqual([2n ** 255n]);
-    expect(await first.getRandomReadyBetIds(query)).toEqual([10n]);
     await first.writeGameHubEvents([event(2n, "BetRefunded", 11)]);
     expect(await second.getUnresolvedBetIds(query)).toEqual([10n, 2n ** 255n]);
   });

@@ -10,21 +10,33 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./terminal-refund": {
-      "types": "./dist/terminal-refund.d.ts",
-      "import": "./dist/terminal-refund.js"
+    "./financials": {
+      "types": "./dist/financials.d.ts",
+      "import": "./dist/financials.js"
     },
     "./house-edge": {
       "types": "./dist/house-edge.d.ts",
       "import": "./dist/house-edge.js"
     },
-    "./financials": {
-      "types": "./dist/financials.d.ts",
-      "import": "./dist/financials.js"
+    "./lifecycle": {
+      "types": "./dist/lifecycle.d.ts",
+      "import": "./dist/lifecycle.js"
     },
     "./player-payment": {
       "types": "./dist/player-payment.d.ts",
       "import": "./dist/player-payment.js"
+    },
+    "./terminal-bet": {
+      "types": "./dist/terminal-bet.d.ts",
+      "import": "./dist/terminal-bet.js"
+    },
+    "./terminal-refund": {
+      "types": "./dist/terminal-refund.d.ts",
+      "import": "./dist/terminal-refund.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js"
     },
     "./vault-ledger": {
       "types": "./dist/vault-ledger.d.ts",

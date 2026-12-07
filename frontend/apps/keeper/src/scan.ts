@@ -1,3 +1,5 @@
+import type { KeeperContext } from "./context.js";
+
 export type BlockRange = {
   fromBlock: bigint;
   toBlock: bigint;
@@ -37,6 +39,36 @@ export function splitBlockRange({
     const boundedEnd = chunkEnd < toBlock ? chunkEnd : toBlock;
     ranges.push({ fromBlock: cursor, toBlock: boundedEnd });
     cursor = boundedEnd + 1n;
+  }
+  return ranges;
+}
+
+/**
+ * The block ranges of one catch-up pass. A capped pass leaves the cursor short of its target and
+ * resumes next tick; without the log line an operator watching a quiet log has no way to tell a
+ * caught-up keeper from one still grinding through a months-old backlog.
+ */
+export function planScan(
+  { config, logger }: Pick<KeeperContext, "config" | "logger">,
+  scanner: string,
+  fromBlock: bigint,
+  toBlock: bigint
+) {
+  const ranges = splitBlockRange({
+    fromBlock,
+    toBlock,
+    chunkSize: config.scanChunkBlocks,
+    maxChunks: config.scanMaxChunksPerPass
+  });
+  if (isScanTruncated(ranges, toBlock)) {
+    const scannedThrough = ranges[ranges.length - 1]!.toBlock;
+    logger.info("casino.keeper.scan_capped", {
+      scanner,
+      chunks: ranges.length,
+      scannedThrough: scannedThrough.toString(),
+      targetBlock: toBlock.toString(),
+      remainingBlocks: (toBlock - scannedThrough).toString()
+    });
   }
   return ranges;
 }

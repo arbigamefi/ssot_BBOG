@@ -386,7 +386,7 @@ export class KeeperHealthReporter {
   }
 
   /**
-   * A bank-provider ledger pass finished without error; a stalled finalized head, or a capped pass that stopped
+   * A Vault ledger pass finished without error; a stalled finalized head, or a capped pass that stopped
    * short of it, still degrades it.
    */
   async recordLedgerScan(queueDepth: number, progress?: FinalizedScanHealth) {

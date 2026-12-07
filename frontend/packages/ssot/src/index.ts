@@ -35,7 +35,6 @@ export type {
   VoidBetResult,
   PlayerPaymentProof,
   ReconcilePlaceBetTxResult,
-  BindPlaceBetTxResult,
   SSOTGameHubAPI,
   SSOTBankAPI,
   SSOTLiquidityVaultAPI,

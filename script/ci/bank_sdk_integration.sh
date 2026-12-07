@@ -20,7 +20,7 @@ for attempt in {1..50}; do
 done
 # A failed bind must not attach this suite to a node owned by another process.
 kill -0 "$NODE_PID"
-pnpm -C frontend/packages/ssot test src/sdk/__tests__/liquidityVault.anvil.test.ts
+pnpm -C frontend/packages/ssot test src/sdk/sdk.anvil.test.ts
 # Use the same owned node and freshly built modules for the UI's exact reserve oracle.
 for module in Dice CoinToss Roulette Keno Plinko Slots Baccarat SicBo; do
   cp "out/${module}Module.sol/${module}Module.json" "$ARTIFACTS/${module}Module.json"

@@ -1,5 +1,5 @@
 import type { Address, Hex } from "viem";
-import type { BetRow } from "@ssot/ssot/bets";
+import type { BetRow } from "@ssot/bet-index/types";
 
 import type { AffiliateBetsResponse, BetsResponse } from "../../features/betting/responses";
 import { getServerBetIndexStore } from "../bet-index-store";

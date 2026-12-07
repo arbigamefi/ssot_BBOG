@@ -13,6 +13,7 @@ import {
   GOVERNANCE_TIMELOCK_KEEPER_ABI,
   POOL_REGISTRY_KEEPER_ABI
 } from "./abi.js";
+import { createBlockClock } from "./block-time.js";
 import type { BlockRange } from "./scan.js";
 
 /** GovernanceTimelock events the bet index stores, fetched with one eth_getLogs per range. */
@@ -104,15 +105,7 @@ export async function fetchGovernanceTimelockEvents({
     fromBlock: range.fromBlock,
     toBlock: range.toBlock
   })) as unknown as TimelockLog[];
-  const timestamps = new Map<bigint, Promise<number>>();
-  const timestampOf = (blockNumber: bigint) => {
-    let timestamp = timestamps.get(blockNumber);
-    if (!timestamp) {
-      timestamp = client.getBlock({ blockNumber }).then((block) => Number(block.timestamp) * 1000);
-      timestamps.set(blockNumber, timestamp);
-    }
-    return timestamp;
-  };
+  const timeOf = createBlockClock(client);
   return Promise.all(
     logs
       .filter((log) => !log.removed)
@@ -125,7 +118,7 @@ export async function fetchGovernanceTimelockEvents({
           chainId,
           timelock,
           blockNumber: log.blockNumber,
-          blockTimestamp: await timestampOf(log.blockNumber),
+          blockTimestamp: await timeOf(log.blockNumber),
           txHash: log.transactionHash,
           logIndex: log.logIndex,
           eventName: log.eventName as GovernanceTimelockEventName,

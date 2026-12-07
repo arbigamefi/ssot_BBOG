@@ -2,7 +2,7 @@ import { getCasinoFinancials } from "@ssot/bet-index/financials";
 import type { DomainBet } from "@ssot/ssot";
 import type { GameHubTerminalProof } from "@ssot/ssot/sdk";
 
-import { isTerminalBetState } from "../betting/bet-state";
+import { isTerminalBetState } from "@ssot/bet-index/lifecycle";
 
 export type BetStep = {
   key: "placed" | "randomReady" | "finalized" | "refunded" | "voided";

@@ -1,3 +1,5 @@
+export { slotsMultiple } from "@ssot/ssot/payout-factors";
+
 import { lessHouseEdge, multiplier, type LobbyOdds } from "../payout";
 
 // Slots as SlotsModule plays it: three reels of eight symbols, all equally likely. Three sevens pay
@@ -17,12 +19,11 @@ export const SYMBOLS = [
 export const SEVEN = 7;
 
 export type SlotsLine = "jackpot" | "three" | "pair";
-type Multiple = 0 | 2 | 16 | 64;
 
 /** The pay table, top line first: what each line pays, and in how many of 512 spins. */
 export const PAY_LINES: ReadonlyArray<{
   key: SlotsLine;
-  multiple: Exclude<Multiple, 0>;
+  multiple: number;
   count: number;
 }> = [
   { key: "jackpot", multiple: 64, count: 1 },
@@ -32,13 +33,6 @@ export const PAY_LINES: ReadonlyArray<{
 export const OUTCOMES = 512;
 /** Spins that pay anything: 1 + 7 + 168. */
 export const WINNING = PAY_LINES.reduce((sum, line) => sum + line.count, 0);
-
-/** What a spin pays per unit staked, before the house edge. */
-export function slotsMultiple([a, b, c]: readonly number[]): Multiple {
-  if (a === b && b === c) return a === SEVEN ? 64 : 16;
-  if (a === b || a === c || b === c) return 2;
-  return 0;
-}
 
 export function lineOf(multiple: number): SlotsLine | null {
   return multiple === 64 ? "jackpot" : multiple === 16 ? "three" : multiple === 2 ? "pair" : null;

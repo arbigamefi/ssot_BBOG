@@ -9,7 +9,8 @@ export type FinalizerDeps = {
   readRequest: (bet: BetRead) => Promise<RequestRead>;
   simulateFinalize: (betId: bigint) => Promise<void>;
   writeFinalize: (betId: bigint) => Promise<Hex>;
-  readRefundClock?: () => Promise<{ timestamp: bigint }>;
+  /** The latest block time, in seconds. */
+  readChainTime?: () => Promise<bigint>;
   simulateRefund?: (betId: bigint) => Promise<void>;
   writeRefund?: (betId: bigint) => Promise<Hex>;
   waitFinalizeReceipt: (txHash: Hex) => Promise<{ status: "success" | "reverted" }>;
@@ -87,7 +88,7 @@ export async function finalizeIfReady(
       if (
         before.refundDeadline == null ||
         before.refundDeadline <= 0n ||
-        !deps.readRefundClock ||
+        !deps.readChainTime ||
         !deps.simulateRefund ||
         !deps.writeRefund
       ) {
@@ -95,7 +96,7 @@ export async function finalizeIfReady(
           "PendingVRF recovery requires a stored refund deadline and the on-chain clock"
         );
       }
-      const { timestamp } = await deps.readRefundClock();
+      const timestamp = await deps.readChainTime();
       const readyAt = before.refundDeadline;
       if (timestamp < readyAt) {
         // Reconcile callbacks or refunds from other callers at least once per minute.

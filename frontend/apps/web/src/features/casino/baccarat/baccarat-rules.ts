@@ -1,4 +1,5 @@
 import type { BaccaratSide } from "@ssot/ssot/encoding";
+import { BACCARAT_FACTORS } from "@ssot/ssot/payout-factors";
 
 import { factorPayout, factorRatio, multiplier, type LobbyOdds } from "../payout";
 import type { OutcomeOf } from "../room/outcome";
@@ -17,13 +18,6 @@ export const SPOTS: readonly BaccaratSide[] = ["player", "tie", "banker"];
 export const HANDS = ["player", "banker"] as const;
 export type HandSide = (typeof HANDS)[number];
 
-/** What each side pays, in ten-thousandths of the stake: the module's own table. */
-export const FACTORS: Record<BaccaratSide, number> = {
-  player: 22414,
-  banker: 21813,
-  tie: 104793
-};
-
 /** In how many of the 13^6 deals each side wins. */
 const DEALS = 13 ** 6;
 const WINS: Record<BaccaratSide, number> = {
@@ -37,7 +31,7 @@ const winChance = (side: BaccaratSide) => (WINS[side] / DEALS) * 100;
 export const sideChance = (side: BaccaratSide) => winChance(side).toFixed(1);
 
 export function baccaratPayout(perRound: bigint, side: BaccaratSide, houseEdgeBps: number) {
-  return factorPayout(perRound, FACTORS[side], houseEdgeBps);
+  return factorPayout(perRound, BACCARAT_FACTORS[side], houseEdgeBps);
 }
 
 export function sideMultiplier(side: BaccaratSide, houseEdgeBps: number) {
@@ -89,6 +83,6 @@ export function naturalOf(hand: BaccaratHand) {
 }
 
 export const baccaratOdds: LobbyOdds = {
-  top: factorRatio(Math.max(...Object.values(FACTORS))),
+  top: factorRatio(Math.max(...Object.values(BACCARAT_FACTORS))),
   chances: () => SPOTS.map(winChance)
 };

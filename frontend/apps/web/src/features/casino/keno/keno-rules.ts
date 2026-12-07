@@ -1,9 +1,9 @@
-import { KENO_GAIN_TABLE, kenoGainFactor } from "@ssot/ssot/keno-gains";
+import { KENO_FACTORS, kenoFactor } from "@ssot/ssot/payout-factors";
 
 import { factorPayout, factorRatio, multiplier, winsNet, type LobbyOdds } from "../payout";
 
 // Keno as KenoModule plays it: fifteen numbers, five drawn, one to five picked. What each number of
-// hits pays comes from the contract's table (@ssot/ssot/keno-gains). Some of it is less than the
+// hits pays comes from the contract's table (@ssot/ssot/payout-factors). Some of it is less than the
 // stake, and with four or five picks even no hits pays more than it (docs/games/keno.md).
 
 export const POOL = 15;
@@ -23,7 +23,7 @@ export const ways = (picked: number, hits: number) =>
   choose(picked, hits) * choose(POOL - picked, DRAWN - hits);
 
 export function kenoPayout(perRound: bigint, picked: number, hits: number, houseEdgeBps: number) {
-  return factorPayout(perRound, kenoGainFactor(picked, hits), houseEdgeBps);
+  return factorPayout(perRound, kenoFactor(picked, hits), houseEdgeBps);
 }
 
 export function hitMultiplier(picked: number, hits: number, houseEdgeBps: number) {
@@ -61,14 +61,14 @@ export function hitOdds(picked: number, hits: number) {
 /** The number of hits that pays the most of these rounds: the one the chips are paid onto. */
 export function bestHits(picked: number, hits: readonly number[]) {
   return hits.reduce(
-    (best, h) => (kenoGainFactor(picked, h) > kenoGainFactor(picked, best) ? h : best),
+    (best, h) => (kenoFactor(picked, h) > kenoFactor(picked, best) ? h : best),
     hits[0] ?? 0
   );
 }
 
 /** The most `picked` numbers can pay, as the module's factor. */
 export function topGain(picked: number) {
-  const row = KENO_GAIN_TABLE[picked];
+  const row = KENO_FACTORS[picked];
   return row ? Math.max(...row) : undefined;
 }
 

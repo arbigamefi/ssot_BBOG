@@ -143,7 +143,7 @@ describe("runtime error reporting", () => {
       error: "ErrorEvent: error event without a message"
     });
     expect(entries().map((entry) => [entry.message, entry.eventName ?? null])).toEqual([
-      ["casino.keeper.gamehub_watch_error", null],
+      ["casino.keeper.gamehub_watch_error", "BetRandomReady"],
       ["casino.keeper.gamehub_index_watch_error", "BetPlaced"],
       ["casino.keeper.gamehub_index_watch_error", "BetFinalized"],
       ["casino.keeper.gamehub_index_watch_error", "BetRefunded"],
@@ -271,17 +271,6 @@ describe("runtime error reporting", () => {
     });
     await vi.advanceTimersByTimeAsync(500);
     const afterB = runtime.health.snapshot();
-    console.info(
-      "finalize-isolation-observation",
-      JSON.stringify({
-        failure,
-        result,
-        beforeB,
-        afterB,
-        aQueued: runtime.queue.has(failedBetId),
-        bQueued: runtime.queue.has(healthyBetId)
-      })
-    );
     expect(runtime.queue.has(failedBetId)).toBe(true);
     expect(runtime.queue.has(healthyBetId)).toBe(false);
     expect(afterB).toMatchObject({

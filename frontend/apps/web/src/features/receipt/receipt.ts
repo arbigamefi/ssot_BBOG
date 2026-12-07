@@ -1,7 +1,7 @@
 import { getCasinoFinancials } from "@ssot/bet-index/financials";
 import type { PlayerPaymentProof } from "@ssot/bet-index/player-payment";
 import type { CasinoOutcome } from "@ssot/ssot/domain";
-import type { BetRow } from "@ssot/ssot/bets";
+import type { BetRow } from "@ssot/bet-index/types";
 
 import { getExplorerTxUrl } from "../../config/chain-registry";
 import type { CasinoRoundResult } from "../casino/room/use-result";

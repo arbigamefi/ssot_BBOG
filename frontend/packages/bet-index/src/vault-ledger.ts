@@ -1,4 +1,5 @@
-import { isAddress, zeroAddress, type Address } from "viem";
+import { isAddress, zeroAddress, type Address, type Hex } from "viem";
+import type { VaultProviderLedgerRange, VaultProviderLedgerRow } from "./types.js";
 
 export type VaultProviderLedgerAction = "deposit" | "withdraw" | "transfer";
 
@@ -80,4 +81,46 @@ export function decodeVaultProviderEvent(
     withdrawAfter: args.withdrawAfter,
     percent
   };
+}
+
+export function vaultProviderLedgerId(chainId: number, txHash: Hex, logIndex: number) {
+  return `${chainId}:vault-provider:${txHash.toLowerCase()}:${logIndex}`;
+}
+
+export function normalizeVaultProviderLedgerAction(value: unknown): VaultProviderLedgerAction {
+  if (value === "deposit" || value === "withdraw" || value === "transfer") return value;
+  throw new Error("Invalid cash ledger action.");
+}
+
+export function validateLedgerRange(range: VaultProviderLedgerRange) {
+  if (range.fromBlock < 0n || range.toBlock < range.fromBlock)
+    throw new Error("Invalid cash ledger range.");
+  for (const row of range.rows) {
+    normalizeVaultProviderLedgerAction(row.action);
+    if (
+      row.chainId !== range.chainId ||
+      row.vault.toLowerCase() !== range.vault.toLowerCase() ||
+      BigInt(row.blockNumber) < range.fromBlock ||
+      BigInt(row.blockNumber) > range.toBlock
+    )
+      throw new Error("Cash ledger row is outside replacement range.");
+  }
+}
+
+export function compareVaultProviderLedgerRows(
+  a: VaultProviderLedgerRow,
+  b: VaultProviderLedgerRow
+) {
+  if (b.blockNumber !== a.blockNumber) return b.blockNumber - a.blockNumber;
+  return b.logIndex - a.logIndex;
+}
+
+export function isVaultProviderLedgerBeforeCursor(
+  row: VaultProviderLedgerRow,
+  beforeBlock?: number,
+  beforeLogIndex?: number
+) {
+  if (beforeBlock == null || beforeLogIndex == null) return true;
+  if (row.blockNumber < beforeBlock) return true;
+  return row.blockNumber === beforeBlock && row.logIndex < beforeLogIndex;
 }

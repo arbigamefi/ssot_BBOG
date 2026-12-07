@@ -138,6 +138,6 @@ Neutral:
 ## 7. Implementation References
 
 - [GameHub terminal storage](../../../src/core/GameHub.sol)
-- [SDK terminal proof and receipt enrichment](../../../frontend/packages/ssot/src/sdk/create.ts)
+- [SDK terminal proof and receipt enrichment](../../../frontend/packages/ssot/src/sdk/terminal-proof.ts)
 - [Shared payment evidence parser](../../../frontend/packages/bet-index/src/player-payment.ts)
 - [Casino receipt model](../../../frontend/apps/web/src/features/receipt/receipt.ts)

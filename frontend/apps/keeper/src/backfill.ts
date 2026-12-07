@@ -1,16 +1,7 @@
-import {
-  createPublicClient,
-  getAddress,
-  http,
-  type Address,
-  type Hex,
-  type PublicClient
-} from "viem";
+import { createPublicClient, getAddress, http, type Address, type PublicClient } from "viem";
 import {
   createMemoryBetIndexStore,
   createPostgresBetIndexStore,
-  enrichFinalizedBetEvents,
-  type BetIndexEvent,
   type BetIndexStore
 } from "@ssot/bet-index";
 
@@ -21,6 +12,7 @@ import {
 import { fetchGameHubLogs, GAME_HUB_INDEX_EVENTS } from "./gamehub-logs.js";
 import { loadRelease } from "./env.js";
 import { describeError } from "./errors.js";
+import { BET_INDEX_CURSOR_SOURCE, toBetIndexEvents } from "./index-writer.js";
 import { logger } from "./logger.js";
 import { splitBlockRange } from "./scan.js";
 
@@ -68,10 +60,6 @@ function parsePositiveBlock(value: string | undefined, fallback: bigint, name: s
   return parsed;
 }
 
-function resolveRpcUrl(env: NodeJS.ProcessEnv) {
-  return cleanEnvValue(env.KEEPER_RPC_HTTP);
-}
-
 export function loadBackfillConfig(env: NodeJS.ProcessEnv = process.env): BackfillConfig {
   const releasePath = requireEnv(env, "KEEPER_RELEASE_PATH");
   const release = loadRelease(releasePath);
@@ -103,7 +91,7 @@ export function loadBackfillConfig(env: NodeJS.ProcessEnv = process.env): Backfi
     fromBlock:
       parseBlock(env.BET_INDEX_FROM_BLOCK) ?? parseBlock(env.KEEPER_START_BLOCK) ?? releaseBlock,
     gameHub: getAddress(release.contracts.gameHub),
-    httpRpcUrl: resolveRpcUrl(env) ?? requireEnv(env, "KEEPER_RPC_HTTP"),
+    httpRpcUrl: requireEnv(env, "KEEPER_RPC_HTTP"),
     releasePath,
     // One eth_getLogs range, as KEEPER_SCAN_CHUNK_BLOCKS: within Infura's 10,000 blocks.
     scanChunkBlocks: parsePositiveBlock(
@@ -183,23 +171,14 @@ export async function runBetIndexBackfill({
         chunk
       );
       for (const eventName of GAME_HUB_INDEX_EVENTS) {
-        const logs = logsByEvent.get(eventName) ?? [];
-        const stampedLogs = await attachBlockTimestamps(publicClient, logs);
-        const events = stampedLogs
-          .map((log) =>
-            toBetIndexEvent(config.chainId, config.gameHub, eventName, {
-              args: log.args,
-              blockNumber: log.blockNumber,
-              blockTimestamp: log.blockTimestamp,
-              logIndex: log.logIndex,
-              transactionHash: log.transactionHash
-            })
-          )
-          .filter((event): event is BetIndexEvent => Boolean(event));
+        const events = await toBetIndexEvents(
+          publicClient,
+          config,
+          eventName,
+          logsByEvent.get(eventName) ?? []
+        );
         eventCount += events.length;
-        rowCount += (
-          await indexStore.writeGameHubEvents(await enrichFinalizedBetEvents(publicClient, events))
-        ).length;
+        rowCount += (await indexStore.writeGameHubEvents(events)).length;
       }
       const rowsByPool = await fetchVaultProviderLedgerRows({
         chainId: config.chainId,
@@ -221,7 +200,7 @@ export async function runBetIndexBackfill({
         blockNumber: chunk.toBlock,
         chainId: config.chainId,
         cursorKey: config.gameHub,
-        source: "gamehub-events"
+        source: BET_INDEX_CURSOR_SOURCE
       });
     }
 
@@ -244,70 +223,6 @@ export async function runBetIndexBackfill({
   } finally {
     await indexStore.close?.();
   }
-}
-
-function toBetIndexEvent(
-  chainId: number,
-  gameHub: Address,
-  eventName: BetIndexEvent["eventName"],
-  log: {
-    args?: Record<string, unknown>;
-    blockNumber?: bigint;
-    blockTimestamp?: bigint | number;
-    logIndex?: number;
-    transactionHash?: Hex;
-  }
-): BetIndexEvent | null {
-  if (log.blockNumber == null || log.transactionHash == null || log.logIndex == null) return null;
-  return {
-    args: log.args ?? {},
-    blockNumber: log.blockNumber,
-    blockTimestamp: normalizeBlockTimestamp(log.blockTimestamp),
-    chainId,
-    eventName,
-    gameHub,
-    logIndex: log.logIndex,
-    txHash: log.transactionHash
-  };
-}
-
-async function attachBlockTimestamps<
-  T extends {
-    blockNumber?: bigint;
-    blockTimestamp?: bigint | number;
-  }
->(
-  publicClient: PublicClient,
-  logs: readonly T[]
-): Promise<Array<T & { blockTimestamp?: bigint | number }>> {
-  const blockTimestampPromises = new Map<string, Promise<number | undefined>>();
-
-  const getTimestamp = (blockNumber: bigint) => {
-    const key = blockNumber.toString();
-    let existing = blockTimestampPromises.get(key);
-    if (!existing) {
-      existing = publicClient
-        .getBlock({ blockNumber })
-        .then((block) => Number(block.timestamp) * 1000)
-        .catch(() => undefined);
-      blockTimestampPromises.set(key, existing);
-    }
-    return existing;
-  };
-
-  return Promise.all(
-    logs.map(async (log) => {
-      if (log.blockNumber == null) return log;
-      if (normalizeBlockTimestamp(log.blockTimestamp) != null) return log;
-      const blockTimestamp = await getTimestamp(log.blockNumber);
-      return blockTimestamp == null ? log : { ...log, blockTimestamp };
-    })
-  );
-}
-
-function normalizeBlockTimestamp(value: bigint | number | undefined) {
-  if (typeof value === "bigint") return Number(value) * 1000;
-  return typeof value === "number" ? value : undefined;
 }
 
 async function main() {

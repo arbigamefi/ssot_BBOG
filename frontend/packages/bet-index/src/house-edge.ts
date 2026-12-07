@@ -1,5 +1,5 @@
 import { decodeEventLog, getAddress, parseAbi, type Address, type Hex } from "viem";
-import type { BetIndexEvent } from "./index.js";
+import type { BetHouseEdgeAllocation, BetIndexEvent } from "./types.js";
 
 /** Emitted by GameHub.finalize before BetFinalized; refunds do not emit it. */
 export const HOUSE_EDGE_ALLOCATED_ABI = parseAbi([
@@ -59,4 +59,34 @@ export function decodeHouseEdgeLog({
     }
   }
   return null;
+}
+
+const HOUSE_EDGE_AMOUNTS = [
+  "usedTurnover",
+  "edge",
+  "operatorShare",
+  "lpRetained",
+  "protocolFee",
+  "r0",
+  "r1",
+  "r2"
+] as const;
+
+/** Parses HouseEdgeAllocated arguments, as decoded or as stored JSON; undefined if any is malformed. */
+export function houseEdgeFromArgs(args: unknown): BetHouseEdgeAllocation | undefined {
+  if (!args || typeof args !== "object") return undefined;
+  const values = args as Record<string, unknown>;
+  const amounts: Partial<Record<(typeof HOUSE_EDGE_AMOUNTS)[number], string>> = {};
+  for (const key of HOUSE_EDGE_AMOUNTS) {
+    const value = values[key];
+    const text = typeof value === "bigint" || typeof value === "number" ? String(value) : value;
+    if (typeof text !== "string" || !/^\d+$/.test(text)) return undefined;
+    amounts[key] = text;
+  }
+  const bps = Number(values.houseEdgeBps);
+  if (!Number.isInteger(bps) || bps < 0) return undefined;
+  return {
+    ...(amounts as Omit<BetHouseEdgeAllocation, "houseEdgeBps">),
+    houseEdgeBps: bps
+  };
 }

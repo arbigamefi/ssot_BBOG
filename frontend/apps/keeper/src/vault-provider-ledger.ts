@@ -6,8 +6,14 @@ import {
   type Hex,
   type PublicClient
 } from "viem";
-import { decodeVaultProviderEvent, type VaultProviderLedgerRow } from "@ssot/bet-index";
+import type { VaultProviderLedgerRow } from "@ssot/bet-index";
+import {
+  compareVaultProviderLedgerRows,
+  decodeVaultProviderEvent,
+  vaultProviderLedgerId
+} from "@ssot/bet-index/vault-ledger";
 import { LIQUIDITY_VAULT_KEEPER_ABI } from "./abi.js";
+import { createBlockClock } from "./block-time.js";
 
 const VAULT_PROVIDER_LEDGER_ABI = ["DepositAdded", "DepositWithdrawn", "Transfer"].map(
   (name) => getAbiItem({ abi: LIQUIDITY_VAULT_KEEPER_ABI, name }) as AbiEvent
@@ -30,10 +36,6 @@ type TransferLogLike = {
   transactionHash?: Hex;
 };
 
-function ledgerId(chainId: number, txHash: Hex, logIndex: number) {
-  return `${chainId}:vault-provider:${txHash.toLowerCase()}:${logIndex}`;
-}
-
 /** Scan NFT cash and ownership events in one eth_getLogs across every Vault. */
 export async function fetchVaultProviderLedgerRows({
   chainId,
@@ -55,20 +57,7 @@ export async function fetchVaultProviderLedgerRows({
     toBlock: range.toBlock
   })) as unknown as TransferLogLike[];
 
-  const blockTimestamps = new Map<string, Promise<number | undefined>>();
-  const getTimestamp = (blockNumber: bigint) => {
-    const key = blockNumber.toString();
-    let existing = blockTimestamps.get(key);
-    if (!existing) {
-      existing = publicClient
-        .getBlock({ blockNumber })
-        .then((block) => Number(block.timestamp) * 1000)
-        .catch(() => undefined);
-      blockTimestamps.set(key, existing);
-    }
-    return existing;
-  };
-
+  const timeOf = createBlockClock(publicClient);
   return Promise.all(
     pools.map(async (pool) => ({
       pool,
@@ -76,7 +65,7 @@ export async function fetchVaultProviderLedgerRows({
         chainId,
         pool,
         logs.filter((log) => isAddressEqual(log.address, pool.vault)),
-        getTimestamp
+        (blockNumber) => timeOf(blockNumber).catch(() => undefined)
       )
     }))
   );
@@ -112,7 +101,7 @@ async function toLedgerRows(
         vault: pool.vault,
         blockNumber: Number(log.blockNumber),
         chainId,
-        id: ledgerId(chainId, txHash, logIndex),
+        id: vaultProviderLedgerId(chainId, txHash, logIndex),
         logIndex,
         owner: owner.toLowerCase() as Address,
         poolId: String(pool.poolId),
@@ -128,8 +117,5 @@ async function toLedgerRows(
     })
   );
 
-  return rows.sort((a, b) => {
-    if (b.blockNumber !== a.blockNumber) return b.blockNumber - a.blockNumber;
-    return b.logIndex - a.logIndex;
-  });
+  return rows.sort(compareVaultProviderLedgerRows);
 }
