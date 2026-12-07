@@ -5,7 +5,6 @@ import * as React from "react";
 
 const state = {
   release: null as any,
-  readOnlyReason: null as string | null,
   chainId: 84532,
   bets: [] as any[],
   betsLoading: false,
@@ -32,7 +31,6 @@ vi.mock("next/link", () => ({
 vi.mock("../../../../ssot/release/ReleaseProvider", () => ({
   useRelease: () => ({
     release: state.release,
-    readOnlyReason: state.readOnlyReason,
     chainId: state.chainId
   })
 }));
@@ -204,7 +202,6 @@ describe("GamePageClient", () => {
   afterEach(() => {
     cleanup();
     state.release = null;
-    state.readOnlyReason = null;
     state.bets = [];
     state.betsLoading = false;
     state.betsError = null;
@@ -215,7 +212,6 @@ describe("GamePageClient", () => {
 
   it("shows placeholder when release is unavailable", () => {
     state.release = null;
-    state.readOnlyReason = "No release";
     renderRoom("dice");
     expect(screen.getByRole("heading", { name: "Game not found" })).toBeDefined();
   });

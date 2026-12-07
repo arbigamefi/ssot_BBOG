@@ -134,20 +134,18 @@ the table tokens, never as pictures.
 
 ## 11. Rollout
 
-Pages move to Carbon copy one at a time: the home page and the dice room first, then
-Liquidity, Portfolio, the receipt page, the entry card and the other game rooms. A page that has
-not moved keeps the old dark tokens, and nothing new is built on them. The old tokens are
-deleted with the last page.
+Every page a player sees is in Carbon copy. Only `/ops` keeps the old dark tokens, and nothing new
+is built on them; they are deleted when it moves.
 
-Moved so far: the site header and footer (`app-shell/SiteHeader.tsx`, `SiteFooter.tsx`, with the one
+Where each part lives: the site header and footer (`app-shell/SiteHeader.tsx`, `SiteFooter.tsx`, with the one
 navigation of `03-information-architecture.md` §4), the home page (`app/(marketing)`,
 `features/home`), the casino lobby (`app/(product)/casino/pageClient.tsx`), every game room
 (`features/casino/*-room`), the receipt page (`app/(product)/casino/receipt`), the liquidity page
 (`app/(product)/liquidity`, `features/liquidity`), the player's portfolio, bets and claims
 (`app/(product)/portfolio`, `features/portfolio`), the rewards page (`app/(product)/rewards`,
-`features/rewards`), help (`features/support`), system status (`features/status`) and the legal pages
-(`features/legal`). The header sits on carbon above every page, including pages that have not moved;
-the root layout loads the Carbon copy faces for it. `isCarbonCopyPage` in `app-shell/AppShell.tsx` lists the moved pages.
+`features/rewards`), help (`features/support`), system status (`features/status`), the legal pages
+(`features/legal`), the dialogs (`components/overlay`, `app-shell/compliance`) and the error pages
+(`components/state-page.tsx`). `isCarbonCopyPage` in `app-shell/AppShell.tsx` leaves out `/ops`.
 
 - **Rooms.** The dice room's table is the reference for the others. Every room reads the same
   controller (`features/casino/room/use-game-room.ts`) and renders its own table and slip.
@@ -168,6 +166,12 @@ the root layout loads the Carbon copy faces for it. `isCarbonCopyPage` in `app-s
   split at the rates read from the contracts.
 - **Help, status and legal.** Plain rows of a title and its text, all in the open. One thing is
   printed: the latest status check.
+- **Dialogs.** A dialog is a paper slip over the page (`SlipDialog`), and the wallet dialog takes the
+  same paper. What only informs stays at the bottom edge on deep carbon: the cookie question, the
+  install offer and the notices.
+- **Error pages.** A missing page, a failed page, a closed or missing game and a self-excluded player
+  get one layout on carbon (`StatePage`): what happened, then what to do. A printed slip carries the
+  one figure there is, such as the error ID.
 
 ## 12. Verification
 

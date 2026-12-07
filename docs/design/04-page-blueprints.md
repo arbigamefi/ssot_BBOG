@@ -438,6 +438,10 @@ not support.
 - Chain/release facts come from release artifacts or SDK reads, not guesses.
 - Error states tell the user what to do next.
 
+The entry gate opens on `/casino` and the pages under it, not on the rest of the site. It asks for
+age, location and the terms, and opens again for a player who accepted an earlier `TERMS_VERSION`.
+A running self-exclusion can be made longer from the responsible-gambling slip, never shorter.
+
 ## 14. Verification
 
 ```bash

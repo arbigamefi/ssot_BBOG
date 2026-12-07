@@ -123,7 +123,7 @@ function SelfExclude() {
           <p className="mt-1 text-carbon">
             {until ? t("active", { until: formatUntil(until, locale) }) : t("description")}
           </p>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-4 grid grid-cols-2 gap-2 min-[420px]:grid-cols-4">
             {periods.map((period) => (
               <button
                 key={period.key}

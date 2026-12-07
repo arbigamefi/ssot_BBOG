@@ -14,8 +14,6 @@ const state = {
 vi.mock("../ssot/release/ReleaseProvider", () => ({
   useRelease: () => ({
     readOnly: state.readOnly,
-    readOnlyReason: "No embedded release for chainId=84532",
-    warnings: ["isPlaceholder=true"],
     selectedChainName: "Base Sepolia",
     walletChainMismatch: state.walletChainMismatch,
     chainId: 84532

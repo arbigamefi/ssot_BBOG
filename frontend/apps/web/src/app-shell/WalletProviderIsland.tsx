@@ -132,8 +132,11 @@ const wagmiConfig = createConfig({
 
 // The connect dialog is the first thing a new player opens, so it is a slip like the site's own
 // dialogs: paper over the darkened page, ink for what can be pressed, the same corners and face.
-const token = (name: string, alpha?: number) =>
-  alpha == null ? `hsl(var(--${name}))` : `hsl(var(--${name}) / ${alpha})`;
+// RainbowKit drops the slash from theme values, so alpha comes from color-mix.
+const token = (name: string, percent = 100) =>
+  percent === 100
+    ? `hsl(var(--${name}))`
+    : `color-mix(in srgb, hsl(var(--${name})) ${percent}%, transparent)`;
 const paperTheme = lightTheme({
   accentColor: token("ink"),
   accentColorForeground: token("paper"),
@@ -146,16 +149,16 @@ const walletModalTheme: Theme = {
     ...paperTheme.colors,
     actionButtonBorder: token("thermal"),
     actionButtonBorderMobile: token("thermal"),
-    actionButtonSecondaryBackground: token("thermal", 0.35),
+    actionButtonSecondaryBackground: token("thermal", 35),
     closeButton: token("ink"),
-    closeButtonBackground: token("thermal", 0.35),
+    closeButtonBackground: token("thermal", 35),
     downloadBottomCardBackground: token("paper"),
     downloadTopCardBackground: token("paper"),
     error: token("ink"),
     generalBorder: token("thermal"),
-    generalBorderDim: token("thermal", 0.5),
-    menuItemBackground: token("thermal", 0.35),
-    modalBackdrop: token("carbon-deep", 0.95),
+    generalBorderDim: token("thermal", 50),
+    menuItemBackground: token("thermal", 35),
+    modalBackdrop: token("carbon-deep", 95),
     modalBackground: token("paper"),
     modalBorder: "transparent",
     modalText: token("carbon"),

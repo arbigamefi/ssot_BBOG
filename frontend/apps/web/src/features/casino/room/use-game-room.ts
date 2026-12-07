@@ -67,7 +67,7 @@ export function getCasinoRoomPendingStates({
 export function useGameRoom(slug: string) {
   const t = useTranslations();
   const searchParams = useSearchParams();
-  const { release, readOnlyReason, chainId } = useRelease();
+  const { release, chainId } = useRelease();
   const { sdk, wrongNetwork, switchNetwork } = useSSOTSDK();
   const game = React.useMemo(() => {
     const found = release?.gamesMeta?.find((item: any) => item.slug === slug);
@@ -344,7 +344,6 @@ export function useGameRoom(slug: string) {
   return {
     game,
     release,
-    readOnlyReason,
     chainId,
     sdk,
     wrongNetwork,

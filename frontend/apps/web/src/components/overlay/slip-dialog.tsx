@@ -42,7 +42,7 @@ export function SlipDialog({
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className="print-sheet relative w-full max-w-[480px] rounded-sheet px-6 pt-7 pb-6 text-body md:px-8 md:pt-8"
+          className="print-sheet scheme-light relative w-full max-w-[480px] rounded-sheet px-6 pt-7 pb-6 text-body md:px-8 md:pt-8"
         >
           <h2
             id={titleId}

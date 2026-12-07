@@ -46,7 +46,7 @@ Shared UI should cover:
 
 - Button / IconButton;
 - Input / NumberInput;
-- Dialog / Drawer / Popover / Tooltip;
+- Dialog (`SlipDialog`) / Tooltip;
 - Tabs / segmented controls;
 - Table / pagination;
 - Badge / Alert / StatusDot / Progress / Skeleton;
