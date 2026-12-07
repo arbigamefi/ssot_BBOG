@@ -42,7 +42,7 @@ concurrency:
 
 jobs:
   lint-test-build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
 
     services:
@@ -121,7 +121,7 @@ jobs:
         run: pnpm storybook:build
 
   bank-sdk-integration:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

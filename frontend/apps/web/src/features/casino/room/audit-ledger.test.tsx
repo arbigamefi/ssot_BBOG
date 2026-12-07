@@ -2,6 +2,7 @@ import * as React from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import messages from "../../../i18n/locales/en/common.json";
 import { GameRoomAuditLedger } from "./audit-ledger";
 import type { GameMeta } from "./model";
 
@@ -280,6 +281,9 @@ const TRANSLATIONS: Record<string, string> = {
   "casino.room.audit.analytics.windows.d30": "30d",
   "casino.room.audit.analytics.trend": "7-day volume",
   "casino.room.audit.analytics.trendWindow": "Daily turnover by chain placement time",
+  "casino.room.gameInfo.dice.tagline": messages.casino.room.gameInfo.dice.tagline,
+  "casino.room.gameInfo.dice.payoutNote": messages.casino.room.gameInfo.dice.payoutNote,
+  "casino.room.gameInfo.baccarat.tagline": messages.casino.room.gameInfo.baccarat.tagline,
   "casino.room.gameInfo.roulette.tagline": "European roulette tagline.",
   "casino.room.gameInfo.keno.tagline": "Pick spots.",
   "casino.room.gameInfo.sic-bo.tagline": "Three dice."
@@ -295,6 +299,7 @@ vi.mock("next-intl", () => ({
       return template.replace(/\{(\w+)\}/g, (_, k) => String(values[k] ?? ""));
     };
     (t as unknown as { raw: (key: string) => unknown }).raw = (key: string) => {
+      if (key === "casino.room.gameInfo.dice.bets") return messages.casino.room.gameInfo.dice.bets;
       if (key === "casino.room.gameInfo.roulette.bets") return GAME_INFO_BETS;
       if (key === "casino.room.gameInfo.keno.bets") return KENO_INFO_BETS;
       if (key === "casino.room.gameInfo.sic-bo.bets") return SIC_BO_INFO_BETS;
@@ -341,6 +346,23 @@ describe("GameRoomAuditLedger", () => {
         "Win chance is the event probability. Multipliers shown are player-facing payouts after the current house edge."
       )
     ).toBeDefined();
+  });
+
+  it.each([undefined, 200])("shows inclusive Dice coverage and labels gross odds at edge %s", (edge) => {
+    setTab("info");
+    render(<GameRoomAuditLedger game={{ ...game, slug: "dice" }} houseEdgeBps={edge} recentBets={[]} />);
+    expect(screen.getByText(/Choose a target from 2 to 98 with the slider/)).toBeDefined();
+    expect(screen.getByText("1 … target")).toBeDefined();
+    expect(screen.getByText("target + 1 … 100")).toBeDefined();
+    expect(screen.getByText("100 / target")).toBeDefined();
+    expect(screen.getByText("100 / (100 − target)")).toBeDefined();
+    expect(screen.getByText(/Gross multipliers are shown before the fee/)).toBeDefined();
+  });
+
+  it("shows the fixed Banker draw when Player stands", () => {
+    setTab("info");
+    render(<GameRoomAuditLedger game={{ ...game, slug: "baccarat" }} recentBets={[]} />);
+    expect(screen.getByText(/sixth for Banker, even when Player stands/)).toBeDefined();
   });
 
   it("uses the current Keno payout table instead of stale localized multipliers", () => {
