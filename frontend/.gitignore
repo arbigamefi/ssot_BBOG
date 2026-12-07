@@ -7,7 +7,6 @@ node_modules/
 dist/
 out/
 *.tsbuildinfo
-storybook-static/
 
 # Environment (secrets)
 .env

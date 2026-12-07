@@ -3,12 +3,11 @@
 import * as React from "react";
 
 import type { SignedAmount } from "../receipt/receipt";
-import { getCatalogRooms } from "./catalog";
 import { gameKey } from "./game-key";
 import { ticketMultiplier } from "./game-multipliers";
-import { isCasinoModuleSlug, type CasinoModuleSlug } from "./modules";
+import { CASINO_MODULE_SLUGS, type CasinoModuleSlug } from "./modules";
 import { TicketStub } from "./ticket-stub";
-import { useDisabledGameIds, withoutDisabledRooms } from "./useDisabledGames";
+import { useDisabledGameIds } from "./useDisabledGames";
 
 export type GameStub = {
   slug: CasinoModuleSlug;
@@ -20,26 +19,25 @@ export type GameStub = {
 };
 
 /**
- * One stub per game the release ships and GameHub has not disabled, in catalog order, each with
- * its top multiplier after the release's house edge.
+ * One stub per game the release ships and GameHub has not disabled, in the floor's order, each with
+ * its top multiplier after the release's house edge. Without a release, every game has one.
  */
 export function useGameStubs(
-  gamesMeta: Array<{ slug: string; label: string; gameId: string }> | undefined,
+  gamesMeta: readonly { slug: string; gameId: string }[] | undefined,
   houseEdgeBps: number
 ): GameStub[] {
-  const disabledGameIds = useDisabledGameIds();
+  const disabled = useDisabledGameIds();
   return React.useMemo(
     () =>
-      withoutDisabledRooms(getCatalogRooms(gamesMeta), gamesMeta, disabledGameIds).flatMap(
-        (room) => {
-          if (!isCasinoModuleSlug(room.slug)) return [];
-          const { value, fixed } = ticketMultiplier(room.slug, houseEdgeBps);
-          return [
-            { slug: room.slug, key: gameKey(room.slug), href: room.href, multiplier: value, fixed }
-          ];
-        }
-      ),
-    [disabledGameIds, gamesMeta, houseEdgeBps]
+      CASINO_MODULE_SLUGS.filter((slug) => {
+        if (!gamesMeta?.length) return true;
+        const game = gamesMeta.find((item) => item.slug === slug);
+        return game && !disabled?.has(game.gameId.toLowerCase());
+      }).map((slug) => {
+        const { value, fixed } = ticketMultiplier(slug, houseEdgeBps);
+        return { slug, key: gameKey(slug), href: `/casino/${slug}`, multiplier: value, fixed };
+      }),
+    [disabled, gamesMeta, houseEdgeBps]
   );
 }
 

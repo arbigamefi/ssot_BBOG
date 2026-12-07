@@ -20,7 +20,7 @@ vi.mock("../governance/governance-queue", () => ({
 }));
 
 import { createCurrentRelease } from "../../test/current-release";
-import { ago, StatusPage } from "./status-page";
+import { StatusPage } from "./status-page";
 
 function snapshot(failing: ReadonlyArray<keyof HealthzSnapshot["checks"]> = []): HealthzSnapshot {
   const check = (key: keyof HealthzSnapshot["checks"]) => ({
@@ -144,13 +144,5 @@ describe("StatusPage", () => {
     await screen.findByText(/Something on Base Sepolia/);
     expect(screen.queryByRole("heading", { name: "Contracts" })).toBeNull();
     expect(screen.queryByText("Scheduled governance changes")).toBeNull();
-  });
-});
-
-describe("ago", () => {
-  it("uses the largest whole unit", () => {
-    expect(ago(12_400, "en")).toBe("12 seconds ago");
-    expect(ago(180_000, "en")).toBe("3 minutes ago");
-    expect(ago(7_200_000, "en")).toBe("2 hours ago");
   });
 });

@@ -54,9 +54,6 @@ const quad = (a: Point, c: Point, b: Point, s: number): Point => ({
   y: (1 - s) ** 2 * a.y + 2 * (1 - s) * s * c.y + s ** 2 * b.y
 });
 
-/** The tube to slot `k` as SVG path data: up from the mouth, over the top, down to the slot. */
-export const tubePath = (k: number) =>
-  `M${MOUTH.x} ${MOUTH.y} V22 Q${MOUTH.x} 8 ${MOUTH.x + 14} 8 H${RACK_X - 14} Q${RACK_X} 8 ${RACK_X} 22 V${slotY(k)}`;
 /** The glass tube itself runs down to below the bottom slot. */
 export const TUBE_PATH = `M${MOUTH.x} ${MOUTH.y} V22 Q${MOUTH.x} 8 ${MOUTH.x + 14} 8 H${RACK_X - 14} Q${RACK_X} 8 ${RACK_X} 22 V272`;
 

@@ -38,10 +38,6 @@
         "ops": "Operasyon"
       }
     },
-    "connectWalletActionDescription": "{action} için bir cüzdan bağlayın.",
-    "connectWalletButton": "Cüzdan bağla",
-    "connectWalletDescription": "Bu özelliği kullanmak için bir cüzdan bağlayın.",
-    "walletRequired": "Cüzdan gerekli",
     "writesDisabled": "Siteye göz atmaya devam edebilirsiniz.",
     "errors": {
       "boundaryTitle": "Sayfa yüklenemedi.",
@@ -273,7 +269,7 @@
       },
       "casinoRoom": {
         "title": "{game}",
-        "description": "{game} oyununu doğrulanabilir rastgelelik, görünür VRF durumu ve zincirden türetilen sonuç makbuzuyla oynayın."
+        "description": "Base üzerinde USDC ile {game} oynayın. Her sonucu Chainlink VRF belirler ve sonuçlanan her bahsin herkese açık bir makbuzu vardır."
       },
       "casinoReceipt": {
         "title": "Bahis makbuzu #{betId}",
@@ -305,7 +301,7 @@
       },
       "ops": {
         "title": "Operasyon",
-        "description": "Sürüm kanıtını, keeper sağlığını, indeksleyici durumunu ve operasyonel makbuzları izleyin."
+        "description": "Operatörler için: keeper, casino havuzları ve yönetişim."
       },
       "support": {
         "title": "Yardım",
@@ -2219,7 +2215,12 @@
       "executableFrom": "{time} itibarıyla yürütülebilir",
       "scheduledTx": "{tx} ile planlandı",
       "critical": "Kritik",
-      "sendsValue": "(ayrıca {amount} ETH gönderir)"
+      "sendsValue": "(ayrıca {amount} ETH gönderir)",
+      "executed": "Yürütüldü",
+      "cancelled": "İptal edildi",
+      "executedTx": "{tx} ile yürütüldü",
+      "cancelledTx": "{tx} ile iptal edildi",
+      "tx": "İşlem {tx}"
     },
     "contracts": {
       "poolRegistry": "havuz kaydı",
@@ -2279,31 +2280,108 @@
     }
   },
   "ops": {
+    "title": "Operasyon",
+    "lede": "Operatörler için: {chain} ağındaki keeper, casino havuzları ve yönetişim. Oyuncular için <status>Sistem durumu</status> yeterli.",
+    "verdict": {
+      "loading": "Keeper raporu okunuyor…",
+      "clear": "İlgilenilmesi gereken bir şey yok.",
+      "attention": "İlgilenilmesi gereken {count} şey var."
+    },
+    "attention": {
+      "keeperUnread": "Keeper raporu okunamadı.",
+      "keeperMissing": "Bu ağda bildirim gönderen keeper yok.",
+      "keeperStopped": "Keeper durdu.",
+      "keeperStarting": "Keeper başlatılıyor.",
+      "keeperLate": "Keeper en son {age} bildirim gönderdi.",
+      "accounts": "{symbol} havuzunun hesapları tutmuyor.",
+      "capacity": "{symbol} havuzunda yeni bir açık bahis için yer yok.",
+      "checksUnread": "Sistem kontrolü yapılamadı.",
+      "betIndex": "Bahis kayıtları okunamıyor.",
+      "release": "Sitenin sözleşme listesi kontrolden geçmedi.",
+      "changesUnread": "Yönetişim değişiklikleri okunamadı.",
+      "changesStale": "Yönetişim değişiklikleri eksik olabilir: dizin bir saatten fazla geride.",
+      "changesReady": "{count} yönetişim değişikliği yürütülmeye hazır.",
+      "source": {
+        "scan": "Keeper yeni bahisleri okuyamıyor veya geride.",
+        "ledger": "Keeper likidite yatırma ve çekmelerini okuyamıyor veya geride.",
+        "finalize": "Keeper bir bahsi sonuçlandıramadı.",
+        "recovery": "Keeper tamamlanmamış bahisleri arayamıyor.",
+        "pools": "Bir casino havuzu okunamadı veya hesapları kontrol edilmeli.",
+        "payables": "Keeper borçları ödeyemiyor veya kontrol edemiyor.",
+        "void": "Keeper sonuçlandırılamayan bir bahsi geçersiz kılamadı.",
+        "unbookedResult": "Bir sonuç, bahsini sonuçlandırmak için bir saatten fazladır bekliyor.",
+        "governance": "Keeper yönetişim değişikliklerini okuyamıyor veya geride.",
+        "stalled": "Keeper birkaç dakikadır yeni blok okumadı."
+      }
+    },
+    "slip": {
+      "label": "Keeper raporu",
+      "keeper": "Keeper",
+      "queue": "Sıradaki bahisler",
+      "block": "Okunan son blok",
+      "reported": "{age} bildirdi",
+      "notReported": "Rapor yok",
+      "refresh": "Yeniden oku"
+    },
+    "state": {
+      "starting": "Başlatılıyor",
+      "running": "Çalışıyor",
+      "degraded": "İlgi gerekiyor",
+      "stopped": "Durdu",
+      "unknown": "Bilinmiyor"
+    },
+    "keeper": {
+      "title": "Keeper",
+      "lede": "Kendiliğinden sonuçlanmayan bahisleri tamamlar, borçları öder ve zinciri bu sitenin kayıtlarına kopyalar.",
+      "wallet": "Cüzdan",
+      "since": "Çalışma başlangıcı",
+      "picked": "Aldığı son bahis",
+      "settled": "Sonuçlandırdığı son bahis",
+      "failed": "Sonuçlandıramadığı son bahis",
+      "none": "Başladığından beri yok",
+      "bet": "Bahis #{betId}",
+      "unsettled": "Sonuçlandırılamayan sonuçlar",
+      "calls": "Son bir dakikadaki zincir çağrıları",
+      "callsValue": "{failed, plural, =0 {{count}, hata yok} other {{count}, {failed} hatalı}}",
+      "data": "Ham raporu gör",
+      "role": {
+        "primary": "Ana keeper",
+        "backup": "Yedek keeper"
+      }
+    },
+    "pools": {
+      "title": "Casino havuzları",
+      "lede": "Keeper’ın son kontrolünde sözleşmelerin bildirdiği gibi.",
+      "pool": "{symbol} havuzu",
+      "deposits": "Likidite yatırımları",
+      "vault": "LiquidityVault",
+      "held": "Oyuncular, ödüller ve ücretler için tutulan",
+      "bank": "Bank",
+      "reserved": "Açık bahislerin en yüksek maliyeti",
+      "openBets": "Açık bahisler",
+      "openBetsValue": "{open} / {max}",
+      "betting": "Bahis",
+      "open": "Açık",
+      "paused": "Duraklatıldı",
+      "accounts": "Hesaplar",
+      "balanced": "Tutuyor",
+      "broken": "Tutmuyor",
+      "contract": "Sözleşme"
+    },
+    "scans": {
+      "title": "Okunan bloklar",
+      "lede": "Keeper’ın her iş için zinciri nereye kadar okuduğu.",
+      "bets": "Yeni bahisler",
+      "recovery": "Tamamlanmamış bahisler",
+      "payouts": "Ödenecek tutarlar",
+      "liquidity": "Likidite yatırımları",
+      "governance": "Yönetişim değişiklikleri",
+      "behind": "{blocks} blok geride"
+    },
     "governance": {
-      "eyebrow": "Yönetişim ve risk",
-      "title": "Zaman kilidi işlemleri ve risk kontrolleri",
-      "description": "Yönetişim zaman kilidinde planlanan her işlem ile GameHub'ın kaydettiği geçersiz kılma pencereleri ve devre dışı oyunlar.",
-      "timelock": "Zaman kilidi {address}",
-      "indexedThrough": "{block} bloğuna kadar dizinlendi ({time})",
-      "notIndexed": "henüz dizinlenmedi",
-      "loading": "Yönetişim geçmişi okunuyor…",
-      "unavailable": "Yönetişim geçmişi okunamadı: bahis dizini veya zincir kullanılamıyor.",
-      "stale": "Zaman kilidi dizini bir saatten fazla geride; son işlemler eksik olabilir.",
-      "tx": "İşlem",
-      "operations": {
-        "title": "İşlemler",
-        "empty": "Henüz hiçbir işlem planlanmadı.",
-        "readyAt": "{time} itibarıyla hazır",
-        "states": {
-          "waiting": "Bekliyor",
-          "ready": "Hazır",
-          "executed": "Yürütüldü",
-          "cancelled": "İptal edildi"
-        },
-        "scheduledTx": "Planlandı",
-        "executedTx": "Yürütüldü",
-        "cancelledTx": "İptal edildi"
-      },
+      "title": "Yönetişim kaydı",
+      "empty": "Bugüne kadar hiçbir değişiklik planlanmadı.",
+      "all": "{count} değişikliğin tümünü göster",
       "voidWindows": {
         "title": "Geçersiz kılma pencereleri",
         "empty": "Hiç geçersiz kılma penceresi açılmadı.",

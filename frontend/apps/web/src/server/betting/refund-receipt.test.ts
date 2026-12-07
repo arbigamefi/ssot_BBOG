@@ -25,7 +25,7 @@ import { HOUSE_EDGE_ALLOCATED_ABI } from "@ssot/bet-index/house-edge";
 import { PLAYER_PAYMENT_ABI } from "@ssot/bet-index/player-payment";
 const factory = vi.hoisted(() => vi.fn());
 vi.mock("@ssot/bet-index", () => ({ createPostgresBetIndexStore: factory }));
-import { clearRecentBetsCache, materializeBetReceipt, queryBetReceipt } from "./recent-bets";
+import { clearRecentBetsCache, queryBetReceipt } from "./recent-bets";
 
 const txHash = `0x${"aa".repeat(32)}` as const;
 const asset = "0x4444444444444444444444444444444444444444";
@@ -49,8 +49,6 @@ if (!activeRelease.ok) throw new Error(activeRelease.error);
 const activeHub = activeRelease.release.contracts.gameHub.toLowerCase() as `0x${string}`;
 let stored: BetRow;
 let getBet: ReturnType<typeof vi.fn>;
-let writeBetRows: ReturnType<typeof vi.fn>;
-let writeGameHubEvents: ReturnType<typeof vi.fn>;
 // What a v1.6 GameHub emits in the same transaction, before BetFinalized.
 function houseEdgeLog(address: string) {
   return {
@@ -131,12 +129,8 @@ beforeEach(() => {
     lastTxHash: txHash,
     lastEventName: "BetFinalized"
   };
-  writeBetRows = vi.fn(async (rows: BetRow[]) => {
-    stored = rows[0]!;
-  });
   getBet = vi.fn(async () => stored);
-  writeGameHubEvents = vi.fn(async () => []);
-  factory.mockReturnValue({ getBet, writeBetRows, writeGameHubEvents });
+  factory.mockReturnValue({ getBet });
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -200,7 +194,6 @@ describe("receipt refund proof repair", () => {
       });
       expect(result.payment).toEqual({ status, amount: "296000" });
       expect(result.row).toMatchObject({ payout: "196000", refundAmount: "100000" });
-      expect(writeBetRows).not.toHaveBeenCalled();
     }
   );
 
@@ -214,7 +207,6 @@ describe("receipt refund proof repair", () => {
       source: "rpc-window",
       row: { payout: "196000", refundAmount: "100000", stake: "200000" }
     });
-    expect(writeBetRows).not.toHaveBeenCalled();
     expect(stored.refundAmount).toBeUndefined();
   });
   it("reads an earlier deployment's receipt from the index and never from the chain", async () => {
@@ -248,22 +240,6 @@ describe("receipt refund proof repair", () => {
     expect(result.payment).toBeUndefined();
     expect(client.readContract).not.toHaveBeenCalled();
   });
-  it("materializes the verified refund even when an incomplete terminal row already exists", async () => {
-    const result = await materializeBetReceipt({
-      betId: "42",
-      chainId: 84532,
-      terminalTxHash: txHash,
-      client: clientWithTerminal()
-    });
-    expect(result).toMatchObject({ source: "postgres", row: { refundAmount: "100000" } });
-    expect(writeBetRows).toHaveBeenCalledOnce();
-    expect(writeBetRows.mock.calls[0]![0][0]).toMatchObject({
-      gameHub: getAddress(activeHub),
-      referrerL1: getAddress(player),
-      referrerL2: getAddress(asset)
-    });
-    expect(stored.refundAmount).toBe("100000");
-  });
   it("does not invent referral attribution when the immutable payee snapshot cannot be read", async () => {
     const client = clientWithTerminal();
     const read = client.readContract;
@@ -271,50 +247,36 @@ describe("receipt refund proof repair", () => {
       if (args.functionName === "getBetReferralPayees") throw new Error("snapshot unavailable");
       return read(args);
     }) as typeof read;
-    const result = await materializeBetReceipt({
-      betId: "42",
-      chainId: 84532,
-      terminalTxHash: txHash,
-      client
-    });
-    expect(result.row).toBeNull();
-    expect(writeBetRows).not.toHaveBeenCalled();
+    const result = await queryBetReceipt({ betId: "42", chainId: 84532, client });
+    expect(result).toMatchObject({ source: "postgres", row: stored });
+    expect(result.row?.referrerL1).toBeUndefined();
   });
-  it("stores the settlement's house-edge allocation with the hydrated receipt", async () => {
+  it("reads the settlement's house-edge allocation from the GameHub's own log", async () => {
     const hub = activeRelease.release.contracts.gameHub;
-    const result = await materializeBetReceipt({
+    const result = await queryBetReceipt({
       betId: "42",
       chainId: 84532,
-      terminalTxHash: txHash,
       // Another contract's look-alike log must not count.
       client: clientWithTerminal(terminal, [
         { ...houseEdgeLog("0x00000000000000000000000000000000000000e1"), logIndex: 5 },
         houseEdgeLog(hub)
       ])
     });
-    expect(result.row).not.toBeNull();
-    expect(writeGameHubEvents).toHaveBeenCalledOnce();
-    expect(writeGameHubEvents.mock.calls[0]![0]).toMatchObject([
-      { eventName: "HouseEdgeAllocated", logIndex: 0, txHash, blockNumber: 1000n }
-    ]);
-    // The durable read is the mock's stored row; the proof itself carries the split.
-    expect(writeBetRows.mock.calls[0]![0][0].houseEdge).toMatchObject({
-      edge: "2000",
-      lpRetained: "1000",
-      r1: "400",
-      houseEdgeBps: 200
+    expect(result.row).toMatchObject({
+      gameHub: getAddress(hub),
+      referrerL1: getAddress(player),
+      referrerL2: getAddress(asset),
+      houseEdge: { edge: "2000", lpRetained: "1000", r1: "400", houseEdgeBps: 200 }
     });
-    expect(result.source).toBe("postgres");
   });
-  it("does not materialize a getter receipt whose settlement amounts disagree with the event", async () => {
-    const result = await materializeBetReceipt({
+  it("does not repair a receipt whose settlement amounts disagree with the event", async () => {
+    const result = await queryBetReceipt({
       betId: "42",
       chainId: 84532,
-      terminalTxHash: txHash,
       client: clientWithTerminal({ ...terminal, payoutNet: 195000n })
     });
-    expect(result.row).toBeNull();
-    expect(writeBetRows).not.toHaveBeenCalled();
+    expect(result).toMatchObject({ source: "postgres", row: stored });
+    expect(result.row?.refundAmount).toBeUndefined();
   });
   it("proves a void's returned stake as a player payable from the void transaction", async () => {
     stored = {
@@ -371,16 +333,5 @@ describe("receipt refund proof repair", () => {
       voidSettlementErrorPrefix: `0x${"ab".repeat(32)}`
     });
     expect(result.payment).toEqual({ status: "payable", amount: "200000" });
-  });
-
-  it("keeps failed persistence identified as an RPC receipt", async () => {
-    writeBetRows.mockRejectedValue(new Error("database unavailable"));
-    const result = await materializeBetReceipt({
-      betId: "42",
-      chainId: 84532,
-      terminalTxHash: txHash,
-      client: clientWithTerminal()
-    });
-    expect(result).toMatchObject({ source: "rpc-window", row: { refundAmount: "100000" } });
   });
 });

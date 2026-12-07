@@ -5,23 +5,17 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { isBettingClosed, type CasinoAccess } from "../../app-shell/casino-access";
+import {
+  HEADING,
+  OUTLINE_ON_CARBON,
+  PAPER_BUTTON,
+  SECTION_GRID
+} from "../../components/page-styles";
 import { OFFICIAL_CHANNELS, SEPOLIA_CASINO_URL, TESTNET_USDC_FAUCET } from "../../config/site";
 import { GameStubList, type GameStub } from "../casino/game-stubs";
+import { FOCUS_ON_CARBON, FOCUS_ON_PAPER, LINK } from "../casino/table-room/styles";
 import { PrintedFigure } from "../receipt/printed-figure";
 import type { SignedAmount } from "../receipt/receipt";
-
-/** Every section sits on one 12-column grid inside the page width. */
-const SECTION_GRID =
-  "mx-auto box-content grid max-w-page grid-cols-1 gap-x-columns px-gutter lg:grid-cols-12";
-const HEADING = "text-heading font-extrabold text-balance break-keep";
-const FOCUS_ON_PAPER =
-  "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink";
-const FOCUS_ON_CARBON =
-  "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-paper";
-const LINK = "font-semibold underline decoration-1 underline-offset-4";
-/** The one filled button on carbon is paper; ink never sits on carbon. */
-const PAPER_BUTTON = `inline-grid min-h-12 place-items-center rounded-print bg-paper px-5 font-semibold whitespace-nowrap text-ink hover:bg-on-carbon-muted ${FOCUS_ON_CARBON}`;
-const OUTLINE_ON_CARBON = `inline-grid min-h-12 place-items-center rounded-sheet border border-current px-5 font-semibold whitespace-nowrap text-paper hover:bg-paper hover:text-ink ${FOCUS_ON_CARBON}`;
 
 export const FOLLOW_ID = "home-follow";
 

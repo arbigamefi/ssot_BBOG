@@ -5,6 +5,7 @@ import { useQueries } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import type { BetRow } from "@ssot/ssot/indexer";
 
+import { HEADING, SECTION_GRID } from "../../../components/page-styles";
 import { receiptFromRow } from "../../receipt/receipt";
 import { readCasinoOutcome } from "../room/outcome";
 import { TicketStub } from "../ticket-stub";
@@ -12,11 +13,6 @@ import type { GameRoom } from "../room/use-game-room";
 import { formatList } from "../../receipt/outcome";
 import { FOCUS_ON_PAPER, LINK } from "../table-room/styles";
 import { diceWinRange } from "./dice-model";
-
-/** Every section sits on one 12-column grid inside the page width. */
-const SECTION_GRID =
-  "mx-auto box-content grid max-w-page grid-cols-1 gap-x-columns px-gutter lg:grid-cols-12";
-const HEADING = "text-heading font-extrabold text-balance break-keep";
 
 /** How many settled dice bets the room lists. */
 const STUB_COUNT = 4;

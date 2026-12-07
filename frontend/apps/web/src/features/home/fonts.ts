@@ -5,7 +5,7 @@ import localFont from "next/font/local";
 // footer on every page are set in Schibsted.
 // The files are in the repo (SIL OFL 1.1, licences beside them) so a build never
 // depends on what Google Fonts returns that day. Chinese uses the system's own
-// Chinese face; see the stacks in packages/ui globals.css.
+// Chinese face; see the stacks in styles/globals.css.
 
 // Variable weight 400–800, Latin and Latin Extended (Portuguese, Turkish).
 const schibsted = localFont({

@@ -66,10 +66,6 @@ export function hitOdds(picked: number, hits: number) {
     : ({ kind: "oneIn", value: Math.round(OUTCOMES / w) } as const);
 }
 
-/** How many of the picked numbers a draw hit. */
-export const hitsOf = (picks: readonly number[], drawn: readonly number[]) =>
-  drawn.filter((n) => picks.includes(n)).length;
-
 /** The number of hits that pays the most of these rounds: the one the chips are paid onto. */
 export function bestHits(picked: number, hits: readonly number[]) {
   return hits.reduce(

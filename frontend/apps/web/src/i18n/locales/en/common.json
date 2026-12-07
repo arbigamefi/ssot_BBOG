@@ -38,11 +38,6 @@
         "ops": "Operations"
       }
     },
-    "connectWalletActionDescription": "Connect a wallet to {action}.",
-    "connectWalletButton": "Connect Wallet",
-    "connectWalletDescription": "Connect a wallet to use this feature.",
-    "indexerWorkerFailed": "Indexer worker failed to start",
-    "walletRequired": "Wallet required",
     "writesDisabled": "You can still look around.",
     "errors": {
       "boundaryTitle": "This page didn’t load.",
@@ -122,7 +117,7 @@
       },
       "casinoRoom": {
         "title": "{game}",
-        "description": "Play {game} with verifiable randomness, visible VRF status, and a chain-derived result receipt."
+        "description": "Play {game} on Base with USDC. Chainlink VRF picks every result, and every settled bet has a public receipt."
       },
       "casinoReceipt": {
         "title": "Receipt for bet #{betId}",
@@ -153,8 +148,8 @@
         "description": "Deposit into the house pool that pays the winners: what it earns, what it can lose and how you withdraw."
       },
       "ops": {
-        "title": "Ops",
-        "description": "Monitor release proof, keeper health, indexer state, and operational receipts."
+        "title": "Operations",
+        "description": "For operators: the keeper, the house pools and governance."
       },
       "support": {
         "title": "Help",
@@ -1552,198 +1547,108 @@
     }
   },
   "ops": {
-    "hero": {
-      "eyebrow": "Operational proof",
-      "title": "Release and worker pulse.",
-      "description": "Verify release identity, indexer health, and worker freshness from one compact operator surface without mixing production controls into player pages.",
-      "summaryLabel": "Runtime summary",
-      "summaryDescription": "Local browser indexer session"
+    "title": "Operations",
+    "lede": "For operators: the keeper, the house pools and governance on {chain}. Players need only <status>System status</status>.",
+    "verdict": {
+      "loading": "Reading the keeper’s report…",
+      "clear": "Nothing needs attention.",
+      "attention": "{count, plural, one {One thing needs attention.} other {# things need attention.}}"
     },
-    "metrics": {
-      "releaseDigest": {
-        "label": "Release digest",
-        "detail": "Canonical bundle currently served by the frontend."
-      },
-      "indexerLag": {
-        "label": "Indexer lag",
-        "healthyWindow": "Healthy within {count} seconds.",
-        "unavailable": "Confirmation window unavailable."
-      },
-      "safeHead": {
-        "label": "Safe head",
-        "detail": "Worker-confirmed event horizon used by room surfaces."
-      },
-      "workerState": {
-        "label": "Worker state",
-        "polling": "Polling every {seconds}s.",
-        "unavailable": "Worker polling unavailable."
-      },
-      "keeperState": {
-        "label": "Keeper state"
+    "attention": {
+      "keeperUnread": "The keeper’s report couldn’t be read.",
+      "keeperMissing": "No keeper is reporting on this network.",
+      "keeperStopped": "The keeper has stopped.",
+      "keeperStarting": "The keeper is starting.",
+      "keeperLate": "The keeper last reported {age}.",
+      "accounts": "The {symbol} pool’s accounts don’t add up.",
+      "capacity": "The {symbol} pool has no room for another open bet.",
+      "checksUnread": "The system checks couldn’t be run.",
+      "betIndex": "Bet records can’t be read.",
+      "release": "The site’s contract list didn’t pass its check.",
+      "changesUnread": "Governance changes couldn’t be read.",
+      "changesStale": "Governance changes may be missing: the index is more than an hour behind.",
+      "changesReady": "{count, plural, one {A governance change is ready to execute.} other {# governance changes are ready to execute.}}",
+      "source": {
+        "scan": "The keeper is failing to read new bets, or is behind.",
+        "ledger": "The keeper is failing to read liquidity deposits and withdrawals, or is behind.",
+        "finalize": "The keeper couldn’t settle a bet.",
+        "recovery": "The keeper is failing to look for unfinished bets.",
+        "pools": "A house pool couldn’t be read, or its accounts need checking.",
+        "payables": "The keeper is failing to pay what is owed, or to check it.",
+        "void": "The keeper couldn’t void a bet that can’t be settled.",
+        "unbookedResult": "A result has waited more than an hour to settle its bet.",
+        "governance": "The keeper is failing to read governance changes, or is behind.",
+        "stalled": "The keeper has read no new blocks for several minutes."
       }
     },
-    "releaseRows": {
-      "network": "Network",
-      "chainId": "Chain id",
-      "releaseDigest": "Release digest",
-      "gameHub": "GameHub",
-      "vrfHub": "VRFHub",
-      "poolRegistry": "PoolRegistry",
-      "primaryBank": "Primary bank",
-      "manifest": "Manifest"
+    "slip": {
+      "label": "Keeper report",
+      "keeper": "Keeper",
+      "queue": "Bets in its queue",
+      "block": "Blocks read to",
+      "reported": "Reported {age}",
+      "notReported": "No report",
+      "refresh": "Read again"
     },
-    "workerRows": {
-      "health": {
-        "label": "Health",
-        "currentLag": "Current lag is {count} seconds.",
-        "unavailable": "Lag data unavailable."
-      },
-      "confirmations": {
-        "label": "Confirmations",
-        "detail": "Finality window before the UI reflects settled state."
-      },
-      "rewindWindow": {
-        "label": "Rewind window",
-        "detail": "Replay buffer used to recover from transient misses."
-      },
-      "batchSize": {
-        "label": "Batch size",
-        "detail": "Blocks per log query, within the RPC's range limit."
-      },
-      "latestBlock": {
-        "label": "Latest block",
-        "detail": "Latest block observed by the worker public client."
-      },
-      "lastError": {
-        "label": "Last error",
-        "none": "None",
-        "detail": "Last worker error surfaced by the runtime provider."
-      },
-      "casinoKeeper": {
-        "label": "Casino keeper"
-      },
-      "keeperRole": {
-        "label": "Keeper role",
-        "detail": "EOA {eoa} on chain {chainId}.",
-        "unavailable": "Snapshot unavailable."
-      },
-      "keeperQueue": {
-        "label": "Keeper queue",
-        "lastScannedBlock": "Last scanned block {block}.",
-        "unavailable": "Scan cursor unavailable."
-      },
-      "lastKeeperSuccess": {
-        "label": "Last keeper success",
-        "detail": "Bet {betId}; tx {tx}; {latencyMs}ms.",
-        "none": "No keeper finalize success in the current snapshot."
-      },
-      "lastKeeperFailure": {
-        "label": "Last keeper failure",
-        "none": "No keeper failure in the snapshot."
-      }
-    },
-    "releasePanel": {
-      "eyebrow": "Release bundle",
-      "title": "Canonical release proof",
-      "description": "The exact chain, contract, and manifest surface currently presented by the frontend.",
-      "sync": "Sync indexer",
-      "refresh": "Refresh"
-    },
-    "workerPanel": {
-      "eyebrow": "Worker health",
-      "title": "Operational focus",
-      "description": "Room surfaces depend on a healthy indexer and keeper. These summaries expose drift before it leaks into player views."
-    },
-    "eventTrail": {
-      "eyebrow": "Worker event trail",
-      "title": "Recent operational receipts",
-      "description": "A compact table of worker and release facts. The route stays precise enough for operators and readable enough for auditors.",
-      "headers": {
-        "timeBlock": "Time / block",
-        "event": "Event",
-        "status": "Status",
-        "context": "Context",
-        "flow": "Flow"
-      },
-      "flowLabel": "Live",
-      "mobileBlockLabel": "Block"
-    },
-    "status": {
-      "running": "Running",
-      "stopped": "Stopped",
-      "completed": "Completed",
-      "paused": "Paused",
-      "locked": "Locked"
-    },
-    "health": {
-      "unknown": "Unknown",
-      "healthy": "Healthy",
-      "behind": "Behind",
-      "stalled": "Stalled"
-    },
-    "keeperHealth": {
-      "unavailable": "Unavailable",
-      "unavailableDefault": "No keeper health snapshot has been published.",
-      "stale": "Stale",
-      "invalidTimestamp": "Keeper snapshot timestamp is invalid.",
-      "staleAge": "Keeper snapshot is {seconds}s old.",
-      "degraded": "Degraded",
-      "degradedDefault": "Keeper reported a degraded status.",
-      "stopped": "Stopped",
-      "stoppedDetail": "Keeper process reported a stopped status.",
+    "state": {
       "starting": "Starting",
-      "startingDetail": "Keeper {role} is starting.",
-      "healthy": "Healthy",
-      "healthyDetail": "Keeper {role} updated {seconds}s ago."
+      "running": "Running",
+      "degraded": "Needs attention",
+      "stopped": "Stopped",
+      "unknown": "Unknown"
     },
-    "trail": {
-      "recent": "Recent",
-      "live": "Live",
-      "release": "Release",
-      "events": {
-        "indexerSweep": "Indexer sweep",
-        "safeHeadAdvance": "Safe head advance",
-        "casinoKeeper": "Casino keeper",
-        "releaseIdentity": "Release identity"
-      },
-      "context": {
-        "blocksPerQuery": "{count} blocks per log query",
-        "awaitingWorkerConfig": "Awaiting worker config",
-        "lagSeconds": "{count} s lag",
-        "lagUnknown": "Lag unknown",
-        "embeddedRelease": "Embedded release"
+    "keeper": {
+      "title": "Keeper",
+      "lede": "It finishes bets that didn’t settle by themselves, pays what is owed, and copies the chain into this site’s records.",
+      "wallet": "Wallet",
+      "since": "Running since",
+      "picked": "Last bet picked up",
+      "settled": "Last bet it settled",
+      "failed": "Last bet it couldn’t settle",
+      "none": "None since it started",
+      "bet": "Bet #{betId}",
+      "unsettled": "Results that can’t be settled",
+      "calls": "Blockchain calls in the last minute",
+      "callsValue": "{failed, plural, =0 {{count}, none failed} other {{count}, {failed} failed}}",
+      "data": "See the raw report",
+      "role": {
+        "primary": "Main keeper",
+        "backup": "Backup keeper"
       }
     },
-    "units": {
-      "blocks": "{count} blocks",
-      "seconds": "{count} s",
-      "pending": "{count} pending"
+    "pools": {
+      "title": "House pools",
+      "lede": "As the contracts reported at the keeper’s last check.",
+      "pool": "{symbol} pool",
+      "deposits": "Liquidity deposits",
+      "vault": "LiquidityVault",
+      "held": "Held for players, rewards and fees",
+      "bank": "Bank",
+      "reserved": "Most that open bets can cost",
+      "openBets": "Open bets",
+      "openBetsValue": "{open} of {max}",
+      "betting": "Betting",
+      "open": "Open",
+      "paused": "Paused",
+      "accounts": "Accounts",
+      "balanced": "Add up",
+      "broken": "Don’t add up",
+      "contract": "Contract"
+    },
+    "scans": {
+      "title": "Blocks read",
+      "lede": "How far the keeper has read the chain for each job.",
+      "bets": "New bets",
+      "recovery": "Unfinished bets",
+      "payouts": "Payouts owed",
+      "liquidity": "Liquidity deposits",
+      "governance": "Governance changes",
+      "behind": "{blocks} blocks behind"
     },
     "governance": {
-      "eyebrow": "Governance and risk",
-      "title": "Timelock operations and risk controls",
-      "description": "Every operation scheduled on the governance timelock, with the void windows and disabled games the GameHub recorded.",
-      "timelock": "Timelock {address}",
-      "indexedThrough": "indexed through block {block} ({time})",
-      "notIndexed": "not indexed yet",
-      "loading": "Reading governance history…",
-      "unavailable": "Governance history could not be read: the bet index or the chain is unavailable.",
-      "stale": "The timelock index is more than an hour behind; recent operations may be missing.",
-      "tx": "Tx",
-      "operations": {
-        "title": "Operations",
-        "empty": "No operation has been scheduled.",
-        "readyAt": "Ready at {time}",
-        "states": {
-          "waiting": "Waiting",
-          "ready": "Ready",
-          "executed": "Executed",
-          "cancelled": "Cancelled"
-        },
-        "scheduledTx": "Scheduled",
-        "executedTx": "Executed",
-        "cancelledTx": "Cancelled"
-      },
+      "title": "Governance record",
+      "empty": "No change has ever been scheduled.",
+      "all": "Show all {count} changes",
       "voidWindows": {
         "title": "Void windows",
         "empty": "No void window has been opened.",
@@ -2447,7 +2352,12 @@
       "executableFrom": "Executable from {time}",
       "scheduledTx": "Scheduled in {tx}",
       "critical": "Critical",
-      "sendsValue": "(also sends {amount} ETH)"
+      "sendsValue": "(also sends {amount} ETH)",
+      "executed": "Executed",
+      "cancelled": "Cancelled",
+      "executedTx": "Executed in {tx}",
+      "cancelledTx": "Cancelled in {tx}",
+      "tx": "Transaction {tx}"
     },
     "contracts": {
       "poolRegistry": "pool registry",

@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import type { TxResult } from "@ssot/ssot";
-import { toast } from "@ssot/ui";
+import { toast } from "../../components/toaster";
 
 import { txErrorMessage } from "./tx-error-copy";
 

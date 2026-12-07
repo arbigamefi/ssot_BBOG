@@ -44,10 +44,7 @@ vi.mock("../../../../ssot/sdk", () => ({
     switchNetwork: state.switchNetwork
   })
 }));
-vi.mock("@ssot/ui", () => ({
-  cn: (...values: unknown[]) => values.filter(Boolean).join(" "),
-  toast: toastMock
-}));
+vi.mock("../../../../components/toaster", () => ({ toast: toastMock }));
 
 import { ClaimsPageClient } from "./pageClient";
 

@@ -85,7 +85,6 @@ atomic settlement and the 24-hour lock do not eliminate it. See the
 
 - `frontend/apps/web` — Next.js frontend application
 - `frontend/packages/ssot` — protocol SDK, encoding, release loader, indexer
-- `frontend/packages/ui` — shared UI components, Tailwind preset, Storybook
 - `deployments/frontend-manifest-latest-v16.json` — contract-generated manifest the frontend consumes directly
 - `deployments/golden-vectors-latest-v16.json` — exact-hex vectors used to verify frontend encoders
 

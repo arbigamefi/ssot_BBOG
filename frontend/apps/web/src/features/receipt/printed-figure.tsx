@@ -1,5 +1,4 @@
 import * as React from "react";
-import { cn } from "@ssot/ui";
 
 import type { SignedAmount } from "./receipt";
 
@@ -10,14 +9,14 @@ import type { SignedAmount } from "./receipt";
 export function PrintedFigure({
   value,
   suffix,
-  className
+  className = ""
 }: {
   value: SignedAmount;
   suffix?: string;
   className?: string;
 }) {
   return (
-    <span className={cn("font-print font-extrabold tabular-nums", className)}>
+    <span className={`font-print font-extrabold tabular-nums ${className}`}>
       {value.sign}
       {value.whole}
       {value.fraction ? (

@@ -1,6 +1,6 @@
 import * as React from "react";
 import type { DomainError } from "@ssot/ssot";
-import { toast } from "@ssot/ui";
+import { toast } from "../../../components/toaster";
 
 export type StepperDisplayError = Partial<DomainError>;
 

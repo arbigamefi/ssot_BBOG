@@ -8,15 +8,6 @@
     "pnpm": "9.x"
   },
   "pnpm": {
-    "overrides": {
-      "storybook": "8.6.15",
-      "@storybook/core": "8.6.15",
-      "@storybook/react": "8.6.15",
-      "@storybook/react-vite": "8.6.15",
-      "@storybook/addon-essentials": "8.6.15",
-      "@storybook/addon-interactions": "8.6.15",
-      "@storybook/addon-links": "8.6.15"
-    },
     "patchedDependencies": {
       "cuer@0.0.3": "patches/cuer@0.0.3.patch"
     }
@@ -46,8 +37,6 @@
     "check:release": "node scripts/check-release.mjs",
     "check:mainnet-release": "REQUIRED_EMBEDDED_CHAIN_IDS=8453 STRICT_RELEASE=1 node scripts/check-release.mjs",
     "smoke:release-readonly": "node scripts/release-readonly-smoke.mjs",
-    "storybook": "pnpm -C packages/ui storybook",
-    "storybook:build": "pnpm -C packages/ui build-storybook",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "precheck:frontend": "node scripts/frontend-precheck.mjs",
@@ -56,11 +45,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.6.0",
-    "@typescript-eslint/eslint-plugin": "^8.1.0",
     "@typescript-eslint/parser": "^8.1.0",
     "eslint": "^9.6.0",
-    "eslint-plugin-boundaries": "^4.2.2",
-    "eslint-plugin-import": "^2.29.1",
     "husky": "^9.1.6",
     "lint-staged": "^15.2.10",
     "prettier": "^3.3.3",
@@ -74,9 +60,5 @@
     "*.{json,md,css,mjs}": [
       "prettier --write"
     ]
-  },
-  "dependencies": {
-    "@heroicons/react": "^2.2.0",
-    "framer-motion": "^12.35.0"
   }
 }

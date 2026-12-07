@@ -26,9 +26,6 @@ export type TxErrorCopyKey =
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
-/** DomainError code under which the transaction hooks keep a `TxCopyError`. */
-export const TX_COPY_ERROR_CODE = "TX_COPY";
-
 /**
  * A refusal the page raises itself around a transaction (a malformed amount, a closed pool), carrying
  * the key of its copy. It is the only thrown error whose copy is shown; anything else thrown is
@@ -44,16 +41,6 @@ export class TxCopyError extends Error {
     this.copyKey = copyKey;
     this.values = values;
   }
-}
-
-/** The DomainError a transaction hook records for a `TxCopyError`. */
-export function txCopyDomainError(error: TxCopyError): DomainError {
-  return {
-    code: TX_COPY_ERROR_CODE,
-    message: error.copyKey,
-    severity: "error",
-    details: { copyKey: error.copyKey, values: error.values }
-  };
 }
 
 export function txErrorCopyKey(error?: Partial<DomainError>): TxErrorCopyKey {
@@ -100,16 +87,6 @@ export function txErrorCopyKey(error?: Partial<DomainError>): TxErrorCopyKey {
   }
 }
 
-function copyOf(error: Partial<DomainError>) {
-  const details = error.details as { copyKey?: unknown; values?: unknown } | undefined;
-  if (typeof details?.copyKey !== "string") return undefined;
-  const values =
-    details.values && typeof details.values === "object"
-      ? (details.values as Record<string, string | number>)
-      : undefined;
-  return { key: details.copyKey, values };
-}
-
 /**
  * `overrides` maps an error code to a page-specific key, for codes whose meaning depends on the call
  * (ReferralRegistry reports every refused binding as InvalidConfig, for example).
@@ -119,10 +96,6 @@ export function txErrorMessage(
   error: Partial<DomainError> | undefined,
   overrides?: Readonly<Record<string, string>>
 ) {
-  if (error?.code === TX_COPY_ERROR_CODE) {
-    const copy = copyOf(error);
-    if (copy) return t(copy.key, copy.values);
-  }
   const override = error?.code ? overrides?.[error.code] : undefined;
   return t(override ?? `app.txErrors.${txErrorCopyKey(error)}`);
 }
@@ -130,9 +103,4 @@ export function txErrorMessage(
 /** Copy for anything thrown around a transaction: a `TxCopyError`'s own copy, otherwise `fallbackKey`. */
 export function thrownErrorMessage(t: Translate, error: unknown, fallbackKey: string) {
   return error instanceof TxCopyError ? t(error.copyKey, error.values) : t(fallbackKey);
-}
-
-/** A failed chain read: never the provider's text, and never a stand-in zero. */
-export function readErrorMessage(t: Translate) {
-  return t("app.txErrors.readFailed");
 }

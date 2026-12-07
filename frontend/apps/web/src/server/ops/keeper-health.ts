@@ -10,6 +10,9 @@ import { loadEmbeddedRelease } from "@ssot/ssot/release";
 
 const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
 
+/** How far a scan that follows the finalized head has read. */
+export type FinalizedScan = { scannedThrough?: string; finalizedBlock?: string };
+
 export type KeeperHealthSnapshot = {
   schemaVersion: 1;
   status: "starting" | "running" | "degraded" | "stopped";
@@ -50,9 +53,9 @@ export type KeeperHealthSnapshot = {
     error?: string;
   }>;
   scanHeadBehindBy?: string;
-  vaultProviderLedger?: Record<string, unknown>;
-  governance?: Record<string, unknown>;
-  voids?: Record<string, unknown>;
+  vaultProviderLedger?: FinalizedScan;
+  governance?: FinalizedScan;
+  voids?: { candidateCount?: number };
   casinoRecoveryScannedThrough?: string;
   degradedBy?: KeeperDegradedSource[];
   rpc?: {

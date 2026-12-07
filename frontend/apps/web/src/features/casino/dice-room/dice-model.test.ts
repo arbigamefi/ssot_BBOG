@@ -1,15 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { diceLoseRange, diceMultiplier, dicePayout, diceWinRange, diceWins } from "./dice-model";
+import { diceMultiplier, dicePayout, diceWinRange, diceWins } from "./dice-model";
 
 describe("dice odds", () => {
   it("wins on the line or under it when low, and above it when high", () => {
     expect(diceWins("under", 50)).toBe(50);
     expect(diceWinRange("under", 50)).toEqual([1, 50]);
-    expect(diceLoseRange("under", 50)).toEqual([51, 100]);
     expect(diceWins("over", 80)).toBe(20);
     expect(diceWinRange("over", 80)).toEqual([81, 100]);
-    expect(diceLoseRange("over", 80)).toEqual([1, 80]);
   });
 
   it("pays as DiceModule and GameHub do: floor the gross, then floor the edge", () => {

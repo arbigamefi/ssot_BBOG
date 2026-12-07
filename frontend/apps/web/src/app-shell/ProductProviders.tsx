@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { AnalyticsProvider } from "./AnalyticsProvider";
+import { AnalyticsPageViews } from "./AnalyticsPageViews";
 import { ActiveChainProvider } from "./ActiveChainProvider";
 import { ComplianceProvider } from "./compliance";
 import { ReferralAttributionCapture } from "../features/referral/ReferralAttributionCapture";
@@ -23,16 +23,15 @@ export function ProductProviders({
     <ComplianceProvider>
       <ActiveChainProvider initialChainId={defaultChainId}>
         <WalletProviderIsland>
-          <AnalyticsProvider>
-            <ReleaseProviderWagmi>
-              <SSOTRuntimeProvider>
-                <SSOTSDKProvider>
-                  <ReferralAttributionCapture />
-                  {children}
-                </SSOTSDKProvider>
-              </SSOTRuntimeProvider>
-            </ReleaseProviderWagmi>
-          </AnalyticsProvider>
+          <AnalyticsPageViews />
+          <ReleaseProviderWagmi>
+            <SSOTRuntimeProvider>
+              <SSOTSDKProvider>
+                <ReferralAttributionCapture />
+                {children}
+              </SSOTSDKProvider>
+            </SSOTRuntimeProvider>
+          </ReleaseProviderWagmi>
         </WalletProviderIsland>
       </ActiveChainProvider>
     </ComplianceProvider>

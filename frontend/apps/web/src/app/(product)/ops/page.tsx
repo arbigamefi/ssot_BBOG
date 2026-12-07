@@ -1,13 +1,12 @@
-import * as React from "react";
 import type { Metadata } from "next";
 
+import { OpsPage } from "../../../features/ops/ops-page";
 import { generatePageMetadata } from "../../../i18n/metadata";
-import { OpsPageClient } from "./pageClient";
 
 export function generateMetadata(): Promise<Metadata> {
   return generatePageMetadata("ops", undefined, { noindex: true });
 }
 
-export default function OpsPage() {
-  return <OpsPageClient />;
+export default function Page() {
+  return <OpsPage />;
 }

@@ -3,17 +3,9 @@
 import * as React from "react";
 import type { SSOTDb } from "@ssot/ssot/indexer";
 import type { JournalSink } from "@ssot/ssot/sdk";
-import type { GameHubIndexerWorkerStatus } from "./indexerWorkerClient";
 
-export type SSOTRuntimeContextValue = {
-  db?: SSOTDb;
-  /** Indexer runs in a Web Worker (no direct indexer instance is exposed to UI). */
-  indexer?: undefined;
-  indexerStatus?: GameHubIndexerWorkerStatus;
-  journal?: JournalSink;
-  refreshIndexerStatus: () => void;
-  syncNow: () => Promise<void>;
-};
+/** The browser's own database of the active release, and the journal of what the wallet sent. */
+export type SSOTRuntimeContextValue = { db?: SSOTDb; journal?: JournalSink };
 
 export const SSOTRuntimeContext = React.createContext<SSOTRuntimeContextValue | null>(null);
 

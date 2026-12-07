@@ -1,14 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import en from "../../i18n/locales/en/common.json";
-import {
-  readErrorMessage,
-  thrownErrorMessage,
-  TxCopyError,
-  txCopyDomainError,
-  txErrorCopyKey,
-  txErrorMessage
-} from "./tx-error-copy";
+import { thrownErrorMessage, TxCopyError, txErrorCopyKey, txErrorMessage } from "./tx-error-copy";
 
 function t(key: string, values?: Record<string, string | number>) {
   const message = key
@@ -50,22 +43,20 @@ describe("transaction error copy", () => {
     expect(txErrorMessage(t, undefined)).toBe(en.app.txErrors.unknown);
   });
 
-  it("shows a page's own refusal by its copy key, whether thrown or recorded by a hook", () => {
+  it("shows a page's own refusal by its copy key", () => {
     const refusal = new TxCopyError("app.txErrors.invalidAmount", { decimals: 6 });
     const expected =
       "Enter the amount as a number with a dot for decimals, for example 12.5, and at most 6 decimal places.";
     expect(thrownErrorMessage(t, refusal, "liquidity.toast.failed")).toBe(expected);
-    expect(txErrorMessage(t, txCopyDomainError(refusal))).toBe(expected);
   });
 
-  it("never shows thrown or read text", () => {
+  it("never shows thrown text", () => {
     expect(thrownErrorMessage(t, new Error("raw provider text"), "liquidity.toast.failed")).toBe(
       en.liquidity.toast.failed
     );
     expect(txErrorMessage(t, { code: "UNKNOWN_TX_ERROR", message: "raw provider text" })).toBe(
       en.app.txErrors.unknown
     );
-    expect(readErrorMessage(t)).toBe(en.app.txErrors.readFailed);
   });
 
   it("has every key in the English messages", () => {

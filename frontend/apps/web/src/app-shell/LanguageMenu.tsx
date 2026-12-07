@@ -12,7 +12,8 @@ import {
   localeShortLabels,
   type AppLocale
 } from "../i18n/config";
-import { FOCUS_ON_CARBON, MENU_PANEL, MENU_ROW } from "./site-nav";
+import { FOCUS_ON_CARBON } from "../features/casino/table-room/styles";
+import { MENU_PANEL, MENU_ROW } from "./site-nav";
 import { useHeaderMenu } from "./use-header-menu";
 
 /** Stores the reader's language in the locale cookie and renders the page again in it. */

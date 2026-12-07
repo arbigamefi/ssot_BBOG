@@ -10,7 +10,7 @@ const skipBuildValidation = process.env.NEXT_SKIP_BUILD_VALIDATION === "1";
 const nextConfig = {
   reactStrictMode: true,
   devIndicators: false,
-  transpilePackages: ["@ssot/ui", "@ssot/ssot"],
+  transpilePackages: ["@ssot/ssot"],
   distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
   output: "standalone",
   outputFileTracingRoot: path.resolve(import.meta.dirname, "../.."),
@@ -30,8 +30,6 @@ const nextConfig = {
         optimizePackageImports: [
           "@heroicons/react/24/outline",
           "@heroicons/react/24/solid",
-          "@ssot/ui",
-          "framer-motion",
           "wagmi",
           "viem",
           "@rainbow-me/rainbowkit"

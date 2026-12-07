@@ -31,18 +31,3 @@ export function useDisabledGameIds(): ReadonlySet<string> | undefined {
   });
   return query.data;
 }
-
-/** Drops rooms whose release game is disabled. */
-export function withoutDisabledRooms<T extends { slug: string }>(
-  rooms: readonly T[],
-  gamesMeta: readonly { slug: string; gameId: string }[] | undefined,
-  disabled: ReadonlySet<string> | undefined
-) {
-  if (!disabled || disabled.size === 0) return [...rooms];
-  const closedSlugs = new Set(
-    (gamesMeta ?? [])
-      .filter((game) => disabled.has(game.gameId.toLowerCase()))
-      .map((game) => game.slug)
-  );
-  return rooms.filter((room) => !closedSlugs.has(room.slug));
-}

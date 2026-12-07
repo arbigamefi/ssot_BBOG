@@ -1,18 +1,11 @@
-import { OG_CONTENT_TYPE, OG_SIZE, renderOgCard } from "./og/render";
+import { OG_CONTENT_TYPE, OG_SIZE, renderPageCard } from "./og/render";
+import messages from "../i18n/locales/en/common.json";
 
-export const alt = "ArbiGameFi — verifiable casino on-chain";
+export const alt = "ArbiGameFi";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-// Default site card — used for the homepage and any route without its own
-// opengraph-image. Twitter falls back to this automatically.
+// For the home page and any page without a card of its own.
 export default function OpengraphImage() {
-  return renderOgCard({
-    eyebrow: "Provably fair · On-chain",
-    title: "Every win, paid to your wallet.",
-    subtitle: "On-chain casino games. No signup, no custody, results you can verify.",
-    stat: "on-chain",
-    tone: "cyan",
-    visualKind: "casino"
-  });
+  return renderPageCard({ title: messages.home.hero.title, text: messages.home.hero.lede });
 }

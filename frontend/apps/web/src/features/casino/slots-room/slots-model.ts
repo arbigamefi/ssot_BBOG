@@ -16,7 +16,6 @@ export const SYMBOLS = [
   "bar",
   "seven"
 ] as const;
-export type SymbolName = (typeof SYMBOLS)[number];
 export const SEVEN = 7;
 
 export type SlotsLine = "jackpot" | "three" | "pair";

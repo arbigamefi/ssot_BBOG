@@ -1,20 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { Inter } from "next/font/google";
-import "./globals.css";
+import "../styles/globals.css";
 
-import { Toaster } from "@ssot/ui";
 import { AppShell } from "../app-shell/AppShell";
+import { Toaster } from "../components/toaster";
 import { ProductProviders } from "../app-shell/ProductProviders";
 import { getRequestI18n } from "../i18n/request";
 import { IS_INDEXABLE, SITE_URL } from "../config/site";
 import { carbonCopyFontVariables } from "../features/home/fonts";
 
-// Self-hosted Inter (no external request, no FOUT). Subsets cover the Latin,
-// Latin-Extended (tr/pt) and Cyrillic (ru) locales; CJK (zh-Hans) falls back
-// to the system stack since Inter has no CJK coverage.
+// Self-hosted Inter sets Russian: Schibsted has no Cyrillic.
 const inter = Inter({
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  preload: false,
   variable: "--font-inter",
   display: "swap"
 });
@@ -85,15 +83,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const defaultChainId = process.env.NEXT_PUBLIC_CHAIN_ID;
 
   return (
-    // The product is dark-only by design. Pin dark at the root so every page,
-    // dialog, and overlay inherits it with zero per-component theme wiring —
-    // `arbi-dark.css` keys off `:root[data-theme="dark"]` / `.dark` / bare
-    // `:root`, and no `.light` is ever applied.
-    <html
-      lang={locale}
-      className={`dark ${inter.variable} ${carbonCopyFontVariables}`}
-      data-theme="dark"
-    >
+    <html lang={locale} className={`${inter.variable} ${carbonCopyFontVariables}`}>
       <body className="min-h-screen">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ProductProviders defaultChainId={defaultChainId}>

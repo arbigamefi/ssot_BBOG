@@ -635,7 +635,6 @@ export async function queryBetReceipt({
         chainId,
         client,
         now,
-        timestampMode: "block",
         terminalTxHash
       }),
       numberEnv("BET_RECEIPT_RPC_TIMEOUT_MS", DEFAULT_RECEIPT_RPC_TIMEOUT_MS)
@@ -674,7 +673,6 @@ export async function queryBetReceipt({
           chainId,
           client,
           now,
-          timestampMode: "block",
           terminalTxHash:
             fallbackRow.terminalTxHash ??
             fallbackRow.finalizedTxHash ??
@@ -714,121 +712,17 @@ export async function queryBetReceipt({
   };
 }
 
-export async function materializeBetReceipt({
-  betId,
-  chainId,
-  client,
-  terminalTxHash,
-  now = () => Date.now()
-}: {
-  betId: string;
-  chainId: number;
-  client?: PublicClient;
-  terminalTxHash: Hex;
-  now?: () => number;
-}): Promise<BetReceiptResponse> {
-  const normalizedBetId = normalizeBetId(betId);
-  const store = getDurableBetIndexStore();
-  // Hydration proves a terminal transaction of the active release's hub.
-  const existing = await tryGetBetFromDurableStore(store, {
-    betId: normalizedBetId,
-    chainId,
-    gameHub: getActiveGameHub(chainId)
-  });
-  if (existing && getCasinoFinancials(existing)) {
-    return {
-      schemaVersion: 1,
-      betId: normalizedBetId,
-      cached: false,
-      chainId,
-      generatedAt: now(),
-      row: existing,
-      source: "postgres"
-    };
-  }
-
-  const proof = await queryBetReceiptTerminalTxFallback({
-    betId: normalizedBetId,
-    chainId,
-    client,
-    now,
-    timestampMode: "block",
-    terminalTxHash
-  });
-
-  if (!proof) {
-    return {
-      schemaVersion: 1,
-      betId: normalizedBetId,
-      cached: false,
-      chainId,
-      generatedAt: now(),
-      row: null,
-      source: store ? "postgres" : "rpc-window"
-    };
-  }
-
-  const { houseEdgeEvent, row, payment } = proof;
-  if (!store) {
-    return {
-      schemaVersion: 1,
-      betId: normalizedBetId,
-      cached: false,
-      chainId,
-      generatedAt: now(),
-      row,
-      payment,
-      source: "rpc-window"
-    };
-  }
-
-  try {
-    await store.writeBetRows([row]);
-    // The index reads a bet's allocation from its event, so the receipt stores the event itself.
-    if (houseEdgeEvent) await store.writeGameHubEvents([houseEdgeEvent]);
-  } catch {
-    return {
-      schemaVersion: 1,
-      betId: normalizedBetId,
-      cached: false,
-      chainId,
-      generatedAt: now(),
-      row,
-      payment,
-      source: "rpc-window"
-    };
-  }
-
-  return {
-    schemaVersion: 1,
-    betId: normalizedBetId,
-    cached: false,
-    chainId,
-    generatedAt: now(),
-    payment,
-    row:
-      (await tryGetBetFromDurableStore(store, {
-        betId: normalizedBetId,
-        chainId,
-        gameHub: row.gameHub
-      })) ?? row,
-    source: "postgres"
-  };
-}
-
 async function queryBetReceiptTerminalTxFallback({
   betId,
   chainId,
   client,
   now,
-  timestampMode,
   terminalTxHash
 }: {
   betId: string;
   chainId: number;
   client?: PublicClient;
   now: () => number;
-  timestampMode: "block" | "now";
   terminalTxHash: Hex;
 }) {
   const receiptBetId = BigInt(betId);
@@ -856,12 +750,11 @@ async function queryBetReceiptTerminalTxFallback({
     });
     if (!terminal) return null;
 
-    const blockTimestamp =
-      timestampMode === "block" && txReceipt.blockNumber
-        ? blockTimestampMs(
-            (await loaded.client.getBlock({ blockNumber: txReceipt.blockNumber })).timestamp
-          )
-        : undefined;
+    const blockTimestamp = txReceipt.blockNumber
+      ? blockTimestampMs(
+          (await loaded.client.getBlock({ blockNumber: txReceipt.blockNumber })).timestamp
+        )
+      : undefined;
     const updatedAt = blockTimestamp ?? now();
     const updatedBlock = txReceipt.blockNumber ? Number(txReceipt.blockNumber) : 0;
     const houseEdgeEvent =
@@ -944,7 +837,7 @@ async function queryBetReceiptTerminalTxFallback({
               amount
             })
           : { status: "unknown" as const, amount: amount.toString() };
-    return { houseEdgeEvent, row, payment };
+    return { row, payment };
   } catch {
     return null;
   }
@@ -1672,10 +1565,6 @@ function emptyRecentBetsResponse({
     source,
     toBlock: 0
   };
-}
-
-export function recentBetsCacheSize() {
-  return recentBetsCache.size;
 }
 
 export function clearRecentBetsCache() {

@@ -6,7 +6,6 @@ import { useTranslations } from "next-intl";
 
 import { useRelease } from "../../../ssot/release/ReleaseProvider";
 import { useGameStubs } from "../game-stubs";
-import { inLobbyOrder } from "../lobby-order";
 import { TableVignette, TableVignetteDefs } from "../table-vignettes";
 import { FOCUS_ON_CARBON } from "./styles";
 
@@ -18,7 +17,7 @@ export function TableSwitch({ current }: { current: string | undefined }) {
   const t = useTranslations("casino.table.switch");
   const names = useTranslations("casino.room.names");
   const { release } = useRelease();
-  const tables = inLobbyOrder(useGameStubs(release?.gamesMeta, release?.defaultHouseEdgeBps ?? 0));
+  const tables = useGameStubs(release?.gamesMeta, release?.defaultHouseEdgeBps ?? 0);
   const listRef = React.useRef<HTMLUListElement>(null);
 
   // The row only, never the page: scrollIntoView would move both.

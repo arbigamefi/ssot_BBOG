@@ -23,19 +23,6 @@ function reserveForStake(stake: bigint, ratio: ReserveRatio) {
   return (stake * ratio.numerator) / ratio.denominator;
 }
 
-/**
- * Free liquidity = G − R − risk reserve, clamped
- * to ≥ 0. Mirrors the bank's on-chain solvency math; this is the pool capacity
- * a single bet can draw against.
- */
-export function computePoolFreeLiquidity(snapshot: BankLiquidityLike | null | undefined) {
-  if (!snapshot) return undefined;
-  const bps = normalizeRiskReserveBps(snapshot);
-  const riskReserve = (snapshot.G * bps) / 10000n;
-  const free = snapshot.G - snapshot.R - riskReserve;
-  return free > 0n ? free : 0n;
-}
-
 export function canPoolHoldBet({
   snapshot,
   stake,

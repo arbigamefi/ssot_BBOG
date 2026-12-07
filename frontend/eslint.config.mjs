@@ -27,7 +27,7 @@ export default [
     }
   },
   {
-    ignores: ["**/node_modules/**", "**/.next/**", "**/dist/**", "**/storybook-static/**"]
+    ignores: ["**/node_modules/**", "**/.next/**", "**/dist/**"]
   },
 
   // Minimal TS parsing so that rules apply consistently on TS/TSX files.
@@ -56,7 +56,6 @@ export default [
             "../../packages/*/src/*",
             "../..//packages/*/src/*",
             "packages/*/src/*",
-            "@ssot/ui/src/*",
             "@ssot/ssot/src/*"
           ],
           paths: [
@@ -92,7 +91,6 @@ export default [
             "../../packages/*/src/*",
             "../..//packages/*/src/*",
             "packages/*/src/*",
-            "@ssot/ui/src/*",
             "@ssot/ssot/src/*"
           ],
           paths: [
@@ -117,7 +115,6 @@ export default [
             "../../packages/*/src/*",
             "../..//packages/*/src/*",
             "packages/*/src/*",
-            "@ssot/ui/src/*",
             "@ssot/ssot/src/*"
           ],
           paths: [
@@ -149,7 +146,6 @@ export default [
             "../../packages/*/src/*",
             "../..//packages/*/src/*",
             "packages/*/src/*",
-            "@ssot/ui/src/*",
             "@ssot/ssot/src/*"
           ],
           paths: [
@@ -157,23 +153,6 @@ export default [
             { name: "@wagmi/core", message: "Use viem client directly in workers." },
             { name: "@rainbow-me/rainbowkit", message: "RainbowKit is not available in workers." },
             { name: "ethers", message: "Do not introduce ethers; use viem." }
-          ]
-        }
-      ]
-    }
-  },
-
-  // UI package must remain pure UI.
-  {
-    files: ["packages/ui/src/**/*.{ts,tsx}"],
-    rules: {
-      "no-restricted-imports": [
-        "error",
-        {
-          paths: [
-            { name: "@ssot/ssot", message: "@ssot/ui must not depend on protocol packages." },
-            { name: "viem", message: "@ssot/ui must not import chain clients." },
-            { name: "wagmi", message: "@ssot/ui must not import wallet tooling." }
           ]
         }
       ]

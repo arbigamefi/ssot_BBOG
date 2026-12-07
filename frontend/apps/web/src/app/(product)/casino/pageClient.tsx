@@ -5,21 +5,18 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { getCasinoAccess, isBettingClosed } from "../../../app-shell/casino-access";
 import { getAppChain } from "../../../app-shell/chain-registry";
+import { SECTION_GRID } from "../../../components/page-styles";
 import { TESTNET_USDC_FAUCET } from "../../../config/site";
 import { getDefaultCasinoPoolAssetContext } from "../../../features/assets/pool-asset";
 import { useGameStubs } from "../../../features/casino/game-stubs";
 import { LobbyTables, type LobbyTable } from "../../../features/casino/lobby-tables";
+import { FOCUS_ON_CARBON } from "../../../features/casino/table-room/styles";
 import { useCasinoStats } from "../../../features/casino/useCasinoStats";
 import { formatWinChance, winChanceRange } from "../../../features/casino/win-chances";
 import { BettingClosed, ClosedDock } from "../../../features/home/home-sections";
 import { PrintedFigure } from "../../../features/receipt/printed-figure";
 import { splitAmount, type SignedAmount } from "../../../features/receipt/receipt";
 import { useRelease } from "../../../ssot/release/ReleaseProvider";
-
-const SECTION_GRID =
-  "mx-auto box-content grid max-w-page grid-cols-1 gap-x-columns px-gutter lg:grid-cols-12";
-const FOCUS_ON_CARBON =
-  "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-paper";
 
 /**
  * The casino lobby in Carbon copy, all on carbon. The tables are the page: one small felt table per

@@ -1,6 +1,5 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
-import { cn } from "@ssot/ui";
 
 import { PrintedFigure } from "./printed-figure";
 import { shortId, type Receipt } from "./receipt";
@@ -35,9 +34,9 @@ export function PrintedReceipt({
   links,
   footer,
   head,
-  className,
+  className = "",
   contentClassName,
-  stampClassName,
+  stampClassName = "top-[60px] right-3 size-[76px] md:top-16 md:right-4 md:size-[84px]",
   bodyClassName,
   style,
   onAnimationEnd,
@@ -108,7 +107,7 @@ export function PrintedReceipt({
       aria-label={t("label", { id: receipt.betId })}
       onAnimationEnd={onAnimationEnd}
       style={style}
-      className={cn("print-sheet print-torn relative", className)}
+      className={`print-sheet print-torn relative ${className}`}
     >
       {head}
       <div className={contentClassName}>
@@ -120,10 +119,7 @@ export function PrintedReceipt({
         {details ? <div className="pr-20">{details}</div> : null}
         <div
           aria-hidden="true"
-          className={cn(
-            "print-stamp absolute grid place-items-center text-center text-note leading-tight font-extrabold motion-safe:animate-stamp",
-            stampClassName ?? "top-[60px] right-3 size-[76px] md:top-16 md:right-4 md:size-[84px]"
-          )}
+          className={`print-stamp absolute grid place-items-center text-center text-note leading-tight font-extrabold motion-safe:animate-stamp ${stampClassName}`}
         >
           {t(`stamp.${receipt.stamp}`)}
         </div>

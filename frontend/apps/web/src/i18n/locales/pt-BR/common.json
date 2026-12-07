@@ -38,10 +38,6 @@
         "ops": "Operações"
       }
     },
-    "connectWalletActionDescription": "Conecte uma carteira para {action}.",
-    "connectWalletButton": "Conectar carteira",
-    "connectWalletDescription": "Conecte uma carteira para usar este recurso.",
-    "walletRequired": "Carteira necessária",
     "writesDisabled": "Você ainda pode navegar pelo site.",
     "errors": {
       "boundaryTitle": "A página não carregou.",
@@ -273,7 +269,7 @@
       },
       "casinoRoom": {
         "title": "{game}",
-        "description": "Jogue {game} com aleatoriedade verificável, status do VRF visível e um recibo de resultado derivado da blockchain."
+        "description": "Jogue {game} na Base com USDC. O Chainlink VRF sorteia cada resultado, e cada aposta liquidada tem um recibo público."
       },
       "casinoReceipt": {
         "title": "Comprovante de aposta #{betId}",
@@ -305,7 +301,7 @@
       },
       "ops": {
         "title": "Operações",
-        "description": "Monitore a prova de release, a saúde do keeper, o estado do indexador e os recibos operacionais."
+        "description": "Para operadores: o keeper, os pools da casa e a governança."
       },
       "support": {
         "title": "Ajuda",
@@ -2219,7 +2215,12 @@
       "executableFrom": "Executável a partir de {time}",
       "scheduledTx": "Agendada em {tx}",
       "critical": "Crítica",
-      "sendsValue": "(também envia {amount} ETH)"
+      "sendsValue": "(também envia {amount} ETH)",
+      "executed": "Executada",
+      "cancelled": "Cancelada",
+      "executedTx": "Executada em {tx}",
+      "cancelledTx": "Cancelada em {tx}",
+      "tx": "Transação {tx}"
     },
     "contracts": {
       "poolRegistry": "registro de pools",
@@ -2279,31 +2280,108 @@
     }
   },
   "ops": {
+    "title": "Operações",
+    "lede": "Para operadores: o keeper, os pools da casa e a governança na {chain}. Para jogar, basta o <status>Status do sistema</status>.",
+    "verdict": {
+      "loading": "Lendo o relatório do keeper…",
+      "clear": "Nada precisa de atenção.",
+      "attention": "{count, plural, one {Uma coisa precisa de atenção.} other {# coisas precisam de atenção.}}"
+    },
+    "attention": {
+      "keeperUnread": "Não foi possível ler o relatório do keeper.",
+      "keeperMissing": "Nenhum keeper está dando sinal nesta rede.",
+      "keeperStopped": "O keeper parou.",
+      "keeperStarting": "O keeper está iniciando.",
+      "keeperLate": "O keeper deu sinal pela última vez {age}.",
+      "accounts": "As contas do pool de {symbol} não fecham.",
+      "capacity": "O pool de {symbol} não tem espaço para mais uma aposta aberta.",
+      "checksUnread": "Não foi possível verificar o sistema.",
+      "betIndex": "Não é possível ler os registros de apostas.",
+      "release": "A lista de contratos do site não passou na verificação.",
+      "changesUnread": "Não foi possível ler as mudanças de governança.",
+      "changesStale": "Podem faltar mudanças de governança: o índice está mais de uma hora atrasado.",
+      "changesReady": "{count, plural, one {Uma mudança de governança está pronta para execução.} other {# mudanças de governança estão prontas para execução.}}",
+      "source": {
+        "scan": "O keeper não consegue ler novas apostas ou está atrasado.",
+        "ledger": "O keeper não consegue ler depósitos e saques de liquidez ou está atrasado.",
+        "finalize": "O keeper não conseguiu liquidar uma aposta.",
+        "recovery": "O keeper não consegue procurar apostas inacabadas.",
+        "pools": "Um pool da casa não pôde ser lido ou suas contas precisam de conferência.",
+        "payables": "O keeper não consegue pagar o que é devido ou conferir esses valores.",
+        "void": "O keeper não conseguiu anular uma aposta que não pode ser liquidada.",
+        "unbookedResult": "Um resultado espera há mais de uma hora para liquidar a aposta.",
+        "governance": "O keeper não consegue ler mudanças de governança ou está atrasado.",
+        "stalled": "O keeper não lê blocos novos há vários minutos."
+      }
+    },
+    "slip": {
+      "label": "Relatório do keeper",
+      "keeper": "Keeper",
+      "queue": "Apostas na fila",
+      "block": "Blocos lidos até",
+      "reported": "Deu sinal {age}",
+      "notReported": "Sem relatório",
+      "refresh": "Ler de novo"
+    },
+    "state": {
+      "starting": "Iniciando",
+      "running": "Funcionando",
+      "degraded": "Precisa de atenção",
+      "stopped": "Parado",
+      "unknown": "Desconhecido"
+    },
+    "keeper": {
+      "title": "Keeper",
+      "lede": "Ele conclui apostas que não se liquidaram sozinhas, paga o que é devido e copia a blockchain para os registros deste site.",
+      "wallet": "Carteira",
+      "since": "Funcionando desde",
+      "picked": "Última aposta recebida",
+      "settled": "Última aposta liquidada por ele",
+      "failed": "Última aposta que não liquidou",
+      "none": "Nenhuma desde o início",
+      "bet": "Aposta #{betId}",
+      "unsettled": "Resultados que não podem ser liquidados",
+      "calls": "Chamadas à blockchain no último minuto",
+      "callsValue": "{failed, plural, =0 {{count}, nenhuma falhou} one {{count}, {failed} falhou} other {{count}, {failed} falharam}}",
+      "data": "Ver o relatório bruto",
+      "role": {
+        "primary": "Keeper principal",
+        "backup": "Keeper reserva"
+      }
+    },
+    "pools": {
+      "title": "Pools da casa",
+      "lede": "Como os contratos informaram na última verificação do keeper.",
+      "pool": "Pool de {symbol}",
+      "deposits": "Depósitos de liquidez",
+      "vault": "LiquidityVault",
+      "held": "Guardado para jogadores, recompensas e taxas",
+      "bank": "Bank",
+      "reserved": "Custo máximo das apostas abertas",
+      "openBets": "Apostas abertas",
+      "openBetsValue": "{open} de {max}",
+      "betting": "Apostas",
+      "open": "Abertas",
+      "paused": "Pausadas",
+      "accounts": "Contas",
+      "balanced": "Fecham",
+      "broken": "Não fecham",
+      "contract": "Contrato"
+    },
+    "scans": {
+      "title": "Blocos lidos",
+      "lede": "Até onde o keeper leu a blockchain em cada tarefa.",
+      "bets": "Novas apostas",
+      "recovery": "Apostas inacabadas",
+      "payouts": "Pagamentos devidos",
+      "liquidity": "Depósitos de liquidez",
+      "governance": "Mudanças de governança",
+      "behind": "{blocks} blocos atrás"
+    },
     "governance": {
-      "eyebrow": "Governança e risco",
-      "title": "Operações do timelock e controles de risco",
-      "description": "Todas as operações agendadas no timelock de governança, com as janelas de anulação e os jogos desativados registrados pelo GameHub.",
-      "timelock": "Timelock {address}",
-      "indexedThrough": "indexado até o bloco {block} ({time})",
-      "notIndexed": "ainda não indexado",
-      "loading": "Lendo o histórico de governança…",
-      "unavailable": "Não foi possível ler o histórico de governança: o índice de apostas ou a rede está indisponível.",
-      "stale": "O índice do timelock está mais de uma hora atrasado; operações recentes podem estar faltando.",
-      "tx": "Tx",
-      "operations": {
-        "title": "Operações",
-        "empty": "Nenhuma operação foi agendada.",
-        "readyAt": "Pronta em {time}",
-        "states": {
-          "waiting": "Aguardando",
-          "ready": "Pronta",
-          "executed": "Executada",
-          "cancelled": "Cancelada"
-        },
-        "scheduledTx": "Agendada",
-        "executedTx": "Executada",
-        "cancelledTx": "Cancelada"
-      },
+      "title": "Registro de governança",
+      "empty": "Nenhuma mudança foi agendada até hoje.",
+      "all": "Mostrar todas as {count} mudanças",
       "voidWindows": {
         "title": "Janelas de anulação",
         "empty": "Nenhuma janela de anulação foi aberta.",

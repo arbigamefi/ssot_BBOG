@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { getCasinoAccess } from "../../app-shell/casino-access";
 import { getAppChain } from "../../app-shell/chain-registry";
 import { HEADING, SECTION_GRID } from "../../components/page-styles";
+import { formatAgo } from "../../i18n/format";
 import type { HealthzSnapshot } from "../../server/healthz";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
 import { RoomStrip } from "../casino/table-room/room-strip";
@@ -180,17 +181,5 @@ function CheckDetail({
   if (!snapshot) return t(`${check}.about`);
   if (check !== "keeper") return t(`${check}.${snapshot.checks[check].status}`);
   const { status, ageMs } = snapshot.checks.keeper;
-  return t(`keeper.${status}`, { age: ageMs == null ? "" : ago(ageMs, locale) });
-}
-
-/** How long ago in words, in the largest whole unit: 12 seconds ago, 3 minutes ago. */
-export function ago(milliseconds: number, locale: string) {
-  const seconds = Math.round(milliseconds / 1000);
-  const [unit, size] =
-    seconds < 60
-      ? (["second", 1] as const)
-      : seconds < 3_600
-        ? (["minute", 60] as const)
-        : (["hour", 3_600] as const);
-  return new Intl.RelativeTimeFormat(locale).format(-Math.round(seconds / size), unit);
+  return t(`keeper.${status}`, { age: ageMs == null ? "" : formatAgo(ageMs, locale) });
 }

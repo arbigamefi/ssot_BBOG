@@ -245,7 +245,7 @@ its own):
 - No confetti, fireworks, particle systems, mascot motion, or parallax, on the table or off it.
 - No looping decorative glow.
 - No animation that blocks screen-reader output or delays actionable status.
-- No new keyframes in feature code: they live in `packages/ui/src/styles/globals.css`.
+- No new keyframes in feature code: they live in `apps/web/src/styles/globals.css`.
 
 ## 7. Verification
 
@@ -253,6 +253,5 @@ its own):
 rg -nE "transition-all|animate-(pulse|bounce|spin|ping)" frontend/apps/web/src \
   | rg -v "// motion-allow"
 
-rg -lE "@keyframes" frontend/apps/web frontend/packages/ui/src \
-  | rg -vE "packages/ui/src/motion|packages/ui/src/primitives/(toast|skeleton)\\.tsx"
+rg -lE "@keyframes" frontend/apps/web/src -g '!globals.css'
 ```

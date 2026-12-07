@@ -132,20 +132,17 @@ the table tokens, never as pictures.
 - numbered markers, except where the content is a real sequence (the three steps of a bet);
 - gradient washes and soft shadows used as decoration.
 
-## 11. Rollout
+## 11. Where It Lives
 
-Every page a player sees is in Carbon copy. Only `/ops` keeps the old dark tokens, and nothing new
-is built on them; they are deleted when it moves.
-
-Where each part lives: the site header and footer (`app-shell/SiteHeader.tsx`, `SiteFooter.tsx`, with the one
+Every page is in Carbon copy: the site header and footer (`app-shell/SiteHeader.tsx`, `SiteFooter.tsx`, with the one
 navigation of `03-information-architecture.md` §4), the home page (`app/(marketing)`,
 `features/home`), the casino lobby (`app/(product)/casino/pageClient.tsx`), every game room
 (`features/casino/*-room`), the receipt page (`app/(product)/casino/receipt`), the liquidity page
 (`app/(product)/liquidity`, `features/liquidity`), the player's portfolio, bets and claims
 (`app/(product)/portfolio`, `features/portfolio`), the rewards page (`app/(product)/rewards`,
-`features/rewards`), help (`features/support`), system status (`features/status`), the legal pages
+`features/rewards`), help (`features/support`), system status (`features/status`), operations (`features/ops`), the legal pages
 (`features/legal`), the dialogs (`components/overlay`, `app-shell/compliance`) and the error pages
-(`components/state-page.tsx`). `isCarbonCopyPage` in `app-shell/AppShell.tsx` leaves out `/ops`.
+(`components/state-page.tsx`).
 
 - **Rooms.** The dice room's table is the reference for the others. Every room reads the same
   controller (`features/casino/room/use-game-room.ts`) and renders its own table and slip in one layout (`features/casino/table-room/table-room.tsx`).
@@ -166,6 +163,10 @@ navigation of `03-information-architecture.md` §4), the home page (`app/(market
   split at the rates read from the contracts.
 - **Help, status and legal.** Plain rows of a title and its text, all in the open. One thing is
   printed: the latest status check.
+- **Operations.** What needs a person now, in words, beside the keeper's printed report; everything
+  else is plain rows.
+- **Share cards and the app icon.** A shared link shows a printed sheet on carbon (`app/og`). The mark
+  is a paper hexagon with an ink dot on carbon (`public/favicon.svg`).
 - **Dialogs.** A dialog is a paper slip over the page (`SlipDialog`), and the wallet dialog takes the
   same paper. What only informs stays at the bottom edge on deep carbon: the cookie question, the
   install offer and the notices.
@@ -176,8 +177,8 @@ navigation of `03-information-architecture.md` §4), the home page (`app/(market
 ## 12. Verification
 
 ```bash
-rg -nE "bg-\\[#|text-\\[#|border-\\[#|shadow-\\[" frontend/apps/web/src frontend/packages/ui/src
-rg -nE "game.*(purple|emerald|amber|fuchsia|rose)|--game-" frontend/apps/web/src frontend/packages/ui/src
-rg -nE "http.*(grainy|unsplash|pexels|pixabay)" frontend/apps/web/src frontend/packages/ui/src
-pnpm -C frontend/packages/ui exec vitest run -c vitest.config.ts src/tokens
+rg -nE "bg-\\[#|text-\\[#|border-\\[#|shadow-\\[" frontend/apps/web/src
+rg -nE "game.*(purple|emerald|amber|fuchsia|rose)|--game-" frontend/apps/web/src
+rg -nE "http.*(grainy|unsplash|pexels|pixabay)" frontend/apps/web/src
+pnpm -C frontend/apps/web exec vitest run src/styles
 ```

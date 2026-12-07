@@ -14,7 +14,6 @@ COPY apps/web/package.json apps/web/package.json
 COPY apps/keeper/package.json apps/keeper/package.json
 COPY packages/bet-index/package.json packages/bet-index/package.json
 COPY packages/ssot/package.json packages/ssot/package.json
-COPY packages/ui/package.json packages/ui/package.json
 RUN --mount=type=cache,id=arbigamefi-pnpm-store,target=/pnpm/store \
   pnpm config set store-dir /pnpm/store \
   && pnpm install --frozen-lockfile --filter @ssot/web...

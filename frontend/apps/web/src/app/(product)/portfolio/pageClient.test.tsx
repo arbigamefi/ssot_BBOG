@@ -26,10 +26,7 @@ vi.mock("../../../ssot/sdk", () => ({
   useSSOTSDK: () => ({ sdk: state.sdk, ready: true, wrongNetwork: false })
 }));
 vi.mock("../../../features/betting/usePlayerBets", () => ({ usePlayerBets: () => state.bets }));
-vi.mock("@ssot/ui", () => ({
-  cn: (...values: unknown[]) => values.filter(Boolean).join(" "),
-  toast: { success: vi.fn(), error: vi.fn() }
-}));
+vi.mock("../../../components/toaster", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
 import { PortfolioPageClient } from "./pageClient";
 

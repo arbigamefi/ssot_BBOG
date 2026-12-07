@@ -57,21 +57,8 @@ vi.mock("../../../features/governance/governance-queue", () => ({ GovernanceQueu
 vi.mock("../../../features/liquidity/useProviderLedger", () => ({
   useProviderLedger: () => ({ entries: [], coverageComplete: true })
 }));
-vi.mock("../../../features/tx/useDirectTxAction", () => {
-  const useFlow = () => ({
-    status: "idle",
-    steps: [],
-    hasActivity: false,
-    busy: false,
-    reset: vi.fn(),
-    execute: (run: () => Promise<unknown>) => run()
-  });
-  return { useDirectTxAction: useFlow, useSequencedTxAction: useFlow };
-});
-vi.mock("@ssot/ui", () => ({
-  cn: (...x: any[]) => x.filter(Boolean).join(" "),
-  toast: { success: vi.fn(), error: vi.fn() }
-}));
+vi.mock("../../../features/tx/useTxConfirming", () => ({ useTxConfirming: () => false }));
+vi.mock("../../../components/toaster", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 import { LiquidityPageClient } from "./pageClient";
 
 function position(overrides: Record<string, unknown> = {}) {
@@ -349,7 +336,7 @@ describe("liquidity page", () => {
     const button = screen.getByRole("button", { name: /^liquidity\.action\.deposit/ });
     await waitFor(() => expect(button).not.toBeDisabled());
     fireEvent.click(button);
-    const { toast } = await import("@ssot/ui");
+    const { toast } = await import("../../../components/toaster");
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith("app.txErrors.depositsPaused"));
   });
   it.each([
@@ -435,7 +422,7 @@ describe("liquidity page", () => {
     const button = screen.getByRole("button", { name: /^liquidity\.action\.deposit/ });
     await waitFor(() => expect(button).not.toBeDisabled());
     fireEvent.click(button);
-    const { toast } = await import("@ssot/ui");
+    const { toast } = await import("../../../components/toaster");
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith("liquidity.toast.failed"));
     expect(toast.error).not.toHaveBeenCalledWith("raw provider text 0xdeadbeef");
   });

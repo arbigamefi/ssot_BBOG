@@ -34,15 +34,3 @@ export function formatUnits(value: bigint, decimals: number): string {
   const frac = f.toString().padStart(decimals, "0").replace(/0+$/, "");
   return `${neg ? "-" : ""}${i.toString()}${frac ? "." + frac : ""}`;
 }
-
-export function parseBigIntFromInput(input: string): bigint {
-  const s = input.trim();
-  if (s === "") throw new Error("value is required");
-  if (s.startsWith("0x") || s.startsWith("0X")) return BigInt(s);
-  if (!/^-?\d+$/.test(s)) throw new Error("invalid integer format");
-  return BigInt(s);
-}
-
-export function clampNumber(n: number, min: number, max: number): number {
-  return Math.max(min, Math.min(max, n));
-}

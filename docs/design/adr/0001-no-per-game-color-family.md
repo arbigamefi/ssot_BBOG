@@ -6,7 +6,7 @@
 | Reviewers | Design Lead, Product Lead |
 | Supersedes | — |
 | Superseded by | — |
-| Affects | `docs/design/01-brand.md`, `docs/design/10-design-tokens.md`, `docs/design/11-component-library.md`, `docs/design/04-page-blueprints.md`, `frontend/packages/ui/**`, `frontend/apps/web/src/app/**` |
+| Affects | `docs/design/01-brand.md`, `docs/design/10-design-tokens.md`, `docs/design/11-component-library.md`, `docs/design/04-page-blueprints.md`, `frontend/apps/web/src/app/**` |
 
 ## 1. Context
 
@@ -18,8 +18,8 @@ identity across casino and earn.
 
 ## 2. Decision
 
-ArbiGameFi uses **one brand color (`--brand`) and one accent color
-(`--accent`) across all verticals**. Casino games are differentiated by
+ArbiGameFi uses **one palette, Carbon copy ([`01-brand.md`](../01-brand.md)), across all
+verticals**. Casino games are differentiated by
 icon, shape, and copy — never by color family.
 
 ## 3. Rationale
@@ -30,7 +30,7 @@ icon, shape, and copy — never by color family.
 - Reference brands (Polymarket, Hyperliquid, Linear) consolidate to one
   brand color with semantic exceptions; reference brands we avoid
   (Stake, BC.Game, Roobet) use per-game color families.
-- Token simplification: one `--brand` is a value-objective. N brand hues
+- Token simplification: one palette is a value-objective. N brand hues
   spiral combinatorially with depth × surface × state.
 - A11y: per-game contrast requires per-game audit; one brand color is
   audited once.
@@ -56,18 +56,14 @@ Negative:
 
 - Brand "personality per game" must come from icon + interaction, not hue.
 
-Neutral:
-
-- Light theme inherits the same constraint.
-
 ## 6. Implementation Rules
 
-1. Use the shared `--brand` and `--accent` tokens in
-   `frontend/packages/ui/src/tokens/arbi-dark.css` and `arbi-light.css`.
-2. Keep game cards and actions on the same brand palette.
+1. Use the shared tokens in `frontend/apps/web/src/styles/carbon-copy.css`.
+2. Keep games and actions on the same brand palette. A game's own colours (roulette's red, black
+   and zero, a card's suits) belong to its table and its results.
 3. Differentiate games with icons and copy, following the
    [brand specification](../01-brand.md).
-4. Check new game UI for per-game color families and contrast in both themes.
+4. Check new game UI for per-game color families and contrast.
 
 ## 7. SSOT Documents Affected
 
@@ -81,7 +77,6 @@ Neutral:
 ## 8. Acceptance Criteria
 
 - [ ] CI rule installed; `rg` evidence returns 0 matches in product UI.
-- [ ] Storybook stories show all 8 games in the same brand palette.
 - [ ] Visual regression baseline updated.
 - [ ] Game cards do not define a per-game brand palette.
 
