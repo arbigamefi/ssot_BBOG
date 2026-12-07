@@ -1,5 +1,5 @@
 import type { CasinoModuleSlug } from "./modules";
-import type { SignedAmount } from "../home/receipts";
+import type { SignedAmount } from "../receipt/receipt";
 import {
   applyHouseEdgeToMultiplier,
   baccaratMultiplier,

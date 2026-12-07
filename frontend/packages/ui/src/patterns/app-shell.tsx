@@ -24,9 +24,7 @@ export function AppShell({
     <div
       className={cn(
         "min-h-screen",
-        fullBleed
-          ? "bg-carbon text-paper"
-          : "bg-surface-0 text-fg theme-dark selection:bg-brand/20"
+        fullBleed ? "bg-carbon text-paper" : "bg-surface-0 text-fg theme-dark selection:bg-brand/20"
       )}
     >
       <a

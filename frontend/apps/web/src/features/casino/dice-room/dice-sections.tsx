@@ -5,11 +5,11 @@ import { useQueries } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import type { BetRow } from "@ssot/ssot/indexer";
 
-import { buildHomeReceipt } from "../../home/receipts";
+import { receiptFromRow } from "../../receipt/receipt";
 import { readCasinoOutcome } from "../room/outcome";
 import { TicketStub } from "../ticket-stub";
 import type { GameRoom } from "../room/use-game-room";
-import { formatRolls } from "../table-room/room-receipt";
+import { formatList } from "../../receipt/outcome";
 import { FOCUS_ON_PAPER, LINK } from "../table-room/styles";
 import { diceWinRange } from "./dice-model";
 
@@ -56,7 +56,7 @@ export function DiceReceipts({
   const stubs = React.useMemo(() => {
     const printed = [];
     for (const row of rows) {
-      const receipt = buildHomeReceipt(row, { chainId, decimals });
+      const receipt = receiptFromRow(row, { chainId, decimals });
       if (receipt) printed.push({ row, receipt });
       if (printed.length === STUB_COUNT) break;
     }
@@ -102,7 +102,7 @@ export function DiceReceipts({
               let desc = placed;
               if (outcome) {
                 const [from, to] = diceWinRange(outcome.direction, outcome.target);
-                const rolls = formatRolls(
+                const rolls = formatList(
                   locale,
                   outcome.rolls.map((roll) => roll.value)
                 );

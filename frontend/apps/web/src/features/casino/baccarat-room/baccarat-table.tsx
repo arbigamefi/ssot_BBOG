@@ -2,8 +2,8 @@
 
 import * as React from "react";
 
-import { fractionDigits, splitAmount } from "../../home/receipts";
-import { PrintedFigure } from "../../home/printed-figure";
+import { fractionDigits, splitAmount } from "../../receipt/receipt";
+import { PrintedFigure } from "../../receipt/printed-figure";
 import type { BaccaratSide } from "../room/params";
 import type { PlaceBetButtonPhase } from "../room/place-bet-phase";
 import { PaidChips, reducedMotion, SoundButton, useTableSound } from "../table-room/table-controls";

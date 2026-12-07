@@ -1,8 +1,8 @@
 import * as React from "react";
 import Link from "next/link";
 
-import { PrintedFigure } from "../home/printed-figure";
-import type { SignedAmount } from "../home/receipts";
+import { PrintedFigure } from "../receipt/printed-figure";
+import type { SignedAmount } from "../receipt/receipt";
 
 /** The perforated part is wider when it prints an amount rather than a multiplier. */
 const STUB_COLUMNS = {

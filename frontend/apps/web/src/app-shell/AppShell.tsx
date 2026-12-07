@@ -28,7 +28,12 @@ function isCasinoGameRoom(pathname: string) {
 
 /** Pages rebuilt in Carbon copy run edge to edge and print their own site state (01-brand §11). */
 export function isCarbonCopyPage(pathname: string) {
-  return pathname === "/" || pathname === "/casino" || isCasinoGameRoom(pathname);
+  return (
+    pathname === "/" ||
+    pathname === "/casino" ||
+    pathname.startsWith("/casino/receipt/") ||
+    isCasinoGameRoom(pathname)
+  );
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {

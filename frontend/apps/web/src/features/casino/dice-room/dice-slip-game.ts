@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 
 import type { GameRoom } from "../room/use-game-room";
-import { formatRolls } from "../table-room/room-receipt";
+import { formatList } from "../../receipt/outcome";
 import type { SlipGame } from "../table-room/room-slip";
 import { dicePayout, diceWinRange, diceWins } from "./dice-model";
 
@@ -25,7 +25,7 @@ export function useDiceSlipGame(room: GameRoom): SlipGame {
       ? null
       : rolls.length > 1
         ? t("receipt.rolledRounds", {
-            rolls: formatRolls(
+            rolls: formatList(
               locale,
               rolls.map((roll) => roll.value)
             ),

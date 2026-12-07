@@ -141,15 +141,20 @@ deleted with the last page.
 
 Moved so far: the site header and footer (`app-shell/SiteHeader.tsx`, `SiteFooter.tsx`, with the one
 navigation of `03-information-architecture.md` §4), the home page (`app/(marketing)`,
-`features/home`), the casino lobby (`app/(product)/casino/pageClient.tsx`) and every game room
-(`features/casino/*-room`); the dice room's table is the reference for the others. The header sits
-on carbon above every page, including pages that have not moved; the root layout loads the Carbon
-copy faces for it. `isCarbonCopyPage` in `app-shell/AppShell.tsx` lists the moved pages. Every room
-reads the same controller (`features/casino/room/use-game-room.ts`) and renders its own table and
-slip. The lobby has no paper: each game is its room's table in miniature
-(`features/casino/lobby-tables.tsx`, pieces in `features/casino/table-vignettes.tsx`, the
-`table-tile` utilities). The home page prints the game stubs (`features/casino/game-stubs.tsx`), and
-every stub is the one `TicketStub` (`features/casino/ticket-stub.tsx`).
+`features/home`), the casino lobby (`app/(product)/casino/pageClient.tsx`), every game room
+(`features/casino/*-room`) and the receipt page (`app/(product)/casino/receipt`). The header sits on
+carbon above every page, including pages that have not moved; the root layout loads the Carbon copy
+faces for it. `isCarbonCopyPage` in `app-shell/AppShell.tsx` lists the moved pages.
+
+- **Rooms.** The dice room's table is the reference for the others. Every room reads the same
+  controller (`features/casino/room/use-game-room.ts`) and renders its own table and slip.
+- **Lobby.** No paper: each game is its room's table in miniature
+  (`features/casino/lobby-tables.tsx`, pieces in `features/casino/table-vignettes.tsx`, the
+  `table-tile` utilities). The home page prints the game stubs (`features/casino/game-stubs.tsx`),
+  and every stub is the one `TicketStub` (`features/casino/ticket-stub.tsx`).
+- **Receipt.** The home printer, the rooms and the receipt page print one receipt
+  (`features/receipt`): its model, sheet and figures are shared, and the page adds each game's draw,
+  the randomness fee and the claim.
 
 ## 12. Verification
 

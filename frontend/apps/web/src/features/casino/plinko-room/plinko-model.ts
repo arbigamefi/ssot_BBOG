@@ -1,6 +1,6 @@
 import type { PlinkoRisk } from "@ssot/ssot/encoding";
 
-import { splitAmount, type SignedAmount } from "../../home/receipts";
+import { splitAmount, type SignedAmount } from "../../receipt/receipt";
 import { PLINKO_FACTOR_TABLE } from "../room/payouts";
 import { CUPS, ROWS } from "./drop-motion";
 

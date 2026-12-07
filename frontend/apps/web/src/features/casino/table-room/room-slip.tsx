@@ -563,6 +563,7 @@ function MainButton({
 /** Placed and waiting: the paper is printing, so its edge is still plain. */
 function PrintingSlip({ game, room, sheet }: { game: SlipGame; room: GameRoom; sheet: SlipSheet }) {
   const t = useTranslations("casino.table");
+  const tReceipt = useTranslations("receipt");
   const locale = useLocale();
   const { casinoRound, assetSymbol: symbol, assetDecimals: decimals } = room;
   const bet = casinoRound.activeBet;
@@ -641,7 +642,7 @@ function PrintingSlip({ game, room, sheet }: { game: SlipGame; room: GameRoom; s
       </SheetHead>
       <div className={SHEET_FULL}>
         <SlipHeader
-          right={betId != null ? t("receipt.bet", { id: betId.toString() }) : t("slip.title")}
+          right={betId != null ? tReceipt("bet", { id: betId.toString() }) : t("slip.title")}
         />
         <GameLine game={game} />
         <hr className={DIVIDER} />
@@ -656,7 +657,7 @@ function PrintingSlip({ game, room, sheet }: { game: SlipGame; room: GameRoom; s
       <div className={SHEET_FULL}>
         <hr className={DIVIDER} />
         <ul>
-          <QuoteLine label={t("receipt.lines.stake")} value={`${amount(stake)} ${symbol}`} />
+          <QuoteLine label={tReceipt("lines.stake")} value={`${amount(stake)} ${symbol}`} />
           <QuoteLine
             label={game.lines?.[0]?.label ?? (rounds > 1 ? t("slip.eachWin") : t("slip.ifWin"))}
             value={winPays == null ? "—" : `${amount(winPays)} ${symbol}`}

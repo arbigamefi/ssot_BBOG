@@ -146,7 +146,9 @@ describe("home page", () => {
     const win = screen.getByRole("article", { name: "Receipt for bet 1" });
     expect(within(win).getByText("Coin Toss")).toBeVisible();
     expect(within(win).getByText("Base Sepolia, block 51,346,846")).toBeVisible();
-    expect(within(win).getByText("Paid to wallet", { selector: "div" })).toBeInTheDocument();
+    // The index holds no proof of the transfer, so the home page never says "paid to wallet".
+    expect(within(win).getByText("Settled", { selector: "div" })).toBeInTheDocument();
+    expect(within(win).queryByText("Paid to wallet")).toBeNull();
     expect(within(win).getByText("House edge, 2%")).toBeVisible();
     expect(within(win).getByText("0.0196")).toBeVisible();
     expect(win.querySelector(".text-total")?.textContent).toBe("+0.0096USDC");

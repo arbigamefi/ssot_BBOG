@@ -260,6 +260,7 @@ describe("DiceReceipt", () => {
         payoutGross: 842_105n,
         feeOnPayout: 16_842n,
         payoutNet: 825_263n,
+        payment: { status: "transferred", amount: "825263" },
         refundAmount: 0n
       }
     } as never,

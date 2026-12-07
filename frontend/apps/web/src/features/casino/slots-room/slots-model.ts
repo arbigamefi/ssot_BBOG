@@ -1,4 +1,4 @@
-import { splitAmount, type SignedAmount } from "../../home/receipts";
+import { splitAmount, type SignedAmount } from "../../receipt/receipt";
 
 // The slots game as SlotsModule plays it: three reels, eight symbols each, every symbol equally
 // likely on every reel. Gross pays per round include the stake: three sevens 64x, any other three

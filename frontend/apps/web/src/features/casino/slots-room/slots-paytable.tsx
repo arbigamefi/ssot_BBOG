@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { PrintedFigure } from "../../home/printed-figure";
+import { PrintedFigure } from "../../receipt/printed-figure";
 import { SlotGlyph, useSlotsCopy } from "./slots-copy";
 import { lineMultiplier, OUTCOMES, PAY_LINES, SEVEN, type SlotsLine } from "./slots-model";
 

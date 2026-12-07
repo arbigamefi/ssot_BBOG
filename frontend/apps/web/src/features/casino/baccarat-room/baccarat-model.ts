@@ -1,4 +1,4 @@
-import { splitAmount, type SignedAmount } from "../../home/receipts";
+import { splitAmount, type SignedAmount } from "../../receipt/receipt";
 import type { CasinoOutcome } from "../room/outcome";
 import type { BaccaratSide } from "../room/params";
 import { BACCARAT_FACTOR_TABLE, baccaratWinChance } from "../room/payouts";

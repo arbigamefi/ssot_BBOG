@@ -3,13 +3,13 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { splitAmount, fractionDigits } from "../../home/receipts";
-import { PrintedFigure } from "../../home/printed-figure";
+import { splitAmount, fractionDigits } from "../../receipt/receipt";
+import { PrintedFigure } from "../../receipt/printed-figure";
 import type { CasinoOutcome } from "../room/outcome";
 import { diceTargetBounds, type DiceDirection } from "../room/payouts";
 import type { PlaceBetButtonPhase } from "../room/place-bet-phase";
 import { at, createBallMotion, numberAt, type BallMotion } from "./ball-motion";
-import { formatRolls } from "../table-room/room-receipt";
+import { formatList } from "../../receipt/outcome";
 import { PaidChips, reducedMotion, SoundButton, useTableSound } from "../table-room/table-controls";
 import { awaitsNumber, celebrate, type Celebration } from "../table-room/table-model";
 import { diceMultiplier, diceWinRange, diceWins } from "./dice-model";
@@ -273,7 +273,7 @@ export function DiceTable({
       : done && pins.length > 0
         ? pins.length > 1
           ? t("receipt.rolledRounds", {
-              rolls: formatRolls(
+              rolls: formatList(
                 locale,
                 pins.map((pin) => pin.value)
               ),

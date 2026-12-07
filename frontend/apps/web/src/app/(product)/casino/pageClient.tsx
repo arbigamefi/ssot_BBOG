@@ -12,8 +12,8 @@ import { LobbyTables, type LobbyTable } from "../../../features/casino/lobby-tab
 import { useCasinoStats } from "../../../features/casino/useCasinoStats";
 import { formatWinChance, winChanceRange } from "../../../features/casino/win-chances";
 import { TelegramDock, TelegramFollow } from "../../../features/home/home-sections";
-import { PrintedFigure } from "../../../features/home/printed-figure";
-import { splitAmount, type SignedAmount } from "../../../features/home/receipts";
+import { PrintedFigure } from "../../../features/receipt/printed-figure";
+import { splitAmount, type SignedAmount } from "../../../features/receipt/receipt";
 import { useRelease } from "../../../ssot/release/ReleaseProvider";
 
 const SECTION_GRID =

@@ -1,4 +1,4 @@
-import { splitAmount, type SignedAmount } from "../../home/receipts";
+import { splitAmount, type SignedAmount } from "../../receipt/receipt";
 import type { CoinSide } from "../room/params";
 
 // Coin toss as CoinTossModule plays it: you call heads or tails (the params are one bool, true for

@@ -3,7 +3,7 @@
 import * as React from "react";
 import type { PlinkoRisk } from "@ssot/ssot/encoding";
 
-import { PrintedFigure } from "../../home/printed-figure";
+import { PrintedFigure } from "../../receipt/printed-figure";
 import { usePlinkoCopy } from "./plinko-copy";
 import { cupFigure, cupOdds, CUP_LIST, paysMore } from "./plinko-model";
 

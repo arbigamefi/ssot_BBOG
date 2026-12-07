@@ -1,6 +1,6 @@
 import { kenoGainFactor } from "@ssot/ssot/keno-gains";
 
-import { splitAmount, type SignedAmount } from "../../home/receipts";
+import { splitAmount, type SignedAmount } from "../../receipt/receipt";
 
 // Keno as KenoModule plays it: fifteen numbers, five drawn without replacement, one to five
 // picked. Every number of hits has a gross factor, gain(picked, hits) / 10000, from the contract's

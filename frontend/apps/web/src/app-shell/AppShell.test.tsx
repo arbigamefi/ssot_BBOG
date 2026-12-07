@@ -28,7 +28,6 @@ vi.mock("./MobileWalletEntryProvider", () => ({
   MobileWalletEntryProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>
 }));
 
-
 const openRgDialog = vi.fn();
 vi.mock("./compliance", () => ({
   AgeTermsGate: () => null,
@@ -215,7 +214,16 @@ describe("AppShell", () => {
   });
 
   it("runs every rebuilt page edge to edge and leaves the rest on the old tokens", () => {
-    const rooms = ["dice", "roulette", "slots", "keno", "plinko", "coin-toss", "baccarat", "sic-bo"];
+    const rooms = [
+      "dice",
+      "roulette",
+      "slots",
+      "keno",
+      "plinko",
+      "coin-toss",
+      "baccarat",
+      "sic-bo"
+    ];
     for (const pathname of ["/", "/casino", ...rooms.map((slug) => `/casino/${slug}`)]) {
       expect(isCarbonCopyPage(pathname), pathname).toBe(true);
     }

@@ -3,8 +3,8 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import { fractionDigits, splitAmount } from "../../home/receipts";
-import { PrintedFigure } from "../../home/printed-figure";
+import { fractionDigits, splitAmount } from "../../receipt/receipt";
+import { PrintedFigure } from "../../receipt/printed-figure";
 import type { CasinoOutcome } from "../room/outcome";
 import { rouletteCoveredNumbers } from "../room/params";
 import type { PlaceBetButtonPhase } from "../room/place-bet-phase";

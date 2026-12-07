@@ -1,4 +1,4 @@
-import { splitAmount, type SignedAmount } from "../../home/receipts";
+import { splitAmount, type SignedAmount } from "../../receipt/receipt";
 import type { CasinoOutcome } from "../room/outcome";
 import type { SicBoKind } from "../room/params";
 import { SIC_BO_FACTOR_TABLE, SIC_BO_TOTAL_COUNTS, sicBoWinChance } from "../room/payouts";

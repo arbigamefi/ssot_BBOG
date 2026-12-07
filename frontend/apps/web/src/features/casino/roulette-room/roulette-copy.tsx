@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { formatRolls } from "../table-room/room-receipt";
+import { formatList } from "../../receipt/outcome";
 import { betNames, pocketColour, type SpotName } from "./roulette-model";
 
 /** Where a ball goes inside a translated sentence; the sentence is split on it. */
@@ -46,7 +46,7 @@ export function useRouletteCopy() {
     const rolledText = (values: readonly number[], won: number) =>
       values.length > 1
         ? t("receipt.rolledRounds", {
-            rolls: formatRolls(locale, values.map(words)),
+            rolls: formatList(locale, values.map(words)),
             won,
             count: values.length
           })

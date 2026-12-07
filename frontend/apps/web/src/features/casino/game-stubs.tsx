@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import type { SignedAmount } from "../home/receipts";
+import type { SignedAmount } from "../receipt/receipt";
 import { getCatalogRooms } from "./catalog";
 import { ticketMultiplier } from "./game-multipliers";
 import { isCasinoModuleSlug, type CasinoModuleSlug } from "./modules";

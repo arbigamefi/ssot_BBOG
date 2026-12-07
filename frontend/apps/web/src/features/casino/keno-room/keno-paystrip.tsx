@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { PrintedFigure } from "../../home/printed-figure";
+import { PrintedFigure } from "../../receipt/printed-figure";
 import { useKenoCopy } from "./keno-copy";
 import { hitMultiplier, hitOdds, paysMore } from "./keno-model";
 
