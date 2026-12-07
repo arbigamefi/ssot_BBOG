@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { readFileSync } from "node:fs";
+import { globSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const css = readFileSync(new URL("./carbon-copy.css", import.meta.url), "utf8");
@@ -88,7 +88,7 @@ describe("Carbon copy palette", () => {
   });
 
   it("keeps the print on a table's felt readable", () => {
-    // Print is paper over the felt at 92%, 60% and 24% (globals.css); 24% draws ticks only.
+    // Print is paper over the felt at 92%, 60% and 24%; 24% draws ticks only.
     const over = (alpha: number, bg: string) => {
       const [paper, felt] = [screenColour("paper"), screenColour(bg)];
       return paper.map((c, i) => alpha * c + (1 - alpha) * felt[i]!) as [number, number, number];
@@ -148,10 +148,11 @@ describe("Carbon copy palette", () => {
 describe("shared utilities", () => {
   // Tailwind merges two utilities of one name into one, so each would restyle the other's element.
   it("gives every utility and keyframe its own name", () => {
-    const names = [...globals.matchAll(/^\s*@(?:utility|keyframes) ([\w-]+)/gm)].map((m) =>
-      m[0].trim()
+    const sheets = globSync("**/*.css", { cwd: new URL("..", import.meta.url) }).map((file) =>
+      readFileSync(new URL(`../${file}`, import.meta.url), "utf8")
     );
-    expect(names.length).toBeGreaterThan(0);
+    const names = sheets.flatMap((sheet) => sheet.match(/^@(?:utility|keyframes) [\w-]+/gm) ?? []);
+    expect(names.length).toBeGreaterThan(50);
     expect(names.filter((name, i) => names.indexOf(name) !== i)).toEqual([]);
   });
 });

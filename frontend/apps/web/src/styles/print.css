@@ -1,0 +1,120 @@
+/* ── Carbon copy printed objects (docs/design/01-brand.md §5–6) ─────── */
+
+/* Paper a receipt or slip is printed on: ink text, faint shading at the edges. */
+@utility print-sheet {
+  background:
+    linear-gradient(
+      90deg,
+      hsl(var(--carbon) / 0.06),
+      transparent 8%,
+      transparent 92%,
+      hsl(var(--carbon) / 0.06)
+    ),
+    hsl(var(--paper));
+  color: hsl(var(--ink));
+}
+
+/* The slot a receipt prints out of: a recess in the carbon. */
+@utility print-slot {
+  border-radius: var(--corner-sheet);
+  background: hsl(var(--carbon-deep));
+  box-shadow:
+    inset 0 3px 6px hsl(var(--slot-shade) / 0.55),
+    0 1px 0 hsl(var(--paper) / 0.08);
+}
+
+/* A finished receipt: the bottom edge is torn in a zigzag. Leave 16px of padding for it. */
+@utility print-torn {
+  --edge: 16px;
+  mask: conic-gradient(from -45deg at bottom, transparent, black 1deg 89deg, transparent 90deg)
+    50% / var(--edge) 100%;
+}
+
+/* A dotted leader between a receipt label and its amount. */
+@utility print-leader {
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 2px dotted hsl(var(--thermal));
+  transform: translateY(-4px);
+}
+
+/* The settled stamp: a double ring pressed at an angle. */
+@utility print-stamp {
+  border: 2px solid hsl(var(--ink));
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 4px hsl(var(--paper)),
+    inset 0 0 0 6px hsl(var(--ink));
+  color: hsl(var(--ink));
+  transform: rotate(-14deg);
+  opacity: 0.8;
+  mix-blend-mode: multiply;
+}
+
+/* One row of ink dots: the feed bar of a receipt that is still printing. */
+@utility print-feed {
+  background: radial-gradient(circle, hsl(var(--ink)) 1.3px, transparent 1.7px) 0 50% / 6px 12px
+    repeat-x;
+}
+
+/* A ticket stub's tear-off part: a dashed perforation with a half-disc notch at each end. */
+@utility print-perforation {
+  position: relative;
+  border-left: 2px dashed hsl(var(--thermal));
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: -12px;
+    width: 24px;
+    height: 12px;
+    border: 1px solid var(--stub-edge, hsl(var(--thermal)));
+    background: hsl(var(--paper));
+  }
+  &::before {
+    top: -1px;
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+  }
+  &::after {
+    bottom: -1px;
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+  }
+}
+
+@keyframes print {
+  from {
+    transform: translateY(-101%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes stamp {
+  from {
+    transform: rotate(-14deg) scale(1.6);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(-14deg) scale(1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes tear {
+  to {
+    transform: translateY(24px) rotate(1.6deg);
+    opacity: 0;
+  }
+}
+
+@keyframes feed {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

@@ -1,0 +1,115 @@
+/* The lane carved into the felt that the ball rolls in. */
+@utility table-groove {
+  height: var(--groove-size);
+  border-radius: calc(var(--groove-size) / 2);
+  background: linear-gradient(hsl(var(--groove-lo)) 10%, hsl(var(--groove-hi)));
+  box-shadow:
+    inset 0 7px 12px hsl(var(--table-shade) / 0.65),
+    inset 0 -2px 0 hsl(var(--table-sheen) / 0.06),
+    0 0 0 4px hsl(var(--table-shade) / 0.18),
+    0 0 0 5px hsl(var(--paper) / 0.09),
+    0 2px 0 5px hsl(var(--table-sheen) / 0.04);
+}
+
+/* The winning numbers, printed in the lane as a field of dots. */
+@utility table-zone {
+  border-radius: calc(var(--groove-size) / 2 - 6px);
+  background: radial-gradient(circle, hsl(var(--paper) / 0.6) 1.3px, transparent 1.8px) 0 0 / 7px
+    7px;
+}
+
+/* The ivory ball: its shading stays under the lamp, its mark turns as it rolls. */
+@utility table-ball {
+  width: var(--ball-size);
+  height: var(--ball-size);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 28%,
+    hsl(var(--ivory-hi)) 0%,
+    hsl(var(--ivory)) 44%,
+    hsl(var(--ivory-lo)) 100%
+  );
+  box-shadow:
+    0 7px 9px -2px hsl(var(--table-shade) / 0.6),
+    inset 0 -3px 6px hsl(var(--table-shade) / 0.2);
+  &::after {
+    content: "";
+    position: absolute;
+    top: 12%;
+    left: 20%;
+    width: 26%;
+    height: 18%;
+    border-radius: 50%;
+    background: hsl(var(--table-sheen) / 0.85);
+    filter: blur(1.5px);
+    transform: rotate(-30deg);
+  }
+}
+
+/* The mark on the ball, so its roll can be seen. */
+@utility table-ball-mark {
+  border-radius: 50%;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: hsl(var(--ink));
+  }
+  &::before {
+    width: 20%;
+    height: 20%;
+    top: 11%;
+    left: 40%;
+    opacity: 0.85;
+  }
+  &::after {
+    width: 12%;
+    height: 12%;
+    bottom: 14%;
+    left: 44%;
+    opacity: 0.55;
+  }
+}
+
+/* The number under the ball. Once the ball stops it is printed on a paper tag. */
+@utility table-readout {
+  border-radius: 6px;
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    margin-left: -7px;
+    border: 7px solid transparent;
+    border-bottom: 0;
+  }
+  &[data-landed] {
+    background: hsl(var(--paper));
+    color: hsl(var(--ink));
+    box-shadow: 0 4px 8px hsl(var(--table-shade) / 0.35);
+  }
+  &[data-landed]::after {
+    border-top-color: hsl(var(--paper));
+  }
+}
+
+/* The paper puck that marks the line. */
+@utility table-puck {
+  border-radius: 50%;
+  background: hsl(var(--paper));
+  color: hsl(var(--ink));
+  box-shadow:
+    inset 0 0 0 3px hsl(var(--paper)),
+    inset 0 0 0 4.5px hsl(var(--ink)),
+    0 4px 6px hsl(var(--table-shade) / 0.5);
+}
+
+/* The 1–100 scale printed under the lane: a long tick every tenth, a short one
+   every fiftieth. */
+@utility table-ticks {
+  border-right: 1px solid hsl(var(--paper) / 0.6);
+  background:
+    linear-gradient(90deg, hsl(var(--paper) / 0.6) 1px, transparent 1px) 0 0 / 10% 10px repeat-x,
+    linear-gradient(90deg, hsl(var(--paper) / 0.24) 1px, transparent 1px) 0 0 / 2% 6px repeat-x;
+}
