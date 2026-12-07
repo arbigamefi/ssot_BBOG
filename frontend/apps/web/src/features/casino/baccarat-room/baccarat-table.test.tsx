@@ -141,6 +141,11 @@ describe("BaccaratTable", () => {
     const { props: p, rerender } = renderTable({ locked: true, phase: "waiting_vrf" });
     // Player 4 + 5 (9), Banker K + 8 (8): a natural, Player wins.
     const result = outcome("player", [hand([3, 4], [12, 7], "player")], 2_196_572n, 1_000_000n);
+    // Lights down: the result shows, but whether it paid is not told yet.
+    rerender({ phase: "revealing", revealing: true, outcome: result, hushed: true });
+    expect(document.querySelector(".table-pay-glow")).toBeNull();
+    expect(document.querySelectorAll("i.table-chip")).toHaveLength(0);
+    expect(document.querySelectorAll("[data-won]")).toHaveLength(0);
     rerender({ phase: "revealing", revealing: true, outcome: result });
     expect(p.onRolling).toHaveBeenCalled();
     expect(p.onLanded).toHaveBeenCalled();

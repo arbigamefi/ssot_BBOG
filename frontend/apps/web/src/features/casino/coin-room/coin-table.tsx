@@ -7,7 +7,13 @@ import { PrintedFigure } from "../../receipt/printed-figure";
 import type { CasinoOutcome } from "../room/outcome";
 import type { CoinSide } from "../room/params";
 import type { PlaceBetButtonPhase } from "../room/place-bet-phase";
-import { PaidChips, reducedMotion, SoundButton, useTableSound } from "../table-room/table-controls";
+import {
+  PaidChips,
+  reducedMotion,
+  SoundButton,
+  TableLamp,
+  useTableSound
+} from "../table-room/table-controls";
 import { awaitsNumber, celebrate, type Celebration } from "../table-room/table-model";
 import { useCoinCopy, type Flip } from "./coin-copy";
 import { CoinFace } from "./coin-face";
@@ -42,6 +48,7 @@ export function CoinTable({
   phase,
   outcome,
   revealing,
+  hushed = false,
   decimals,
   symbol,
   onRolling,
@@ -57,6 +64,8 @@ export function CoinTable({
   outcome: CoinOutcome | null;
   /** The room waits for the table to show `outcome` before it prints the receipt. */
   revealing: boolean;
+  /** The lights are down on all but the result: nothing is paid yet. */
+  hushed?: boolean;
   decimals: number;
   symbol: string;
   /** The coin has started down for the result; the receipt waits for it. */
@@ -277,8 +286,10 @@ export function CoinTable({
           : locked
             ? ""
             : t("table.status.ready");
-  const net = paid
-    ? splitAmount(paid.net, decimals, Math.max(2, fractionDigits(paid.net, decimals)))
+  // Won and lost look the same until the lights come back up.
+  const win = hushed ? null : paid;
+  const net = win
+    ? splitAmount(win.net, decimals, Math.max(2, fractionDigits(win.net, decimals)))
     : null;
   const multiple = houseEdgeBps != null ? matchMultiplier(houseEdgeBps) : null;
   const multipleText = multiple
@@ -300,15 +311,11 @@ export function CoinTable({
       <h2 id={titleId} className="sr-only">
         {t("table.title")}
       </h2>
+      <TableLamp hushed={hushed} win={win} />
       <div
         aria-hidden="true"
-        className={`table-lamp pointer-events-none absolute inset-[-24%_8%_28%] -z-10 ${
-          paid
-            ? paid.big
-              ? "motion-safe:animate-lamp-warm-big"
-              : "motion-safe:animate-lamp-warm"
-            : ""
-        }`}
+        data-on={hushed || undefined}
+        className="table-hush absolute inset-0 z-6 [--hush-at:29%_42%] [--hush-size:clamp(170px,30cqi,260px)_clamp(170px,30cqi,260px)] @max-[620px]/felt:[--hush-at:50%_42%]"
       />
 
       <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-start gap-x-[26px] gap-y-3.5 [grid-template-areas:'stage_head'_'stage_foot'] @max-[620px]/felt:grid-cols-1 @max-[620px]/felt:[grid-template-areas:'head'_'stage'_'foot']">
@@ -330,7 +337,7 @@ export function CoinTable({
           </p>
         </div>
 
-        <div aria-hidden="true" className="table-coin [grid-area:stage]">
+        <div aria-hidden="true" className="table-coin z-7 [grid-area:stage]">
           <div data-c="ring" />
           <div ref={shadowRef} data-c="shadow" />
           <div ref={coinRef} data-c="coin">
@@ -347,12 +354,12 @@ export function CoinTable({
         </div>
 
         <div className="grid min-w-0 gap-2.5 [grid-area:foot]">
-          {net && paid ? (
+          {net && win ? (
             <p
               aria-hidden="true"
-              data-big={paid.big || undefined}
+              data-big={win.big || undefined}
               className={`table-pay-glow text-[34px] leading-none whitespace-nowrap text-print @max-[620px]/felt:text-[28px] @max-[460px]/felt:hidden ${
-                paid.big ? "motion-safe:animate-pay-pulse" : "motion-safe:animate-pay-in"
+                win.big ? "motion-safe:animate-pay-pulse" : "motion-safe:animate-pay-in"
               }`}
             >
               <PrintedFigure value={{ ...net, sign: "+" }} />
@@ -426,7 +433,7 @@ export function CoinTable({
               aria-label={t("table.spotLabel", { face: copy.face(face), m: multipleText })}
               disabled={locked}
               data-up={isUp || undefined}
-              data-won={(isUp && up?.won) || undefined}
+              data-won={(!hushed && isUp && up?.won) || undefined}
               onClick={() => choose(face)}
             >
               <span data-mini>
@@ -447,10 +454,10 @@ export function CoinTable({
       <p className="mt-3 text-center text-note leading-snug text-print-soft max-[720px]:text-[12px]">
         {t("table.rule", { rate: houseEdgeRate })}
       </p>
-      {paid ? (
+      {win ? (
         <PaidChips
           key={`${side}-${history.length}`}
-          count={paid.chips}
+          count={win.chips}
           feltRef={feltRef}
           spotRef={paidRef}
           sound={soundEngine}

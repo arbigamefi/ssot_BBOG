@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { useStageReveal } from "./use-stage-reveal";
+import { PAYING_MS, STILL_MS, useStageReveal } from "./use-stage-reveal";
 
 describe("useStageReveal", () => {
   beforeEach(() => {
@@ -9,6 +9,40 @@ describe("useStageReveal", () => {
   });
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  // Without matchMedia, as in these tests, motion counts as reduced and the beats are skipped.
+  const withMotion = () => vi.stubGlobal("matchMedia", () => ({ matches: false }));
+
+  it("lies still for a beat, then a loss prints", () => {
+    withMotion();
+    const { result } = renderHook(() => useStageReveal());
+    act(() => result.current.startStageReveal(7n, "dice", 1, false));
+    act(() => result.current.completeStageReveal());
+    expect(result.current.stageReveal).toEqual({ betId: 7n, phase: "still" });
+    act(() => {
+      vi.advanceTimersByTime(STILL_MS);
+    });
+    expect(result.current.stageReveal).toEqual({ betId: 7n, phase: "revealed" });
+  });
+
+  it("pays a net win after the same beat, before it prints", () => {
+    withMotion();
+    const { result } = renderHook(() => useStageReveal());
+    act(() => result.current.startStageReveal(7n, "dice", 1, true));
+    act(() => result.current.completeStageReveal());
+    // A second callback changes nothing.
+    act(() => result.current.completeStageReveal());
+    expect(result.current.stageReveal?.phase).toBe("still");
+    act(() => {
+      vi.advanceTimersByTime(STILL_MS);
+    });
+    expect(result.current.stageReveal?.phase).toBe("paying");
+    act(() => {
+      vi.advanceTimersByTime(PAYING_MS);
+    });
+    expect(result.current.stageReveal?.phase).toBe("revealed");
   });
 
   it("reveals after the game's animation time when no callback arrives", () => {
@@ -16,7 +50,7 @@ describe("useStageReveal", () => {
     act(() => result.current.startStageReveal(7n, "sic-bo"));
     expect(result.current.stageReveal).toEqual({ betId: 7n, phase: "revealing" });
     act(() => {
-      vi.advanceTimersByTime(2_899);
+      vi.advanceTimersByTime(3_699);
     });
     expect(result.current.stageReveal?.phase).toBe("revealing");
     act(() => {
@@ -25,102 +59,20 @@ describe("useStageReveal", () => {
     expect(result.current.stageReveal).toEqual({ betId: 7n, phase: "revealed" });
   });
 
-  it("gives the dice ball time for every round's deadline", () => {
+  it.each([
+    ["dice", 3, 10_500],
+    ["roulette", 2, 12_500],
+    ["slots", 3, 15_600],
+    ["keno", 2, 10_500],
+    ["plinko", 5, 9_500],
+    ["coin-toss", 3, 7_200],
+    ["baccarat", 3, 15_100],
+    ["sic-bo", 3, 8_600]
+  ])("gives %s time for the deadlines of %i rounds", (slug, rounds, ms) => {
     const { result } = renderHook(() => useStageReveal());
-    act(() => result.current.startStageReveal(6n, "dice", 3));
+    act(() => result.current.startStageReveal(6n, slug, rounds));
     act(() => {
-      vi.advanceTimersByTime(9_499);
-    });
-    expect(result.current.stageReveal?.phase).toBe("revealing");
-    act(() => {
-      vi.advanceTimersByTime(1);
-    });
-    expect(result.current.stageReveal?.phase).toBe("revealed");
-  });
-
-  it("gives the roulette ball time for every round's deadline", () => {
-    const { result } = renderHook(() => useStageReveal());
-    act(() => result.current.startStageReveal(5n, "roulette", 2));
-    act(() => {
-      vi.advanceTimersByTime(9_799);
-    });
-    expect(result.current.stageReveal?.phase).toBe("revealing");
-    act(() => {
-      vi.advanceTimersByTime(1);
-    });
-    expect(result.current.stageReveal?.phase).toBe("revealed");
-  });
-
-  it("gives the slot reels time for every round's deadline", () => {
-    const { result } = renderHook(() => useStageReveal());
-    act(() => result.current.startStageReveal(4n, "slots", 3));
-    act(() => {
-      vi.advanceTimersByTime(12_299);
-    });
-    expect(result.current.stageReveal?.phase).toBe("revealing");
-    act(() => {
-      vi.advanceTimersByTime(1);
-    });
-    expect(result.current.stageReveal?.phase).toBe("revealed");
-  });
-
-  it("gives the keno blower time for every round's deadline", () => {
-    const { result } = renderHook(() => useStageReveal());
-    act(() => result.current.startStageReveal(6n, "keno", 2));
-    act(() => {
-      vi.advanceTimersByTime(8_799);
-    });
-    expect(result.current.stageReveal?.phase).toBe("revealing");
-    act(() => {
-      vi.advanceTimersByTime(1);
-    });
-    expect(result.current.stageReveal?.phase).toBe("revealed");
-  });
-
-  it("gives the plinko balls time for every ball's deadline", () => {
-    const { result } = renderHook(() => useStageReveal());
-    act(() => result.current.startStageReveal(7n, "plinko", 5));
-    act(() => {
-      vi.advanceTimersByTime(6_599);
-    });
-    expect(result.current.stageReveal?.phase).toBe("revealing");
-    act(() => {
-      vi.advanceTimersByTime(1);
-    });
-    expect(result.current.stageReveal?.phase).toBe("revealed");
-  });
-
-  it("gives the coin time for every flip's deadline", () => {
-    const { result } = renderHook(() => useStageReveal());
-    act(() => result.current.startStageReveal(9n, "coin-toss", 3));
-    act(() => {
-      vi.advanceTimersByTime(5_899);
-    });
-    expect(result.current.stageReveal?.phase).toBe("revealing");
-    act(() => {
-      vi.advanceTimersByTime(1);
-    });
-    expect(result.current.stageReveal?.phase).toBe("revealed");
-  });
-
-  it("gives baccarat time for every hand's deadline", () => {
-    const { result } = renderHook(() => useStageReveal());
-    act(() => result.current.startStageReveal(10n, "baccarat", 3));
-    act(() => {
-      vi.advanceTimersByTime(13_299);
-    });
-    expect(result.current.stageReveal?.phase).toBe("revealing");
-    act(() => {
-      vi.advanceTimersByTime(1);
-    });
-    expect(result.current.stageReveal?.phase).toBe("revealed");
-  });
-
-  it("gives sic bo time for every roll's deadline", () => {
-    const { result } = renderHook(() => useStageReveal());
-    act(() => result.current.startStageReveal(11n, "sic-bo", 3));
-    act(() => {
-      vi.advanceTimersByTime(8_099);
+      vi.advanceTimersByTime(ms - 1);
     });
     expect(result.current.stageReveal?.phase).toBe("revealing");
     act(() => {

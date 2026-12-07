@@ -10,7 +10,13 @@ import { diceTargetBounds, type DiceDirection } from "../room/payouts";
 import type { PlaceBetButtonPhase } from "../room/place-bet-phase";
 import { at, createBallMotion, numberAt, type BallMotion } from "./ball-motion";
 import { formatList } from "../../receipt/outcome";
-import { PaidChips, reducedMotion, SoundButton, useTableSound } from "../table-room/table-controls";
+import {
+  PaidChips,
+  reducedMotion,
+  SoundButton,
+  useTableSound,
+  TableLamp
+} from "../table-room/table-controls";
 import { awaitsNumber, celebrate, type Celebration } from "../table-room/table-model";
 import { diceMultiplier, diceWinRange, diceWins } from "./dice-model";
 
@@ -37,6 +43,7 @@ export function DiceTable({
   phase,
   outcome,
   revealing,
+  hushed = false,
   decimals,
   symbol,
   onDirectionChange,
@@ -54,6 +61,8 @@ export function DiceTable({
   outcome: DiceOutcome | null;
   /** The room waits for the table to show `outcome` before it prints the receipt. */
   revealing: boolean;
+  /** The lights are down on all but the result: nothing is paid yet. */
+  hushed?: boolean;
   decimals: number;
   symbol: string;
   onDirectionChange: (direction: DiceDirection) => void;
@@ -71,6 +80,7 @@ export function DiceTable({
   const ballRef = React.useRef<HTMLDivElement>(null);
   const markRef = React.useRef<HTMLElement>(null);
   const readoutRef = React.useRef<HTMLDivElement>(null);
+  const spotlightRef = React.useRef<HTMLDivElement>(null);
   const numberRef = React.useRef<HTMLSpanElement>(null);
   const spotRef = React.useRef<HTMLSpanElement>(null);
   const frameRef = React.useRef(0);
@@ -102,6 +112,13 @@ export function DiceTable({
     const size = ball.offsetWidth;
     const centre = INSET + motion.x * (width - 2 * INSET);
     ball.style.transform = `translateX(${centre - size / 2}px)`;
+    // The lamp follows the ball while it is all that is lit.
+    const felt = feltRef.current;
+    if (spotlightRef.current && felt) {
+      const left = groove.getBoundingClientRect().left - felt.getBoundingClientRect().left;
+      const x = left - felt.clientLeft + centre - felt.clientWidth / 2;
+      spotlightRef.current.style.transform = `translateX(${x}px)`;
+    }
     if (markRef.current && size)
       markRef.current.style.transform = `rotate(${centre / (size / 2)}rad)`;
     if (numberRef.current && !readout.hasAttribute("data-landed")) {
@@ -119,7 +136,7 @@ export function DiceTable({
       const speed = motion.tick(now);
       soundEngine.current?.rolling(motion.mode === "rest" ? 0 : speed);
       render();
-      if (motion.mode !== "rest") frameRef.current = requestAnimationFrame(step);
+      if (motion.playing) frameRef.current = requestAnimationFrame(step);
     };
     frameRef.current = requestAnimationFrame(step);
   }, [render, soundEngine]);
@@ -138,6 +155,7 @@ export function DiceTable({
       reduced: reducedMotion(),
       events: {
         onBounce: () => soundEngine.current?.bounce(),
+        onNext: () => setLanded(null),
         onLand: (k, value) => {
           const current = playedRef.current;
           render();
@@ -284,7 +302,7 @@ export function DiceTable({
         : locked
           ? ""
           : t("table.status.ready");
-  const win = paid?.win;
+  const win = hushed ? undefined : paid?.win;
   const net = win
     ? splitAmount(win.net, decimals, Math.max(2, fractionDigits(win.net, decimals)))
     : null;
@@ -298,15 +316,12 @@ export function DiceTable({
       <h2 id="dice-table-title" className="sr-only">
         {t("table.title")}
       </h2>
+      <TableLamp hushed={hushed} win={win ?? null} />
       <div
+        ref={spotlightRef}
         aria-hidden="true"
-        className={`table-lamp pointer-events-none absolute inset-[-24%_8%_28%] -z-10 ${
-          win
-            ? win.big
-              ? "motion-safe:animate-lamp-warm-big"
-              : "motion-safe:animate-lamp-warm"
-            : ""
-        }`}
+        data-on={hushed || undefined}
+        className="table-hush absolute inset-y-0 left-[-100%] z-6 w-[300%] [--hush-at:50%_46%] [--hush-size:clamp(150px,24cqi,230px)_clamp(150px,46cqi,260px)]"
       />
 
       <div className="flex items-start gap-x-14 gap-y-3 @max-[640px]/felt:flex-wrap @max-[640px]/felt:gap-x-8 @max-[640px]/felt:gap-y-2">
@@ -486,10 +501,10 @@ export function DiceTable({
       <p className="mt-[22px] text-center text-note leading-snug text-print-soft max-[720px]:mt-4 max-[720px]:text-[12px]">
         {t("table.rule", { rate: houseEdgeRate })}
       </p>
-      {paid ? (
+      {paid && win ? (
         <PaidChips
           key={paid.outcome.rolls.map((roll) => roll.value).join(",")}
-          count={paid.win.chips}
+          count={win.chips}
           feltRef={feltRef}
           spotRef={spotRef}
           sound={soundEngine}

@@ -2,25 +2,11 @@ import * as React from "react";
 import Link from "next/link";
 
 import type { GameStub } from "./game-stubs";
-import type { CasinoModuleSlug } from "./modules";
+import { inLobbyOrder } from "./lobby-order";
 import { TableVignette, TableVignetteDefs } from "./table-vignettes";
-
-/** The lobby's order, simplest game first. */
-const LOBBY_ORDER: readonly CasinoModuleSlug[] = [
-  "coin-toss",
-  "dice",
-  "roulette",
-  "baccarat",
-  "sic-bo",
-  "slots",
-  "plinko",
-  "keno"
-];
 
 export type LobbyTable = GameStub & {
   name: string;
-  /** One line on how to play. */
-  line: string;
   /** The win chance range as printed, such as `2%–97%`. */
   chance: string;
   /** What a screen reader says for the whole table. */
@@ -47,7 +33,7 @@ function Printed({ text }: { text: string }) {
 /**
  * The games as small felt tables, four to a row on wide screens and two on narrower ones: each its
  * room's rail, felt and lamp with the game's piece at rest, and under it, printed on the felt, the
- * name, one line on how to play, the win chance and the most one bet pays.
+ * name, the win chance and the most one bet pays. Pointing at one dims the lights on the others.
  */
 export function LobbyTables({
   tables,
@@ -60,27 +46,21 @@ export function LobbyTables({
   pays: string;
   upTo: string;
 }) {
-  const ordered = [...tables].sort(
-    (a, b) => LOBBY_ORDER.indexOf(a.slug) - LOBBY_ORDER.indexOf(b.slug)
-  );
   return (
     <>
       <TableVignetteDefs />
-      <ul className="grid grid-cols-2 gap-3 min-[561px]:gap-[22px] min-[1101px]:grid-cols-4 lg:col-span-12">
-        {ordered.map((table) => (
+      <ul className="table-floor grid grid-cols-2 gap-3 min-[561px]:gap-[22px] min-[1101px]:grid-cols-4 lg:col-span-12">
+        {inLobbyOrder(tables).map((table) => (
           <li key={table.slug} data-slug={table.slug} className="flex min-w-0">
             <Link
               href={table.href}
               aria-label={table.label}
-              className="group table-tile grid min-w-0 flex-1 grid-rows-[auto_auto_1fr_auto] gap-1 px-2.5 pt-1.5 pb-3 text-print focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper min-[561px]:gap-1.5 min-[561px]:px-4 min-[561px]:pt-2.5 min-[561px]:pb-4"
+              className="group table-tile grid min-w-0 flex-1 grid-rows-[auto_1fr_auto] gap-1 px-2.5 pt-1.5 pb-3 text-print focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper min-[561px]:gap-1.5 min-[561px]:px-4 min-[561px]:pt-2.5 min-[561px]:pb-4"
             >
               <TableVignette slug={table.slug} />
-              <h3 className="mt-1 text-[17px] leading-[1.15] font-extrabold decoration-1 underline-offset-[0.2em] group-hover:underline min-[561px]:text-[21px]">
+              <h2 className="mt-1 text-[17px] leading-[1.15] font-extrabold decoration-1 underline-offset-[0.2em] group-hover:underline min-[561px]:text-[21px]">
                 {table.name}
-              </h3>
-              <p className="text-[12px] leading-[1.4] text-print-soft min-[561px]:text-[13.5px]">
-                {table.line}
-              </p>
+              </h2>
               <div
                 aria-hidden="true"
                 className="mt-1 grid grid-cols-1 items-end gap-1.5 border-t border-dashed border-print-faint pt-2 min-[561px]:mt-2 min-[561px]:grid-cols-[auto_auto] min-[561px]:justify-between min-[561px]:gap-x-3 min-[561px]:gap-y-1 min-[561px]:pt-2.5"

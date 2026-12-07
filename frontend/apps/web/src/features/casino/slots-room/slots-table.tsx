@@ -7,7 +7,13 @@ import { fractionDigits, splitAmount } from "../../receipt/receipt";
 import { PrintedFigure } from "../../receipt/printed-figure";
 import type { CasinoOutcome } from "../room/outcome";
 import type { PlaceBetButtonPhase } from "../room/place-bet-phase";
-import { PaidChips, reducedMotion, SoundButton, useTableSound } from "../table-room/table-controls";
+import {
+  PaidChips,
+  reducedMotion,
+  SoundButton,
+  TableLamp,
+  useTableSound
+} from "../table-room/table-controls";
 import { awaitsNumber, celebrate, type Celebration } from "../table-room/table-model";
 import { createReelMotion, type ReelMotion } from "./reel-motion";
 import { SlotTrio, useSlotsCopy, type Spin } from "./slots-copy";
@@ -53,6 +59,7 @@ export function SlotsTable({
   phase,
   outcome,
   revealing,
+  hushed = false,
   decimals,
   symbol,
   onRolling,
@@ -68,6 +75,8 @@ export function SlotsTable({
   outcome: SlotsOutcome | null;
   /** The room waits for the table to show `outcome` before it prints the receipt. */
   revealing: boolean;
+  /** The lights are down on all but the result: nothing is paid yet. */
+  hushed?: boolean;
   decimals: number;
   symbol: string;
   /** The reels have started for the result; the receipt waits for them. */
@@ -121,7 +130,7 @@ export function SlotsTable({
       const speed = motion.tick(now);
       soundEngine.current?.whirr(speed);
       render();
-      if (motion.spinning) frameRef.current = requestAnimationFrame(step);
+      if (motion.playing) frameRef.current = requestAnimationFrame(step);
     };
     frameRef.current = requestAnimationFrame(step);
   }, [render, soundEngine]);
@@ -279,8 +288,10 @@ export function SlotsTable({
         : locked
           ? ""
           : t("table.status.ready");
-  const net = paid
-    ? splitAmount(paid.net, decimals, Math.max(2, fractionDigits(paid.net, decimals)))
+  // Won and lost look the same until the lights come back up.
+  const win = hushed ? null : paid;
+  const net = win
+    ? splitAmount(win.net, decimals, Math.max(2, fractionDigits(win.net, decimals)))
     : null;
   const figure =
     "font-print text-[32px] leading-none font-extrabold text-print @max-[460px]/felt:text-[24px]";
@@ -297,19 +308,19 @@ export function SlotsTable({
       <h2 id={titleId} className="sr-only">
         {t("table.title")}
       </h2>
+      <TableLamp hushed={hushed} win={win} />
       <div
         aria-hidden="true"
-        className={`table-lamp pointer-events-none absolute inset-[-24%_8%_28%] -z-10 ${
-          paid
-            ? paid.big
-              ? "motion-safe:animate-lamp-warm-big"
-              : "motion-safe:animate-lamp-warm"
-            : ""
-        }`}
+        data-on={hushed || undefined}
+        className="table-hush absolute inset-0 z-6 [--hush-at:36%_30%] [--hush-size:clamp(240px,44cqi,380px)_clamp(150px,28cqi,250px)] @max-[620px]/felt:[--hush-at:50%_42%]"
       />
 
       <div className="grid grid-cols-[minmax(0,1fr)_224px] items-center gap-x-7 gap-y-5 @max-[620px]/felt:grid-cols-1 @max-[620px]/felt:gap-y-3">
-        <SlotsMachine stripRefs={stripRefs} lit={marks.lit} blurId={blurId} />
+        <SlotsMachine
+          stripRefs={stripRefs}
+          lit={hushed ? NO_MARKS.lit : marks.lit}
+          blurId={blurId}
+        />
 
         <div className="grid min-w-0 content-center gap-3 @max-[620px]/felt:row-start-1 @max-[620px]/felt:grid-cols-[minmax(0,1fr)_auto] @max-[620px]/felt:items-center @max-[620px]/felt:gap-2">
           <div className="grid grid-cols-[auto_auto] justify-start gap-x-[22px] gap-y-2.5 @max-[620px]/felt:col-span-full @max-[620px]/felt:flex @max-[620px]/felt:flex-wrap @max-[620px]/felt:gap-x-[26px] @max-[620px]/felt:gap-y-1.5">
@@ -333,12 +344,12 @@ export function SlotsTable({
               </span>
             </p>
           </div>
-          {net && paid ? (
+          {net && win ? (
             <p
               aria-hidden="true"
-              data-big={paid.big || undefined}
+              data-big={win.big || undefined}
               className={`table-pay-glow text-[34px] leading-none whitespace-nowrap text-print @max-[620px]/felt:col-span-full @max-[620px]/felt:text-[28px] ${
-                paid.big ? "motion-safe:animate-pay-pulse" : "motion-safe:animate-pay-in"
+                win.big ? "motion-safe:animate-pay-pulse" : "motion-safe:animate-pay-in"
               }`}
             >
               <PrintedFigure value={{ ...net, sign: "+" }} />
@@ -388,15 +399,19 @@ export function SlotsTable({
       </div>
 
       <div ref={tableRef}>
-        <SlotsPaytable houseEdgeBps={houseEdgeBps} hit={marks.hit} paidRef={paidRef} />
+        <SlotsPaytable
+          houseEdgeBps={houseEdgeBps}
+          hit={hushed ? null : marks.hit}
+          paidRef={paidRef}
+        />
       </div>
       <p className="mt-3 text-center text-note leading-snug text-print-soft max-[720px]:mt-3 max-[720px]:text-[12px]">
         {t("table.rule", { rate: houseEdgeRate, back: returnRate })}
       </p>
-      {paid ? (
+      {win ? (
         <PaidChips
           key={`${marks.hit}-${history.length}`}
-          count={paid.chips}
+          count={win.chips}
           feltRef={feltRef}
           spotRef={paidRef}
           sound={soundEngine}

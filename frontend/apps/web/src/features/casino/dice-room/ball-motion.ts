@@ -1,9 +1,10 @@
 // The dice table's ball, as a pure controller (docs/design/12-motion.md §5). It follows the bet's
 // chain state, not a script:
 // - while Chainlink VRF has not answered it rolls back and forth along the whole scale;
-// - when the number arrives it rolls on from where it is, at the speed it has, straight to the
-//   number and stops: a cubic Hermite with no reversal, so it never crosses the line and comes
-//   back, never overshoots and never slows down for the line;
+// - when the number arrives it rolls on at the speed it has until it is heading for the number with
+//   close to half the scale or more to go, then slows to it and stops: a cubic Hermite with no
+//   reversal, so it never crosses the line and comes back, never overshoots and never slows down
+//   for the line;
 // - the result never waits for animation frames: a deadline puts the ball on the number.
 // Positions are fractions of the scale; number n sits at (n − 0.5) / 100.
 
@@ -11,14 +12,21 @@ const LO = 0.005;
 const HI = 0.995;
 /** Scale widths a second while the random number is awaited. */
 export const WAIT_SPEED = 0.85;
+/**
+ * The ball starts slowing with this much of the scale to go or more. From the wall farther from any
+ * number there is always as much, so it waits for one traverse and a half at most.
+ */
+export const SLOW_FROM = 0.45;
 /** The ball is on the first number this long after it arrives, frames or not. */
-export const FIRST_ROLL_DEADLINE_MS = 4_000;
-/** Each later round rolls from rest; this is its deadline. */
-export const NEXT_ROLL_DEADLINE_MS = 2_000;
-/** The pause between a landing and the next round. */
-export const ROUND_GAP_MS = 420;
+export const FIRST_ROLL_DEADLINE_MS = 5_400;
+/** Each later round is launched from rest: the ones between the first and the last go quickly. */
+export const BETWEEN_ROLL_DEADLINE_MS = 1_300;
+export const LAST_ROLL_DEADLINE_MS = 2_200;
+/** The pause between a landing and the next round, and before the last one. */
+export const ROUND_GAP_MS = 200;
+export const LAST_ROUND_GAP_MS = 420;
 const REDUCED_ROUND_GAP_MS = 250;
-const MAX_ROLL_S = 1.8;
+const MAX_ROLL_S = 2.8;
 const WOBBLE_S = 0.36;
 
 /** Where number n sits on the scale. */
@@ -35,6 +43,8 @@ export type BallTimers = {
 export type BallEvents = {
   /** The ball meets an end of the lane while it waits. */
   onBounce?: () => void;
+  /** The ball leaves the last number for the next round's. */
+  onNext?: () => void;
   /** The ball has stopped on rolls[index]. */
   onLand?: (index: number, value: number) => void;
   /** Every roll has landed. */
@@ -54,11 +64,16 @@ export function hermite(s: number, x0: number, v0: number, x1: number, T: number
 }
 
 /**
- * How long a roll from speed v over distance d takes. Monotone while v·T ≤ 3d, so the ball never
- * reverses; from rest a roll takes 0.5–0.9 s.
+ * How long the ball takes to slow from speed v over distance d. Monotone while v·T ≤ 3d, so it
+ * never reverses; close to 3 it creeps the last stretch, as a ball on felt does.
  */
-export function rollSeconds(d: number, v: number) {
-  return v > 0 ? Math.min(MAX_ROLL_S, (3 * d) / v) : Math.max(0.5, Math.min(0.9, 0.5 + d));
+export function slowSeconds(d: number, v: number) {
+  return Math.min(MAX_ROLL_S, (2.6 * d) / v);
+}
+
+/** How long a roll launched from rest over distance d takes: the last of a bet's rounds is slower. */
+export function launchSeconds(d: number, last: boolean) {
+  return last ? Math.min(1.6, 0.8 + d * 1.2) : Math.min(0.65, 0.4 + d * 0.3);
 }
 
 export function createBallMotion({
@@ -90,8 +105,10 @@ export function createBallMotion({
   };
 
   const startRoll = (now: number | null, x1: number) => {
-    const T = rollSeconds(Math.abs(x1 - x), Math.abs(v));
-    roll = { t0: now, x0: x, v0: v, x1, T };
+    const d = Math.abs(x1 - x);
+    const T = v === 0 ? launchSeconds(d, index === rolls.length - 1) : slowSeconds(d, Math.abs(v));
+    // Launched, the ball starts at its fastest and slows all the way, like the first roll.
+    roll = { t0: now, x0: x, v0: v === 0 ? (2.4 * (x1 - x)) / T : v, x1, T };
     mode = "roll";
   };
 
@@ -108,9 +125,10 @@ export function createBallMotion({
       gap = timers.setTimeout(
         () => {
           gap = undefined;
+          if (!reduced) events.onNext?.();
           rollTo(k + 1);
         },
-        reduced ? REDUCED_ROUND_GAP_MS : ROUND_GAP_MS
+        reduced ? REDUCED_ROUND_GAP_MS : k + 2 === rolls.length ? LAST_ROUND_GAP_MS : ROUND_GAP_MS
       );
     } else {
       events.onDone?.();
@@ -132,7 +150,14 @@ export function createBallMotion({
       land();
       return;
     }
-    deadline = timers.setTimeout(landNow, k === 0 ? FIRST_ROLL_DEADLINE_MS : NEXT_ROLL_DEADLINE_MS);
+    deadline = timers.setTimeout(
+      landNow,
+      k === 0
+        ? FIRST_ROLL_DEADLINE_MS
+        : k === rolls.length - 1
+          ? LAST_ROLL_DEADLINE_MS
+          : BETWEEN_ROLL_DEADLINE_MS
+    );
     if (mode === "wait") {
       target = x1;
     } else {
@@ -147,6 +172,10 @@ export function createBallMotion({
     },
     get mode() {
       return mode;
+    },
+    /** Whether the ball moves or is about to: it rests a moment between rounds. */
+    get playing() {
+      return mode !== "rest" || gap !== undefined;
     },
     /** Roll back and forth until the number arrives. */
     wait() {
@@ -205,9 +234,9 @@ export function createBallMotion({
         }
         if (target !== null) {
           const d = target - x;
-          // Leave the back-and-forth only when heading for the number with room for a roll of
-          // 0.9 s or more; otherwise keep rolling to the wall.
-          if (Math.sign(d) === Math.sign(v) && Math.abs(d) >= 0.3 * Math.abs(v)) {
+          // Leave the back-and-forth only when heading for the number with room to slow down;
+          // otherwise keep rolling to the wall.
+          if (Math.sign(d) === Math.sign(v) && Math.abs(d) >= SLOW_FROM) {
             startRoll(now, target);
           }
         }

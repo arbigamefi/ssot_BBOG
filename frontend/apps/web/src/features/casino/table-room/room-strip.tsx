@@ -19,7 +19,7 @@ export function RoomStrip({
   const closed = useTranslations("casino.closed");
   if (access === "live") return null;
   return (
-    <p className="border-b border-rule-carbon bg-carbon-deep py-2 text-note text-on-carbon-muted">
+    <p className="house-lights border-b border-rule-carbon bg-carbon-deep py-2 text-note text-on-carbon-muted">
       <span className="mx-auto box-content block max-w-page px-gutter">
         {access === "testnet"
           ? t("testnet", { chain: chainName, symbol })

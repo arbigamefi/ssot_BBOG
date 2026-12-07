@@ -5,7 +5,13 @@ import * as React from "react";
 import { fractionDigits, splitAmount } from "../../receipt/receipt";
 import { PrintedFigure } from "../../receipt/printed-figure";
 import type { PlaceBetButtonPhase } from "../room/place-bet-phase";
-import { PaidChips, reducedMotion, SoundButton, useTableSound } from "../table-room/table-controls";
+import {
+  PaidChips,
+  reducedMotion,
+  SoundButton,
+  TableLamp,
+  useTableSound
+} from "../table-room/table-controls";
 import { awaitsNumber, celebrate, type Celebration } from "../table-room/table-model";
 import { createRollMotion, type RollMotion } from "./roll-motion";
 import { useSicBoCopy, type Roll } from "./sicbo-copy";
@@ -47,6 +53,7 @@ export function SicBoTable({
   phase,
   outcome,
   revealing,
+  hushed = false,
   decimals,
   symbol,
   onRolling,
@@ -62,6 +69,8 @@ export function SicBoTable({
   outcome: SicBoOutcome | null;
   /** The room waits for the table to show `outcome` before it prints the receipt. */
   revealing: boolean;
+  /** The lights are down on all but the result: nothing is paid yet. */
+  hushed?: boolean;
   decimals: number;
   symbol: string;
   /** The dice have started down for the result; the receipt waits for them. */
@@ -310,8 +319,10 @@ export function SicBoTable({
     t("table.status.ready")
   );
 
-  const net = paid
-    ? splitAmount(paid.net, decimals, Math.max(2, fractionDigits(paid.net, decimals)))
+  // Won and lost look the same until the lights come back up.
+  const win = hushed ? null : paid;
+  const net = win
+    ? splitAmount(win.net, decimals, Math.max(2, fractionDigits(win.net, decimals)))
     : null;
   const pays = (target: Area, dice = 1) =>
     houseEdgeBps != null ? areaMultiplier(target, houseEdgeBps, dice) : null;
@@ -354,7 +365,7 @@ export function SicBoTable({
         data-kind={kind}
         data-value={value}
         data-hit={lit || undefined}
-        data-won={(chosen && lit && hit?.won) || undefined}
+        data-won={(!hushed && chosen && lit && hit?.won) || undefined}
         onClick={() => choose(target)}
       >
         {kind === "small" || kind === "big" || kind === "anyTriple" ? (
@@ -390,19 +401,15 @@ export function SicBoTable({
       <h2 id={titleId} className="sr-only">
         {t("table.title")}
       </h2>
+      <TableLamp hushed={hushed} win={win} />
       <div
         aria-hidden="true"
-        className={`table-lamp pointer-events-none absolute inset-[-24%_8%_28%] -z-10 ${
-          paid
-            ? paid.big
-              ? "motion-safe:animate-lamp-warm-big"
-              : "motion-safe:animate-lamp-warm"
-            : ""
-        }`}
+        data-on={hushed || undefined}
+        className="table-hush absolute inset-0 z-6 [--hush-at:138px_130px] [--hush-size:200px_190px] @max-[460px]/felt:[--hush-at:86px_92px] @max-[460px]/felt:[--hush-size:140px_130px]"
       />
 
       <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-[26px] gap-y-3.5 @max-[460px]/felt:gap-x-3.5 @max-[460px]/felt:gap-y-2.5">
-        <div ref={stageRef} aria-hidden="true" className="table-dish">
+        <div ref={stageRef} aria-hidden="true" className="table-dish z-7">
           <div ref={bowlRef} data-c="bowl">
             <div data-c="dish" />
             <div data-c="dice">
@@ -458,12 +465,12 @@ export function SicBoTable({
               </span>
             </p>
           </div>
-          {net && paid ? (
+          {net && win ? (
             <p
               aria-hidden="true"
-              data-big={paid.big || undefined}
+              data-big={win.big || undefined}
               className={`table-pay-glow text-[32px] leading-none whitespace-nowrap text-print @max-[620px]/felt:text-[28px] @max-[460px]/felt:hidden ${
-                paid.big ? "motion-safe:animate-pay-pulse" : "motion-safe:animate-pay-in"
+                win.big ? "motion-safe:animate-pay-pulse" : "motion-safe:animate-pay-in"
               }`}
             >
               <PrintedFigure value={{ ...net, sign: "+" }} />
@@ -527,12 +534,12 @@ export function SicBoTable({
           rate: houseEdgeRate
         })}
       </p>
-      {paid ? (
+      {win ? (
         // The layout's areas are small: its chips are the size of your own.
         <div className="contents [--chip-size:26px] @max-[460px]/felt:[--chip-size:20px]">
           <PaidChips
             key={`${areaKey(area)}-${history.length}`}
-            count={paid.chips}
+            count={win.chips}
             feltRef={feltRef}
             spotRef={paidRef}
             sound={soundEngine}

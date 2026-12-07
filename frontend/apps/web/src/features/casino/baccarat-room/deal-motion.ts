@@ -7,7 +7,7 @@
  * - when the number arrives they turn over in dealing order, each side's total counting up as its
  *   cards turn; a third card comes out of the shoe only when the rule says so, and turns; then the
  *   winning hand and its spot light. For more hands the cards are swept and the next hand is dealt,
- *   faster from the second hand on;
+ *   quickly until the last;
  * - a deadline, or the tab going out of sight, lays the rest out at once: the receipt never waits
  *   for frames or timers;
  * - with reduced motion the last hand is shown at once, face up.
@@ -15,13 +15,16 @@
 import type { BaccaratSide } from "../room/params";
 import { handTotal, naturalOf, ranksOf, type BaccaratHand, type HandSide } from "./baccarat-model";
 
-/** Milliseconds between the steps of a hand: the first hand, then the later ones. */
+/**
+ * Milliseconds between the steps of a hand, `gap` after the one before it is marked. The first hand
+ * and the last of several turn slowly; those between go quickly.
+ */
 export const PACE = {
-  first: { lead: 250, flip: 560, pause: 520, third: 420, mark: 520 },
-  next: { lead: 420, flip: 260, pause: 300, third: 300, mark: 300 }
+  first: { gap: 0, lead: 500, flip: 720, pause: 620, third: 560, mark: 620 },
+  between: { gap: 450, lead: 300, flip: 180, pause: 220, third: 220, mark: 260 },
+  last: { gap: 650, lead: 420, flip: 420, pause: 460, third: 440, mark: 480 }
 } as const;
-/** After a hand is marked, before its cards are swept; then the sweep, then each card dealt. */
-export const GAP = 650;
+/** After a hand's cards are left: the sweep, then each card dealt. */
 export const SWEEP = 200;
 export const DEAL = 90;
 /** The four face-down cards of a bet come out of the shoe this far apart. */
@@ -70,12 +73,15 @@ const ORDER: ReadonlyArray<[HandSide, number]> = [
   ["banker", 1]
 ];
 
-/** A hand's steps, each with the wait before it. Hand 0 starts from its four cards already down. */
-export function stepsOf(hand: BaccaratHand, i: number): Step[] {
-  const pace: Pace = i === 0 ? PACE.first : PACE.next;
+/**
+ * The steps of hand `i` of `count`, each with the wait before it. Hand 0 starts from its four cards
+ * already down.
+ */
+export function stepsOf(hand: BaccaratHand, i: number, count: number): Step[] {
+  const pace: Pace = i === 0 ? PACE.first : i === count - 1 ? PACE.last : PACE.between;
   const steps: Step[] = [];
   if (i > 0) {
-    steps.push({ wait: GAP, act: { kind: "sweep" } });
+    steps.push({ wait: pace.gap, act: { kind: "sweep" } });
     ORDER.forEach(([side, k], n) =>
       steps.push({ wait: n === 0 ? SWEEP : DEAL, act: { kind: "deal", side, k } })
     );
@@ -94,7 +100,10 @@ export function stepsOf(hand: BaccaratHand, i: number): Step[] {
 
 /** How long a bet's hands take to deal out after the number arrives, with no deadline. */
 export const dealMs = (hands: readonly BaccaratHand[]) =>
-  hands.reduce((sum, hand, i) => sum + stepsOf(hand, i).reduce((a, s) => a + s.wait, 0), 0);
+  hands.reduce(
+    (sum, hand, i) => sum + stepsOf(hand, i, hands.length).reduce((a, s) => a + s.wait, 0),
+    0
+  );
 
 /** The latest the last hand is marked after the number arrives, frames, timers or not. */
 export const deadlineMs = (hands: readonly BaccaratHand[]) => dealMs(hands) + SLACK;
@@ -282,7 +291,7 @@ export function createDealMotion({
         finish();
         return;
       }
-      steps = stepsOf(hands[index]!, index);
+      steps = stepsOf(hands[index]!, index, hands.length);
       step = 0;
       schedule();
       return;
@@ -336,7 +345,7 @@ export function createDealMotion({
       }
       show(dealtView(bet, hands[0]!));
       deadline = timers.setTimeout(flush, deadlineMs(hands));
-      steps = stepsOf(hands[0]!, 0);
+      steps = stepsOf(hands[0]!, 0, hands.length);
       step = 0;
       schedule();
     },

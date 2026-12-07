@@ -1,9 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { revealFallbackMs } from "../room/use-stage-reveal";
 import {
   bounceOffset,
   createReelMotion,
   deadlineMs,
+  LAST_ROUND_GAP_MS,
   PACE,
   planStop,
   ROUND_GAP_MS,
@@ -66,8 +68,9 @@ describe("the slot reels", () => {
 
   it("plans every stop one way, onto its symbol, no shorter than the pace allows (40,000 draws)", () => {
     const random = seeded(512);
+    const paces = [PACE.first, PACE.between, PACE.last];
     for (let k = 0; k < 40_000; k++) {
-      const pace = random() < 0.5 ? PACE.first : PACE.next;
+      const pace = paces[Math.floor(random() * 3)]!;
       const i = Math.floor(random() * 3);
       const symbol = Math.floor(random() * 8);
       const c = random() * 200 - 100;
@@ -81,7 +84,7 @@ describe("the slot reels", () => {
   });
 
   it("bounces past the line and back by under 0.15 of a symbol", () => {
-    for (const pace of [PACE.first, PACE.next]) {
+    for (const pace of [PACE.first, PACE.between, PACE.last]) {
       let most = 0;
       for (let e = 0; e <= pace.bounce; e += 0.0005)
         most = Math.max(most, Math.abs(bounceOffset(pace.ve, e)));
@@ -103,7 +106,7 @@ describe("the slot reels", () => {
       motion.play([symbols]);
       const previous = motion.reels.map((reel) => reel.c);
       const ends: Array<number | null> = [null, null, null];
-      frames(60 * 6, () => {
+      frames(60 * 7, () => {
         motion.reels.forEach((reel, i) => {
           if (reel.mode === "stop") expect(reel.c).toBeLessThanOrEqual(previous[i]! + 1e-9);
           if (reel.mode === "bounce" && ends[i] == null) ends[i] = reel.c;
@@ -138,7 +141,7 @@ describe("the slot reels", () => {
     expect(done).toHaveBeenCalledTimes(1);
   });
 
-  it("spins each later round faster, after a short pause", () => {
+  it("spins the rounds between faster, after a short pause, and the last slowly again", () => {
     const { motion, landed, done, frames, time } = setup();
     motion.wait();
     frames(60);
@@ -148,22 +151,22 @@ describe("the slot reels", () => {
       [6, 0, 6],
       [3, 5, 2]
     ]);
-    frames(60 * 10);
+    frames(60 * 15);
     const first = landed[0]![2];
     expect(landed.map(([k, s]) => [k, s])).toEqual([
       [0, [1, 1, 4]],
       [1, [6, 0, 6]],
       [2, [3, 5, 2]]
     ]);
-    // The later rounds each take under two seconds from the one before.
-    expect(landed[1]![2] - first).toBeLessThan(ROUND_GAP_MS + deadlineMs(PACE.next));
-    expect(landed[2]![2] - landed[1]![2]).toBeLessThan(ROUND_GAP_MS + deadlineMs(PACE.next));
-    expect(deadlineMs(PACE.next)).toBeLessThan(deadlineMs(PACE.first) / 1.5);
+    expect(landed[1]![2] - first).toBeLessThan(ROUND_GAP_MS + deadlineMs(PACE.between));
+    expect(landed[2]![2] - landed[1]![2]).toBeLessThan(LAST_ROUND_GAP_MS + deadlineMs(PACE.last));
+    expect(landed[2]![2] - landed[1]![2]).toBeGreaterThan(landed[1]![2] - first);
+    expect(deadlineMs(PACE.between)).toBeLessThan(deadlineMs(PACE.first) / 2);
     expect(first - arrived).toBeLessThan(deadlineMs(PACE.first));
     expect(done).toHaveBeenCalledTimes(1);
   });
 
-  it("takes far less time on a later round than on the first, on average (200 bets)", () => {
+  it("takes far less time on a round between than on the first, on average (200 bets)", () => {
     const random = seeded(77);
     const draw = () => [0, 1, 2].map(() => Math.floor(random() * 8));
     let firsts = 0;
@@ -173,14 +176,38 @@ describe("the slot reels", () => {
       motion.wait();
       frames(60);
       const arrived = time();
-      motion.play([draw(), draw()]);
+      motion.play([draw(), draw(), draw()]);
       for (let i = 0; i < 900 && landed.length < 2; i++) frames(1);
       expect(landed).toHaveLength(2);
       firsts += landed[0]![2] - arrived;
       laters += landed[1]![2] - landed[0]![2] - ROUND_GAP_MS;
       motion.dispose();
     }
-    expect(laters / firsts).toBeLessThan(0.7);
+    expect(laters / firsts).toBeLessThan(0.5);
+  });
+
+  it("asks for frames right through the pause between rounds, so the next one turns", () => {
+    const { motion, landed, done, frames } = setup();
+    motion.wait();
+    frames(60);
+    motion.play([
+      [1, 1, 4],
+      [6, 0, 6]
+    ]);
+    while (landed.length === 0) frames(1);
+    expect(motion.spinning).toBe(false);
+    expect(motion.playing).toBe(true);
+    while (!done.mock.calls.length) frames(1);
+    expect(motion.playing).toBe(false);
+  });
+
+  it("is done before the room's fallback reveal, up to 25 rounds", () => {
+    for (let n = 1; n <= 25; n++) {
+      let ms = deadlineMs(PACE.first);
+      if (n > 1) ms += LAST_ROUND_GAP_MS + deadlineMs(PACE.last);
+      if (n > 2) ms += (n - 2) * (ROUND_GAP_MS + deadlineMs(PACE.between));
+      expect(ms).toBeLessThan(revealFallbackMs("slots", n));
+    }
   });
 
   it("lands a later round by its deadline without frames", () => {
@@ -194,7 +221,7 @@ describe("the slot reels", () => {
     // Frames until the first round is in, then none at all.
     for (let i = 0; i < 600 && landed.length === 0; i++) frames(1);
     expect(landed).toHaveLength(1);
-    vi.advanceTimersByTime(ROUND_GAP_MS + deadlineMs(PACE.next));
+    vi.advanceTimersByTime(LAST_ROUND_GAP_MS + deadlineMs(PACE.last));
     expect(landed.map(([k, s]) => [k, s])).toEqual([
       [0, [2, 2, 2]],
       [1, [0, 3, 0]]

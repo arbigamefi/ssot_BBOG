@@ -29,7 +29,11 @@ export function useNow(ticking: boolean) {
  * printer's state and the callbacks the table calls when it starts and stops showing a result.
  */
 export function usePrinter(room: GameRoom, shownOutcome: unknown) {
-  const revealing = room.stageReveal?.phase === "revealing";
+  const stage = room.stageReveal?.phase;
+  const revealing = stage === "revealing";
+  // From the number's arrival until the beat after it lands the lights are down on all but the
+  // table, and nothing on it is paid.
+  const hushed = room.placeBetButtonPhase === "revealing" && stage !== "paying";
   const { completeStageReveal } = room;
   const [rolling, setRolling] = React.useState(false);
   const onRolling = React.useCallback(() => setRolling(true), []);
@@ -53,6 +57,7 @@ export function usePrinter(room: GameRoom, shownOutcome: unknown) {
 
   return {
     revealing,
+    hushed,
     rolling,
     onRolling,
     onLanded,

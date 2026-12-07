@@ -2,6 +2,7 @@ import type { useTranslations } from "next-intl";
 import type { CasinoOutcome } from "@ssot/ssot/domain";
 
 import { diceWinRange } from "../casino/dice-room/dice-model";
+import { outsideBet } from "../casino/roulette-room/outside-bet";
 import { SYMBOLS } from "../casino/slots-room/slots-model";
 
 type Translate = ReturnType<typeof useTranslations>;
@@ -11,7 +12,7 @@ export function formatList(locale: string, values: readonly (number | string)[])
   return new Intl.ListFormat(locale, { type: "conjunction" }).format(values.map(String));
 }
 
-/** A roulette bet covering more numbers than this prints their count, not the list. */
+/** A roulette bet on no one spot that covers more numbers than this prints their count. */
 const LISTED_NUMBERS = 6;
 
 /**
@@ -45,10 +46,16 @@ export function describeOutcome(outcome: CasinoOutcome, t: Translate, locale: st
     }
     case "roulette": {
       const numbers = outcome.selectedNumbers;
+      const spot = outsideBet(numbers);
+      const on = spot
+        ? t(`casino.roulette.spot.${spot.key}`, spot)
+        : numbers.length <= LISTED_NUMBERS
+          ? list(numbers)
+          : undefined;
       return [
-        numbers.length > LISTED_NUMBERS
-          ? t("receipt.outcome.roulette.covered", { count: numbers.length })
-          : t("receipt.outcome.roulette.numbers", { numbers: list(numbers) }),
+        on
+          ? t("receipt.outcome.roulette.numbers", { numbers: on })
+          : t("receipt.outcome.roulette.covered", { count: numbers.length }),
         t("receipt.outcome.roulette.landed", {
           numbers: list(outcome.rolls.map((roll) => roll.value))
         }),

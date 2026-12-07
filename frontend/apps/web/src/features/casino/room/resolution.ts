@@ -238,8 +238,13 @@ export async function resolveCasinoTerminalProof({
   }
 }
 
+/**
+ * Shows a terminal bet's result once its proof is complete. While the table is still revealing the
+ * number (`hold`) the proof is read ahead, but neither the result nor the next bet is opened.
+ */
 export function useGameResolutionEffect({
   terminalBet,
+  hold = false,
   recentBets,
   db,
   gameHub,
@@ -249,6 +254,7 @@ export function useGameResolutionEffect({
   reset
 }: {
   terminalBet: DomainBet | null;
+  hold?: boolean;
   recentBets: readonly IndexedBetSummary[];
   db: Pick<SSOTDb, "gameHubEvents"> | undefined;
   gameHub: Pick<SSOTGameHubAPI, "getTerminalProof"> | undefined;
@@ -258,7 +264,8 @@ export function useGameResolutionEffect({
   reset: () => void;
 }) {
   const latestBetIdRef = React.useRef<bigint | undefined>();
-  const displayedBetIdRef = React.useRef<bigint | undefined>();
+  const provenBetIdRef = React.useRef<bigint | undefined>();
+  const [proven, setProven] = React.useState<CasinoTerminalRoundResult | null>(null);
   const proofTimerRef = React.useRef<ReturnType<typeof setTimeout> | undefined>();
 
   React.useEffect(() => {
@@ -266,16 +273,16 @@ export function useGameResolutionEffect({
 
     if (latestBetIdRef.current !== terminalBet.betId) {
       latestBetIdRef.current = terminalBet.betId;
-      displayedBetIdRef.current = undefined;
+      provenBetIdRef.current = undefined;
+      setProven(null);
       setIsPending(true);
 
       if (proofTimerRef.current) clearTimeout(proofTimerRef.current);
-      reset();
     }
 
     let cancelled = false;
     const resolveProof = async () => {
-      if (displayedBetIdRef.current === terminalBet.betId) return;
+      if (provenBetIdRef.current === terminalBet.betId) return;
 
       const proof = await resolveCasinoTerminalProof({
         terminalBet,
@@ -294,17 +301,13 @@ export function useGameResolutionEffect({
           ? buildCasinoRoundResult({ bet: terminalBet, settlement: proof.settlement })
           : buildCasinoRoundResult({ bet: terminalBet, refund: proof.refund });
 
-      if (result.kind === "indexing") {
+      if (!isCasinoTerminalRoundResult(result)) {
         proofTimerRef.current = setTimeout(() => void resolveProof(), 1_500);
         return;
       }
 
-      // No auto-close: the modal stays open until the player acts (play again,
-      // share, or close). It only ever opens for a fully settled round.
-      displayedBetIdRef.current = terminalBet.betId;
-      setIsPending(false);
-      setResultProof(result);
-      setShowResult(true);
+      provenBetIdRef.current = terminalBet.betId;
+      setProven(result);
     };
 
     void resolveProof();
@@ -312,7 +315,23 @@ export function useGameResolutionEffect({
       cancelled = true;
       if (proofTimerRef.current) clearTimeout(proofTimerRef.current);
     };
-  }, [terminalBet, recentBets, db, gameHub, setIsPending, setShowResult, setResultProof, reset]);
+  }, [terminalBet, recentBets, db, gameHub, setIsPending]);
+
+  // The bet is over and shown: free the stepper for the next one.
+  const openBetId = isTerminalDomainBet(terminalBet) && !hold ? terminalBet.betId : null;
+  React.useEffect(() => {
+    if (openBetId != null) reset();
+  }, [openBetId, reset]);
+
+  // No auto-close: the result stays until the player acts (play again, share, or close). It only
+  // ever opens for a fully settled round.
+  React.useEffect(() => {
+    if (openBetId == null || proven?.betId !== openBetId) return;
+    setProven(null);
+    setIsPending(false);
+    setResultProof(proven);
+    setShowResult(true);
+  }, [openBetId, proven, setIsPending, setResultProof, setShowResult]);
 
   React.useEffect(
     () => () => {

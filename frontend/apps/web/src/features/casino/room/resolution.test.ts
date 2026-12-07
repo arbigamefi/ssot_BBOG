@@ -264,6 +264,44 @@ describe("game room resolution helpers", () => {
     );
   });
 
+  it("reads the proof while the table reveals, and shows it only once the table is done", async () => {
+    const getTerminalProof = vi.fn().mockResolvedValue({
+      kind: "settled" as const,
+      settlement: {
+        txHash: "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" as const,
+        payoutGross: 20_000n,
+        payoutNet: 19_600n,
+        refundAmount: 0n
+      }
+    });
+    const args = {
+      terminalBet: baseBet,
+      recentBets: [],
+      db: undefined,
+      gameHub: { getTerminalProof },
+      setIsPending: vi.fn(),
+      setShowResult: vi.fn(),
+      setResultProof: vi.fn(),
+      reset: vi.fn()
+    };
+    const { rerender } = renderHook(({ hold }) => useGameResolutionEffect({ ...args, hold }), {
+      initialProps: { hold: true }
+    });
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    expect(getTerminalProof).toHaveBeenCalledTimes(1);
+    expect(args.reset).not.toHaveBeenCalled();
+    expect(args.setResultProof).not.toHaveBeenCalled();
+    expect(args.setShowResult).not.toHaveBeenCalled();
+
+    rerender({ hold: false });
+    expect(args.reset).toHaveBeenCalledTimes(1);
+    expect(args.setShowResult).toHaveBeenCalledWith(true);
+    expect(args.setResultProof).toHaveBeenCalledWith(expect.objectContaining({ kind: "settled" }));
+    expect(getTerminalProof).toHaveBeenCalledTimes(1);
+  });
+
   it("does not open the final result modal for incomplete terminal proof", async () => {
     vi.useFakeTimers();
     const getTerminalProof = vi.fn().mockResolvedValue({

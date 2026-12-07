@@ -100,11 +100,23 @@ describe("CoinTable", () => {
       locked: true,
       phase: "waiting_vrf"
     });
+    const result = outcome("TAILS", ["TAILS"], 1_960_000n, 1_000_000n);
+    // Lights down: the result shows, but whether it paid is not told yet.
     rerender({
       side: "TAILS",
       phase: "revealing",
       revealing: true,
-      outcome: outcome("TAILS", ["TAILS"], 1_960_000n, 1_000_000n)
+      outcome: result,
+      hushed: true
+    });
+    expect(document.querySelector(".table-pay-glow")).toBeNull();
+    expect(document.querySelectorAll("i.table-chip")).toHaveLength(0);
+    expect(document.querySelectorAll("[data-won]")).toHaveLength(0);
+    rerender({
+      side: "TAILS",
+      phase: "revealing",
+      revealing: true,
+      outcome: result
     });
     expect(p.onRolling).toHaveBeenCalled();
     expect(p.onLanded).toHaveBeenCalled();

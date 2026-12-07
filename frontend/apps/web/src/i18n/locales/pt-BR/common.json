@@ -986,7 +986,6 @@
       },
       "noRelease": "Os jogos ainda não estão disponíveis nesta rede.",
       "games": {
-        "title": "O que cada jogo paga",
         "lede": "Cada mesa mostra a chance de ganhar e o máximo que uma aposta pode render, já com a vantagem da casa de {rate} descontada. O máximo ao vivo também depende do capital livre do pool da casa e aparece antes de você assinar.",
         "chance": "Chance de ganhar",
         "pays": "Paga",
@@ -1331,6 +1330,10 @@
           "title": "Ainda aguardando a aleatoriedade",
           "note": "O Chainlink está mais lento que o normal. Sua aposta fica com o contrato do jogo, não com a gente. Se nenhum número chegar até {time} UTC, você pode pedir o reembolso."
         },
+        "revealing": {
+          "title": "O número chegou",
+          "note": "A mesa mostra primeiro; depois o recibo é impresso."
+        },
         "settling": {
           "title": "Liquidando o resultado",
           "note": "O número chegou. O contrato está liquidando a aposta."
@@ -1381,11 +1384,14 @@
         "on": "Som ligado",
         "off": "Som desligado"
       },
-      "round": "Rodada {k} de {n}"
+      "round": "Rodada {k} de {n}",
+      "switch": {
+        "label": "Trocar de mesa",
+        "all": "Todos os jogos"
+      }
     },
     "dice": {
       "head": {
-        "crumb": "Todos os jogos",
         "title": "Dados",
         "lede": "O Chainlink VRF sorteia um número de 1 a 100 e a bola para nele. Do seu lado da linha, você ganha."
       },
@@ -1457,7 +1463,6 @@
     },
     "roulette": {
       "head": {
-        "crumb": "Todos os jogos",
         "title": "Roleta",
         "lede": "O Chainlink VRF sorteia um número de 0 a 36 e a bola cai na casa dele. Qualquer número sob as suas fichas ganha."
       },
@@ -1536,7 +1541,6 @@
     },
     "slots": {
       "head": {
-        "crumb": "Todos os jogos",
         "title": "Caça-níqueis",
         "lede": "O Chainlink VRF sorteia um símbolo para cada um dos três rolos, e eles param nele, da esquerda para a direita. Três iguais pagam; três setes pagam mais."
       },
@@ -1588,7 +1592,6 @@
     },
     "keno": {
       "head": {
-        "crumb": "Todos os jogos",
         "title": "Keno",
         "lede": "Escolha de 1 a 5 números. O Chainlink VRF sorteia 5 das 15 bolas; quanto mais das suas saírem, mais você recebe."
       },
@@ -1638,7 +1641,6 @@
     },
     "plinko": {
       "head": {
-        "crumb": "Todos os jogos",
         "title": "Plinko",
         "lede": "O Chainlink VRF decide cada quique: oito esquerdas ou direitas justas. A bola paga o que diz o seu copo; quanto mais para fora, mais."
       },
@@ -1683,7 +1685,6 @@
     },
     "coin": {
       "head": {
-        "crumb": "Todos os jogos",
         "title": "Cara ou Coroa",
         "lede": "Escolha cara ou coroa. A Chainlink VRF joga a moeda; se cair no lado que você escolheu, você recebe 1,96 vez a sua aposta."
       },
@@ -1721,7 +1722,6 @@
     },
     "baccarat": {
       "head": {
-        "crumb": "Todos os jogos",
         "title": "Bacará",
         "lede": "Aposte no Jogador, na Banca ou no empate. O Chainlink VRF tira cada carta; vence a mão mais perto de nove."
       },
@@ -1770,7 +1770,6 @@
     },
     "sicBo": {
       "head": {
-        "crumb": "Todos os jogos",
         "title": "Sic Bo",
         "lede": "Três dados sob uma cúpula de vidro. Escolha uma área da mesa; o Chainlink VRF lança os dados, e toda área que eles acertam se acende."
       },

@@ -39,7 +39,7 @@ export function SiteFooter() {
 
   return (
     // In a game room the phone's bet slip is docked over the bottom of the page; the footer clears it.
-    <footer className="bg-carbon-deep font-text text-note text-on-carbon-muted max-[720px]:[body:has([data-slip])_&]:pb-52">
+    <footer className="house-lights bg-carbon-deep font-text text-note text-on-carbon-muted max-[720px]:[body:has([data-slip])_&]:pb-52">
       <div className="mx-auto box-content grid max-w-page grid-cols-1 gap-x-columns gap-y-10 px-gutter py-section lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="flex items-center gap-3">

@@ -6,7 +6,13 @@ import { fractionDigits, splitAmount } from "../../receipt/receipt";
 import { PrintedFigure } from "../../receipt/printed-figure";
 import type { BaccaratSide } from "../room/params";
 import type { PlaceBetButtonPhase } from "../room/place-bet-phase";
-import { PaidChips, reducedMotion, SoundButton, useTableSound } from "../table-room/table-controls";
+import {
+  PaidChips,
+  reducedMotion,
+  SoundButton,
+  TableLamp,
+  useTableSound
+} from "../table-room/table-controls";
 import { awaitsNumber, celebrate, type Celebration } from "../table-room/table-model";
 import { useBaccaratCopy } from "./baccarat-copy";
 import {
@@ -57,6 +63,7 @@ export function BaccaratTable({
   phase,
   outcome,
   revealing,
+  hushed = false,
   decimals,
   symbol,
   onRolling,
@@ -72,6 +79,8 @@ export function BaccaratTable({
   outcome: BaccaratOutcome | null;
   /** The room waits for the table to show `outcome` before it prints the receipt. */
   revealing: boolean;
+  /** The lights are down on all but the result: nothing is paid yet. */
+  hushed?: boolean;
   decimals: number;
   symbol: string;
   /** The cards have started turning for the result; the receipt waits for them. */
@@ -279,8 +288,10 @@ export function BaccaratTable({
     return dealtFor ? suitOf(suitsOf(dealtFor), hand, k) : 0;
   };
 
-  const net = paid
-    ? splitAmount(paid.net, decimals, Math.max(2, fractionDigits(paid.net, decimals)))
+  // Won and lost look the same until the lights come back up.
+  const win = hushed ? null : paid;
+  const net = win
+    ? splitAmount(win.net, decimals, Math.max(2, fractionDigits(win.net, decimals)))
     : null;
   const multiples = Object.fromEntries(
     SPOTS.map((spot) => [spot, houseEdgeBps != null ? sideMultiplier(spot, houseEdgeBps) : null])
@@ -303,15 +314,11 @@ export function BaccaratTable({
       <h2 id={titleId} className="sr-only">
         {t("table.title")}
       </h2>
+      <TableLamp hushed={hushed} win={win} />
       <div
         aria-hidden="true"
-        className={`table-lamp pointer-events-none absolute inset-[-24%_8%_28%] -z-10 ${
-          paid
-            ? paid.big
-              ? "motion-safe:animate-lamp-warm-big"
-              : "motion-safe:animate-lamp-warm"
-            : ""
-        }`}
+        data-on={hushed || undefined}
+        className="table-hush absolute inset-0 z-6 [--hush-at:50%_38%] [--hush-size:54%_36%] @max-[460px]/felt:[--hush-size:80%_36%]"
       />
 
       <div className="flex items-start justify-between gap-4">
@@ -337,7 +344,11 @@ export function BaccaratTable({
         </div>
       </div>
 
-      <div aria-hidden="true" className="table-hands" data-tie={view.winner === "tie" || undefined}>
+      <div
+        aria-hidden="true"
+        className="table-hands relative z-7"
+        data-tie={view.winner === "tie" || undefined}
+      >
         {HANDS.map((hand) => {
           const cards = view.cards[hand];
           const total = view.totals[hand];
@@ -409,7 +420,7 @@ export function BaccaratTable({
               })}
               disabled={locked}
               data-up={isUp || undefined}
-              data-won={(isUp && up?.won) || undefined}
+              data-won={(!hushed && isUp && up?.won) || undefined}
               onClick={() => choose(spot)}
             >
               <span data-name>{copy.side(spot)}</span>
@@ -424,12 +435,12 @@ export function BaccaratTable({
 
       <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-5 gap-y-3 @max-[460px]/felt:mt-3 @max-[460px]/felt:grid-cols-1">
         <div className="grid min-w-0 gap-2 @max-[460px]/felt:hidden">
-          {net && paid ? (
+          {net && win ? (
             <p
               aria-hidden="true"
-              data-big={paid.big || undefined}
+              data-big={win.big || undefined}
               className={`table-pay-glow text-[34px] leading-none whitespace-nowrap text-print @max-[620px]/felt:text-[28px] ${
-                paid.big ? "motion-safe:animate-pay-pulse" : "motion-safe:animate-pay-in"
+                win.big ? "motion-safe:animate-pay-pulse" : "motion-safe:animate-pay-in"
               }`}
             >
               <PrintedFigure value={{ ...net, sign: "+" }} />
@@ -475,10 +486,10 @@ export function BaccaratTable({
       <p className="mt-3 text-center text-note leading-snug text-print-soft max-[720px]:mt-3 max-[720px]:text-[12px]">
         {t("table.rule", { rate: houseEdgeRate })}
       </p>
-      {paid ? (
+      {win ? (
         <PaidChips
           key={`${side}-${road.length}`}
-          count={paid.chips}
+          count={win.chips}
           feltRef={feltRef}
           spotRef={paidRef}
           sound={soundEngine}

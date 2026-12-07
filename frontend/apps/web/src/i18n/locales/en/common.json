@@ -271,7 +271,6 @@
       },
       "noRelease": "Games aren't available on this network yet.",
       "games": {
-        "title": "What each game pays",
         "lede": "Each table prints its win chance and the most one bet can return, with the {rate} house edge already counted. The live maximum also depends on the house pool's free capital and is shown before you sign.",
         "chance": "Win chance",
         "pays": "Pays",
@@ -546,6 +545,10 @@
           "title": "Still waiting for randomness",
           "note": "Chainlink is slower than usual. Your stake is held by the game contract, not by us. If no number arrives by {time} UTC, you can refund it."
         },
+        "revealing": {
+          "title": "The number is in",
+          "note": "The table shows it first, then your receipt prints."
+        },
         "settling": {
           "title": "Settling result",
           "note": "The number is in. The contract is settling the bet."
@@ -596,11 +599,14 @@
         "on": "Sound on",
         "off": "Sound off"
       },
-      "round": "Round {k} of {n}"
+      "round": "Round {k} of {n}",
+      "switch": {
+        "label": "Change tables",
+        "all": "All games"
+      }
     },
     "dice": {
       "head": {
-        "crumb": "All games",
         "title": "Dice",
         "lede": "Chainlink VRF rolls a number from 1 to 100 and the ball stops on it. On your side of the line, you win."
       },
@@ -672,7 +678,6 @@
     },
     "roulette": {
       "head": {
-        "crumb": "All games",
         "title": "Roulette",
         "lede": "Chainlink VRF picks a number from 0 to 36 and the ball drops into its pocket. Any number under your chips wins."
       },
@@ -751,7 +756,6 @@
     },
     "slots": {
       "head": {
-        "crumb": "All games",
         "title": "Slots",
         "lede": "Chainlink VRF picks a symbol for each of the three reels and they stop on it, left to right. Three alike pays; three sevens pays most."
       },
@@ -803,7 +807,6 @@
     },
     "keno": {
       "head": {
-        "crumb": "All games",
         "title": "Keno",
         "lede": "Pick 1 to 5 numbers. Chainlink VRF draws 5 of the 15 balls; the more of yours it draws, the more you get back."
       },
@@ -853,7 +856,6 @@
     },
     "plinko": {
       "head": {
-        "crumb": "All games",
         "title": "Plinko",
         "lede": "Chainlink VRF decides every bounce: eight fair lefts or rights. The ball pays what its cup says; the further out, the more."
       },
@@ -898,7 +900,6 @@
     },
     "coin": {
       "head": {
-        "crumb": "All games",
         "title": "Coin toss",
         "lede": "Call heads or tails. Chainlink VRF flips the coin; if it lands on your call, you get 1.96 times your stake."
       },
@@ -936,7 +937,6 @@
     },
     "baccarat": {
       "head": {
-        "crumb": "All games",
         "title": "Baccarat",
         "lede": "Back the Player, the Banker or a tie. Chainlink VRF draws every card; the hand closer to nine wins."
       },
@@ -985,7 +985,6 @@
     },
     "sicBo": {
       "head": {
-        "crumb": "All games",
         "title": "Sic bo",
         "lede": "Three dice under a glass dome. Pick one area of the layout; Chainlink VRF throws the dice, and every area they make true lights up."
       },

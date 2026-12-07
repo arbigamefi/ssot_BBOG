@@ -16,29 +16,37 @@
  */
 import type { Dice } from "./sicbo-model";
 
-/** Seconds for each part of a roll. */
-export const PACE = {
-  /** The dice spin down onto the first roll's faces. */
-  land: 0.9,
-  /** Onto a later roll's faces. */
-  landNext: 0.7,
-  /** After the dice settle, the dome lifts. */
-  open: 0.12,
-  /** After the dice settle, the roll counts: the layout lights. */
-  mark: 0.45,
-  /** After the dice settle, the dome comes back down for the next roll. */
-  next: 1.25,
-  /** The dome is shaken again before the next roll comes down. */
-  shake: 0.55
-} as const;
+export type Pace = {
+  /** Seconds the dome is shaken again before the dice come down. The first roll is shaken already. */
+  shake: number;
+  /** Seconds the dice take to spin down onto their faces. */
+  land: number;
+  /** Seconds after the dice settle until the dome lifts. */
+  open: number;
+  /** Seconds after the dice settle until the roll counts: the layout lights. */
+  mark: number;
+};
+/** The first roll and the last of several take their time; those between go quickly. */
+export const PACE: Record<"first" | "between" | "last", Pace> = {
+  first: { shake: 0, land: 1.3, open: 0.35, mark: 1 },
+  between: { shake: 0.35, land: 0.5, open: 0.08, mark: 0.35 },
+  last: { shake: 0.6, land: 1.1, open: 0.35, mark: 1 }
+};
+/** The pace of roll `i` of `count`. */
+export const paceOf = (i: number, count: number) =>
+  i === 0 ? PACE.first : i === count - 1 ? PACE.last : PACE.between;
+/** Seconds after a roll counts until the dome comes back down for the next. */
+export const HOLD = 0.4;
 
 /** The latest the last of `count` rolls is marked after the number arrives, frames or not. */
-export const deadlineMs = (count: number) =>
-  (PACE.land +
-    PACE.mark +
-    (Math.max(1, count) - 1) * (PACE.next - PACE.mark + PACE.shake + PACE.landNext + PACE.mark)) *
-    1000 +
-  900;
+export const deadlineMs = (count: number) => {
+  let seconds = 0.9;
+  for (let i = 0; i < Math.max(1, count); i++) {
+    const { shake, land, mark } = paceOf(i, count);
+    seconds += (i > 0 ? HOLD : 0) + shake + land + mark;
+  }
+  return seconds * 1000;
+};
 
 /** How far from the middle a die can go before it meets the glass. */
 const WALL = 1.7;
@@ -211,7 +219,7 @@ export function createRollMotion({
     const spots = restSpots();
     const next = rolls[i]!;
     land = {
-      span: i === 0 ? PACE.land : PACE.landNext,
+      span: paceOf(i, rolls.length).land,
       touched: false,
       from: dice.map((die) => ({ ...die })),
       to: dice.map((die, k) => {
@@ -370,11 +378,12 @@ export function createRollMotion({
           settled = { opened: false, marked: false };
         }
       } else if (mode === "settled") {
-        if (!settled.opened && e >= PACE.open) {
+        const pace = paceOf(index, rolls.length);
+        if (!settled.opened && e >= pace.open) {
           settled.opened = true;
           open = true;
         }
-        if (!settled.marked && e >= PACE.mark) {
+        if (!settled.marked && e >= pace.mark) {
           settled.marked = true;
           mark(index);
           if (index + 1 >= rolls.length) {
@@ -382,10 +391,10 @@ export function createRollMotion({
             else mode = "rest";
           }
         }
-        if (settled.marked && index + 1 < rolls.length && e >= PACE.next) {
+        if (settled.marked && index + 1 < rolls.length && e >= pace.mark + HOLD) {
           // The dome back down for the next roll.
           index += 1;
-          until = PACE.shake;
+          until = paceOf(index, rolls.length).shake;
           startShake();
           events.onShake?.(index);
         }

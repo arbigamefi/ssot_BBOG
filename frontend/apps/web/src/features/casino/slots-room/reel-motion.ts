@@ -46,20 +46,31 @@ export type Pace = {
   order: number;
 };
 
-/** The first round shows the full stop; later rounds of one bet go quicker. */
-export const PACE: { first: Pace; next: Pace } = {
+/** The first round and the last of several stop reel by reel; the rounds between go quickly. */
+export const PACE: Record<"first" | "between" | "last", Pace> = {
   first: {
     V: 15,
-    lead: 0.3,
-    gap: 0.42,
-    tmin: 0.75,
+    lead: 0.4,
+    gap: 0.7,
+    tmin: 0.9,
     ve: 3.2,
-    bounce: 0.4,
+    bounce: 0.45,
     windup: 0.14,
     accel: 0.3,
-    order: 0.15
+    order: 0.55
   },
-  next: {
+  last: {
+    V: 20,
+    lead: 0.25,
+    gap: 0.4,
+    tmin: 0.6,
+    ve: 3.2,
+    bounce: 0.4,
+    windup: 0,
+    accel: 0.2,
+    order: 0.35
+  },
+  between: {
     V: 26,
     lead: 0.12,
     gap: 0.08,
@@ -71,8 +82,9 @@ export const PACE: { first: Pace; next: Pace } = {
     order: 0.06
   }
 };
-/** The pause between rounds. */
+/** The pause between rounds, and before the last one. */
 export const ROUND_GAP_MS = 260;
+export const LAST_ROUND_GAP_MS = 500;
 /** How high the windup lifts the reel, in symbols. */
 const WINDUP = 0.18;
 /** The bounce: angular frequency and damping. */
@@ -115,12 +127,17 @@ export function planStop(c: number, v: number, index: number, pace: Pace, least 
 
 /**
  * The deadline after the number arrives. Each reel's stop is its least time plus at most 8
- * symbols, and starts no sooner than the one to its left ends, so the last reel is at rest by
- * lead + tmin + 3 × (16 ÷ (V + ve)) + 2 × order + bounce; a little more for a reel still speeding
- * up.
+ * symbols, and ends no sooner than `order` after the one to its left or `gap` after it started, so
+ * the last reel is at rest by lead + tmin + 3 × (16 ÷ (V + ve)) + 2 × the longer of gap and order +
+ * bounce; a little more for a reel still speeding up.
  */
 export const deadlineMs = (pace: Pace) =>
-  (pace.lead + pace.tmin + (3 * 16) / (pace.V + pace.ve) + 2 * pace.order + pace.bounce) * 1000 +
+  (pace.lead +
+    pace.tmin +
+    (3 * 16) / (pace.V + pace.ve) +
+    2 * Math.max(pace.gap, pace.order) +
+    pace.bounce) *
+    1000 +
   600;
 
 type Timer = ReturnType<typeof setTimeout>;
@@ -235,9 +252,10 @@ export function createReelMotion({
     const k = index;
     events.onLand?.(k, rounds[k]!);
     if (k + 1 < rounds.length) {
-      later(reduced ? 250 : ROUND_GAP_MS, () => {
+      const last = k + 2 === rounds.length;
+      later(reduced ? 250 : last ? LAST_ROUND_GAP_MS : ROUND_GAP_MS, () => {
         index = k + 1;
-        spinUp(PACE.next);
+        spinUp(last ? PACE.last : PACE.between);
         stopOn(rounds[k + 1]!);
       });
     } else {
@@ -286,6 +304,10 @@ export function createReelMotion({
     },
     get spinning() {
       return reels.some((reel) => reel.mode !== "rest");
+    },
+    /** Whether a reel turns or is about to: they rest a moment between rounds. */
+    get playing() {
+      return rounds.length > 0 || reels.some((reel) => reel.mode !== "rest");
     },
     /** Waiting for the random number: every reel spins. */
     wait() {

@@ -41,6 +41,8 @@ export type BetReceiptResponse = Omit<RecentBetsResponse, "fromBlock" | "rows" |
    * amounts or transactions it could not find are missing.
    */
   incomplete?: boolean;
+  /** The chain was asked and has no such bet. */
+  missing?: boolean;
 };
 
 export type RecentBetsQuery = {

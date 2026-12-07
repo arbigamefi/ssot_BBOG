@@ -665,8 +665,9 @@ export async function queryBetReceipt({
       chainId,
       client
     });
-    let fallbackRow = fallback?.row ?? null;
-    if (fallbackRow && !fallback?.incomplete && isTerminalBetState(fallbackRow.state)) {
+    const found = fallback === "missing" ? null : fallback;
+    let fallbackRow = found?.row ?? null;
+    if (fallbackRow && !found?.incomplete && isTerminalBetState(fallbackRow.state)) {
       const proof = await withTimeout(
         queryBetReceiptTerminalTxFallback({
           betId: normalizedBetId,
@@ -697,7 +698,8 @@ export async function queryBetReceipt({
       row: fallbackRow,
       payment,
       source: "rpc-window",
-      ...(fallback?.incomplete ? { incomplete: true } : {})
+      ...(found?.incomplete ? { incomplete: true } : {}),
+      ...(fallback === "missing" ? { missing: true } : {})
     };
   }
 
@@ -1022,7 +1024,7 @@ async function queryBetReceiptRpcFallback({
   betId: string;
   chainId: number;
   client?: PublicClient;
-}): Promise<{ row: BetRow; incomplete: boolean } | null> {
+}): Promise<{ row: BetRow; incomplete: boolean } | "missing" | null> {
   const receiptBetId = BigInt(betId);
   const readySearchBlocks = bigintEnv(
     "BET_RECEIPT_READY_SEARCH_BLOCKS",
@@ -1040,16 +1042,21 @@ async function queryBetReceiptRpcFallback({
     (async () => {
       const loaded = await loadGameHubClient({ chainId, client });
       const releaseBlock = BigInt(loaded.release.meta?.blockNumber ?? 0);
-      const bet = (await loaded.client.readContract({
-        address: loaded.gameHub,
-        abi: GameHubAbi,
-        functionName: "getBet",
-        args: [receiptBetId]
-      })) as
+      const bet = (await loaded.client
+        .readContract({
+          address: loaded.gameHub,
+          abi: GameHubAbi,
+          functionName: "getBet",
+          args: [receiptBetId]
+        })
+        .catch((error: unknown) => {
+          if (/\bBetNotFound\b/.test(error instanceof Error ? error.message : "")) return undefined;
+          throw error;
+        })) as
         | { placedAt?: bigint | number; resolvedAt?: bigint | number; state?: bigint | number }
         | undefined;
       const placedAt = BigInt(bet?.placedAt ?? 0);
-      if (placedAt === 0n) return null;
+      if (placedAt === 0n) return "missing";
       const resolvedAt = BigInt(bet?.resolvedAt ?? 0);
       const chainState = CHAIN_BET_STATES[Number(bet?.state ?? 0)];
       const latest = await readLatestBlock(loaded.client);

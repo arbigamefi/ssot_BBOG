@@ -41,7 +41,7 @@ function useChainFacts(bet: ReceiptPageBet, enabled: boolean) {
     queryKey: ["receipt", "chain", bet.chainId, bet.gameHub, bet.betId],
     enabled: enabled && sameHub,
     staleTime: Infinity,
-    retry: 1,
+    retry: 3,
     queryFn: async () => {
       const gameHub = sdk!.gameHub;
       const onChain = await gameHub.getBet(BigInt(bet.betId));

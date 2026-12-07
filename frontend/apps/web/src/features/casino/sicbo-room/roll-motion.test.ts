@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { aimAt, createRollMotion, deadlineMs, FACE_UP, faceUp, PACE } from "./roll-motion";
+import { revealFallbackMs } from "../room/use-stage-reveal";
+import { aimAt, createRollMotion, deadlineMs, FACE_UP, faceUp, HOLD, paceOf } from "./roll-motion";
 import type { Dice } from "./sicbo-model";
 
 const FRAME = 1000 / 60;
@@ -111,9 +112,12 @@ describe("the sic bo dice", () => {
         expect(r.faces).toEqual([...rolls[i]!]);
         expect(r.open).toBe(true);
         // On the frames, a frame or so late at each step, well before the deadline would step in.
-        const first = (PACE.land + PACE.mark) * 1000;
-        const each = (PACE.next - PACE.mark + PACE.shake + PACE.landNext + PACE.mark) * 1000;
-        expect(r.at - start).toBeLessThanOrEqual(first + i * each + 4 * FRAME * (i + 1));
+        let seconds = 0;
+        for (let k = 0; k <= i; k++) {
+          const { shake, land, mark } = paceOf(k, count);
+          seconds += (k > 0 ? HOLD : 0) + shake + land + mark;
+        }
+        expect(r.at - start).toBeLessThanOrEqual(seconds * 1000 + 4 * FRAME * (i + 1));
       });
       expect(motion.faces).toEqual(rolls.at(-1));
       expect(motion.active).toBe(false);
@@ -121,7 +125,7 @@ describe("the sic bo dice", () => {
   });
 
   it("keeps the room's fallback reveal beyond the deadline for up to 25 rolls", () => {
-    for (let n = 1; n <= 25; n++) expect(deadlineMs(n)).toBeLessThan(2_900 + (n - 1) * 2_600);
+    for (let n = 1; n <= 25; n++) expect(deadlineMs(n)).toBeLessThan(revealFallbackMs("sic-bo", n));
   });
 
   it("lays the rest out at the deadline when the tab gets no frames", () => {

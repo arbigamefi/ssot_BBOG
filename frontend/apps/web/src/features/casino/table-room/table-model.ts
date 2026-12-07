@@ -61,7 +61,10 @@ export function printerState({
   }
 }
 
-/** The table's waiting motion runs only while the random number is awaited. */
+/**
+ * The table's waiting motion runs while the random number is awaited, and on until the table has
+ * read it: the ball is still rolling when it turns for its number.
+ */
 export function awaitsNumber(phase: PlaceBetButtonPhase) {
-  return phase === "waiting_vrf" || phase === "timeout_soft";
+  return phase === "waiting_vrf" || phase === "timeout_soft" || phase === "revealing";
 }

@@ -7,6 +7,7 @@ import type { DomainBet } from "@ssot/ssot";
 
 import { requestWalletConnect } from "../../../app-shell/wallet-connect-events";
 import { useCasinoPoolAssetSelection } from "../../assets/useCasinoPoolAssetSelection";
+import type { RecentBetRow } from "../../betting/recent-bets";
 import { useRecentBets } from "../../betting/useRecentBets";
 import { useReferralAffiliate } from "../../referral/useReferralAffiliate";
 import { useRelease } from "../../../ssot/release/ReleaseProvider";
@@ -15,6 +16,7 @@ import { useSSOTSDK } from "../../../ssot/sdk";
 import { useGameWalletBalance, usePlayerOpenHolds, usePoolSnapshot } from "./hooks";
 import { toGameMeta } from "./model";
 import { readCasinoOutcome, type CasinoOutcome } from "./outcome";
+import { celebrate } from "../table-room/table-model";
 import {
   calculateGameWinChance,
   type BaccaratSide,
@@ -26,13 +28,15 @@ import {
 import { clampDiceTarget, type DiceDirection } from "./payouts";
 import { derivePlaceBetButtonPhase } from "./place-bet-phase";
 import { deriveGameRoomLimits, deriveGameRoomPricing } from "./presentation";
-import {
-  buildCasinoRoundResult,
-  useGameResolutionEffect,
-  type CasinoRoundResult
-} from "./resolution";
+import { useGameResolutionEffect, type CasinoRoundResult } from "./resolution";
+import { useUnspoiledBalance } from "./unspoiled";
 import { useCasinoRound } from "./use-casino-round";
 import { useStageReveal } from "./use-stage-reveal";
+
+/** How often, and how many times, the room reads a bet's number before it gives up revealing it. */
+const OUTCOME_RETRY_MS = 1_500;
+const OUTCOME_READS = 5;
+const NO_BETS: RecentBetRow[] = [];
 
 /** Splits the room's wallet-transaction lock from the stage's waiting animation. */
 export function getCasinoRoomPendingStates({
@@ -83,7 +87,7 @@ export function useGameRoom(slug: string) {
     limit: 12
   });
   const refetchRecentBets = recentBetsQuery.refetch;
-  const recentBets = recentBetsQuery.data ?? [];
+  const indexedBets = recentBetsQuery.data ?? NO_BETS;
   const recentBetsStatus: "loading" | "error" | "ready" = recentBetsQuery.isPending
     ? "loading"
     : recentBetsQuery.isError
@@ -97,7 +101,10 @@ export function useGameRoom(slug: string) {
   const [resultProof, setResultProof] = React.useState<CasinoRoundResult | null>(null);
   const [casinoOutcome, setCasinoOutcome] = React.useState<CasinoOutcome | null>(null);
   const { stageReveal, startStageReveal, completeStageReveal, clearStageReveal } = useStageReveal();
-  const revealedBetIdRef = React.useRef<bigint | null>(null);
+  // The bet the table has begun to reveal, and the last one it has shown (or could not show). Bet
+  // ids are never reused, so neither is cleared.
+  const revealStartedRef = React.useRef<bigint | null>(null);
+  const [revealedBetId, setRevealedBetId] = React.useState<bigint | null>(null);
   const outcomeReadKeyRef = React.useRef<string | null>(null);
 
   React.useEffect(
@@ -123,7 +130,7 @@ export function useGameRoom(slug: string) {
   const [stopLoss, setStopLoss] = React.useState<number>(0);
   const [walletBalanceRefreshKey, refreshWalletBalance] = React.useReducer((value) => value + 1, 0);
 
-  const walletBalance = useGameWalletBalance({
+  const readBalance = useGameWalletBalance({
     sdk,
     asset: casinoPoolAsset?.asset,
     refreshKey: walletBalanceRefreshKey
@@ -152,16 +159,23 @@ export function useGameRoom(slug: string) {
     (bet: DomainBet) => {
       setIsPending(false);
       setTerminalBet(bet);
-      refreshWalletBalance();
-      poolRead.refresh();
       refreshOpenHolds();
-      void refetchRecentBets?.();
+      // A refunded or voided bet has no number to show; a settled one is shown on the table first.
+      if (bet.state !== "finalized") setRevealedBetId(bet.betId);
     },
-    [refetchRecentBets, refreshWalletBalance, poolRead.refresh, refreshOpenHolds]
+    [refreshOpenHolds]
   );
+  // What changed with the result is read once the table has shown it, so nothing tells first.
+  const refreshPool = poolRead.refresh;
+  React.useEffect(() => {
+    if (revealedBetId == null) return;
+    refreshWalletBalance();
+    refreshPool();
+    refreshOpenHolds();
+    void refetchRecentBets?.();
+  }, [refetchRecentBets, refreshOpenHolds, refreshPool, revealedBetId]);
   const handleRoundStart = React.useCallback(() => {
     clearStageReveal();
-    revealedBetIdRef.current = null;
     outcomeReadKeyRef.current = null;
     setTerminalBet(null);
     setResultProof(null);
@@ -169,7 +183,6 @@ export function useGameRoom(slug: string) {
   }, [clearStageReveal]);
   const handleRoundReset = React.useCallback(() => {
     clearStageReveal();
-    revealedBetIdRef.current = null;
     outcomeReadKeyRef.current = null;
     setShowResult(false);
     setTerminalBet(null);
@@ -238,6 +251,20 @@ export function useGameRoom(slug: string) {
     onRoundReset: handleRoundReset
   });
   const { state, reset, placeBet } = casinoRound;
+  const secretBetId =
+    casinoRound.activeBetId != null && casinoRound.activeBetId !== revealedBetId
+      ? casinoRound.activeBetId
+      : null;
+  const walletBalance = useUnspoiledBalance(
+    readBalance,
+    secretBetId,
+    `${sdk?.account ?? ""}:${casinoPoolAsset?.asset.address ?? ""}`
+  );
+  const secret = secretBetId?.toString();
+  const recentBets = React.useMemo(
+    () => (secret == null ? indexedBets : indexedBets.filter((bet) => bet.betId !== secret)),
+    [indexedBets, secret]
+  );
 
   React.useEffect(() => {
     if (state.status === "mined" || state.status === "reconciled") {
@@ -251,21 +278,26 @@ export function useGameRoom(slug: string) {
     if (stepperErrorCode === "PLAYER_OPEN_HOLD_LIMIT") refreshOpenHolds();
   }, [refreshOpenHolds, stepperErrorCode]);
 
+  const placeBetButtonPhase = derivePlaceBetButtonPhase({
+    roundPhase: casinoRound.roundPhase,
+    activeBetState: casinoRound.activeBet?.state,
+    activeBetId: casinoRound.activeBet?.betId,
+    stageReveal,
+    revealedBetId
+  });
   const { isBetPanelPending, isStagePending } = getCasinoRoomPendingStates({
     isLocalPending: isPending,
     isTransactionActive: casinoRound.isTransactionActive,
-    isOutcomeTracking: casinoRound.isRoundAnimating,
+    isOutcomeTracking: casinoRound.isRoundAnimating || placeBetButtonPhase === "revealing",
     hasStageReveal: Boolean(stageReveal),
     hasCasinoOutcome: Boolean(casinoOutcome),
     isResultVisible: showResult
   });
 
   useGameResolutionEffect({
-    terminalBet:
-      stageReveal?.phase === "revealing" && terminalBet?.betId === stageReveal.betId
-        ? null
-        : terminalBet,
-    recentBets,
+    terminalBet,
+    hold: terminalBet != null && terminalBet.betId !== revealedBetId,
+    recentBets: indexedBets,
     db,
     gameHub: sdk?.gameHub,
     setIsPending,
@@ -287,9 +319,8 @@ export function useGameRoom(slug: string) {
 
   React.useEffect(() => {
     const activeBet = casinoRound.activeBet;
-    const bet =
-      terminalBet ??
-      (activeBet?.state === "randomReady" || activeBet?.state === "finalized" ? activeBet : null);
+    const current = terminalBet ?? activeBet;
+    const bet = current?.state === "randomReady" || current?.state === "finalized" ? current : null;
 
     if (!bet || !game) {
       if (!terminalBet) setCasinoOutcome(null);
@@ -300,26 +331,31 @@ export function useGameRoom(slug: string) {
     if (outcomeReadKeyRef.current === outcomeReadKey) return;
     outcomeReadKeyRef.current = outcomeReadKey;
 
-    void readCasinoOutcome({
-      gameHub: sdk?.gameHub,
-      bet,
-      gameSlug: game.slug
-    }).then((outcome) => {
+    const read = async (attempt: number): Promise<void> => {
+      const outcome = await readCasinoOutcome({ gameHub: sdk?.gameHub, bet, gameSlug: game.slug });
       if (outcomeReadKeyRef.current !== outcomeReadKey) return;
-      if (!outcome) {
-        outcomeReadKeyRef.current = null;
+      if (outcome) {
+        setCasinoOutcome(outcome);
+        if (revealStartedRef.current === bet.betId) return;
+        revealStartedRef.current = bet.betId;
+        startStageReveal(bet.betId, game.slug, bet.betCount, celebrate(outcome) != null);
         return;
       }
-      setCasinoOutcome(outcome);
-
-      if (bet.state === "randomReady" && revealedBetIdRef.current !== bet.betId) {
-        revealedBetIdRef.current = bet.betId;
-        setIsPending(false);
-        setResultProof(buildCasinoRoundResult({ bet }));
-        startStageReveal(bet.betId, game.slug, bet.betCount);
+      if (attempt < OUTCOME_READS) {
+        await new Promise((resolve) => setTimeout(resolve, OUTCOME_RETRY_MS));
+        if (outcomeReadKeyRef.current === outcomeReadKey) return read(attempt + 1);
+        return;
       }
-    });
+      // The number cannot be read: show the result without its reveal.
+      setRevealedBetId(bet.betId);
+    };
+    void read(1);
   }, [casinoRound.activeBet, game, sdk?.gameHub, startStageReveal, terminalBet]);
+
+  const shownBetId = stageReveal?.phase === "revealed" ? stageReveal.betId : null;
+  React.useEffect(() => {
+    if (shownBetId != null) setRevealedBetId(shownBetId);
+  }, [shownBetId]);
 
   const houseEdgeBps = casinoRound.houseEdgeBps;
   const assetDecimals = casinoPoolAsset?.asset.decimals ?? 0;
@@ -333,14 +369,6 @@ export function useGameRoom(slug: string) {
     assetDecimals,
     assetSymbol
   });
-  const placeBetButtonPhase = derivePlaceBetButtonPhase({
-    roundPhase: casinoRound.roundPhase,
-    activeBetState: casinoRound.activeBet?.state,
-    activeBetId: casinoRound.activeBet?.betId,
-    stageReveal,
-    revealedBetId: revealedBetIdRef.current
-  });
-
   return {
     game,
     release,

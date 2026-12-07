@@ -7,7 +7,13 @@ import { fractionDigits, splitAmount } from "../../receipt/receipt";
 import { PrintedFigure } from "../../receipt/printed-figure";
 import type { CasinoOutcome } from "../room/outcome";
 import type { PlaceBetButtonPhase } from "../room/place-bet-phase";
-import { PaidChips, reducedMotion, SoundButton, useTableSound } from "../table-room/table-controls";
+import {
+  PaidChips,
+  reducedMotion,
+  SoundButton,
+  TableLamp,
+  useTableSound
+} from "../table-room/table-controls";
 import { awaitsNumber, celebrate, type Celebration } from "../table-room/table-model";
 import { createBlowerMotion, type BlowerMotion } from "./blower-motion";
 import { drawBlower, KenoBlower, markBall } from "./keno-blower";
@@ -46,6 +52,7 @@ export function KenoTable({
   phase,
   outcome,
   revealing,
+  hushed = false,
   decimals,
   symbol,
   onRolling,
@@ -61,6 +68,8 @@ export function KenoTable({
   outcome: KenoOutcome | null;
   /** The room waits for the table to show `outcome` before it prints the receipt. */
   revealing: boolean;
+  /** The lights are down on all but the result: nothing is paid yet. */
+  hushed?: boolean;
   decimals: number;
   symbol: string;
   /** The draw has started for the result; the receipt waits for it. */
@@ -321,8 +330,10 @@ export function KenoTable({
           : picked === 0
             ? t("table.status.ready")
             : "";
-  const net = paid
-    ? splitAmount(paid.net, decimals, Math.max(2, fractionDigits(paid.net, decimals)))
+  // Won and lost look the same until the lights come back up.
+  const win = hushed ? null : paid;
+  const net = win
+    ? splitAmount(win.net, decimals, Math.max(2, fractionDigits(win.net, decimals)))
     : null;
   const figure =
     "font-print text-[26px] leading-none font-extrabold text-print @max-[620px]/felt:text-[30px] @max-[460px]/felt:text-[22px]";
@@ -339,15 +350,11 @@ export function KenoTable({
       <h2 id={titleId} className="sr-only">
         {t("table.title")}
       </h2>
+      <TableLamp hushed={hushed} win={win} />
       <div
         aria-hidden="true"
-        className={`table-lamp pointer-events-none absolute inset-[-24%_8%_28%] -z-10 ${
-          paid
-            ? paid.big
-              ? "motion-safe:animate-lamp-warm-big"
-              : "motion-safe:animate-lamp-warm"
-            : ""
-        }`}
+        data-on={hushed || undefined}
+        className="table-hush absolute inset-0 z-6 [--hush-at:44%_38%] [--hush-size:52%_42%] @max-[620px]/felt:[--hush-at:50%_48%] @max-[620px]/felt:[--hush-size:70%_38%]"
       />
 
       <div className="grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-start gap-x-6 gap-y-3.5 [grid-template-areas:'blower_top'_'blower_right'] @max-[620px]/felt:grid-cols-1 @max-[620px]/felt:[grid-template-areas:'top'_'blower'_'right'] @max-[460px]/felt:gap-2.5">
@@ -384,12 +391,12 @@ export function KenoTable({
             </p>
           </div>
           <div className="grid min-w-0 justify-items-start gap-1.5 @max-[460px]/felt:hidden">
-            {net && paid ? (
+            {net && win ? (
               <p
                 aria-hidden="true"
-                data-big={paid.big || undefined}
+                data-big={win.big || undefined}
                 className={`table-pay-glow text-[34px] leading-none whitespace-nowrap text-print @max-[620px]/felt:text-[28px] ${
-                  paid.big ? "motion-safe:animate-pay-pulse" : "motion-safe:animate-pay-in"
+                  win.big ? "motion-safe:animate-pay-pulse" : "motion-safe:animate-pay-in"
                 }`}
               >
                 <PrintedFigure value={{ ...net, sign: "+" }} />
@@ -405,12 +412,12 @@ export function KenoTable({
           </div>
         </div>
 
-        <div className="relative self-center [grid-area:blower] @max-[620px]/felt:w-full @max-[620px]/felt:max-w-[420px] @max-[620px]/felt:justify-self-center @max-[460px]/felt:max-w-[284px]">
+        <div className="relative z-7 self-center [grid-area:blower] @max-[620px]/felt:w-full @max-[620px]/felt:max-w-[420px] @max-[620px]/felt:justify-self-center @max-[460px]/felt:max-w-[284px]">
           <KenoBlower ballRefs={ballRefs} mixing={mixing} />
         </div>
 
         <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-2.5 [grid-area:right] @max-[620px]/felt:w-full @max-[620px]/felt:max-w-[440px] @max-[620px]/felt:justify-self-center">
-          <div className="col-span-full">
+          <div className="relative z-7 col-span-full">
             <KenoBoard
               picks={picks}
               onPicksChange={changePicks}
@@ -479,17 +486,17 @@ export function KenoTable({
         <KenoPaystrip
           picked={outcome && done ? outcome.pickedNumbers.length : picked}
           houseEdgeBps={houseEdgeBps}
-          now={marks.now}
+          now={marks.now && hushed ? { ...marks.now, win: false } : marks.now}
           paidRef={paidRef}
         />
       </div>
       <p className="mt-3 text-center text-note leading-snug text-print-soft max-[720px]:text-[12px]">
         {t("table.rule", { rate: houseEdgeRate })}
       </p>
-      {paid ? (
+      {win ? (
         <PaidChips
           key={`${marks.now?.hits}-${history.length}`}
-          count={paid.chips}
+          count={win.chips}
           feltRef={feltRef}
           spotRef={paidRef}
           sound={soundEngine}

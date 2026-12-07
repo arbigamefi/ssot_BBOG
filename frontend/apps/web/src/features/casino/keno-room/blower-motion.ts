@@ -30,12 +30,15 @@ export type Pace = {
   /** Seconds of the bounce in the slot. */
   drop: number;
 };
-export const PACE: { first: Pace; next: Pace } = {
-  first: { up: 0.34, tube: 0.78, gap: 0.62, drop: 0.16 },
-  next: { up: 0.18, tube: 0.42, gap: 0.3, drop: 0.1 }
+/** The first round and the last of several are drawn slowly; those between go quickly. */
+export const PACE: Record<"first" | "between" | "last", Pace> = {
+  first: { up: 0.36, tube: 0.85, gap: 0.8, drop: 0.16 },
+  between: { up: 0.16, tube: 0.34, gap: 0.2, drop: 0.1 },
+  last: { up: 0.28, tube: 0.62, gap: 0.5, drop: 0.14 }
 };
-/** The pause after a round's last ball lands, before the next is drawn. */
-export const ROUND_GAP_MS = 650;
+/** The pause after a round's last ball lands, before the next is drawn, and before the last. */
+export const ROUND_GAP_MS = 350;
+export const LAST_ROUND_GAP_MS = 650;
 const ROUND_GAP_REDUCED_MS = 250;
 
 /** The latest a round's fifth ball is in its slot after the round starts. */
@@ -299,7 +302,8 @@ export function createBlowerMotion({
     const done = round;
     events.onRoundDone?.(done);
     if (done + 1 < draws.length) {
-      later(reduced ? ROUND_GAP_REDUCED_MS : ROUND_GAP_MS, () => startRound(done + 1));
+      const gap = done + 2 === draws.length ? LAST_ROUND_GAP_MS : ROUND_GAP_MS;
+      later(reduced ? ROUND_GAP_REDUCED_MS : gap, () => startRound(done + 1));
       return;
     }
     round = -1;
@@ -325,7 +329,7 @@ export function createBlowerMotion({
   const startRound = (index: number) => {
     round = index;
     landed = 0;
-    pace = index === 0 ? PACE.first : PACE.next;
+    pace = index === 0 ? PACE.first : index === draws.length - 1 ? PACE.last : PACE.between;
     if (index > 0) returnBalls();
     events.onRound?.(index);
     const numbers = draws[index]!;

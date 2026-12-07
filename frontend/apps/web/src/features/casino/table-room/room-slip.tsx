@@ -603,6 +603,9 @@ function PrintingSlip({ game, room, sheet }: { game: SlipGame; room: GameRoom; s
         return { title: t("print.waiting.title"), note: t("print.waiting.note", { seconds }) };
       case "timeout_soft":
         return { title: t("print.slow.title"), note: t("print.slow.note", { time: deadline }) };
+      case "revealing":
+      case "settled":
+        return { title: t("print.revealing.title"), note: t("print.revealing.note") };
       case "manual_settle_offered":
         return {
           title: t("print.settleOffered.title"),

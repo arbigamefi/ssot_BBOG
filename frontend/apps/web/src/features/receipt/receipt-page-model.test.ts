@@ -156,9 +156,20 @@ describe("buildReceiptPageView", () => {
     });
   });
 
+  it("names no referrer when the bet has none", () => {
+    const zero = "0x0000000000000000000000000000000000000000";
+    const view = build(response({ row: row({ referrerL1: zero, referrerL2: zero }) }));
+    expect(view.kind).toBe("printed");
+    expect(view).not.toHaveProperty("referrerL1");
+    expect(view).not.toHaveProperty("referrerL2");
+  });
+
   it("tells a missing bet from an index that could not be read", () => {
     expect(build(response({ row: null })).kind).toBe("missing");
     expect(build(response({ row: null, source: "rpc-window" })).kind).toBe("degraded");
+    expect(build(response({ row: null, source: "rpc-window", missing: true })).kind).toBe(
+      "missing"
+    );
     expect(build(null).kind).toBe("degraded");
   });
 });

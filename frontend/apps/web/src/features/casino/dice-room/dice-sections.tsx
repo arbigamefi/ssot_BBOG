@@ -98,7 +98,7 @@ export function DiceReceipts({
           <ul className="grid grid-cols-1 gap-columns lg:col-span-12 lg:grid-cols-2">
             {stubs.map(({ row, receipt }, index) => {
               const outcome = outcomes[index]?.data;
-              const placed = row.placedAt ? date.format(new Date(row.placedAt * 1000)) : "";
+              const placed = row.placedAt ? date.format(new Date(row.placedAt)) : "";
               let desc = placed;
               if (outcome) {
                 const [from, to] = diceWinRange(outcome.direction, outcome.target);

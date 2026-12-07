@@ -146,6 +146,11 @@ describe("SicBoTable", () => {
       phase: "waiting_vrf"
     });
     const result = outcome(BIG, [[3, 5, 6]], 2_015_958n, 1_000_000n);
+    // Lights down: the result shows, but whether it paid is not told yet.
+    rerender({ area: BIG, phase: "revealing", revealing: true, outcome: result, hushed: true });
+    expect(document.querySelector(".table-pay-glow")).toBeNull();
+    expect(document.querySelectorAll("i.table-chip")).toHaveLength(0);
+    expect(document.querySelectorAll("[data-won]")).toHaveLength(0);
     rerender({ area: BIG, phase: "revealing", revealing: true, outcome: result });
     expect(p.onRolling).toHaveBeenCalled();
     expect(p.onLanded).toHaveBeenCalled();
