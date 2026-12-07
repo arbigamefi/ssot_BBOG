@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { revealFallbackMs } from "../room/use-stage-reveal";
 import type { BaccaratHand } from "./baccarat-model";
 import {
   createDealMotion,
   dealMs,
   deadlineMs,
   DEAL,
-  GAP,
   PACE,
   stepsOf,
   SWEEP,
@@ -101,7 +101,7 @@ describe("the baccarat deal", () => {
 
   it("turns P, B, P, B and draws a third card only by the rule", () => {
     const kinds = (h: BaccaratHand, i: number) =>
-      stepsOf(h, i).map(({ act }) =>
+      stepsOf(h, i, 3).map(({ act }) =>
         act.kind === "sweep" || act.kind === "mark" ? act.kind : `${act.kind} ${act.side}${act.k}`
       );
     expect(kinds(NATURAL, 0)).toEqual([
@@ -127,9 +127,9 @@ describe("the baccarat deal", () => {
       "turn banker2",
       "mark"
     ]);
-    expect(stepsOf(BOTH_DRAW, 1)[0]?.wait).toBe(GAP);
-    expect(stepsOf(BOTH_DRAW, 1)[1]?.wait).toBe(SWEEP);
-    expect(stepsOf(BOTH_DRAW, 1)[2]?.wait).toBe(DEAL);
+    expect(stepsOf(BOTH_DRAW, 1, 3)[0]?.wait).toBe(PACE.between.gap);
+    expect(stepsOf(BOTH_DRAW, 1, 3)[1]?.wait).toBe(SWEEP);
+    expect(stepsOf(BOTH_DRAW, 1, 3)[2]?.wait).toBe(DEAL);
   });
 
   it("deals four blank cards face down that stay down until the number arrives", () => {
@@ -201,7 +201,7 @@ describe("the baccarat deal", () => {
       // Each hand's planned end, and never after the deadline.
       let end = 0;
       list.forEach((h, i) => {
-        end += stepsOf(h, i).reduce((a, s) => a + s.wait, 0);
+        end += stepsOf(h, i, count).reduce((a, s) => a + s.wait, 0);
         expect(Math.abs(hands[i]!.at - end)).toBeLessThanOrEqual(10);
       });
       expect(hands.at(-1)!.at).toBeLessThan(deadlineMs(list));
@@ -220,7 +220,7 @@ describe("the baccarat deal", () => {
     // The longest hand: both sides draw.
     for (let n = 1; n <= 25; n++) {
       const list = Array.from({ length: n }, () => BOTH_DRAW);
-      expect(deadlineMs(list)).toBeLessThan(5_500 + (n - 1) * 3_900);
+      expect(deadlineMs(list)).toBeLessThan(revealFallbackMs("baccarat", n));
     }
   });
 

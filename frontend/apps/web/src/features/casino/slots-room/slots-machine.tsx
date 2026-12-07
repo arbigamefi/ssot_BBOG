@@ -50,7 +50,7 @@ export const SlotsMachine = React.memo(function SlotsMachine({
   blurId: string;
 }) {
   return (
-    <div aria-hidden="true" className="table-machine w-full">
+    <div aria-hidden="true" className="table-machine z-7 w-full">
       <svg width="0" height="0" className="absolute" focusable="false">
         <defs>
           <filter id={`${blurId}-fast`} x="0" y="-20%" width="100%" height="140%">

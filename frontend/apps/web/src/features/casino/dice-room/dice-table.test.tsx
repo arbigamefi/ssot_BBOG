@@ -93,9 +93,20 @@ describe("DiceTable", () => {
 
   it("stops the ball on the roll, then pays a net win on the felt", () => {
     const { props: p, rerender } = renderTable({ locked: true, phase: "waiting_vrf" });
+    const result = outcome([[23, true]], 1_960_000n, 1_000_000n);
+    // Lights down: the result shows, but whether it paid is not told yet.
     rerender({
       phase: "revealing",
-      outcome: outcome([[23, true]], 1_960_000n, 1_000_000n),
+      outcome: result,
+      revealing: true,
+      hushed: true
+    });
+    expect(document.querySelector(".table-pay-glow")).toBeNull();
+    expect(document.querySelectorAll("i.table-chip")).toHaveLength(0);
+    expect(document.querySelectorAll("[data-won]")).toHaveLength(0);
+    rerender({
+      phase: "revealing",
+      outcome: result,
       revealing: true
     });
     expect(p.onRolling).toHaveBeenCalled();

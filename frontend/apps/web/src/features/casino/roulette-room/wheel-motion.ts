@@ -24,6 +24,8 @@ export const R_POCKET = 91;
 
 /** The ball's speed against the wheel while it circles, degrees a second. */
 export const SPIN = -516;
+/** The quicker rounds between the first and the last of several. */
+export const BETWEEN_SPIN = -880;
 /** The wheel's speed while the ball is in play, and between spins. */
 const OMEGA = 36;
 const IDLE = 9;
@@ -37,17 +39,19 @@ export const BOUNCES: ReadonlyArray<readonly [number, number]> = [
 ];
 /** How far the ball rocks in its pocket: well inside the pocket's half-width of 4.9 degrees. */
 export const ROCK = 1.6;
-/** The shortest slow-down: the first round, and each later round from rest. */
-export const FIRST_ROLL_MIN_S = 2.2;
-export const NEXT_ROLL_MIN_S = 1.5;
-/** The pause between rounds. */
-export const ROUND_GAP_MS = 700;
+/** The shortest slow-down: the first round, the last of several, and the quicker ones between. */
+export const FIRST_ROLL_MIN_S = 3.4;
+export const LAST_ROLL_MIN_S = 2.4;
+export const BETWEEN_ROLL_MIN_S = 0.8;
+/** The pause between rounds, and before the last one. */
+export const ROUND_GAP_MS = 350;
+export const LAST_ROUND_GAP_MS = 700;
 
 /** Where a number's pocket sits on the wheel head. */
 export const pocketAngle = (n: number) => WHEEL_ORDER.indexOf(n as never) * SEG;
 export const mod = (x: number, m: number) => ((x % m) + m) % m;
 /** The deadline after the number arrives: the longest slow-down and the bounces, with room. */
-export const deadlineMs = (tmin: number) => (tmin * 1.65 + 1.2) * 1000;
+export const deadlineMs = (tmin: number) => (tmin + 2.6) * 1000;
 
 /**
  * The drop: psi(s) = psi0 + u0·T·(s − s²/2), s = t/T, the cubic Hermite with end speed 0. With
@@ -128,7 +132,7 @@ export function createWheelMotion({
     target = null;
     drop = null;
     if (reduced) return;
-    u = SPIN;
+    u = min === BETWEEN_ROLL_MIN_S ? BETWEEN_SPIN : SPIN;
     mode = "spin";
   };
 
@@ -148,10 +152,10 @@ export function createWheelMotion({
         () => {
           gap = null;
           index = k + 1;
-          launch(NEXT_ROLL_MIN_S);
+          launch(k + 2 === values.length ? LAST_ROLL_MIN_S : BETWEEN_ROLL_MIN_S);
           dropInto(values[k + 1]!);
         },
-        reduced ? 250 : ROUND_GAP_MS
+        reduced ? 250 : k + 2 === values.length ? LAST_ROUND_GAP_MS : ROUND_GAP_MS
       );
     } else {
       events.onDone?.();

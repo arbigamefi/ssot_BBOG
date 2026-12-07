@@ -13,19 +13,28 @@
  * over the felt runs from 0 to about 1 and reads as size and a softer, offset shadow.
  */
 
-/** Seconds for each part of a flip. */
-export const PACE = {
-  /** The first toss, up off the felt. */
-  rise: 0.38,
-  /** The first flip down from its spin, onto the felt. */
-  land: 1.05,
-  /** A later flip down. */
-  landNext: 0.72,
-  /** The rattle on the felt before the coin lies flat. */
-  rattle: 0.45,
-  /** A later toss, up again from the felt. */
-  toss: 0.28
-} as const;
+/** Seconds of the toss that starts a bet, up off the felt. */
+const RISE = 0.38;
+
+export type Pace = {
+  /** Seconds of the toss, up again from the felt. The first flip comes down from its spin. */
+  toss: number;
+  /** Seconds of the flip down onto the felt. */
+  land: number;
+  /** Seconds of the rattle on the felt before the coin lies flat. */
+  rattle: number;
+  /** The least the coin turns on the way down, in degrees. */
+  turn: number;
+};
+/** The first flip and the last of several take their time; those between go quickly. */
+export const PACE: Record<"first" | "between" | "last", Pace> = {
+  first: { toss: 0, land: 1.9, rattle: 0.55, turn: 640 },
+  between: { toss: 0.2, land: 0.55, rattle: 0.18, turn: 320 },
+  last: { toss: 0.32, land: 1.25, rattle: 0.55, turn: 500 }
+};
+/** The pace of flip `i` of `count`. */
+export const paceOf = (i: number, count: number) =>
+  i === 0 ? PACE.first : i === count - 1 ? PACE.last : PACE.between;
 /** How far into a flip down the coin touches the felt, and counts as landed. */
 export const TOUCH = 0.78;
 /** Degrees a second while spinning in the air, and while tossed again. */
@@ -33,10 +42,14 @@ const SPIN = 820;
 const TOSS_SPIN = 1100;
 
 /** The latest the last of `count` flips is flat after the number arrives, frames or not. */
-export const deadlineMs = (count: number) =>
-  (PACE.land + PACE.rattle + (Math.max(1, count) - 1) * (PACE.toss + PACE.landNext + PACE.rattle)) *
-    1000 +
-  900;
+export const deadlineMs = (count: number) => {
+  let seconds = 0.9;
+  for (let i = 0; i < Math.max(1, count); i++) {
+    const { toss, land, rattle } = paceOf(i, count);
+    seconds += toss + land + rattle;
+  }
+  return seconds * 1000;
+};
 
 /** The angle a side rests at: heads up at 0°, tails up at 180°. */
 export const restAngle = (tails: boolean) => (tails ? 180 : 0);
@@ -94,7 +107,7 @@ export function createFlipMotion({
   let from = 0;
   let to = 0;
   let h0 = 0;
-  let span: number = PACE.land;
+  let pace = PACE.first;
   let flips: boolean[] = [];
   let index = 0;
   let landed = 0;
@@ -126,8 +139,8 @@ export function createFlipMotion({
     t0 = -1;
     from = angle;
     h0 = Math.max(height, 0.5);
-    span = i === 0 ? PACE.land : PACE.landNext;
-    to = landingAngle(angle, flips[i]!, i === 0 ? 430 : 320);
+    pace = paceOf(i, flips.length);
+    to = landingAngle(angle, flips[i]!, pace.turn);
   };
 
   /** The deadline: every flip not yet down lands now, and the coin lies on the last side. */
@@ -215,7 +228,7 @@ export function createFlipMotion({
       if (t0 < 0) t0 = now;
       const e = (now - t0) / 1000;
       if (mode === "rise") {
-        const s = Math.min(1, e / PACE.rise);
+        const s = Math.min(1, e / RISE);
         height = easeOut(s);
         angle += SPIN * dt;
         if (s >= 1) {
@@ -226,7 +239,7 @@ export function createFlipMotion({
         height = 1 + 0.06 * Math.sin(e * 3.1);
         angle += SPIN * dt;
       } else if (mode === "land") {
-        const s = Math.min(1, e / span);
+        const s = Math.min(1, e / pace.land);
         angle = from + (to - from) * easeOut(s);
         if (s < TOUCH) height = h0 * (1 - (s / TOUCH) ** 2);
         else if (s < 0.92) height = 0.07 * Math.sin((Math.PI * (s - TOUCH)) / (0.92 - TOUCH));
@@ -240,7 +253,7 @@ export function createFlipMotion({
         }
       } else if (mode === "rattle") {
         wobble = 7 * Math.exp(-e * 7) * Math.sin(e * 52);
-        if (e >= PACE.rattle) {
+        if (e >= pace.rattle) {
           wobble = 0;
           angle = restAngle(flips[index]!);
           if (index + 1 < flips.length) {
@@ -255,7 +268,7 @@ export function createFlipMotion({
           }
         }
       } else {
-        const s = Math.min(1, e / PACE.toss);
+        const s = Math.min(1, e / paceOf(index, flips.length).toss);
         height = easeOut(s) * 0.85;
         angle += TOSS_SPIN * dt;
         if (s >= 1) {

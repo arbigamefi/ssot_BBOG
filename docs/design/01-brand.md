@@ -148,7 +148,7 @@ navigation of `03-information-architecture.md` §4), the home page (`app/(market
 (`components/state-page.tsx`). `isCarbonCopyPage` in `app-shell/AppShell.tsx` leaves out `/ops`.
 
 - **Rooms.** The dice room's table is the reference for the others. Every room reads the same
-  controller (`features/casino/room/use-game-room.ts`) and renders its own table and slip.
+  controller (`features/casino/room/use-game-room.ts`) and renders its own table and slip in one layout (`features/casino/table-room/table-room.tsx`).
 - **Lobby.** No paper: each game is its room's table in miniature
   (`features/casino/lobby-tables.tsx`, pieces in `features/casino/table-vignettes.tsx`, the
   `table-tile` utilities). The home page prints the game stubs (`features/casino/game-stubs.tsx`),

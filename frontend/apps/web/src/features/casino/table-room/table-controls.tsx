@@ -178,3 +178,15 @@ export function SoundButton({ sound, compact }: { sound: SoundSwitch; compact?: 
     </button>
   );
 }
+
+/** The lamp over the felt: brighter while it is all that is lit, warm for a net win. */
+export function TableLamp({ hushed, win }: { hushed: boolean; win: { big: boolean } | null }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`table-lamp pointer-events-none absolute inset-[-24%_8%_28%] -z-10 motion-safe:transition-[filter] motion-safe:duration-400 ${
+        hushed ? "motion-safe:brightness-200" : ""
+      } ${win ? (win.big ? "motion-safe:animate-lamp-warm-big" : "motion-safe:animate-lamp-warm") : ""}`}
+    />
+  );
+}

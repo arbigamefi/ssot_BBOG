@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { revealFallbackMs } from "../room/use-stage-reveal";
 import {
   BALL_R,
   createDropMotion,
@@ -145,18 +146,23 @@ describe("the plinko drop", () => {
     }
   });
 
-  it("drops later balls about 0.4 s apart, the first landing first", () => {
-    const paths = [Array(8).fill(true), Array(8).fill(false), Array(8).fill(true)];
+  it("rains the balls between half a second apart, and drops the last on its own", () => {
+    const right = Array(8).fill(true);
+    const left = Array(8).fill(false);
+    const paths = [right, left, right, left];
     const { motion, landed, frames, time } = setup();
     motion.wait();
     frames(5);
     const start = time();
     motion.play(paths);
-    frames(400);
-    expect(landed.map((l) => l.i)).toEqual([0, 1, 2]);
-    expect(launchAt(2) - launchAt(1)).toBeCloseTo(0.54);
+    frames(600);
+    expect(landed.map((l) => l.i)).toEqual([0, 1, 2, 3]);
+    expect(launchAt(2, 4) - launchAt(1, 4)).toBeCloseTo(0.54);
     expect(landed[2]!.at - landed[1]!.at).toBeGreaterThan(400);
-    expect(landed[0]!.at - start).toBeGreaterThan(2000);
+    expect(landed[0]!.at - start).toBeGreaterThan(3000);
+    // The last leaves once the rest are in their cups, and takes its time.
+    expect(start + launchAt(3, 4) * 1000).toBeGreaterThan(landed[2]!.at);
+    expect(landed[3]!.at - landed[2]!.at).toBeGreaterThan(2_500);
     expect(landed[2]!.count).toBe(2);
     const trail = motion.trail(motion.balls[1]!);
     expect(trail[0]).toEqual({ x: CX, y: cradleY(0) });
@@ -181,8 +187,7 @@ describe("the plinko drop", () => {
 
   it("lands every ball before the room's fallback reveal (use-stage-reveal.ts) ends", () => {
     for (let count = 1; count <= 25; count++)
-      expect(deadlineMs(count)).toBeLessThan(4_200 + (count - 1) * 600);
-    expect(deadlineMs(1)).toBeCloseTo(3_580);
+      expect(deadlineMs(count)).toBeLessThan(revealFallbackMs("plinko", count));
   });
 
   it("places the balls at once under reduced motion, and resets to the cradle", () => {

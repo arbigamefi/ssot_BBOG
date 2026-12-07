@@ -1,6 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { createFlipMotion, deadlineMs, landingAngle, PACE, showsTails, TOUCH } from "./flip-motion";
+import { revealFallbackMs } from "../room/use-stage-reveal";
+import {
+  createFlipMotion,
+  deadlineMs,
+  landingAngle,
+  PACE,
+  paceOf,
+  showsTails,
+  TOUCH
+} from "./flip-motion";
 
 const FRAME = 1000 / 60;
 const timers = {
@@ -91,15 +100,13 @@ describe("the coin flip", () => {
       expect(motion.height).toBe(0);
       expect(motion.active).toBe(false);
       // The first flip touches the felt TOUCH of the way down; each later one after a rattle and a toss.
-      expect(landed[0]!.at - start).toBeCloseTo(PACE.land * TOUCH * 1000, -2);
+      expect(landed[0]!.at - start).toBeCloseTo(PACE.first.land * TOUCH * 1000, -2);
       for (let i = 1; i < count; i++) {
         const gap = landed[i]!.at - landed[i - 1]!.at;
+        const before = paceOf(i - 1, count);
+        const own = paceOf(i, count);
         const expected =
-          ((1 - TOUCH) * (i === 1 ? PACE.land : PACE.landNext) +
-            PACE.rattle +
-            PACE.toss +
-            TOUCH * PACE.landNext) *
-          1000;
+          ((1 - TOUCH) * before.land + before.rattle + own.toss + TOUCH * own.land) * 1000;
         expect(Math.abs(gap - expected)).toBeLessThan(4 * FRAME);
       }
       // One toss for the bet, one before every later flip.
@@ -122,9 +129,8 @@ describe("the coin flip", () => {
   });
 
   it("keeps the deadline inside the room's fallback reveal, up to 25 flips", () => {
-    expect(deadlineMs(1)).toBeCloseTo(2_400, 6);
     for (let count = 1; count <= 25; count++)
-      expect(deadlineMs(count)).toBeLessThan(2_900 + (count - 1) * 1_500);
+      expect(deadlineMs(count)).toBeLessThan(revealFallbackMs("coin-toss", count));
   });
 
   it("never moves under reduced motion", () => {

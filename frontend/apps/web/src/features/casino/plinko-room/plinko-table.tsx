@@ -7,7 +7,13 @@ import { fractionDigits, splitAmount } from "../../receipt/receipt";
 import { PrintedFigure } from "../../receipt/printed-figure";
 import type { CasinoOutcome } from "../room/outcome";
 import type { PlaceBetButtonPhase } from "../room/place-bet-phase";
-import { PaidChips, reducedMotion, SoundButton, useTableSound } from "../table-room/table-controls";
+import {
+  PaidChips,
+  reducedMotion,
+  SoundButton,
+  TableLamp,
+  useTableSound
+} from "../table-room/table-controls";
 import { awaitsNumber, celebrate, type Celebration } from "../table-room/table-model";
 import { createDropMotion, CUPS, type DropMotion } from "./drop-motion";
 import { drawBoard, flashPin, PlinkoBoard, type BoardRefs } from "./plinko-board";
@@ -50,6 +56,7 @@ export function PlinkoTable({
   phase,
   outcome,
   revealing,
+  hushed = false,
   decimals,
   symbol,
   onRolling,
@@ -65,6 +72,8 @@ export function PlinkoTable({
   outcome: PlinkoOutcome | null;
   /** The room waits for the table to show `outcome` before it prints the receipt. */
   revealing: boolean;
+  /** The lights are down on all but the result: nothing is paid yet. */
+  hushed?: boolean;
   decimals: number;
   symbol: string;
   /** The drop has started for the result; the receipt waits for it. */
@@ -306,8 +315,10 @@ export function PlinkoTable({
           : locked
             ? ""
             : t("table.status.ready");
-  const net = paid
-    ? splitAmount(paid.win.net, decimals, Math.max(2, fractionDigits(paid.win.net, decimals)))
+  // Won and lost look the same until the lights come back up.
+  const settled = hushed ? null : paid;
+  const net = settled
+    ? splitAmount(settled.win.net, decimals, Math.max(2, fractionDigits(settled.win.net, decimals)))
     : null;
   const figure =
     "font-print text-[24px] leading-none font-extrabold text-print @max-[620px]/felt:text-[26px] @max-[460px]/felt:text-[22px]";
@@ -324,15 +335,11 @@ export function PlinkoTable({
       <h2 id={titleId} className="sr-only">
         {t("table.title")}
       </h2>
+      <TableLamp hushed={hushed} win={settled?.win ?? null} />
       <div
         aria-hidden="true"
-        className={`table-lamp pointer-events-none absolute inset-[-24%_8%_28%] -z-10 ${
-          paid
-            ? paid.win.big
-              ? "motion-safe:animate-lamp-warm-big"
-              : "motion-safe:animate-lamp-warm"
-            : ""
-        }`}
+        data-on={hushed || undefined}
+        className="table-hush absolute inset-0 z-6 [--hush-at:34%_46%] [--hush-size:44%_52%] @max-[620px]/felt:[--hush-at:50%_52%] @max-[620px]/felt:[--hush-size:70%_40%]"
       />
 
       <div className="grid grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] items-start gap-x-[22px] gap-y-4 [grid-template-areas:'board_head'_'board_foot'] @max-[620px]/felt:grid-cols-1 @max-[620px]/felt:gap-3.5 @max-[620px]/felt:[grid-template-areas:'head'_'board'_'foot']">
@@ -397,14 +404,14 @@ export function PlinkoTable({
           </div>
         </div>
 
-        <div className="min-w-0 [grid-area:board] @max-[620px]/felt:w-full @max-[620px]/felt:max-w-[440px] @max-[620px]/felt:justify-self-center">
+        <div className="relative z-7 min-w-0 [grid-area:board] @max-[620px]/felt:w-full @max-[620px]/felt:max-w-[440px] @max-[620px]/felt:justify-self-center">
           <div className="table-well">
             <PlinkoBoard
               refs={boardRefs}
               balls={balls}
               counts={counts}
               now={marks.now}
-              win={marks.win}
+              win={hushed ? NO_MARKS.win : marks.win}
             />
           </div>
           <div ref={cupsRef}>
@@ -412,20 +419,20 @@ export function PlinkoTable({
               risk={risk}
               houseEdgeBps={houseEdgeBps}
               now={marks.now}
-              win={marks.win}
-              paidCup={paid?.cup ?? null}
+              win={hushed ? NO_MARKS.win : marks.win}
+              paidCup={settled?.cup ?? null}
               paidRef={paidRef}
             />
           </div>
         </div>
 
         <div className="grid min-w-0 gap-2.5 [grid-area:foot]">
-          {net && paid ? (
+          {net && settled ? (
             <p
               aria-hidden="true"
-              data-big={paid.win.big || undefined}
+              data-big={settled.win.big || undefined}
               className={`table-pay-glow text-[34px] leading-none whitespace-nowrap text-print @max-[620px]/felt:text-[28px] @max-[460px]/felt:hidden ${
-                paid.win.big ? "motion-safe:animate-pay-pulse" : "motion-safe:animate-pay-in"
+                settled.win.big ? "motion-safe:animate-pay-pulse" : "motion-safe:animate-pay-in"
               }`}
             >
               <PrintedFigure value={{ ...net, sign: "+" }} />
@@ -480,10 +487,10 @@ export function PlinkoTable({
       <p className="mt-3 text-center text-note leading-snug text-print-soft max-[720px]:text-[12px]">
         {t("table.rule", { rate: houseEdgeRate })}
       </p>
-      {paid ? (
+      {settled ? (
         <PaidChips
-          key={`${paid.cup}-${history.length}`}
-          count={paid.win.chips}
+          key={`${settled.cup}-${history.length}`}
+          count={settled.win.chips}
           feltRef={feltRef}
           spotRef={paidRef}
           sound={soundEngine}

@@ -124,10 +124,21 @@ describe("KenoTable", () => {
 
   it("marks the draw on the board, lights the hit column and pays a net win on the felt", () => {
     const { props: p, rerender } = renderTable({ locked: true, phase: "waiting_vrf" });
+    const result = outcome([1, 2, 3], [[1, 2, 3, 9, 12]], 11_147_500n, 1_000_000n);
+    // Lights down: the result shows, but whether it paid is not told yet.
     rerender({
       phase: "revealing",
       revealing: true,
-      outcome: outcome([1, 2, 3], [[1, 2, 3, 9, 12]], 11_147_500n, 1_000_000n)
+      outcome: result,
+      hushed: true
+    });
+    expect(document.querySelector(".table-pay-glow")).toBeNull();
+    expect(document.querySelectorAll("i.table-chip")).toHaveLength(0);
+    expect(document.querySelectorAll("[data-won]")).toHaveLength(0);
+    rerender({
+      phase: "revealing",
+      revealing: true,
+      outcome: result
     });
     expect(p.onRolling).toHaveBeenCalled();
     expect(p.onLanded).toHaveBeenCalled();

@@ -986,7 +986,6 @@
       },
       "noRelease": "Bu ağda oyunlar henüz kullanılamıyor.",
       "games": {
-        "title": "Her oyun ne öder",
         "lede": "Her masada kazanma şansı ve tek bir bahsin döndürebileceği en yüksek tutar, {rate} casino avantajı düşülmüş olarak yazılıdır. Anlık üst sınır casino havuzunun serbest sermayesine de bağlıdır ve imzalamadan önce gösterilir.",
         "chance": "Kazanma şansı",
         "pays": "Öder",
@@ -1331,6 +1330,10 @@
           "title": "Rastgele sayı hâlâ bekleniyor",
           "note": "Chainlink her zamankinden yavaş. Bahsiniz bizde değil, oyun sözleşmesinde duruyor. {time} UTC'ye kadar sayı gelmezse iade alabilirsiniz."
         },
+        "revealing": {
+          "title": "Sayı geldi",
+          "note": "Önce masada gösterilir, sonra fişiniz basılır."
+        },
         "settling": {
           "title": "Sonuç işleniyor",
           "note": "Sayı geldi. Sözleşme bahsi sonuçlandırıyor."
@@ -1381,11 +1384,14 @@
         "on": "Ses açık",
         "off": "Ses kapalı"
       },
-      "round": "Tur {k} / {n}"
+      "round": "Tur {k} / {n}",
+      "switch": {
+        "label": "Masa değiştir",
+        "all": "Tüm oyunlar"
+      }
     },
     "dice": {
       "head": {
-        "crumb": "Tüm oyunlar",
         "title": "Zar",
         "lede": "Chainlink VRF 1 ile 100 arasında bir sayı atar ve top o sayıda durur. Sayı çizginin sizin tarafınıza düşerse kazanırsınız."
       },
@@ -1457,7 +1463,6 @@
     },
     "roulette": {
       "head": {
-        "crumb": "Tüm oyunlar",
         "title": "Rulet",
         "lede": "Chainlink VRF 0 ile 36 arasında bir sayı seçer ve top o sayının cebine düşer. Fişlerinizin altındaki her sayı kazanır."
       },
@@ -1536,7 +1541,6 @@
     },
     "slots": {
       "head": {
-        "crumb": "Tüm oyunlar",
         "title": "Slot",
         "lede": "Chainlink VRF üç makaranın her biri için bir sembol seçer ve makaralar soldan sağa o sembolde durur. Üç aynı sembol kazandırır; üç yedi en çok kazandırır."
       },
@@ -1588,7 +1592,6 @@
     },
     "keno": {
       "head": {
-        "crumb": "Tüm oyunlar",
         "title": "Keno",
         "lede": "1 ile 5 arasında sayı seçin. Chainlink VRF 15 toptan 5'ini çeker; sizinkilerden ne kadar çok çıkarsa o kadar çok geri alırsınız."
       },
@@ -1638,7 +1641,6 @@
     },
     "plinko": {
       "head": {
-        "crumb": "Tüm oyunlar",
         "title": "Plinko",
         "lede": "Her sekmeye Chainlink VRF karar verir: sekiz adil sol ya da sağ. Top, düştüğü haznenin yazdığını öder; kenara yaklaştıkça daha çok."
       },
@@ -1683,7 +1685,6 @@
     },
     "coin": {
       "head": {
-        "crumb": "Tüm oyunlar",
         "title": "Yazı Tura",
         "lede": "Yazı ya da tura seçin. Parayı Chainlink VRF atar; seçtiğiniz yüze düşerse bahsinizin 1,96 katını alırsınız."
       },
@@ -1721,7 +1722,6 @@
     },
     "baccarat": {
       "head": {
-        "crumb": "Tüm oyunlar",
         "title": "Bakara",
         "lede": "Oyuncuya, Bankoya ya da beraberliğe oynayın. Her kartı Chainlink VRF çeker; dokuza en yakın el kazanır."
       },
@@ -1770,7 +1770,6 @@
     },
     "sicBo": {
       "head": {
-        "crumb": "Tüm oyunlar",
         "title": "Sic Bo",
         "lede": "Cam bir kubbenin altında üç zar. Masada bir alan seçin; zarları Chainlink VRF atar ve zarların tuttuğu her alan yanar."
       },

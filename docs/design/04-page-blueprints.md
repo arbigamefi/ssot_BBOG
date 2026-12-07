@@ -2,7 +2,7 @@
 
 | Owner | Product + Frontend |
 | Status | Active |
-| Last Updated | 2026-11-12 |
+| Last Updated | 2026-12-07 |
 | Depends on | `01-brand.md`, `03-information-architecture.md`, `casino-placebet-ux.md` |
 | Supersedes | Draft v1 pre-implementation wireframes |
 
@@ -54,21 +54,24 @@ Failure behaviour: a figure that cannot be read shows `—`; the page still rend
 
 ## 3. `/casino`
 
-Purpose: game discovery.
+Purpose: game discovery. **The tables are the page:** one line holds the title and the site state,
+the tables follow at once, all eight in the first screen of a 1440 × 900 window, and the prose on
+how betting works and what the figures mean is small print under them.
 
 Must show:
 
 - one small felt table per game the current release ships, simplest first (coin toss, dice,
   roulette, baccarat, sic bo, slots, plinko, keno): the room's rail, felt and lamp with the game's
-  piece drawn at rest, and printed on the felt its name, one line on how to play, its win chance
+  piece drawn at rest, and printed on the felt its name, its win chance
   range as its room counts it and the most one bet can return after the release's house edge,
   rounded down ("Pays" for coin toss, "Up to" for the rest). Four to a row on wide screens, two
   from 1100 px down, with the two figures stacked from 560 px down. Each table is one link whose
-  name reads the name, the line, the win chance and the pay. No paper on the page: paper is for
+  name reads the name, one line on how to play, the win chance and the pay; pointing at one dims
+  the others. No paper on the page: paper is for
   the slip and the receipt in the rooms;
 - nothing for a game GameHub has disabled: it takes no new bets, and its room shows the closed
   state;
-- the site state above the games: in preview the official Telegram channel is the only action,
+- the site state beside the title: in preview the official Telegram channel is the only action,
   on a test chain the copy says the USDC has no value and links the faucet, and live prints no
   state;
 - what the bet index has counted so far (bets, players, total staked), once it has counted a bet.
@@ -82,12 +85,16 @@ table shows "Game not found".
 
 ### Layout
 
+- **Changing tables.** Across the top, under the site state, a row of every open game as a small
+  felt table with its name, in the lobby's order, yours lit, and "All games" at the end
+  (`features/casino/table-room/table-switch.tsx`). Where it does not fit it scrolls sideways and
+  starts on your own table. A bet left open still settles and prints in the portfolio.
 - **Desktop.** The game's head above the table on the left; the table takes the rest of the
   width. On the right a paper column of 360–400px: a thin paper slot level with the top of the
   felt, one status line above the slot (a 7px light and its text), and the slip and receipt
   hanging from the slot, top-aligned with the felt. Only the slot of the printer is drawn.
 - **Tablet (up to 1080px).** The table first, then the slot and the slip under it.
-- **Phone (up to 720px).** No slot. The slip is a sheet docked to the bottom of the screen.
+- **Phone (up to 720px).** No slot and no lede under the game's name. The slip is a sheet docked to the bottom of the screen.
   Closed, it shows one summary line, the stake input and the main button, so the table and the
   button share the screen; after a result it shows the rolled number, the net result, and Bet
   again and Change bet. Tapping the summary opens the full slip or receipt. The page leaves room
@@ -107,11 +114,11 @@ table shows "Game not found".
   line. Under a 640px felt that group wraps under the figures.
 - **The ball follows the bet's chain state.** While the random number is awaited it rolls back
   and forth along the whole scale and the readout above it shows only the number under it. When
-  the number arrives it rolls on from where it is, at the speed it has, straight to the number,
-  and stops with a small settle; the readout becomes a paper tag. It never reverses, never
+  the number arrives it rolls on at the speed it has until it has room to slow down, slows to the
+  number and stops with a small settle; the readout becomes a paper tag. It never reverses, never
   overshoots and never slows down for the line. With several rounds each later round rolls from
   rest, a pin marks each landing (filled when that round won) and the status reads "Round k of
-  n". The ball is on the number 4s after the number arrives even when the tab gets no frames.
+  n".
 - A net win is paid on the table (`02-voice-and-copy.md` §11). A loss gets nothing.
 
 ### The table (roulette)
@@ -152,7 +159,7 @@ table shows "Game not found".
 - **The reels follow the bet's chain state** (`12-motion.md` §5): they spin at full speed until
   the number arrives, then stop left to right on their symbols, each with a small bounce.
 - The line a result hits lights up and so do the reels that make it. With several rounds the
-  status reads "Round k of n" and each later round spins faster. On a phone the felt scrolls to
+  status reads "Round k of n". On a phone the felt scrolls to
   the top after the bet, so the reels and the pay table sit above the docked slip.
 - Results are three-symbol strips in the status line, the last 12 results, the slip's head and
   the receipt, with a red edge when that spin paid; screen readers hear "seven, seven, seven".
@@ -206,8 +213,8 @@ table shows "Game not found".
   what the cups pay, never where the ball goes.
 - **The ball follows the bet's chain state** (`12-motion.md` §5): it rocks in its cradle until the
   number arrives, then falls along the eight bounces the number chose, lighting each pin it hits
-  and leaving a dotted trace, and bounces to rest in its cup. With several balls they drop about
-  0.4s apart; one ball rests in each cup and a tag over it counts the rest ("×3"), and the status
+  and leaving a dotted trace, and bounces to rest in its cup. With several balls they rain down
+  and the last falls on its own; one ball rests in each cup and a tag over it counts the rest ("×3"), and the status
   reads "Ball k of n". On a phone the felt scrolls to the top after the bet, so the board and the
   pays sit above the docked slip.
 - Results are the path as eight printed ticks (\ for a left, / for a right) with the cup's pay, in
@@ -258,7 +265,7 @@ table shows "Game not found".
   cards face down, P, B, P, B; they stay down until the number arrives. Then they turn over in
   dealing order and each side's total counts up; the status says "Banker has a natural 9." or
   "Player draws a third card.", and a third card slides out of the shoe and turns only when the
-  rule says so. For several hands the cards are swept and the next hand is dealt, faster, and the
+  rule says so. For several hands the cards are swept and the next hand is dealt, and the
   status reads "Hand k of n". On a phone the felt scrolls to the top after the bet.
 - The winning hand's frame and its spot light; the other hand dims, and a tie lights both. A tie
   loses Player and Banker bets, and the rule printed on the felt says so, with the card values and
@@ -308,7 +315,7 @@ The slip is one sheet through the whole bet, with no overlays:
 2. **Wait.** Once the bet is placed a short waiting slip feeds out of the slot. The status line
    reads "Waiting for the random number, N s" with a slow blink, then "Number received" while
    the ball rolls.
-3. **Print.** When the ball stops the receipt prints out of the slot ("Printing receipt", fast
+3. **Print.** When the table has shown the result (`12-motion.md` §5) the receipt prints out of the slot ("Printing receipt", fast
    blink, then "Receipt printed"), is stamped "Paid to wallet" or "Settled" and has a torn edge.
 4. **Tear off.** "Bet again" or "Change bet" tears the receipt off first; the room's recent
    receipts list the bet once the bet index has it.

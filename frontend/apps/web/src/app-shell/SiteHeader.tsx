@@ -33,8 +33,8 @@ export function SiteHeader() {
   const closeMenu = React.useCallback(() => setMenuOpen(false), []);
 
   return (
-    <header className="relative z-50 bg-carbon font-text text-body text-paper">
-      <div className={BAR}>
+    <header className="house-floor relative z-50 bg-carbon font-text text-body text-paper">
+      <div className={`house-lights ${BAR}`}>
         <Link href="/" className={WORDMARK}>
           ArbiGameFi
         </Link>

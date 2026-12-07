@@ -1,11 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
+  BETWEEN_ROLL_MIN_S,
+  BETWEEN_SPIN,
   createWheelMotion,
   deadlineMs,
   FIRST_ROLL_MIN_S,
   mod,
-  NEXT_ROLL_MIN_S,
+  LAST_ROLL_MIN_S,
+  LAST_ROUND_GAP_MS,
   planDrop,
   pocketAngle,
   R_POCKET,
@@ -73,15 +76,19 @@ describe("the roulette wheel", () => {
     expect(pocketAngle(26)).toBeCloseTo(36 * SEG, 9);
   });
 
-  it("plans every drop one way, onto the pocket, in 1.5 to 3.6 seconds (20,000 draws)", () => {
+  it("plans every drop one way, onto the pocket, in 0.8 to 4.8 seconds (20,000 draws)", () => {
     const random = seeded(17);
     for (let i = 0; i < 20_000; i++) {
-      const tmin = random() < 0.5 ? FIRST_ROLL_MIN_S : NEXT_ROLL_MIN_S;
+      const pace = Math.floor(random() * 3);
+      const tmin = [FIRST_ROLL_MIN_S, LAST_ROLL_MIN_S, BETWEEN_ROLL_MIN_S][pace]!;
+      const spin = pace === 2 ? BETWEEN_SPIN : SPIN;
       const psi = random() * 3600 - 1800;
       const n = Math.floor(random() * 37);
-      const plan = planDrop(psi, SPIN, pocketAngle(n), tmin);
-      expect(plan.T).toBeGreaterThanOrEqual(1.5 - 1e-9);
-      expect(plan.T).toBeLessThanOrEqual(3.6 + 1e-9);
+      const plan = planDrop(psi, spin, pocketAngle(n), tmin);
+      expect(plan.T).toBeGreaterThanOrEqual(tmin - 1e-9);
+      expect(plan.T).toBeLessThanOrEqual(tmin + 720 / Math.abs(spin) + 1e-9);
+      // The bounces take 0.59 s more; the deadline leaves room for both.
+      expect((plan.T + 0.59) * 1000).toBeLessThan(deadlineMs(tmin));
       expect(plan.d).toBeGreaterThan(0);
       expect(offPocket(plan.psi1, n)).toBeLessThan(1e-6);
       // It leaves the track for the last 20 degrees only.
@@ -100,7 +107,7 @@ describe("the roulette wheel", () => {
       wheel.play([n]);
       let previous = wheel.psi;
       let dropFrames = 0;
-      frames(300, () => {
+      frames(360, () => {
         if (wheel.mode === "drop") {
           dropFrames++;
           expect(wheel.psi).toBeLessThanOrEqual(previous + 1e-9);
@@ -114,7 +121,7 @@ describe("the roulette wheel", () => {
       });
       const seconds = (dropFrames * FRAME) / 1000;
       expect(seconds).toBeGreaterThanOrEqual(FIRST_ROLL_MIN_S - 2 * (FRAME / 1000));
-      expect(seconds).toBeLessThanOrEqual(3.6 + 2 * (FRAME / 1000));
+      expect(seconds).toBeLessThanOrEqual(4.8 + 2 * (FRAME / 1000));
       expect(landed).toHaveLength(1);
       expect(landed[0]![1]).toBe(n);
       expect(offPocket(landed[0]![2], n)).toBeLessThan(1e-6);
@@ -128,7 +135,7 @@ describe("the roulette wheel", () => {
     wheel.wait();
     frames(10);
     wheel.play([17]);
-    frames(300);
+    frames(360);
     expect(frets.mock.calls).toEqual([[1], [2]]);
   });
 
@@ -145,26 +152,26 @@ describe("the roulette wheel", () => {
     expect(done).toHaveBeenCalledTimes(1);
   });
 
-  it("spins each later round from the pocket after a pause, in 1.5 to 2.9 seconds", () => {
+  it("spins the rounds between quickly and takes longer over the last", () => {
     const { wheel, landed, done, frames } = setup();
     wheel.wait();
     frames(20);
     wheel.play([12, 0, 33]);
-    frames(60 * 5);
+    frames(60 * 6);
     expect(landed.map(([k, n]) => [k, n])).toEqual([[0, 12]]);
     vi.advanceTimersByTime(ROUND_GAP_MS);
     let dropped = 0;
     frames(60 * 4, () => {
       if (wheel.mode === "drop") dropped += FRAME;
     });
-    expect(dropped / 1000).toBeGreaterThanOrEqual(NEXT_ROLL_MIN_S - FRAME / 1000);
-    expect(dropped / 1000).toBeLessThanOrEqual(2.9 + FRAME / 1000);
+    expect(dropped / 1000).toBeGreaterThanOrEqual(BETWEEN_ROLL_MIN_S - FRAME / 1000);
+    expect(dropped / 1000).toBeLessThanOrEqual(1.7 + FRAME / 1000);
     expect(landed.map(([k, n]) => [k, n])).toEqual([
       [0, 12],
       [1, 0]
     ]);
     // The third round with no frames at all still lands by its deadline.
-    vi.advanceTimersByTime(ROUND_GAP_MS + deadlineMs(NEXT_ROLL_MIN_S));
+    vi.advanceTimersByTime(LAST_ROUND_GAP_MS + deadlineMs(LAST_ROLL_MIN_S));
     expect(landed.map(([k, n]) => [k, n])).toEqual([
       [0, 12],
       [1, 0],

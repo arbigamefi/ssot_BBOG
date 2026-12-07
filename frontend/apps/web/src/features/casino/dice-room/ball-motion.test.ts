@@ -1,6 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { at, createBallMotion, FIRST_ROLL_DEADLINE_MS, ROUND_GAP_MS } from "./ball-motion";
+import {
+  at,
+  createBallMotion,
+  FIRST_ROLL_DEADLINE_MS,
+  LAST_ROUND_GAP_MS,
+  ROUND_GAP_MS,
+  SLOW_FROM
+} from "./ball-motion";
 import { celebrate, printerState } from "../table-room/table-model";
 
 const FRAME = 1000 / 60;
@@ -49,7 +56,7 @@ describe("the dice ball", () => {
   });
 
   it.each([3, 27, 50, 74, 98])(
-    "rolls on to %i without reversing, overshooting or taking longer than 1.8 s",
+    "rolls on to %i without reversing, overshooting or taking longer than 2.8 s",
     (value) => {
       const { ball, landed, frames, time } = setup();
       ball.wait();
@@ -60,12 +67,13 @@ describe("the dice ball", () => {
       let end: number | null = null;
       let previous = ball.x;
       let direction = 0;
-      frames(60 * 4, () => {
+      frames(60 * 5, () => {
         if (ball.mode === "roll") {
           if (start == null) {
             // The frame it leaves the back-and-forth: from here on it only heads for the number.
             start = time();
             direction = Math.sign(target - ball.x);
+            expect(Math.abs(target - previous)).toBeGreaterThanOrEqual(SLOW_FROM - 0.02);
           } else {
             const step = ball.x - previous;
             if (step !== 0) expect(Math.sign(step)).toBe(direction);
@@ -79,8 +87,8 @@ describe("the dice ball", () => {
       });
       expect(start).not.toBeNull();
       const seconds = (end! - start!) / 1000;
-      expect(seconds).toBeGreaterThanOrEqual(0.9 - 2 * (FRAME / 1000));
-      expect(seconds).toBeLessThanOrEqual(1.8 + 2 * (FRAME / 1000));
+      expect(seconds).toBeGreaterThanOrEqual(1.35 - 2 * (FRAME / 1000));
+      expect(seconds).toBeLessThanOrEqual(2.8 + 2 * (FRAME / 1000));
       expect(landed).toEqual([[0, value]]);
       expect(ball.x).toBeCloseTo(target, 9);
     }
@@ -99,27 +107,34 @@ describe("the dice ball", () => {
     expect(done).toHaveBeenCalledTimes(1);
   });
 
-  it("rolls each later round from rest in 0.5–0.9 s, after a short pause", () => {
+  it("rolls the rounds between quickly and takes longer over the last", () => {
     const { ball, landed, done, frames } = setup();
     ball.wait();
     frames(30);
     ball.play([10, 90, 45]);
-    frames(60 * 3);
+    frames(60 * 5);
     expect(landed).toEqual([[0, 10]]);
+    // It only rests a moment: the table keeps drawing.
+    expect(ball.mode).toBe("rest");
+    expect(ball.playing).toBe(true);
     vi.advanceTimersByTime(ROUND_GAP_MS);
     expect(ball.mode).toBe("roll");
     let rolled = 0;
     frames(60 * 2, () => {
       if (ball.mode === "roll") rolled += FRAME;
     });
-    expect(rolled / 1000).toBeGreaterThanOrEqual(0.5 - FRAME / 1000);
-    expect(rolled / 1000).toBeLessThanOrEqual(0.9 + FRAME / 1000);
+    expect(rolled / 1000).toBeLessThanOrEqual(0.65 + FRAME / 1000);
     expect(landed).toEqual([
       [0, 10],
       [1, 90]
     ]);
-    vi.advanceTimersByTime(ROUND_GAP_MS);
-    frames(60 * 2);
+    vi.advanceTimersByTime(LAST_ROUND_GAP_MS);
+    rolled = 0;
+    frames(60 * 2, () => {
+      if (ball.mode === "roll") rolled += FRAME;
+    });
+    expect(rolled / 1000).toBeGreaterThanOrEqual(1);
+    expect(ball.playing).toBe(false);
     expect(landed.at(-1)).toEqual([2, 45]);
     expect(done).toHaveBeenCalledTimes(1);
   });

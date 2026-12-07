@@ -65,6 +65,26 @@ describe("describeOutcome", () => {
     expect(describeOutcome(outcome, tEn, "en")).toEqual(["On 7 numbers.", "Landed on 17."]);
   });
 
+  it("names the outside bet a roulette bet covered", () => {
+    const on = (selectedNumbers: number[]) =>
+      ({
+        ...money,
+        kind: "roulette",
+        selectedNumbers,
+        rolls: [{ value: 18, won: true }]
+      }) satisfies CasinoOutcome;
+    const red = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
+    expect(describeOutcome(on(red), tEn, "en")[0]).toBe("On red.");
+    expect(describeOutcome(on(red), tZh, "zh-Hans")[0]).toBe("押 红。");
+    const run = (from: number, to: number) =>
+      Array.from({ length: to - from + 1 }, (_, i) => from + i);
+    expect(describeOutcome(on(run(13, 24)), tEn, "en")[0]).toBe("On 13–24.");
+    expect(describeOutcome(on(run(1, 36).filter((n) => n % 3 === 1)), tEn, "en")[0]).toBe(
+      "On column 1."
+    );
+    expect(describeOutcome(on(red.slice(1)), tEn, "en")[0]).toBe("On 17 numbers.");
+  });
+
   it("prints a keno draw's hits, a baccarat hand and sic bo dice", () => {
     expect(
       describeOutcome(

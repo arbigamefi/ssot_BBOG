@@ -8,7 +8,13 @@ import { PrintedFigure } from "../../receipt/printed-figure";
 import type { CasinoOutcome } from "../room/outcome";
 import { rouletteCoveredNumbers } from "../room/params";
 import type { PlaceBetButtonPhase } from "../room/place-bet-phase";
-import { PaidChips, reducedMotion, SoundButton, useTableSound } from "../table-room/table-controls";
+import {
+  PaidChips,
+  reducedMotion,
+  SoundButton,
+  useTableSound,
+  TableLamp
+} from "../table-room/table-controls";
 import { awaitsNumber, celebrate, type Celebration } from "../table-room/table-model";
 import { RouletteBoard, type BoardMarks } from "./roulette-board";
 import { PocketBall, useRouletteCopy } from "./roulette-copy";
@@ -40,6 +46,7 @@ export function RouletteTable({
   phase,
   outcome,
   revealing,
+  hushed = false,
   decimals,
   symbol,
   onRolling,
@@ -55,6 +62,8 @@ export function RouletteTable({
   outcome: RouletteOutcome | null;
   /** The room waits for the table to show `outcome` before it prints the receipt. */
   revealing: boolean;
+  /** The lights are down on all but the result: nothing is paid yet. */
+  hushed?: boolean;
   decimals: number;
   symbol: string;
   /** The ball has started for the result; the receipt waits for it. */
@@ -239,7 +248,10 @@ export function RouletteTable({
       if (top < 0 || board.getBoundingClientRect().bottom > bar)
         felt.scrollIntoView?.({ block: "start", behavior: reducedMotion() ? "auto" : "smooth" });
     }
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      setCall(false);
+    };
   }, [hasOutcome, loop, soundEngine, waiting]);
 
   // The number is in: drop the ball into each round's pocket. A result shown before this table
@@ -306,7 +318,7 @@ export function RouletteTable({
           : k >= 37
             ? t("table.status.all")
             : t("table.status.ready");
-  const win = paid?.win;
+  const win = hushed ? undefined : paid?.win;
   const net = win
     ? splitAmount(win.net, decimals, Math.max(2, fractionDigits(win.net, decimals)))
     : null;
@@ -323,19 +335,15 @@ export function RouletteTable({
       <h2 id={titleId} className="sr-only">
         {t("table.title")}
       </h2>
+      <TableLamp hushed={hushed} win={win ?? null} />
       <div
         aria-hidden="true"
-        className={`table-lamp pointer-events-none absolute inset-[-24%_8%_28%] -z-10 ${
-          win
-            ? win.big
-              ? "motion-safe:animate-lamp-warm-big"
-              : "motion-safe:animate-lamp-warm"
-            : ""
-        }`}
+        data-on={hushed || undefined}
+        className="table-hush absolute inset-0 z-6 [--hush-at:38%_28%] [--hush-size:clamp(210px,40cqi,340px)_clamp(190px,38cqi,310px)] @max-[620px]/felt:[--hush-at:50%_22%]"
       />
 
       <div className="grid grid-cols-[minmax(0,1fr)_224px] items-center gap-x-7 gap-y-5 @max-[620px]/felt:grid-cols-1 @max-[620px]/felt:justify-items-center @max-[460px]/felt:gap-2.5">
-        <div className="table-wheel relative isolate aspect-[324/262] w-[min(100%,400px)] justify-self-center max-[720px]:w-[min(100%,330px)]">
+        <div className="table-wheel relative isolate z-7 aspect-[324/262] w-[min(100%,400px)] justify-self-center max-[720px]:w-[min(100%,330px)]">
           <RouletteWheel headRef={headRef} ballRef={ballRef} lit={lit} />
           <p
             aria-hidden="true"
@@ -457,7 +465,8 @@ export function RouletteTable({
           spots={spots}
           covered={covered}
           locked={locked}
-          marks={marks}
+          // Won and lost look the same until the lights come back up.
+          marks={hushed ? { ...marks, hit: false } : marks}
           call={call}
           paidRef={paidRef}
           onToggle={toggle}
@@ -467,11 +476,11 @@ export function RouletteTable({
       <p className="mt-3 text-center text-note leading-snug text-print-soft max-[720px]:text-[12px]">
         {t("table.rule", { rate: houseEdgeRate })}
       </p>
-      {paid ? (
+      {paid && win ? (
         <div className="contents [--chip-size:24px] @max-[460px]/felt:[--chip-size:18px]">
           <PaidChips
             key={`${paid.key}-${history.length}`}
-            count={paid.win.chips}
+            count={win.chips}
             feltRef={feltRef}
             spotRef={paidRef}
             sound={soundEngine}

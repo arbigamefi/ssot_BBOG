@@ -1,9 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { revealFallbackMs } from "../room/use-stage-reveal";
 import {
   BALL,
   createBlowerMotion,
   deadlineMs,
+  LAST_ROUND_GAP_MS,
   DRAWN,
   GLOBE,
   LIMIT,
@@ -149,7 +151,12 @@ describe("the keno blower", () => {
     expect(motion.balls[2]!.mode).toBe("rack");
   });
 
-  it("draws later rounds faster, each after the last one's pause, frames or not", () => {
+  it("draws the rounds between faster and the last slowly again, each after a pause, frames or not", () => {
+    const total = (n: number) =>
+      deadlineMs(PACE.first) +
+      (n > 2 ? (n - 2) * (ROUND_GAP_MS + deadlineMs(PACE.between)) : 0) +
+      (n > 1 ? LAST_ROUND_GAP_MS + deadlineMs(PACE.last) : 0);
+    for (let n = 1; n <= 25; n++) expect(total(n)).toBeLessThan(revealFallbackMs("keno", n));
     const draws = [
       [1, 2, 3, 4, 5],
       [6, 7, 8, 9, 10],
@@ -159,9 +166,7 @@ describe("the keno blower", () => {
     motion.wait();
     const start = time();
     motion.play(draws);
-    frames(
-      Math.ceil((deadlineMs(PACE.first) + 2 * (ROUND_GAP_MS + deadlineMs(PACE.next))) / FRAME)
-    );
+    frames(Math.ceil(total(3) / FRAME));
     expect(done).toHaveBeenCalledOnce();
     expect(rounds.map(([round]) => round)).toEqual([0, 1, 2]);
     expect(landed.map((l) => l.n)).toEqual(draws.flat());
@@ -171,13 +176,13 @@ describe("the keno blower", () => {
     };
     expect(span(1)).toBeLessThan(span(0) / 1.6);
     expect(rounds[1]![1] - start).toBeGreaterThanOrEqual(span(0) + ROUND_GAP_MS - FRAME);
-    expect(deadlineMs(PACE.next)).toBeLessThan(deadlineMs(PACE.first));
+    expect(span(2)).toBeGreaterThan(span(1));
 
     // The same bet in a hidden tab ends by the sum of the deadlines.
     const hidden = setup();
     hidden.motion.wait();
     hidden.motion.play(draws);
-    vi.advanceTimersByTime(deadlineMs(PACE.first) + 2 * (ROUND_GAP_MS + deadlineMs(PACE.next)));
+    vi.advanceTimersByTime(total(3));
     expect(hidden.done).toHaveBeenCalledOnce();
     expect(hidden.landed.map((l) => l.n)).toEqual(draws.flat());
   });

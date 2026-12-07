@@ -5,7 +5,8 @@
  * - while the random number is awaited, the ball rocks in its cradle at the top;
  * - when the number arrives, the ball rolls to the middle, the gate opens and it falls along the
  *   exact eight bounces the number chose (one fair left or right per row), each pin it hits
- *   reported as it goes, then bounces to rest in its cup. Later balls follow about 0.4 s apart;
+ *   reported as it goes, then bounces to rest in its cup. Later balls follow quickly, half a second
+ *   apart, and the last of them waits for the rest and falls on its own;
  * - a deadline puts every ball in its cup whether or not the tab gets frames;
  * - with reduced motion every ball is placed in its cup at once.
  *
@@ -77,19 +78,30 @@ export type Pace = {
   /** Seconds after the ball before it leaves the cradle. */
   gap: number;
 };
-export const PACE: { first: Pace; next: Pace } = {
-  first: { open: 0.26, fall: 0.3, hop: 0.2, cup: 0.32, settle: 0.32, gap: 0 },
-  next: { open: 0.12, fall: 0.2, hop: 0.12, cup: 0.22, settle: 0.22, gap: 0.42 }
+/** The first ball and the last of several fall slowly; those between rain down. */
+export const PACE: Record<"first" | "between" | "last", Pace> = {
+  first: { open: 0.4, fall: 0.36, hop: 0.27, cup: 0.46, settle: 0.36, gap: 0 },
+  between: { open: 0.12, fall: 0.2, hop: 0.12, cup: 0.22, settle: 0.22, gap: 0.42 },
+  last: { open: 0.26, fall: 0.3, hop: 0.2, cup: 0.36, settle: 0.32, gap: 0.45 }
 };
+/** The pace of ball `i` of `count`. */
+export const paceOf = (i: number, count: number) =>
+  i === 0 ? PACE.first : i === count - 1 ? PACE.last : PACE.between;
 const fallSeconds = (p: Pace) => p.open + p.fall + p.hop * (ROWS - 1) + p.cup;
-/** When ball `i` leaves the cradle, in seconds after the number arrives. */
-export const launchAt = (i: number) =>
-  i === 0 ? 0 : i * (PACE.next.gap + PACE.next.open) + PACE.first.open + PACE.first.fall;
+/** The first of the balls between leaves in time to land just after the first ball. */
+const RAIN_FROM = fallSeconds(PACE.first) - fallSeconds(PACE.between) + 0.1;
+/** When ball `i` of `count` leaves the cradle, in seconds after the number arrives. */
+export const launchAt = (i: number, count: number): number =>
+  i === 0
+    ? 0
+    : i === count - 1
+      ? launchAt(i - 1, Infinity) + fallSeconds(paceOf(i - 1, Infinity)) + PACE.last.gap
+      : RAIN_FROM + (i - 1) * (PACE.between.gap + PACE.between.open);
 /** The latest every ball of `count` is in its cup after the number arrives, frames or not. */
-export const deadlineMs = (count: number) =>
-  (fallSeconds(PACE.first) + (Math.max(1, count) - 1) * (PACE.next.gap + PACE.next.open) + 0.4) *
-    1000 +
-  900;
+export const deadlineMs = (count: number) => {
+  const i = Math.max(1, count) - 1;
+  return (launchAt(i, count) + fallSeconds(paceOf(i, count)) + 1) * 1000;
+};
 
 export type BallMode = "cradle" | "fall" | "settle" | "rest" | "gone";
 export type Ball = {
@@ -309,7 +321,7 @@ export function createDropMotion({
     balls = paths.map((path, i) => {
       const bits = [...path];
       const b = i === 0 ? cradle : fresh();
-      const pace = i === 0 ? PACE.first : PACE.next;
+      const pace = paceOf(i, paths.length);
       return {
         ...b,
         i,
@@ -373,7 +385,7 @@ export function createDropMotion({
       deadline = timers.setTimeout(finishNow, deadlineMs(balls.length));
       launch(balls[0]!);
       balls.slice(1).forEach((b) =>
-        later(launchAt(b.i) * 1000, () => {
+        later(launchAt(b.i, balls.length) * 1000, () => {
           if (!running || b.landed) return;
           b.x = CX;
           b.y = cradleY(0);

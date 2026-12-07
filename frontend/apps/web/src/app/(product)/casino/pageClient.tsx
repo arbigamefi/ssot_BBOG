@@ -20,12 +20,12 @@ const SECTION_GRID =
   "mx-auto box-content grid max-w-page grid-cols-1 gap-x-columns px-gutter lg:grid-cols-12";
 const FOCUS_ON_CARBON =
   "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-paper";
-const OUTLINE_ON_CARBON = `inline-grid min-h-12 place-items-center rounded-sheet border border-current px-5 font-semibold whitespace-nowrap text-paper hover:bg-paper hover:text-ink ${FOCUS_ON_CARBON}`;
 
 /**
- * The casino lobby in Carbon copy, all on carbon: the site state, then one small felt table per
+ * The casino lobby in Carbon copy, all on carbon. The tables are the page: one small felt table per
  * game the release ships and GameHub has not disabled, each with its win chance and what one bet
- * can return. No paper: paper is for the slip and the receipt in the rooms.
+ * can return, under one line with the title and the site state. What the figures mean is printed
+ * below them. No paper: paper is for the slip and the receipt in the rooms.
  */
 export function CasinoLobbyClient() {
   const t = useTranslations("casino.lobby");
@@ -52,7 +52,6 @@ export function CasinoLobbyClient() {
     return {
       ...stub,
       name,
-      line,
       chance: from === to ? from : t("games.range", { from, to }),
       label: t("games.label", {
         name,
@@ -66,50 +65,41 @@ export function CasinoLobbyClient() {
   return (
     <div className="bg-carbon font-text text-body text-paper">
       <header>
-        <div className={`${SECTION_GRID} pt-16 pb-section md:pt-24`}>
-          <div className="lg:col-span-7">
-            <h1 className="text-display font-extrabold text-balance break-keep">{t("title")}</h1>
-            <p className="mt-6 max-w-[34em] text-lede text-on-carbon-muted">
-              {release ? t("lede") : t("noRelease")}
+        <div
+          className={`${SECTION_GRID} items-end gap-y-5 pt-8 pb-7 md:pt-10 max-[560px]:pt-5 max-[560px]:pb-5`}
+        >
+          <h1
+            id="casino-title"
+            className="text-heading font-extrabold text-balance break-keep lg:col-span-5"
+          >
+            {t("title")}
+          </h1>
+          {!release ? (
+            <p className="max-w-[34em] text-lede text-on-carbon-muted lg:col-span-12">
+              {t("noRelease")}
             </p>
-          </div>
-          {release && access !== "live" ? (
-            <div className="pt-8 lg:col-span-7 lg:pt-12">
-              {isBettingClosed(access) ? (
-                <BettingClosed access={access} />
-              ) : (
-                <div className="max-w-[520px]">
-                  <p className="mb-4 text-on-carbon-muted">
-                    {t("testnet.note", { chain: chainName })}
-                  </p>
-                  <a
-                    href={TESTNET_USDC_FAUCET}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className={OUTLINE_ON_CARBON}
-                  >
-                    {t("testnet.faucet")}
-                  </a>
-                </div>
-              )}
+          ) : isBettingClosed(access) ? (
+            <div className="lg:col-span-7 lg:justify-self-end">
+              <BettingClosed access={access} />
             </div>
+          ) : access === "testnet" ? (
+            <p className="text-note text-on-carbon-muted lg:col-span-7 lg:justify-self-end lg:text-right">
+              {t("testnet.note", { chain: chainName })}{" "}
+              <a
+                href={TESTNET_USDC_FAUCET}
+                target="_blank"
+                rel="noreferrer noopener"
+                className={`font-semibold whitespace-nowrap text-paper underline decoration-1 underline-offset-4 ${FOCUS_ON_CARBON}`}
+              >
+                {t("testnet.faucet")}
+              </a>
+            </p>
           ) : null}
         </div>
       </header>
       {release ? (
-        <section aria-labelledby="casino-games-title" className="pb-section">
+        <section aria-labelledby="casino-title" className="pb-section">
           <div className={SECTION_GRID}>
-            <div className="mb-head lg:col-span-7">
-              <h2
-                id="casino-games-title"
-                className="text-heading font-extrabold text-balance break-keep"
-              >
-                {t("games.title")}
-              </h2>
-              <p className="mt-4 max-w-[34em] text-lede text-on-carbon-muted">
-                {t("games.lede", { rate: houseEdgeRate })}
-              </p>
-            </div>
             {tables.length ? (
               <LobbyTables
                 tables={tables}
@@ -122,11 +112,11 @@ export function CasinoLobbyClient() {
                 {t("games.empty")}
               </p>
             )}
-            {maxRounds ? (
-              <p className="mt-7 text-note text-on-carbon-muted lg:col-span-8">
-                {t("games.note", { rounds: maxRounds })}
-              </p>
-            ) : null}
+            <div className="mt-8 grid gap-x-columns gap-y-3 text-note text-on-carbon-muted md:grid-cols-3 lg:col-span-12">
+              <p>{t("lede")}</p>
+              <p>{t("games.lede", { rate: houseEdgeRate })}</p>
+              {maxRounds ? <p>{t("games.note", { rounds: maxRounds })}</p> : null}
+            </div>
             <LobbyStats release={release} />
           </div>
         </section>
