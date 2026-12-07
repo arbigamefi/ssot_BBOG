@@ -32,6 +32,7 @@ export function PrintedReceipt({
   details,
   fee,
   proof = [],
+  share,
   links,
   footer,
   head,
@@ -53,8 +54,10 @@ export function PrintedReceipt({
   details?: React.ReactNode;
   /** The randomness fee charged, exact, in ETH; null prints a dash, undefined leaves the row out. */
   fee?: string | null;
-  /** More proof rows after the transaction and the fee. */
-  proof?: readonly ReceiptProofRow[];
+  /** More proof rows after the transaction and the fee; null leaves the proof to the links. */
+  proof?: readonly ReceiptProofRow[] | null;
+  /** Beside the net result's label: sharing it. */
+  share?: React.ReactNode;
   /** Under the proof, as part of the sheet. */
   links?: React.ReactNode;
   /** Under the sheet's content: buttons. */
@@ -101,7 +104,7 @@ export function PrintedReceipt({
           }
         ]
       : []),
-    ...proof
+    ...(proof ?? [])
   ];
 
   return (
@@ -128,7 +131,10 @@ export function PrintedReceipt({
         </div>
         <div className={bodyClassName}>
           <hr className={DIVIDER} />
-          <p className="text-note text-faded">{t("net")}</p>
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-note text-faded">{t("net")}</p>
+            {share}
+          </div>
           <p className="mt-2 text-total">
             <PrintedFigure value={receipt.net} />
             <small className="ml-2 font-text text-note font-semibold">{symbol}</small>
@@ -145,18 +151,22 @@ export function PrintedReceipt({
           </ul>
           {note ? <p className="mt-2 text-note">{note}</p> : null}
           {children}
-          <hr className={DIVIDER} />
-          <dl className="text-note">
-            {rows.map(({ key, ...row }) => (
-              <ProofRow key={key} {...row} />
-            ))}
-            {fee === undefined ? null : (
-              <ProofRow
-                label={t("proof.fee")}
-                value={fee === null ? "—" : t("proof.feeValue", { amount: fee })}
-              />
-            )}
-          </dl>
+          {proof ? (
+            <>
+              <hr className={DIVIDER} />
+              <dl className="text-note">
+                {rows.map(({ key, ...row }) => (
+                  <ProofRow key={key} {...row} />
+                ))}
+                {fee === undefined ? null : (
+                  <ProofRow
+                    label={t("proof.fee")}
+                    value={fee === null ? "—" : t("proof.feeValue", { amount: fee })}
+                  />
+                )}
+              </dl>
+            </>
+          ) : null}
           {links}
         </div>
       </div>

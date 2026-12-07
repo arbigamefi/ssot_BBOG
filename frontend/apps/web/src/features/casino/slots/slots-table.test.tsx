@@ -11,8 +11,6 @@ type Props = React.ComponentProps<typeof SlotsTable>;
 function props(overrides: Partial<Props> = {}): Props {
   return {
     houseEdgeBps: 200,
-    houseEdgeRate: "2%",
-    returnRate: "98%",
     locked: false,
     phase: "idle",
     outcome: null,
@@ -78,9 +76,6 @@ describe("SlotsTable", () => {
     expect(row("Any other three alike").textContent).toContain("15.68×");
     expect(within(row("Any two alike")).getAllByText("168 in 512").length).toBeGreaterThan(0);
     expect(row("Any two alike").textContent).toContain("1.96×");
-    expect(
-      screen.getByText(/less a 2% house edge: on average 98% of stakes come back/)
-    ).toBeDefined();
     expect(screen.getByText("Set your stake on the slip, then place the bet.")).toBeDefined();
     expect(document.querySelectorAll(".table-reel")).toHaveLength(3);
   });

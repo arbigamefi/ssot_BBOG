@@ -21,8 +21,7 @@ export function CoinRoom({ setup }: { setup: RoomSetup }) {
       room={room}
       frame={frame}
       slip={useCoinSlip(room)}
-      title={t("head.title")}
-      lede={t("head.lede")}
+      rules={{ play: t("rules.play"), pays: t("rules.pays", { rate: frame.houseEdgeRate }) }}
       table={
         <CoinTable
           side={room.bet}

@@ -14,7 +14,6 @@ function props(overrides: Partial<Props> = {}): Props {
     side: "player",
     onSideChange: vi.fn(),
     houseEdgeBps: 200,
-    houseEdgeRate: "2%",
     locked: false,
     phase: "idle",
     outcome: null,
@@ -101,8 +100,7 @@ describe("BaccaratTable", () => {
   it("prints the chance and pays of your side, and the three spots with what each pays", () => {
     renderTable();
     expect(screen.getByText("Win chance").parentElement?.textContent).toContain("44.6%");
-    expect(screen.getByText("A win pays").parentElement?.textContent).toContain("2.19×");
-    expect(screen.getByText(/A tie pays only a Tie bet/)).toBeDefined();
+    expect(screen.getByText("Pays").parentElement?.textContent).toContain("2.19×");
     const bets = screen.getByRole("group", { name: "Your bet" });
     const names = within(bets)
       .getAllByRole("button")

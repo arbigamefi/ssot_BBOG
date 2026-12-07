@@ -50,8 +50,6 @@ export function SlipDialog({
           >
             {title}
           </h2>
-          {lede ? <p className="mt-3 text-carbon">{lede}</p> : null}
-          {children}
           {onClose ? (
             <button
               type="button"
@@ -62,6 +60,8 @@ export function SlipDialog({
               <XMarkIcon aria-hidden className="size-6" />
             </button>
           ) : null}
+          {lede ? <p className="mt-3 text-carbon">{lede}</p> : null}
+          {children}
         </div>
       </div>
     </div>

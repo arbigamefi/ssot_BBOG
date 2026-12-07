@@ -4,13 +4,12 @@ import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { formatList } from "../../receipt/outcome";
-import { PrintedFigure } from "../../../components/printed-figure";
-import { joined } from "../../../lib/amount";
+import { figureOf, joined } from "../../../lib/amount";
 import { reducedMotion } from "../../../lib/reduced-motion";
 import type { OutcomeOf } from "../room/outcome";
-import { Felt, NetWin } from "../table/felt";
-import { SoundButton, useTableSound } from "../table/table-controls";
-import { useTable, type TableProps } from "../table/use-table";
+import { Felt, Figure, LastResults } from "../table/felt";
+import { useSound } from "../table/sound";
+import { useHistory, useTable, type TableProps } from "../table/use-table";
 import { at, createBallMotion, numberAt, type BallMotion } from "./ball-motion";
 import {
   type DiceDirection,
@@ -46,7 +45,7 @@ export function DiceTable({
   onDirectionChange: (direction: DiceDirection) => void;
   onLineChange: (line: number) => void;
 } & TableProps<DiceOutcome>) {
-  const { houseEdgeBps, houseEdgeRate, locked } = props;
+  const { houseEdgeBps, locked } = props;
   const t = useTranslations("casino.dice");
   const tt = useTranslations("casino.table");
   const locale = useLocale();
@@ -57,11 +56,12 @@ export function DiceTable({
   const spotlightRef = React.useRef<HTMLDivElement>(null);
   const numberRef = React.useRef<HTMLSpanElement>(null);
   const spotRef = React.useRef<HTMLSpanElement>(null);
-  const sound = useTableSound();
+  const sound = useSound();
 
   const [pins, setPins] = React.useState<Pin[]>([]);
   const [landed, setLanded] = React.useState<number | null>(null);
   const [shown, setShown] = React.useState(false);
+  const [history, record] = useHistory<Pin>(12);
 
   const wins = diceWins(direction, line);
   const [from, to] = diceWinRange(direction, line);
@@ -105,7 +105,9 @@ export function DiceTable({
           onLand: (k, value) => {
             sound.engine.current?.land();
             setLanded(value);
-            setPins((list) => [...list, { value, won: current()?.rolls[k]?.won ?? false }]);
+            const pin = { value, won: current()?.rolls[k]?.won ?? false };
+            setPins((list) => [...list, pin]);
+            record([pin]);
             landed(k);
           },
           onDone: done
@@ -128,6 +130,7 @@ export function DiceTable({
       motion.place(last.value);
       setLanded(last.value);
       setPins(bet.rolls);
+      record(bet.rolls);
     }
   });
 
@@ -190,145 +193,140 @@ export function DiceTable({
   return (
     <Felt
       table={table}
-      sound={sound}
       title={t("table.title")}
-      className="px-11 pt-9 pb-7 max-[720px]:px-[18px] max-[720px]:pt-[22px] max-[720px]:pb-[18px]"
-      hush="inset-y-0 left-[-100%] w-[300%] [--hush-at:50%_46%] [--hush-size:clamp(150px,24cqi,230px)_clamp(150px,46cqi,260px)]"
-      rule={t("table.rule", { rate: houseEdgeRate })}
-      paidRef={spotRef}
-      ruleClassName="mt-[22px] max-[720px]:mt-4"
+      hush="inset-y-0 left-[-100%] w-[300%] [--hush-at:50%_42%] [--hush-size:clamp(150px,24cqi,230px)_clamp(150px,46cqi,260px)]"
       hushRef={spotlightRef}
-    >
-      <div className="flex items-start gap-x-14 gap-y-3 @max-[640px]/felt:flex-wrap @max-[640px]/felt:gap-x-8 @max-[640px]/felt:gap-y-2">
-        <p className="grid gap-2">
-          <span className="text-note leading-tight text-print-soft">{t("table.chance")}</span>
-          <span className="font-print text-[clamp(40px,9cqi,64px)] leading-none font-extrabold text-print">
-            {wins}%
-          </span>
-        </p>
-        <p className="grid gap-2">
-          <span className="text-note leading-tight text-print-soft">{t("table.pays")}</span>
-          <span className="text-[clamp(40px,9cqi,64px)] leading-none text-print">
-            {pays ? <PrintedFigure value={pays} suffix="×" /> : "—"}
-          </span>
-        </p>
-        <div className="ml-auto grid justify-items-end gap-2.5 text-right @max-[640px]/felt:ml-0 @max-[640px]/felt:basis-full @max-[640px]/felt:justify-items-start @max-[640px]/felt:gap-1.5 @max-[640px]/felt:text-left">
-          <SoundButton
-            sound={sound}
-            compact="@max-[640px]/felt:absolute @max-[640px]/felt:top-3.5 @max-[640px]/felt:right-3.5 @max-[640px]/felt:pr-2.5 @max-[640px]/felt:[&_[data-label]]:sr-only"
-          />
-          <NetWin table={table} className="text-[44px] @max-[640px]/felt:text-[32px]" />
-          <p aria-hidden="true" className="min-h-[1.45em] text-note text-print-soft">
-            {status}
-          </p>
-        </div>
-      </div>
-
-      <div className="group/lane relative mt-9 touch-pan-y pt-(--lane-top) select-none max-[720px]:mt-[18px]">
-        <div
-          ref={readoutRef}
-          aria-hidden="true"
-          data-landed={landed != null || undefined}
-          className={`table-readout absolute top-0 left-0 z-4 grid h-[54px] min-w-[72px] place-items-center px-3 font-print text-[42px] leading-none font-extrabold text-print tabular-nums max-[720px]:h-11 max-[720px]:min-w-14 max-[720px]:text-[32px] ${
-            shown ? "" : "opacity-0"
-          }`}
-        >
-          <span
-            key={landed ?? "rolling"}
-            ref={numberRef}
-            className={landed != null ? "motion-safe:animate-settle" : undefined}
+      wide
+      figures={
+        <>
+          <Figure label={tt("chance")} value={figureOf(String(wins))} suffix="%" />
+          <Figure label={tt("pays")} value={pays} suffix="×" />
+        </>
+      }
+      results={
+        <LastResults>
+          {history.map((roll, index) => (
+            <li key={roll.id} className="flex">
+              <span
+                data-paid={roll.won || undefined}
+                data-latest={index === 0 || undefined}
+                className="table-result"
+              >
+                {roll.value}
+              </span>
+            </li>
+          ))}
+        </LastResults>
+      }
+      stage={
+        <div className="group/lane relative touch-pan-y pt-(--lane-top) select-none">
+          <div
+            ref={readoutRef}
+            aria-hidden="true"
+            data-landed={landed != null || undefined}
+            className={`table-readout absolute top-0 left-0 z-4 grid h-[54px] min-w-[72px] place-items-center px-3 font-print text-[42px] leading-none font-extrabold text-print tabular-nums max-[720px]:h-11 max-[720px]:min-w-14 max-[720px]:text-[32px] ${
+              shown ? "" : "opacity-0"
+            }`}
           >
-            {landed ?? numberAt(table.motionRef.current?.x ?? at(1))}
-          </span>
-        </div>
-        <div
-          ref={grooveRef}
-          {...drag}
-          className={`table-groove relative ${locked ? "cursor-default" : "cursor-ew-resize"}`}
-        >
+            <span
+              key={landed ?? "rolling"}
+              ref={numberRef}
+              className={landed != null ? "motion-safe:animate-settle" : undefined}
+            >
+              {landed ?? numberAt(table.motionRef.current?.x ?? at(1))}
+            </span>
+          </div>
+          <div
+            ref={grooveRef}
+            {...drag}
+            className={`table-groove relative ${locked ? "cursor-default" : "cursor-ew-resize"}`}
+          >
+            <div
+              aria-hidden="true"
+              className={`table-zone absolute inset-y-1.5 ${table.paid ? "brightness-130 motion-safe:animate-print-glow" : ""}`}
+              style={
+                direction === "under"
+                  ? { left: INSET, width: `calc(${line / 100} * (100% - ${2 * INSET}px))` }
+                  : { left: along(line / 100), right: INSET }
+              }
+            />
+            <div aria-hidden="true">
+              {pins.map((pin, k) => (
+                <i
+                  key={k}
+                  className={`absolute -bottom-[13px] z-2 -ml-[4.5px] size-[9px] rounded-full border-[1.5px] border-print ${
+                    pin.won ? "bg-print" : ""
+                  }`}
+                  style={{ left: along(at(pin.value)) }}
+                />
+              ))}
+            </div>
+            <div
+              ref={ballRef}
+              aria-hidden="true"
+              className="table-ball absolute top-[calc((var(--groove-size)-var(--ball-size))/2)] left-0 z-3 will-change-transform"
+            >
+              <i ref={markRef} className="table-ball-mark absolute inset-0" />
+            </div>
+          </div>
           <div
             aria-hidden="true"
-            className={`table-zone absolute inset-y-1.5 ${table.paid ? "brightness-130 motion-safe:animate-print-glow" : ""}`}
-            style={
-              direction === "under"
-                ? { left: INSET, width: `calc(${line / 100} * (100% - ${2 * INSET}px))` }
-                : { left: along(line / 100), right: INSET }
-            }
-          />
-          <div aria-hidden="true">
-            {pins.map((pin, k) => (
-              <i
-                key={k}
-                className={`absolute -bottom-[13px] z-2 -ml-[4.5px] size-[9px] rounded-full border-[1.5px] border-print ${
-                  pin.won ? "bg-print" : ""
-                }`}
-                style={{ left: along(at(pin.value)) }}
-              />
+            className="pointer-events-none absolute top-[calc(var(--lane-top)-10px)] z-2 h-[calc(var(--groove-size)+34px)] -translate-x-px border-l-2 border-dashed border-print"
+            style={{ left: along(line / 100) }}
+          >
+            <span
+              {...drag}
+              className={`table-puck pointer-events-auto absolute -bottom-6 left-0 grid size-12 -translate-x-1/2 touch-none place-items-center text-body font-extrabold tabular-nums max-[720px]:-bottom-[22px] max-[720px]:size-11 max-[720px]:text-note ${
+                locked ? "cursor-default" : "cursor-ew-resize"
+              } outline-offset-3 outline-paper group-has-[input:focus-visible]/lane:outline-2`}
+            >
+              {line}
+            </span>
+          </div>
+          <div aria-hidden="true" className="relative mx-1.5 h-[60px]">
+            <div className="table-ticks absolute inset-x-0 top-2 h-2.5" />
+            {TICKS.map((tick, k) => (
+              <span
+                key={tick}
+                className={`absolute top-[26px] text-note leading-none text-print-soft tabular-nums ${
+                  k === 0 ? "" : k === TICKS.length - 1 ? "-translate-x-full" : "-translate-x-1/2"
+                } ${tick === 1 || tick === 50 || tick === 100 ? "" : "max-[720px]:hidden"}`}
+                style={{ left: k === 0 ? 0 : `${tick}%` }}
+              >
+                {tick}
+              </span>
             ))}
           </div>
-          <div
-            ref={ballRef}
-            aria-hidden="true"
-            className="table-ball absolute top-[calc((var(--groove-size)-var(--ball-size))/2)] left-0 z-3 will-change-transform"
-          >
-            <i ref={markRef} className="table-ball-mark absolute inset-0" />
-          </div>
+          <input
+            ref={rangeRef}
+            type="range"
+            min={lo}
+            max={hi}
+            step={1}
+            value={line}
+            disabled={locked}
+            aria-label={t("table.line")}
+            aria-valuetext={t("table.valueText", {
+              from,
+              to,
+              chance: wins,
+              pays: pays ? joined(pays) : "—"
+            })}
+            onChange={(event) => setLine(Number(event.target.value))}
+            className="sr-only"
+          />
         </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-[calc(var(--lane-top)-10px)] z-2 h-[calc(var(--groove-size)+34px)] -translate-x-px border-l-2 border-dashed border-print"
-          style={{ left: along(line / 100) }}
-        >
-          <span
-            {...drag}
-            className={`table-puck pointer-events-auto absolute -bottom-6 left-0 grid size-12 -translate-x-1/2 touch-none place-items-center text-body font-extrabold tabular-nums max-[720px]:-bottom-[22px] max-[720px]:size-11 max-[720px]:text-note ${
-              locked ? "cursor-default" : "cursor-ew-resize"
-            } outline-offset-3 outline-paper group-has-[input:focus-visible]/lane:outline-2`}
-          >
-            {line}
-          </span>
-        </div>
-        <div aria-hidden="true" className="relative mx-1.5 h-[60px]">
-          <div className="table-ticks absolute inset-x-0 top-2 h-2.5" />
-          {TICKS.map((tick, k) => (
-            <span
-              key={tick}
-              className={`absolute top-[26px] text-note leading-none text-print-soft tabular-nums ${
-                k === 0 ? "" : k === TICKS.length - 1 ? "-translate-x-full" : "-translate-x-1/2"
-              } ${tick === 1 || tick === 50 || tick === 100 ? "" : "max-[720px]:hidden"}`}
-              style={{ left: k === 0 ? 0 : `${tick}%` }}
-            >
-              {tick}
-            </span>
-          ))}
-        </div>
-        <input
-          ref={rangeRef}
-          type="range"
-          min={lo}
-          max={hi}
-          step={1}
-          value={line}
-          disabled={locked}
-          aria-label={t("table.line")}
-          aria-valuetext={t("table.valueText", {
-            from,
-            to,
-            chance: wins,
-            pays: pays ? joined(pays) : "—"
-          })}
-          onChange={(event) => setLine(Number(event.target.value))}
-          className="sr-only"
-        />
-      </div>
-
-      <fieldset className="mt-2 grid grid-cols-2 gap-5 max-[720px]:gap-3" disabled={locked}>
+      }
+      status={status}
+      paidRef={spotRef}
+    >
+      <fieldset className="grid grid-cols-2 gap-5 max-[720px]:gap-3" disabled={locked}>
         <legend className="sr-only">{t("table.side")}</legend>
         {(["under", "over"] as const).map((side) => {
           const chosen = direction === side;
           const [a, b] = side === "under" ? [1, line] : [line + 1, 100];
           return (
-            <label key={side} className="relative">
+            <label key={side} className="relative grid">
               <input
                 type="radio"
                 name="dice-side"

@@ -107,7 +107,7 @@ export function RouletteBoard({
       onContextMenu={(event) => {
         if (press.current.held) event.preventDefault();
       }}
-      className="relative mt-3.5 grid touch-manipulation grid-cols-[minmax(0,1.2fr)_repeat(12,minmax(0,1fr))_minmax(0,1.35fr)] grid-rows-[repeat(3,38px)_32px_32px] select-none [--chip-size:24px] [-webkit-touch-callout:none] @max-[460px]/felt:mt-2.5 @max-[460px]/felt:grid-cols-[minmax(0,0.9fr)_repeat(12,minmax(0,1fr))_minmax(0,0.9fr)] @max-[460px]/felt:grid-rows-[repeat(3,46px)_38px_38px] @max-[460px]/felt:[--chip-size:18px]"
+      className="relative grid touch-manipulation grid-cols-[minmax(0,1.2fr)_repeat(12,minmax(0,1fr))_minmax(0,1.35fr)] grid-rows-[repeat(3,38px)_32px_32px] select-none [--chip-size:24px] [-webkit-touch-callout:none] @max-[460px]/felt:grid-cols-[minmax(0,0.9fr)_repeat(12,minmax(0,1fr))_minmax(0,0.9fr)] @max-[460px]/felt:grid-rows-[repeat(3,46px)_38px_38px] @max-[460px]/felt:[--chip-size:18px]"
     >
       {ROULETTE_SPOTS.map((spot) => {
         const n = spot.kind === "number" ? spot.numbers[0]! : null;

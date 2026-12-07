@@ -10,7 +10,6 @@ import { awaitsNumber } from "./table-model";
 /** What every table takes from its room. */
 export type TableProps<Outcome> = {
   houseEdgeBps: number | undefined;
-  houseEdgeRate: string;
   /** The bet cannot change: one is out, or betting is closed. */
   locked: boolean;
   phase: RoundPhase;

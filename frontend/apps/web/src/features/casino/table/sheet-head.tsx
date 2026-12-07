@@ -13,6 +13,7 @@ export function SheetHead({
   sheet,
   title,
   display,
+  action,
   children
 }: {
   sheet: SlipSheet;
@@ -20,19 +21,24 @@ export function SheetHead({
   title: string;
   /** The summary as printed, when it is not just the words: roulette's number balls. */
   display?: React.ReactNode;
+  /** A button of its own beside the summary. */
+  action?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   const t = useTranslations("casino.table.sheet");
   return (
-    <button
-      type="button"
-      aria-expanded={sheet.open}
-      aria-label={`${title}. ${sheet.open ? t("close") : t("open")}`}
-      onClick={sheet.toggle}
-      className="relative -mx-4 hidden w-[calc(100%+32px)] items-center gap-3 px-4 pt-[18px] pb-1.5 text-left text-ink before:absolute before:top-[7px] before:left-1/2 before:-ml-5 before:h-1 before:w-10 before:rounded-full before:bg-thermal focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink max-[720px]:flex"
-    >
-      <b className="min-w-0 flex-auto font-semibold">{display ?? title}</b>
-      {children}
-    </button>
+    <div className="relative hidden items-center pt-3 before:absolute before:top-[7px] before:left-1/2 before:-ml-5 before:h-1 before:w-10 before:rounded-full before:bg-thermal max-[720px]:flex">
+      <button
+        type="button"
+        aria-expanded={sheet.open}
+        aria-label={`${title}. ${sheet.open ? t("close") : t("open")}`}
+        onClick={sheet.toggle}
+        className="-ml-4 flex min-h-11 min-w-0 flex-auto items-center gap-3 pl-4 text-left text-ink last:-mr-4 last:pr-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink"
+      >
+        <b className="min-w-0 flex-auto font-semibold">{display ?? title}</b>
+        {children}
+      </button>
+      {action}
+    </div>
   );
 }

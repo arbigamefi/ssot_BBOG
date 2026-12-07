@@ -1,6 +1,6 @@
 import * as React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 
 import en from "../../../i18n/locales/en/common.json";
@@ -25,39 +25,41 @@ vi.mock("../use-disabled-games", async (original) => ({
 }));
 vi.mock("../../../ssot/sdk", () => ({ useSSOTSDK: () => ({ sdk: null }) }));
 
-import { TableSwitch } from "./table-switch";
+import { RoomBar } from "./room-bar";
+import { SoundProvider } from "./sound";
 
-function links() {
+function bar(onRules = () => {}) {
   render(
     <NextIntlClientProvider locale="en" messages={en}>
-      <TableSwitch current="dice" />
+      <SoundProvider>
+        <RoomBar current="dice" onRules={onRules} />
+      </SoundProvider>
     </NextIntlClientProvider>
   );
-  return within(screen.getByRole("navigation", { name: "Change tables" })).getAllByRole("link");
 }
 
-/** What a link says, without the figures drawn on its little table. */
-const label = (link: HTMLElement) => {
-  const copy = link.cloneNode(true) as HTMLElement;
-  copy.querySelectorAll("[aria-hidden]").forEach((node) => node.remove());
-  return copy.textContent;
-};
+function links() {
+  bar();
+  return within(screen.getByRole("navigation", { name: "Games" })).getAllByRole("link");
+}
 
-describe("TableSwitch", () => {
+const label = (link: HTMLElement) => link.textContent;
+
+describe("RoomBar", () => {
   beforeEach(() => {
     state.disabled = undefined;
+    window.localStorage.clear();
   });
   afterEach(cleanup);
 
-  it("goes straight to every other table, in the lobby's order, then to the lobby", () => {
+  it("goes straight to every other table, in the lobby's order", () => {
     const all = links();
-    expect(all.map(label)).toEqual(["Coin toss", "Dice", "Roulette", "Keno", "All games"]);
+    expect(all.map(label)).toEqual(["Coin toss", "Dice", "Roulette", "Keno"]);
     expect(all.map((link) => link.getAttribute("href"))).toEqual([
       "/casino/coin-toss",
       "/casino/dice",
       "/casino/roulette",
-      "/casino/keno",
-      "/casino"
+      "/casino/keno"
     ]);
   });
 
@@ -72,5 +74,23 @@ describe("TableSwitch", () => {
   it("leaves out a game that GameHub has disabled", () => {
     state.disabled = new Set(["0xroulette"]);
     expect(links().map(label)).not.toContain("Roulette");
+  });
+
+  it("opens the rules", () => {
+    const onRules = vi.fn();
+    bar(onRules);
+    fireEvent.click(screen.getByRole("button", { name: "Rules" }));
+    expect(onRules).toHaveBeenCalled();
+  });
+
+  it("keeps sound off until it is turned on, and remembers the choice", () => {
+    bar();
+    const sound = screen.getByRole("button", { name: "Sound off" });
+    expect(sound.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(sound);
+    expect(screen.getByRole("button", { name: "Sound on" }).getAttribute("aria-pressed")).toBe(
+      "true"
+    );
+    expect(window.localStorage.getItem("agf-table-sound")).toBe("on");
   });
 });

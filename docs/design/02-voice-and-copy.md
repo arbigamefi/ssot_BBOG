@@ -45,7 +45,7 @@ appear only under technical details, next to the address.
 | The dice bet on the low side of the line  | Roll under          | 押小           |
 | The dice bet on the high side of the line | Roll over           | 押大           |
 | The dice line the player drags            | Line                | 分界线         |
-| The table's sound switch                  | Sound on, Sound off | 声音开，声音关 |
+| The room's sound switch                   | Sound on, Sound off | 声音开，声音关 |
 
 Retired on the player site: Bankroll, Pools, Bank, Vault, XP and Room. The Chinese site never
 says 赌场.
@@ -180,7 +180,7 @@ A game table may pay a win the way a dealer does; the paper never celebrates
 - **No staged near miss.** The ball rolls to the number the contract read and stops. It never
   slows at the line, stops short and rolls on, or lingers next to a winning number.
 - **No celebration copy.** No "Big win!", "Jackpot" or exclamation marks; figures speak.
-- **Sound is off by default.** The player turns it on with the switch on the felt and the choice
+- **Sound is off by default.** The player turns it on with the switch in the room bar and the choice
   is remembered on that device. Sounds are short and synthesised: the ball rolling, a tick at
   each end of the lane, the ball landing, a chip clink. There is never a sound for a loss.
 - **Reduced motion** keeps the facts (the net amount, the chips in place) and drops the motion.

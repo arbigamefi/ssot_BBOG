@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import { useLocale } from "next-intl";
 
 import { getCasinoAccess, isBettingClosed } from "../../../config/casino-access";
@@ -9,10 +10,15 @@ import { useGameName } from "../use-game-name";
 import type { Room } from "../room/use-game-room";
 import { GameClosedState } from "./game-closed";
 import { Printer, usePrinter } from "./printer";
+import { RoomBar } from "./room-bar";
 import { RoomSlip } from "./room-slip";
+import { RulesSlip, type GameRules } from "./rules-slip";
 import { SiteStrip } from "../../../components/site-strip";
 import type { SlipGame } from "./slip-parts";
-import { TableSwitch } from "./table-switch";
+import { SoundProvider } from "./sound";
+
+// The receipts sit below the room, so they load after it.
+const RoomReceipts = dynamic(() => import("./room-receipts").then((mod) => mod.RoomReceipts));
 
 /** What every room's table, slip and printer share. */
 export function useTableFrame(room: Room) {
@@ -36,7 +42,6 @@ export function useTableFrame(room: Room) {
     printer,
     tableProps: {
       houseEdgeBps,
-      houseEdgeRate,
       locked: room.busy || isBettingClosed(access),
       phase: room.phase,
       revealing: printer.revealing,
@@ -50,19 +55,17 @@ export function useTableFrame(room: Room) {
 }
 
 /**
- * A game room in Carbon copy, in two layers: the table is the game, the paper is the proof. The way
- * to the other tables first; then the felt takes the width, and beside it the printer's slot with
- * the slip and the receipt hanging from it. On a phone the slip is a sheet docked to the bottom.
- * While a result is shown the lights go down on everything but the table.
+ * A game room in Carbon copy, in two layers: the table is the game, the paper is the proof. The
+ * room's bar first; then the felt takes the width, and beside it the printer's slot with the slip
+ * and the receipt hanging from it; the game's latest receipts below. On a phone the slip is a sheet
+ * docked to the bottom. While a result is shown the lights go down on everything but the table.
  */
 export function TableRoom({
   room,
   frame,
   slip,
-  title,
-  lede,
-  table,
-  children
+  rules,
+  table
 }: {
   room: Room;
   frame: Pick<
@@ -70,49 +73,54 @@ export function TableRoom({
     "access" | "chainName" | "houseEdgeRate" | "printer"
   >;
   slip: SlipGame;
-  title: string;
-  lede: string;
+  rules: GameRules;
   /** The game's felt. */
   table: React.ReactNode;
-  /** What the room prints below the table. */
-  children?: React.ReactNode;
 }) {
   const { access, chainName, houseEdgeRate, printer } = frame;
-  const gameName = useGameName();
-  if (room.closed) return <GameClosedState gameName={gameName(room.meta) ?? room.meta.label} />;
+  const gameName = useGameName()(room.meta) ?? room.meta.label;
+  const [readingRules, setReadingRules] = React.useState(false);
+  if (room.closed) return <GameClosedState gameName={gameName} />;
   return (
-    <div
-      data-hushed={printer.hushed || undefined}
-      className="house-floor bg-carbon font-text text-body text-paper"
-    >
-      <SiteStrip access={access} chainName={chainName} symbol={room.symbol} />
-      <TableSwitch current={room.meta.slug} />
-      <div className="mx-auto box-content grid max-w-page grid-cols-[minmax(0,1fr)_minmax(360px,400px)] grid-rows-[auto_1fr] gap-x-[clamp(24px,3vw,48px)] px-gutter pt-4 pb-section max-[1080px]:grid-cols-1 max-[1080px]:gap-y-5 max-[720px]:gap-y-3">
-        <div className="house-lights col-start-1 row-start-1 pb-5 max-[1080px]:row-start-auto max-[1080px]:pb-0">
-          <h1 className="text-heading font-extrabold">{title}</h1>
-          <p className="mt-2 max-w-[60em] text-note text-pretty text-on-carbon-muted max-[720px]:hidden">
-            {lede}
-          </p>
+    <SoundProvider>
+      <div
+        data-hushed={printer.hushed || undefined}
+        className="house-floor bg-carbon font-text text-body text-paper"
+      >
+        <SiteStrip access={access} chainName={chainName} symbol={room.symbol} />
+        <h1 className="sr-only">{gameName}</h1>
+        <RoomBar current={room.meta.slug} onRules={() => setReadingRules(true)} />
+        <div className="mx-auto box-content grid max-w-page grid-cols-[minmax(0,1fr)_minmax(360px,400px)] grid-rows-[auto_1fr] gap-x-[clamp(24px,3vw,48px)] px-gutter pb-section max-[1080px]:grid-cols-1 max-[1080px]:gap-y-5 max-[1080px]:pt-3 max-[720px]:gap-y-3 max-[720px]:pt-1">
+          <div className="col-start-1 row-start-2 self-start max-[1080px]:row-start-auto">
+            {table}
+          </div>
+          <Printer
+            state={printer.state}
+            placedAt={room.openBet?.placedAt}
+            className="house-lights relative z-2 col-start-2 row-start-1 -mb-1.5 self-end max-[1080px]:col-start-1 max-[1080px]:row-start-auto max-[1080px]:mt-2 max-[1080px]:-mb-[30px] max-[1080px]:w-full max-[1080px]:max-w-[560px] max-[720px]:hidden"
+          />
+          <RoomSlip
+            game={slip}
+            room={room}
+            access={access}
+            chainName={chainName}
+            houseEdgeRate={houseEdgeRate}
+            holdReceipt={printer.rolling}
+            className="house-lights col-start-2 row-start-2 self-start max-[1080px]:col-start-1 max-[1080px]:row-start-auto max-[1080px]:w-full max-[1080px]:max-w-[560px]"
+          />
         </div>
-        <div className="col-start-1 row-start-2 self-start max-[1080px]:row-start-auto">
-          {table}
+        <div className="house-lights">
+          <RoomReceipts room={room} testnet={access === "testnet"} chainName={chainName} />
         </div>
-        <Printer
-          state={printer.state}
-          placedAt={room.openBet?.placedAt}
-          className="house-lights relative z-2 col-start-2 row-start-1 -mb-1.5 self-end max-[1080px]:col-start-1 max-[1080px]:row-start-auto max-[1080px]:mt-2 max-[1080px]:-mb-[30px] max-[1080px]:w-full max-[1080px]:max-w-[560px] max-[720px]:hidden"
-        />
-        <RoomSlip
-          game={slip}
-          room={room}
-          access={access}
-          chainName={chainName}
-          houseEdgeRate={houseEdgeRate}
-          holdReceipt={printer.rolling}
-          className="house-lights col-start-2 row-start-2 self-start max-[1080px]:col-start-1 max-[1080px]:row-start-auto max-[1080px]:w-full max-[1080px]:max-w-[560px]"
-        />
       </div>
-      {children ? <div className="house-lights">{children}</div> : null}
-    </div>
+      {readingRules ? (
+        <RulesSlip
+          game={gameName}
+          rules={rules}
+          room={room}
+          onClose={() => setReadingRules(false)}
+        />
+      ) : null}
+    </SoundProvider>
   );
 }

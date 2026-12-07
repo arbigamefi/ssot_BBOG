@@ -524,64 +524,22 @@
         "off": "Sound off"
       },
       "round": "Round {k} of {n}",
-      "switch": {
-        "label": "Change tables",
-        "all": "All games"
-      }
-    },
-    "dice": {
-      "head": {
-        "title": "Dice",
-        "lede": "Chainlink VRF rolls a number from 1 to 100 and the ball stops on it. On your side of the line, you win."
-      },
-      "table": {
-        "title": "The table",
-        "chance": "Win chance",
-        "pays": "Pays",
-        "line": "Line",
-        "valueText": "Win on {from} to {to}. {chance}% chance, pays {pays} times the stake.",
-        "side": "Side",
-        "under": "Roll under",
-        "over": "Roll over",
-        "range": "{from} to {to}",
-        "rule": "Pays 100 ÷ the winning numbers, less a {rate} house edge. The ball stops on the number Chainlink VRF rolls.",
-        "status": {
-          "ready": "Drag the line, then pick a side.",
-          "waiting": "Waiting for the random number. The ball rolls until it arrives."
-        }
-      },
-      "slip": {
-        "game": "Dice, win on {from}–{to}"
-      },
-      "receipt": {
-        "rolled": "Rolled {rolls}.",
-        "rolledRounds": "Rolled {rolls}. {won} of {count} won."
-      },
-      "receipts": {
-        "title": "Latest dice receipts",
-        "lede": "Real bets, wins and losses alike. Each one opens its public receipt.",
-        "ledeTestnet": "Real bets on the {chain} test network, wins and losses alike. Each one opens its public receipt.",
-        "bet": "Bet {id}",
-        "desc": "Win on {from}–{to}{count, plural, =1 {} other {, # rounds}}. Rolled {rolls}. {date}",
-        "net": "net",
-        "loading": "Reading the latest receipts…",
-        "error": "The latest receipts couldn't be read. Every receipt stays on-chain; try again in a minute.",
-        "empty": "No dice bet has settled yet. The first one is listed here."
+      "chance": "Win chance",
+      "pays": "Pays",
+      "results": "Last results",
+      "noResults": "None yet",
+      "bar": {
+        "games": "Games",
+        "rules": "Rules"
       },
       "rules": {
-        "title": "How dice pays",
-        "lede": "The whole game is one public contract. Here is what it does, line by line.",
-        "roll": {
-          "title": "The roll",
-          "body": "Chainlink VRF sends one random number for each bet. The contract turns it into a roll from 1 to 100 for every round, so nobody can pick or redraw it."
+        "title": "{game} rules",
+        "close": "Close the rules",
+        "play": {
+          "title": "How to play"
         },
-        "line": {
-          "title": "Your line",
-          "body": "Roll under wins on your line or any number under it. Roll over wins on any number above it. Your win chance runs from 2% to 97%; any higher and a win would pay back no more than your stake."
-        },
-        "payout": {
-          "title": "The payout",
-          "body": "A win pays your stake times 100, divided by your win chance, less a {rate} house edge taken from that payout. At a 50% chance that is {pays} times your stake. Over several rounds, each winning roll rounds down and the edge is taken once, from the total."
+        "pays": {
+          "title": "What it pays"
         },
         "limits": {
           "title": "Limits",
@@ -598,26 +556,57 @@
         "contract": "Read the contract",
         "hours": "{count, plural, one {an hour} other {# hours}}",
         "minutes": "{count, plural, one {# minute} other {# minutes}}"
+      },
+      "receipts": {
+        "title": "Latest receipts",
+        "lede": "Real bets, wins and losses alike. Each one opens its public receipt.",
+        "ledeTestnet": "Real bets on the {chain} test network, wins and losses alike. Each one opens its public receipt.",
+        "bet": "Bet {id}",
+        "net": "net",
+        "loading": "Reading the latest receipts…",
+        "error": "The latest receipts couldn't be read. Every receipt stays on-chain; try again in a minute.",
+        "empty": "No bet has settled here yet. The first one is listed here."
+      }
+    },
+    "dice": {
+      "rules": {
+        "play": "Chainlink VRF rolls a number from 1 to 100 and the ball stops on it. On your side of the line, you win. Roll under wins on your line or any number under it. Roll over wins on any number above it. Your win chance runs from 2% to 97%; any higher and a win would pay back no more than your stake.",
+        "pays": "A win pays your stake times 100, divided by your win chance, less a {rate} house edge taken from that payout. At a 50% chance that is {pays} times your stake. Over several rounds, each winning roll rounds down and the edge is taken once, from the total."
+      },
+      "table": {
+        "title": "The table",
+        "line": "Line",
+        "valueText": "Win on {from} to {to}. {chance}% chance, pays {pays} times the stake.",
+        "side": "Side",
+        "under": "Roll under",
+        "over": "Roll over",
+        "range": "{from} to {to}",
+        "status": {
+          "ready": "Drag the line, then pick a side.",
+          "waiting": "Waiting for the random number. The ball rolls until it arrives."
+        }
+      },
+      "slip": {
+        "game": "Dice, win on {from}–{to}"
+      },
+      "receipt": {
+        "rolled": "Rolled {rolls}.",
+        "rolledRounds": "Rolled {rolls}. {won} of {count} won."
       }
     },
     "roulette": {
-      "head": {
-        "title": "Roulette",
-        "lede": "Chainlink VRF picks a number from 0 to 36 and the ball drops into its pocket. Any number under your chips wins."
+      "rules": {
+        "play": "Chainlink VRF picks a number from 0 to 36 and the ball drops into its pocket. Any number under your chips wins.",
+        "pays": "One bet covers every number your chips are on. Any of them pays 37 ÷ the numbers covered, less a {rate} house edge."
       },
       "table": {
         "title": "The table",
         "covered": "Numbers",
-        "chance": "Win chance",
-        "pays": "Pays",
-        "history": "Last results",
-        "noHistory": "No spins yet",
         "clear": "Clear chips",
         "board": "Betting layout",
         "call": "No more bets",
         "column": "Column",
         "columnShort": "Col",
-        "rule": "One bet covers every number your chips are on. Any of them pays 37 ÷ the numbers covered, less a {rate} house edge.",
         "status": {
           "ready": "Put chips on the layout, then place your bet.",
           "all": "Your chips cover every number. Take one off to bet.",
@@ -679,20 +668,16 @@
       }
     },
     "slots": {
-      "head": {
-        "title": "Slots",
-        "lede": "Chainlink VRF picks a symbol for each of the three reels and they stop on it, left to right. Three alike pays; three sevens pays most."
+      "rules": {
+        "play": "Chainlink VRF picks a symbol for each of the three reels and they stop on it, left to right. Three alike pays; three sevens pays most.",
+        "pays": "Each reel stops on a symbol Chainlink VRF picks, every symbol equally likely. Pays include your stake, less a {rate} house edge: on average {back} of stakes come back."
       },
       "table": {
         "title": "The machine",
         "top": "Top prize",
-        "chance": "Win chance",
-        "history": "Last results",
-        "noHistory": "No spins yet",
         "paytable": "What each line pays",
         "any": "A",
         "odds": "{count} in {total}",
-        "rule": "Each reel stops on a symbol Chainlink VRF picks, every symbol equally likely. Pays include your stake, less a {rate} house edge: on average {back} of stakes come back.",
         "lines": {
           "jackpot": "Three sevens",
           "three": "Any other three alike",
@@ -730,20 +715,17 @@
       }
     },
     "keno": {
-      "head": {
-        "title": "Keno",
-        "lede": "Pick 1 to 5 numbers. Chainlink VRF draws 5 of the 15 balls; the more of yours it draws, the more you get back."
+      "rules": {
+        "play": "Pick 1 to 5 numbers. Chainlink VRF draws 5 of the 15 balls; the more of yours it draws, the more you get back.",
+        "pays": "5 of the 15 balls are drawn. Every number of hits pays something; a faint pay returns less than the stake. Pays include your stake and are per round, less a {rate} house edge."
       },
       "table": {
         "title": "The table",
         "picked": "Picked",
-        "chance": "Win chance",
         "top": "All hit pays",
         "board": "Your numbers, up to 5",
         "spotPicked": "{n}, picked",
         "clear": "Clear picks",
-        "history": "Last results",
-        "noHistory": "No draws yet",
         "paystrip": "What each number of hits pays",
         "rows": {
           "hits": "Hits",
@@ -752,7 +734,6 @@
         },
         "percent": "{value}%",
         "oneIn": "1 in {n}",
-        "rule": "5 of the 15 balls are drawn. Every number of hits pays something; a faint pay returns less than the stake. Pays include your stake and are per round, less a {rate} house edge.",
         "status": {
           "ready": "Pick 1 to 5 numbers, then place your bet on the slip.",
           "waiting": "Waiting for the random number. The balls tumble until it arrives.",
@@ -779,13 +760,12 @@
       }
     },
     "plinko": {
-      "head": {
-        "title": "Plinko",
-        "lede": "Chainlink VRF decides every bounce: eight fair lefts or rights. The ball pays what its cup says; the further out, the more."
+      "rules": {
+        "play": "Chainlink VRF decides every bounce: eight fair lefts or rights. The ball pays what its cup says; the further out, the more.",
+        "pays": "Every bounce is a fair left or right from Chainlink VRF. Risk changes what the cups pay, never where the ball goes: at every level the outer six cups win. Pays include your stake and are per ball, less a {rate} house edge."
       },
       "table": {
         "title": "The table",
-        "chance": "Win chance",
         "outer": "Outer cups",
         "middle": "Middle cup",
         "risk": "Risk",
@@ -797,9 +777,6 @@
         "riskLabel": "{name} risk",
         "cups": "What each cup pays, and how often a ball lands there",
         "percent": "{value}%",
-        "history": "Last results",
-        "noHistory": "No drops yet",
-        "rule": "Every bounce is a fair left or right from Chainlink VRF. Risk changes what the cups pay, never where the ball goes: at every level the outer six cups win. Pays include your stake and are per ball, less a {rate} house edge.",
         "status": {
           "ready": "Choose a risk, then place your bet on the slip.",
           "waiting": "Waiting for the random number. The ball rocks in its cradle until it arrives.",
@@ -823,14 +800,12 @@
       }
     },
     "coin": {
-      "head": {
-        "title": "Coin toss",
-        "lede": "Call heads or tails. Chainlink VRF flips the coin; if it lands on your call, you get 1.96 times your stake."
+      "rules": {
+        "play": "Call heads or tails. Chainlink VRF flips the coin; if it lands on your call, you win.",
+        "pays": "The coin is fair: Chainlink VRF picks each side half the time. A match pays twice the stake, less a {rate} house edge."
       },
       "table": {
         "title": "The table",
-        "chance": "Win chance",
-        "pays": "A match pays",
         "call": "Your call",
         "face": {
           "heads": "Heads",
@@ -838,11 +813,8 @@
         },
         "spot": "Pays {m}×",
         "spotLabel": "{face}, pays {m} times the stake",
-        "history": "Last results",
-        "noHistory": "No flips yet",
         "tile": "{face}",
         "tileMatch": "{face}, matched your call",
-        "rule": "The coin is fair: Chainlink VRF picks each side half the time. A match pays twice the stake, less a {rate} house edge.",
         "status": {
           "ready": "Put your chip on heads or tails, then place the bet on the slip.",
           "waiting": "Waiting for the random number. The coin spins until it arrives.",
@@ -860,14 +832,12 @@
       }
     },
     "baccarat": {
-      "head": {
-        "title": "Baccarat",
-        "lede": "Back the Player, the Banker or a tie. Chainlink VRF draws every card; the hand closer to nine wins."
+      "rules": {
+        "play": "Back the Player, the Banker or a tie. Chainlink VRF draws every card; the hand closer to nine wins.",
+        "pays": "Every card is a fresh draw from Chainlink VRF; suits are for show. Ace counts 1, tens and pictures 0, and only the last digit of a total counts. A tie pays only a Tie bet; Player and Banker bets lose. If you replay a hand, the fifth draw is reserved for Player and the sixth for Banker, even when Player stands. Pays include a {rate} house edge."
       },
       "table": {
         "title": "The table",
-        "chance": "Win chance",
-        "pays": "A win pays",
         "bets": "Your bet",
         "side": {
           "player": "Player",
@@ -885,8 +855,6 @@
         },
         "spot": "Pays {m}×",
         "spotLabel": "{side}, pays {m} times the stake, wins {chance}% of hands",
-        "history": "Last results",
-        "rule": "Every card is a fresh draw from Chainlink VRF; suits are for show. Ace counts 1, tens and pictures 0, and only the last digit of a total counts. A tie pays only a Tie bet; Player and Banker bets lose. If you replay a hand, the fifth draw is reserved for Player and the sixth for Banker, even when Player stands. Pays include a {rate} house edge.",
         "status": {
           "ready": "Put your chip on Player, Banker or Tie, then place the bet on the slip.",
           "waiting": "The cards are dealt face down. They turn over when the random number arrives.",
@@ -908,15 +876,12 @@
       }
     },
     "sicBo": {
-      "head": {
-        "title": "Sic bo",
-        "lede": "Three dice under a glass dome. Pick one area of the layout; Chainlink VRF throws the dice, and every area they make true lights up."
+      "rules": {
+        "play": "Three dice under a glass dome. Pick one area of the layout; Chainlink VRF throws the dice, and every area they make true lights up.",
+        "pays": "Three fair dice from Chainlink VRF. Small and Big lose on any triple. A single face pays for every die that shows it: {one}× for one, {two}× for two, {three}× for three. Pays include a {rate} house edge."
       },
       "table": {
         "title": "The table",
-        "yourBet": "Your bet",
-        "chance": "Win chance",
-        "pays": "A win pays",
         "eachDie": "{m}× a die",
         "layout": "The layout: pick one area",
         "area": "{kind, select, small {Small} big {Big} anyTriple {Any triple} specificTriple {Triple {value}s} specificDouble {Double {value}s} total {Total {value}} singleFace {Single {value}} other {}}",
@@ -930,16 +895,13 @@
         "dice": "{a}, {b}, {c}",
         "total": "Total {total}",
         "roll": "Roll {k} of {n}",
-        "history": "Last results",
-        "noHistory": "No rolls yet",
         "tile": "Rolled {dice}",
         "tilePaid": "Rolled {dice}, paid",
         "status": {
           "ready": "Put your chip on one area of the layout, then place the bet on the slip.",
           "waiting": "The dome is shaking. The dice settle when the random number arrives.",
           "falling": "The random number is in. The dice settle and the dome lifts."
-        },
-        "rule": "Three fair dice from Chainlink VRF. Small and Big lose on any triple. A single face pays for every die that shows it: {one}× for one, {two}× for two, {three}× for three. Pays include a {rate} house edge."
+        }
       },
       "slip": {
         "game": "Sic bo, {area}",
@@ -1057,8 +1019,6 @@
       "casino": "Go to the casino",
       "retry": "Try again",
       "activity": "Open in your activity",
-      "copy": "Copy link",
-      "copied": "Link copied.",
       "testnet": "A {chain} test network receipt. Test funds have no value.",
       "loading": "Printing the receipt…",
       "details": {
@@ -1086,6 +1046,14 @@
           "protocol": "Protocol fee"
         }
       }
+    },
+    "onChain": "On-chain proof",
+    "share": {
+      "label": "Share receipt",
+      "copied": "Link copied.",
+      "copiedOwn": "Link copied. It includes your wallet address as the referrer.",
+      "sharedOwn": "The link includes your wallet address as the referrer.",
+      "failed": "The link couldn't be copied."
     }
   },
   "portfolio": {

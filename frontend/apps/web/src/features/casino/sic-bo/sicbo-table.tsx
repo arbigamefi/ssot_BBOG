@@ -1,10 +1,11 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 
 import { figureOf, joined } from "../../../lib/amount";
-import { Felt, Figure, NetWin } from "../table/felt";
-import { SoundButton, useTableSound } from "../table/table-controls";
+import { Felt, Figure, LastResults } from "../table/felt";
+import { useSound } from "../table/sound";
 import { useHistory, useTable, type TableProps } from "../table/use-table";
 import { createRollMotion, type RollMotion } from "./roll-motion";
 import { useSicBoCopy, type Roll } from "./sicbo-copy";
@@ -42,18 +43,18 @@ export function SicBoTable({
   area: Area;
   onAreaChange: (area: Area) => void;
 } & TableProps<SicBoOutcome>) {
-  const { houseEdgeBps, houseEdgeRate, locked, outcome } = props;
+  const { houseEdgeBps, locked, outcome } = props;
   const copy = useSicBoCopy();
   const { t } = copy;
+  const tt = useTranslations("casino.table");
   const layoutId = React.useId();
-  const historyId = React.useId();
   const stageRef = React.useRef<HTMLDivElement>(null);
   const bowlRef = React.useRef<HTMLDivElement>(null);
   const domeRef = React.useRef<HTMLDivElement>(null);
   const dieRefs = React.useRef<Array<HTMLSpanElement | null>>([]);
   const shadowRefs = React.useRef<Array<HTMLSpanElement | null>>([]);
   const paidRef = React.useRef<HTMLSpanElement>(null);
-  const sound = useTableSound();
+  const sound = useSound();
 
   /** The dice whose true areas light, and whether your area won the bet. */
   const [hit, setHit] = React.useState<{ dice: Dice; won: boolean } | null>(null);
@@ -149,8 +150,6 @@ export function SicBoTable({
     return value ? joined(value) : "–";
   };
   const yourPays = pays(area);
-  const figure = "gap-2 @max-[460px]/felt:gap-0.5";
-  const size = "text-[26px] whitespace-nowrap @max-[460px]/felt:text-[20px]";
 
   const areaLabel = (target: Area) =>
     target.kind === "singleFace"
@@ -210,20 +209,36 @@ export function SicBoTable({
   return (
     <Felt
       table={table}
-      sound={sound}
       title={t("table.title")}
-      className="px-8 pt-6 pb-4 max-[720px]:px-3 max-[720px]:pt-[18px]"
-      hush="inset-0 [--hush-at:138px_130px] [--hush-size:200px_190px] @max-[460px]/felt:[--hush-at:86px_92px] @max-[460px]/felt:[--hush-size:140px_130px]"
-      rule={t("table.rule", {
-        one: paysText({ kind: "singleFace", value: 1 }, 1),
-        two: paysText({ kind: "singleFace", value: 1 }, 2),
-        three: paysText({ kind: "singleFace", value: 1 }, 3),
-        rate: houseEdgeRate
-      })}
-      paidRef={paidRef}
-      chips="[--chip-size:26px] @max-[460px]/felt:[--chip-size:20px]"
-    >
-      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-[26px] gap-y-3.5 @max-[460px]/felt:gap-x-3.5 @max-[460px]/felt:gap-y-2.5">
+      className="[--stage:240px]"
+      hush="inset-0 [--hush-at:50%_160px] [--hush-size:220px_190px] @max-[460px]/felt:[--hush-at:50%_146px] @max-[460px]/felt:[--hush-size:140px_130px]"
+      figures={
+        <>
+          <Figure label={tt("chance")} value={figureOf(areaChance(area))} suffix="%" />
+          <Figure label={tt("pays")} value={yourPays} suffix="×">
+            {yourPays && area.kind === "singleFace"
+              ? t("table.eachDie", { m: joined(yourPays) })
+              : null}
+          </Figure>
+        </>
+      }
+      results={
+        <LastResults className="table-dice-history">
+          {history.map((item) => (
+            <li key={item.id} data-paid={item.won || undefined}>
+              <span className="sr-only">
+                {t(item.won ? "table.tilePaid" : "table.tile", {
+                  dice: copy.diceText(item.dice)
+                })}
+              </span>
+              {item.dice.map((n, k) => (
+                <MiniDie key={k} n={n} />
+              ))}
+            </li>
+          ))}
+        </LastResults>
+      }
+      stage={
         <div ref={stageRef} aria-hidden="true" className="table-dish z-7">
           <div ref={bowlRef} data-c="bowl">
             <div data-c="dish" />
@@ -247,77 +262,11 @@ export function SicBoTable({
             <div ref={domeRef} data-c="dome" data-open="" />
           </div>
         </div>
-
-        <div className="grid min-w-0 gap-2.5 @max-[460px]/felt:gap-2">
-          <div className="flex flex-wrap gap-x-[22px] gap-y-2 @max-[460px]/felt:grid @max-[460px]/felt:gap-1">
-            <Figure label={t("table.yourBet")} className={figure}>
-              <span className="text-[22px] leading-[1.15] font-extrabold text-print @max-[460px]/felt:text-[17px]">
-                {copy.area(area)}
-              </span>
-            </Figure>
-            <Figure
-              label={t("table.chance")}
-              value={figureOf(areaChance(area))}
-              suffix="%"
-              size={size}
-              className={figure}
-            />
-            <Figure
-              label={t("table.pays")}
-              value={yourPays}
-              suffix="×"
-              size={size}
-              className={figure}
-            >
-              {yourPays && area.kind === "singleFace" ? (
-                <span className={`font-print leading-none font-extrabold text-print ${size}`}>
-                  {t("table.eachDie", { m: joined(yourPays) })}
-                </span>
-              ) : null}
-            </Figure>
-          </div>
-          <NetWin
-            table={table}
-            className="text-[32px] @max-[620px]/felt:text-[28px] @max-[460px]/felt:hidden"
-          />
-          <p
-            aria-hidden="true"
-            className="min-h-[2.8em] max-w-[24em] text-note leading-normal text-print-soft @max-[460px]/felt:hidden"
-          >
-            {status}
-          </p>
-          <div className="flex min-w-0 items-center gap-2.5 @max-[460px]/felt:flex-wrap @max-[460px]/felt:gap-1.5">
-            <SoundButton
-              sound={sound}
-              compact="w-8 flex-none justify-center px-0! [&_[data-label]]:sr-only @max-[460px]/felt:size-[30px]"
-            />
-            <div className="min-w-0">
-              <p id={historyId} className="sr-only">
-                {t("table.history")}
-              </p>
-              <ol aria-labelledby={historyId} className="table-dice-history">
-                {history.length === 0 ? (
-                  <li data-none>{t("table.noHistory")}</li>
-                ) : (
-                  history.map((item) => (
-                    <li key={item.id} data-paid={item.won || undefined}>
-                      <span className="sr-only">
-                        {t(item.won ? "table.tilePaid" : "table.tile", {
-                          dice: copy.diceText(item.dice)
-                        })}
-                      </span>
-                      {item.dice.map((n, k) => (
-                        <MiniDie key={k} n={n} />
-                      ))}
-                    </li>
-                  ))
-                )}
-              </ol>
-            </div>
-          </div>
-        </div>
-      </div>
-
+      }
+      status={status}
+      paidRef={paidRef}
+      chips="[--chip-size:26px] @max-[460px]/felt:[--chip-size:20px]"
+    >
       <div role="group" aria-labelledby={layoutId} className="table-layout">
         <span id={layoutId} className="sr-only">
           {t("table.layout")}

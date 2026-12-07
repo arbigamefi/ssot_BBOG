@@ -1,23 +1,19 @@
 "use client";
 
 import * as React from "react";
-import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 
+import { joined } from "../../../lib/amount";
 import { outcomeOf } from "../room/outcome";
 import { useGameRoom } from "../room/use-game-room";
 import type { RoomSetup } from "../room/use-room-setup";
 import { TableRoom, useTableFrame } from "../table/table-room";
 import { dice } from "./dice-game";
-import { withinBounds } from "./dice-rules";
+import { diceMultiplier, withinBounds } from "./dice-rules";
 import { useDiceSlip } from "./dice-slip";
 import { DiceTable } from "./dice-table";
 
-// The receipts and the rules sit below the room, so they load after it.
-const DiceReceipts = dynamic(() => import("./dice-sections").then((mod) => mod.DiceReceipts));
-const DiceRules = dynamic(() => import("./dice-sections").then((mod) => mod.DiceRules));
-
-/** The dice room: the scale and its line on the felt, then the latest receipts and the rules. */
+/** The dice room: the scale and its line on the felt. */
 export function DiceRoom({ setup }: { setup: RoomSetup }) {
   const t = useTranslations("casino.dice");
   const room = useGameRoom(dice, setup);
@@ -28,8 +24,13 @@ export function DiceRoom({ setup }: { setup: RoomSetup }) {
       room={room}
       frame={frame}
       slip={useDiceSlip(room)}
-      title={t("head.title")}
-      lede={t("head.lede")}
+      rules={{
+        play: t("rules.play"),
+        pays: t("rules.pays", {
+          rate: frame.houseEdgeRate,
+          pays: room.houseEdgeBps == null ? "—" : joined(diceMultiplier(50, room.houseEdgeBps))
+        })
+      }}
       table={
         <DiceTable
           direction={bet.direction}
@@ -40,9 +41,6 @@ export function DiceRoom({ setup }: { setup: RoomSetup }) {
           {...frame.tableProps}
         />
       }
-    >
-      <DiceReceipts room={room} testnet={frame.access === "testnet"} chainName={frame.chainName} />
-      <DiceRules room={room} houseEdgeRate={frame.houseEdgeRate} />
-    </TableRoom>
+    />
   );
 }

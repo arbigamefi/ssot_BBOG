@@ -524,64 +524,22 @@
         "off": "声音关"
       },
       "round": "第 {k} 局，共 {n} 局",
-      "switch": {
-        "label": "换一张桌子",
-        "all": "全部游戏"
-      }
-    },
-    "dice": {
-      "head": {
-        "title": "骰子",
-        "lede": "Chainlink VRF 从 1 到 100 里掷出一个数，球就停在这个数上。落在你这一边就赢。"
-      },
-      "table": {
-        "title": "牌桌",
-        "chance": "中奖概率",
-        "pays": "赔付",
-        "line": "分界线",
-        "valueText": "掷出 {from} 到 {to} 赢。中奖概率 {chance}%，赔付是下注额的 {pays} 倍。",
-        "side": "方向",
-        "under": "押小",
-        "over": "押大",
-        "range": "{from} 到 {to}",
-        "rule": "赔付 = 100 ÷ 赢的数字个数，扣 {rate} 庄家优势。球停在 Chainlink VRF 掷出的数上。",
-        "status": {
-          "ready": "拖动分界线，再选一边。",
-          "waiting": "正在等随机数。数到之前，球一直在滚。"
-        }
-      },
-      "slip": {
-        "game": "骰子，{from}–{to} 赢"
-      },
-      "receipt": {
-        "rolled": "掷出 {rolls}。",
-        "rolledRounds": "掷出 {rolls}，{count} 局赢 {won} 局。"
-      },
-      "receipts": {
-        "title": "最近的骰子凭证",
-        "lede": "真实的下注，赢的输的都有。每一张都能打开它的公开凭证。",
-        "ledeTestnet": "{chain} 测试网上真实的下注，赢的输的都有。每一张都能打开它的公开凭证。",
-        "bet": "第 {id} 注",
-        "desc": "{from}–{to} 赢{count, plural, =1 {} other {，共 # 局}}。掷出 {rolls}。{date}",
-        "net": "净结果",
-        "loading": "正在读取最近的凭证…",
-        "error": "最近的凭证暂时读不到。凭证都在链上，请一分钟后再试。",
-        "empty": "还没有结算的骰子下注。第一张会列在这里。"
+      "chance": "中奖概率",
+      "pays": "赔付",
+      "results": "最近结果",
+      "noResults": "还没有",
+      "bar": {
+        "games": "游戏",
+        "rules": "规则"
       },
       "rules": {
-        "title": "骰子怎么赔",
-        "lede": "整个游戏就是一份公开合约。下面逐条说明它做什么。",
-        "roll": {
-          "title": "掷数",
-          "body": "每一注，Chainlink VRF 发来一个随机数。合约用它为每一局算出 1 到 100 之间的一个数，谁也挑不了、换不了。"
+        "title": "{game}规则",
+        "close": "关闭规则",
+        "play": {
+          "title": "怎么玩"
         },
-        "line": {
-          "title": "你的分界线",
-          "body": "押小，掷出分界线或更小的数就赢；押大，掷出比分界线大的数就赢。中奖概率从 2% 到 97%；再高的话，赢了也拿不回比下注额更多的钱。"
-        },
-        "payout": {
-          "title": "赔付",
-          "body": "赢一局得到下注额乘以 100、再除以中奖概率，并从这笔赔付里扣除 {rate} 庄家优势。中奖概率 50% 时，就是下注额的 {pays} 倍。一注多局时，每局中奖金额向下取整，庄家优势按各局赔付之和一次扣除。"
+        "pays": {
+          "title": "怎么赔"
         },
         "limits": {
           "title": "限额",
@@ -598,26 +556,57 @@
         "contract": "查看合约",
         "hours": "{count, plural, other {# 小时}}",
         "minutes": "{count, plural, other {# 分钟}}"
+      },
+      "receipts": {
+        "title": "最近的凭证",
+        "lede": "真实的下注，赢的输的都有。每一张都能打开它的公开凭证。",
+        "ledeTestnet": "{chain} 测试网上真实的下注，赢的输的都有。每一张都能打开它的公开凭证。",
+        "bet": "第 {id} 注",
+        "net": "净结果",
+        "loading": "正在读取最近的凭证…",
+        "error": "最近的凭证暂时读不到。凭证都在链上，请一分钟后再试。",
+        "empty": "这张桌子还没有结算的下注。第一张会列在这里。"
+      }
+    },
+    "dice": {
+      "rules": {
+        "play": "Chainlink VRF 从 1 到 100 里掷出一个数，球就停在这个数上。落在你这一边就赢。押小，掷出分界线或更小的数就赢；押大，掷出比分界线大的数就赢。中奖概率从 2% 到 97%；再高的话，赢了也拿不回比下注额更多的钱。",
+        "pays": "赢一局得到下注额乘以 100、再除以中奖概率，并从这笔赔付里扣除 {rate} 庄家优势。中奖概率 50% 时，就是下注额的 {pays} 倍。一注多局时，每局中奖金额向下取整，庄家优势按各局赔付之和一次扣除。"
+      },
+      "table": {
+        "title": "牌桌",
+        "line": "分界线",
+        "valueText": "掷出 {from} 到 {to} 赢。中奖概率 {chance}%，赔付是下注额的 {pays} 倍。",
+        "side": "方向",
+        "under": "押小",
+        "over": "押大",
+        "range": "{from} 到 {to}",
+        "status": {
+          "ready": "拖动分界线，再选一边。",
+          "waiting": "正在等随机数。数到之前，球一直在滚。"
+        }
+      },
+      "slip": {
+        "game": "骰子，{from}–{to} 赢"
+      },
+      "receipt": {
+        "rolled": "掷出 {rolls}。",
+        "rolledRounds": "掷出 {rolls}，{count} 局赢 {won} 局。"
       }
     },
     "roulette": {
-      "head": {
-        "title": "轮盘",
-        "lede": "Chainlink VRF 从 0 到 36 里选出一个数，球就落进这个数的格子。你的筹码压着的任何一个数开出，你就赢。"
+      "rules": {
+        "play": "Chainlink VRF 从 0 到 36 里选出一个数，球就落进这个数的格子。你的筹码压着的任何一个数开出，你就赢。",
+        "pays": "一注覆盖你筹码压着的所有号码。开出其中任何一个，赔付 = 37 ÷ 覆盖的号码数，扣 {rate} 庄家优势。"
       },
       "table": {
         "title": "牌桌",
         "covered": "号码数",
-        "chance": "中奖概率",
-        "pays": "赔付",
-        "history": "最近结果",
-        "noHistory": "还没有开过",
         "clear": "清除筹码",
         "board": "下注区",
         "call": "买定离手",
         "column": "整列",
         "columnShort": "列",
-        "rule": "一注覆盖你筹码压着的所有号码。开出其中任何一个，赔付 = 37 ÷ 覆盖的号码数，扣 {rate} 庄家优势。",
         "status": {
           "ready": "在下注区放上筹码，再下注。",
           "all": "筹码已覆盖全部号码。拿掉一个才能下注。",
@@ -679,20 +668,16 @@
       }
     },
     "slots": {
-      "head": {
-        "title": "老虎机",
-        "lede": "Chainlink VRF 给三个转轴各挑一个符号，转轴从左到右依次停下。三个相同就赔，三个 7 赔得最多。"
+      "rules": {
+        "play": "Chainlink VRF 给三个转轴各挑一个符号，转轴从左到右依次停下。三个相同就赔，三个 7 赔得最多。",
+        "pays": "每个转轴停在 Chainlink VRF 挑的符号上，每个符号机会相同。赔付含本金，扣 {rate} 庄家优势：平均返还下注额的 {back}。"
       },
       "table": {
         "title": "机器",
         "top": "最高赔付",
-        "chance": "中奖概率",
-        "history": "最近结果",
-        "noHistory": "还没有转过",
         "paytable": "每一行赔多少",
         "any": "A",
         "odds": "{total} 次里 {count} 次",
-        "rule": "每个转轴停在 Chainlink VRF 挑的符号上，每个符号机会相同。赔付含本金，扣 {rate} 庄家优势：平均返还下注额的 {back}。",
         "lines": {
           "jackpot": "三个 7",
           "three": "其他三个相同",
@@ -730,20 +715,17 @@
       }
     },
     "keno": {
-      "head": {
-        "title": "基诺",
-        "lede": "选 1 到 5 个号码。Chainlink VRF 从 15 个球里摇出 5 个，摇中你的越多，拿回越多。"
+      "rules": {
+        "play": "选 1 到 5 个号码。Chainlink VRF 从 15 个球里摇出 5 个，摇中你的越多，拿回越多。",
+        "pays": "15 个球摇出 5 个。命中几个都有赔付；浅色的数字拿回的比下注额少。赔付含下注额，按局计算，扣 {rate} 庄家优势。"
       },
       "table": {
         "title": "牌桌",
         "picked": "已选",
-        "chance": "中奖概率",
         "top": "全中赔付",
         "board": "你的号码，最多 5 个",
         "spotPicked": "{n}，已选",
         "clear": "清除选号",
-        "history": "最近结果",
-        "noHistory": "还没有开过",
         "paystrip": "命中几个赔多少",
         "rows": {
           "hits": "命中",
@@ -752,7 +734,6 @@
         },
         "percent": "{value}%",
         "oneIn": "{n} 次 1 次",
-        "rule": "15 个球摇出 5 个。命中几个都有赔付；浅色的数字拿回的比下注额少。赔付含下注额，按局计算，扣 {rate} 庄家优势。",
         "status": {
           "ready": "选 1 到 5 个号码，再在下注单上下注。",
           "waiting": "正在等随机数。数到之前，球一直在翻滚。",
@@ -779,13 +760,12 @@
       }
     },
     "plinko": {
-      "head": {
-        "title": "弹珠台",
-        "lede": "Chainlink VRF 决定每一次弹跳：8 次公平的左或右。球落进哪个杯，就按那个杯赔；越靠两边，赔得越多。"
+      "rules": {
+        "play": "Chainlink VRF 决定每一次弹跳：8 次公平的左或右。球落进哪个杯，就按那个杯赔；越靠两边，赔得越多。",
+        "pays": "每一次弹跳都是 Chainlink VRF 给的公平左右。风险只改变每个杯赔多少，不改变球往哪走：每一档都是外侧六个杯赢。赔付含下注额，按球计算，扣 {rate} 庄家优势。"
       },
       "table": {
         "title": "牌桌",
-        "chance": "中奖概率",
         "outer": "最外两杯",
         "middle": "正中杯",
         "risk": "风险",
@@ -797,9 +777,6 @@
         "riskLabel": "{name}风险",
         "cups": "每个杯赔多少，球落进去的概率",
         "percent": "{value}%",
-        "history": "最近结果",
-        "noHistory": "还没有开过",
-        "rule": "每一次弹跳都是 Chainlink VRF 给的公平左右。风险只改变每个杯赔多少，不改变球往哪走：每一档都是外侧六个杯赢。赔付含下注额，按球计算，扣 {rate} 庄家优势。",
         "status": {
           "ready": "选好风险，再在下注单上下注。",
           "waiting": "正在等随机数。数到之前，球在托架里来回晃。",
@@ -823,14 +800,12 @@
       }
     },
     "coin": {
-      "head": {
-        "title": "抛硬币",
-        "lede": "猜正面还是反面。Chainlink VRF 抛硬币，落地是你猜的那一面，就拿回下注额的 1.96 倍。"
+      "rules": {
+        "play": "猜正面还是反面。Chainlink VRF 抛硬币，落地是你猜的那一面就赢。",
+        "pays": "硬币是公平的：Chainlink VRF 给每一面一半的概率。猜中赔两倍下注额，扣 {rate} 庄家优势。"
       },
       "table": {
         "title": "牌桌",
-        "chance": "中奖概率",
-        "pays": "猜中赔付",
         "call": "你猜哪一面",
         "face": {
           "heads": "正面",
@@ -838,11 +813,8 @@
         },
         "spot": "赔 {m}×",
         "spotLabel": "{face}，赔下注额的 {m} 倍",
-        "history": "最近结果",
-        "noHistory": "还没有抛过",
         "tile": "{face}",
         "tileMatch": "{face}，猜中",
-        "rule": "硬币是公平的：Chainlink VRF 给每一面一半的概率。猜中赔两倍下注额，扣 {rate} 庄家优势。",
         "status": {
           "ready": "把筹码放在正面或反面上，再在下注单上下注。",
           "waiting": "正在等随机数。数到之前，硬币一直在转。",
@@ -860,14 +832,12 @@
       }
     },
     "baccarat": {
-      "head": {
-        "title": "百家乐",
-        "lede": "押闲、押庄或押和。每张牌都由 Chainlink VRF 抽出，点数更接近 9 的一方赢。"
+      "rules": {
+        "play": "押闲、押庄或押和。每张牌都由 Chainlink VRF 抽出，点数更接近 9 的一方赢。",
+        "pays": "每张牌都是 Chainlink VRF 的一次独立抽取，花色只作展示。A 算 1 点，10 和人头牌算 0 点，总点数只看个位。和局时只有押和获赔，押闲或押庄的下注不退还。复算牌局时，第五个随机数预留给闲家，第六个预留给庄家，即使闲家停牌也一样。赔付已扣 {rate} 庄家优势。"
       },
       "table": {
         "title": "牌桌",
-        "chance": "中奖概率",
-        "pays": "赢了赔付",
         "bets": "你押哪一门",
         "side": {
           "player": "闲",
@@ -885,8 +855,6 @@
         },
         "spot": "赔 {m}×",
         "spotLabel": "押{side}，赔下注额的 {m} 倍，赢面 {chance}%",
-        "history": "最近结果",
-        "rule": "每张牌都是 Chainlink VRF 的一次独立抽取，花色只作展示。A 算 1 点，10 和人头牌算 0 点，总点数只看个位。和局时只有押和获赔，押闲或押庄的下注不退还。复算牌局时，第五个随机数预留给闲家，第六个预留给庄家，即使闲家停牌也一样。赔付已扣 {rate} 庄家优势。",
         "status": {
           "ready": "把筹码放在闲、庄或和上，再在下注单上下注。",
           "waiting": "牌已扣着发好，随机数到了就翻开。",
@@ -908,15 +876,12 @@
       }
     },
     "sicBo": {
-      "head": {
-        "title": "骰宝",
-        "lede": "三颗骰子扣在玻璃罩里。在桌面上选一个位置下注；Chainlink VRF 掷骰，所有被骰子说中的位置都会亮起。"
+      "rules": {
+        "play": "三颗骰子扣在玻璃罩里。在桌面上选一个位置下注；Chainlink VRF 掷骰，所有被骰子说中的位置都会亮起。",
+        "pays": "三颗公平的骰子，来自 Chainlink VRF。开出围骰时，押大、押小都输。单骰按出现的颗数赔：一颗 {one}×，两颗 {two}×，三颗 {three}×。赔付已扣 {rate} 庄家优势。"
       },
       "table": {
         "title": "牌桌",
-        "yourBet": "你押的",
-        "chance": "中奖概率",
-        "pays": "赢了赔付",
         "eachDie": "每颗 {m}×",
         "layout": "桌面：选一个位置",
         "area": "{kind, select, small {小} big {大} anyTriple {全围} specificTriple {围骰 {value}} specificDouble {对子 {value}} total {点数 {value}} singleFace {单骰 {value}} other {}}",
@@ -930,16 +895,13 @@
         "dice": "{a}、{b}、{c}",
         "total": "{total} 点",
         "roll": "第 {k} 次，共 {n} 次",
-        "history": "最近结果",
-        "noHistory": "还没有掷过",
         "tile": "开出 {dice}",
         "tilePaid": "开出 {dice}，中了",
         "status": {
           "ready": "把筹码放在桌面的一个位置上，再在下注单上下注。",
           "waiting": "骰盅在摇。随机数一到，骰子就停下。",
           "falling": "随机数到了，骰子停下，揭开骰盅。"
-        },
-        "rule": "三颗公平的骰子，来自 Chainlink VRF。开出围骰时，押大、押小都输。单骰按出现的颗数赔：一颗 {one}×，两颗 {two}×，三颗 {three}×。赔付已扣 {rate} 庄家优势。"
+        }
       },
       "slip": {
         "game": "骰宝，{area}",
@@ -1057,8 +1019,6 @@
       "casino": "前往游戏",
       "retry": "重试",
       "activity": "在你的记录中打开",
-      "copy": "复制链接",
-      "copied": "链接已复制。",
       "testnet": "{chain} 测试网凭证。测试资金没有价值。",
       "loading": "正在打印凭证…",
       "details": {
@@ -1086,6 +1046,14 @@
           "protocol": "协议费"
         }
       }
+    },
+    "onChain": "链上凭证",
+    "share": {
+      "label": "分享凭证",
+      "copied": "链接已复制。",
+      "copiedOwn": "链接已复制，里面带有你的钱包地址（作为推荐人）。",
+      "sharedOwn": "分享出去的链接带有你的钱包地址（作为推荐人）。",
+      "failed": "链接没能复制。"
     }
   },
   "portfolio": {

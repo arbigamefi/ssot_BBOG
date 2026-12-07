@@ -9,6 +9,7 @@
   position: relative;
   width: var(--bowl);
   height: var(--bowl);
+  margin: 6px auto;
   & [data-c="bowl"] {
     position: absolute;
     inset: 0;
@@ -211,7 +212,6 @@
 @utility table-layout {
   display: grid;
   gap: 8px;
-  margin-top: 16px;
   & > [data-row] {
     display: grid;
     gap: 6px;
@@ -245,7 +245,6 @@
   }
   @container felt (max-width: 460px) {
     gap: 6px;
-    margin-top: 12px;
     & > [data-row] {
       gap: 4px;
     }
@@ -459,38 +458,30 @@
 /* Sic bo's last results: a roll as three small dice, ringed when it paid (data-paid). */
 @utility table-dice-history {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 6px;
+  max-height: 96px;
   margin: 0;
-  padding: 0;
+  padding: 1px;
   overflow: hidden;
   list-style: none;
-  & > li {
+  & > li:has(.sicbo-die) {
     display: flex;
-    flex: none;
     gap: 2px;
-    padding: 3px;
+    padding: 4px;
     border-radius: 6px;
     box-shadow: inset 0 0 0 1px hsl(var(--paper) / 0.24);
   }
   & > li[data-paid] {
     box-shadow: inset 0 0 0 1.5px hsl(var(--paper));
   }
-  & > li[data-none] {
-    padding: 0;
-    box-shadow: none;
-    color: hsl(var(--paper) / 0.6);
-    font: 400 var(--text-note) / 1.4 var(--font-text);
-    white-space: nowrap;
-  }
   & .sicbo-die {
     width: 14px;
     height: 14px;
     padding: 2px;
   }
-  @container felt (max-width: 460px) {
-    & > li:nth-child(n + 3) {
-      display: none;
-    }
+  @container felt (max-width: 620px) {
+    max-height: 28px;
   }
 }

@@ -6,9 +6,8 @@ import { NextIntlClientProvider } from "next-intl";
 import type { BetRow } from "@ssot/bet-index/types";
 
 import en from "../../../i18n/locales/en/common.json";
-import type { GameRoom } from "../room/use-game-room";
-import type { DiceBet } from "./dice-rules";
-import { DiceReceipts } from "./dice-sections";
+import type { Room } from "../room/use-game-room";
+import { RoomReceipts } from "./room-receipts";
 
 vi.mock("next/link", () => ({
   default: ({ href, children, ...props }: any) => (
@@ -18,7 +17,7 @@ vi.mock("next/link", () => ({
   )
 }));
 
-describe("DiceReceipts", () => {
+describe("RoomReceipts", () => {
   it("dates a bet from the index's millisecond time", () => {
     const tx = `0x${"ab".repeat(32)}`;
     const row = {
@@ -41,14 +40,15 @@ describe("DiceReceipts", () => {
     render(
       <QueryClientProvider client={new QueryClient()}>
         <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
-          <DiceReceipts
+          <RoomReceipts
             room={
               {
                 chainId: 84532,
                 decimals: 6,
+                meta: { slug: "dice" },
                 recentBets: [row],
                 recentBetsStatus: "success"
-              } as GameRoom<DiceBet>
+              } as Room
             }
             testnet
             chainName="Base Sepolia"

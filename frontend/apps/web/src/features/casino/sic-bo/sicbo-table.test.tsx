@@ -14,7 +14,6 @@ function props(overrides: Partial<Props> = {}): Props {
     area: { kind: "small", value: 0 },
     onAreaChange: vi.fn(),
     houseEdgeBps: 200,
-    houseEdgeRate: "2%",
     locked: false,
     phase: "idle",
     outcome: null,
@@ -110,15 +109,14 @@ describe("SicBoTable", () => {
       })
     ).toBeDefined();
     expect(screen.getByText("Win chance").parentElement?.textContent).toContain("48.6%");
-    expect(screen.getByText("A win pays").parentElement?.textContent).toContain("2.01×");
-    expect(screen.getByText(/1.96× for one, 3.92× for two, 5.88× for three/)).toBeDefined();
+    expect(screen.getByText("Pays").parentElement?.textContent).toContain("2.01×");
     expect(document.querySelectorAll('.table-dish [data-c="die"]')).toHaveLength(3);
-    expect(screen.getByText("No rolls yet")).toBeDefined();
+    expect(screen.getByText("None yet")).toBeDefined();
   });
 
   it("shows a single face's pays per die, and moves your chip to the area you pick", () => {
     const { props: p, rerender } = renderTable({ area: { kind: "singleFace", value: 5 } });
-    expect(screen.getByText("A win pays").parentElement?.textContent).toContain("1.96× a die");
+    expect(screen.getByText("Pays").parentElement?.textContent).toContain("1.96× a die");
     fireEvent.click(cell("total", 9));
     expect(p.onAreaChange).toHaveBeenLastCalledWith({ kind: "total", value: 9 });
     rerender({ area: { kind: "total", value: 9 } });

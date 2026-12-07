@@ -1,11 +1,12 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 
 import { figureOf, joined } from "../../../lib/amount";
 import type { OutcomeOf } from "../room/outcome";
-import { Felt, Figure, NetWin } from "../table/felt";
-import { SoundButton, useTableSound } from "../table/table-controls";
+import { Felt, Figure, LastResults } from "../table/felt";
+import { useSound } from "../table/sound";
 import { useHistory, useTable, type TableProps } from "../table/use-table";
 import { flipsOf, useCoinCopy, type Flip } from "./coin-copy";
 import { CoinFace } from "./coin-face";
@@ -35,16 +36,16 @@ export function CoinTable({
   side: CoinSide;
   onSideChange: (side: CoinSide) => void;
 } & TableProps<CoinOutcome>) {
-  const { houseEdgeBps, houseEdgeRate, locked, outcome, hushed } = props;
+  const { houseEdgeBps, locked, outcome, hushed } = props;
   const copy = useCoinCopy();
   const { t } = copy;
+  const tt = useTranslations("casino.table");
   const callId = React.useId();
-  const historyId = React.useId();
   const callsRef = React.useRef<HTMLDivElement>(null);
   const coinRef = React.useRef<HTMLDivElement>(null);
   const shadowRef = React.useRef<HTMLDivElement>(null);
   const paidRef = React.useRef<HTMLSpanElement>(null);
-  const sound = useTableSound();
+  const sound = useSound();
 
   const [up, setUp] = React.useState<{ tails: boolean; won: boolean } | null>(null);
   const [landed, setLanded] = React.useState<Flip[]>([]);
@@ -121,25 +122,40 @@ export function CoinTable({
             : t("table.status.ready");
   const multiple = houseEdgeBps != null ? matchMultiplier(houseEdgeBps) : null;
   const multipleText = multiple ? joined(multiple) : "–";
-  const size = "text-[30px] @max-[460px]/felt:text-[24px]";
 
   return (
     <Felt
       table={table}
-      sound={sound}
       title={t("table.title")}
-      className="px-8 pt-7 pb-4 max-[720px]:px-3 max-[720px]:pt-[18px]"
-      hush="inset-0 [--hush-at:29%_42%] [--hush-size:clamp(170px,30cqi,260px)_clamp(170px,30cqi,260px)] @max-[620px]/felt:[--hush-at:50%_42%]"
-      rule={t("table.rule", { rate: houseEdgeRate })}
-      paidRef={paidRef}
-    >
-      <div className="grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-start gap-x-[26px] gap-y-3.5 [grid-template-areas:'stage_head'_'stage_foot'] @max-[620px]/felt:grid-cols-1 @max-[620px]/felt:[grid-template-areas:'head'_'stage'_'foot']">
-        <div className="flex min-w-0 flex-wrap gap-x-6 gap-y-2 [grid-area:head] @max-[460px]/felt:gap-x-[22px] @max-[460px]/felt:gap-y-1">
-          <Figure label={t("table.chance")} value={figureOf(COIN_CHANCE)} suffix="%" size={size} />
-          <Figure label={t("table.pays")} value={multiple} suffix="×" size={size} />
-        </div>
-
-        <div aria-hidden="true" className="table-coin z-7 [grid-area:stage]">
+      className="[--stage:320px]"
+      hush="inset-0 [--hush-at:50%_38%] [--hush-size:clamp(170px,30cqi,260px)_clamp(170px,30cqi,260px)] @max-[620px]/felt:[--hush-at:50%_42%]"
+      figures={
+        <>
+          <Figure label={tt("chance")} value={figureOf(COIN_CHANCE)} suffix="%" />
+          <Figure label={tt("pays")} value={multiple} suffix="×" />
+        </>
+      }
+      results={
+        <LastResults>
+          {history.map((item) => {
+            const up = item.tails ? "TAILS" : "HEADS";
+            return (
+              <li key={item.id} className="flex flex-none">
+                <span data-paid={item.match || undefined} className="table-minicoin">
+                  <span className="sr-only">
+                    {t(item.match ? "table.tileMatch" : "table.tile", {
+                      face: copy.face(up)
+                    })}
+                  </span>
+                  <CoinFace side={up} />
+                </span>
+              </li>
+            );
+          })}
+        </LastResults>
+      }
+      stage={
+        <div aria-hidden="true" className="table-coin z-7">
           <div data-c="ring" />
           <div ref={shadowRef} data-c="shadow" />
           <div ref={coinRef} data-c="coin">
@@ -154,63 +170,15 @@ export function CoinTable({
             </div>
           </div>
         </div>
-
-        <div className="grid min-w-0 gap-2.5 [grid-area:foot]">
-          <NetWin
-            table={table}
-            className="text-[34px] @max-[620px]/felt:text-[28px] @max-[460px]/felt:hidden"
-          />
-          <p
-            aria-hidden="true"
-            className="min-h-[1.45em] max-w-[22em] text-note leading-normal text-print-soft @max-[460px]/felt:hidden"
-          >
-            {status}
-          </p>
-          <div className="flex min-w-0 items-center gap-2.5">
-            <SoundButton
-              sound={sound}
-              compact="w-8 flex-none justify-center px-0! [&_[data-label]]:sr-only @max-[460px]/felt:size-[30px]"
-            />
-            <div className="min-w-0">
-              <p id={historyId} className="sr-only">
-                {t("table.history")}
-              </p>
-              <ol
-                aria-labelledby={historyId}
-                className="m-0 flex list-none flex-nowrap gap-[5px] overflow-hidden p-0"
-              >
-                {history.length === 0 ? (
-                  <li className="text-note whitespace-nowrap text-print-soft">
-                    {t("table.noHistory")}
-                  </li>
-                ) : (
-                  history.map((item) => {
-                    const up = item.tails ? "TAILS" : "HEADS";
-                    return (
-                      <li key={item.id} className="flex flex-none">
-                        <span data-paid={item.match || undefined} className="table-minicoin">
-                          <span className="sr-only">
-                            {t(item.match ? "table.tileMatch" : "table.tile", {
-                              face: copy.face(up)
-                            })}
-                          </span>
-                          <CoinFace side={up} />
-                        </span>
-                      </li>
-                    );
-                  })
-                )}
-              </ol>
-            </div>
-          </div>
-        </div>
-      </div>
-
+      }
+      status={status}
+      paidRef={paidRef}
+    >
       <div
         ref={callsRef}
         role="group"
         aria-labelledby={callId}
-        className="mt-[18px] grid grid-cols-2 gap-3 @max-[460px]/felt:mt-3 @max-[460px]/felt:gap-2"
+        className="grid grid-cols-2 gap-3 @max-[460px]/felt:gap-2"
       >
         <span id={callId} className="sr-only">
           {t("table.call")}

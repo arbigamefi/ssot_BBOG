@@ -79,33 +79,38 @@ table shows "Game not found".
 
 ### Layout
 
-- **Changing tables.** Across the top, under the site state, a row of every open game as a small
-  felt table with its name, in the lobby's order, yours lit, and "All games" at the end
-  (`features/casino/table/table-switch.tsx`). Where it does not fit it scrolls sideways and
-  starts on your own table. A bet left open still settles and prints in the portfolio.
-- **Desktop.** The game's head above the table on the left; the table takes the rest of the
-  width. On the right a paper column of 360–400px: a thin paper slot level with the top of the
+- **The room bar** (`features/casino/table/room-bar.tsx`). Under the site state, one line: every
+  open game by name, in the lobby's order, yours underlined, and at the right end Rules and Sound
+  (icons alone on a phone). Where the games do not fit they scroll sideways and start on your own.
+  The bar names the game, so the page title is for screen readers only. A bet left open still
+  settles and prints in the portfolio.
+- **The rules** open on a slip (`rules-slip.tsx`), never on the felt: how to play, what it pays,
+  the smallest stake and most rounds, the fees, and the refund, with the game's contract.
+- **One felt for every game** (`table/felt.tsx`), at least 610px tall on a desktop: the bet's
+  figures in Doto at the top left, the last results at the top right, the game between them; then
+  one line for the net amount of a win and the dealer's call, with the table's own button at its
+  right end (Clear chips, Clear picks); and the betting layout along the player's edge. At 620px
+  or less the figures and results share a row and the game goes under them.
+- **Desktop.** The table takes the width. On the right a paper column of 360–400px: a thin paper slot level with the top of the
   felt, one status line above the slot (a 7px light and its text), and the slip and receipt
   hanging from the slot, top-aligned with the felt. Only the slot of the printer is drawn.
 - **Tablet (up to 1080px).** The table first, then the slot and the slip under it.
-- **Phone (up to 720px).** No slot and no lede under the game's name. The slip is a sheet docked to the bottom of the screen.
+- **Phone (up to 720px).** No slot. The slip is a sheet docked to the bottom of the screen.
   Closed, it shows one summary line, the stake input and the main button, so the table and the
   button share the screen; after a result it shows the rolled number, the net result, and Bet
   again and Change bet. Tapping the summary opens the full slip or receipt. The page leaves room
   at the bottom for the sheet.
+- **Recent receipts.** Under every room, the latest bets on that game, each linking its receipt.
 
 ### The table (dice)
 
 - Indigo felt with a fine noise under one overhead lamp, a padded dark rail, and a carved lane.
-- Printed on the felt in paper-white ink: the 1–100 scale, Win chance and Pays in Doto, two
-  betting spots ("Roll under, 1 to N" and "Roll over, N+1 to 100") with a chip on the chosen
-  one, and a small rule along the bottom edge ("Pays 100 ÷ the winning numbers, less a 2% house
-  edge. The ball stops on the number Chainlink VRF rolls."). The winning numbers are a field of
-  printed dots in the lane.
+- Printed on the felt in paper-white ink: the 1–100 scale, Win chance and Pays in Doto, and two
+  betting spots ("Roll under, 1 to N" and "Roll over, N+1 to 100") with a chip on the chosen one.
+  The winning numbers are a field of printed dots in the lane.
 - A paper puck on a dashed cut sets the line; it is dragged, and a keyboard range carries the
   same value. Win chance is 2%–97% (under 2–97, over 3–98).
-- The top right holds the sound switch (off by default), the net amount of a win, and one status
-  line. Under a 640px felt that group wraps under the figures.
+
 - **The ball follows the bet's chain state.** While the random number is awaited it rolls back
   and forth along the whole scale and the readout above it shows only the number under it. When
   the number arrives it rolls on at the speed it has until it has room to slow down, slows to the
@@ -123,8 +128,7 @@ table shows "Game not found".
   and the six outside bets (1–18, Even, red, black, Odd, 19–36).
 - **One bet is the union of the chips.** Each spot the player taps gets a chip; the numbers under
   all chips are one bet that pays `floor(stake × 37 ÷ k)` on any of its `k` numbers, less the
-  release's house edge. Win chance is printed to one decimal; the figures (Numbers, Win chance,
-  Pays) sit between the wheel and the layout. The table opens with a chip on red.
+  release's house edge. Win chance is printed to one decimal; The figures are Win chance, Pays and Numbers. The table opens with a chip on red.
 - Hover, keyboard focus or a 380ms long press previews the numbers a spot covers; a long press
   places no chip. Clear chips empties the layout. An empty layout or one that covers all 37
   numbers cannot be bet, and the slip says why.
@@ -146,10 +150,8 @@ table shows "Game not found".
   in the table's two inks, navy and lacquer red, like an old reel strip.
 - Under the machine the pay table is printed on the felt: three lines, each with its tiles, its
   name, how often it comes up ("1 in 512", "7 in 512", "168 in 512") and what it pays, the stake
-  included and the release's house edge taken (64×, 16× and 2× gross). On a phone the odds sit
-  under the name. A rule along the bottom gives the house edge and the average return.
-- Top prize and Win chance (34.4%, 176 in 512) sit in Doto beside the sound switch, the net
-  amount of a win and the status line. A pair is a net win.
+  included and the release's house edge taken (64×, 16× and 2× gross). On a phone the odds sit under the name.
+- The figures are Win chance (34.4%, 176 in 512) and Top prize. A pair is a net win.
 - **The reels follow the bet's chain state** (`12-motion.md` §5): they spin at full speed until
   the number arrives, then stop left to right on their symbols, each with a small bounce.
 - The line a result hits lights up and so do the reels that make it. With several rounds the
@@ -165,13 +167,11 @@ table shows "Game not found".
 
 - The same felt, rail and lamp. The hero is a glass blower: a round globe with a chrome rim, two
   collars and a stand, holding fifteen ivory balls; a glass tube rises from its top and runs over
-  to a rack of five slots beside it. On a wide felt it takes about 60% of the width and spans two
-  rows; at 620px it moves under the figures (at most 420px wide), on a phone it is at most 284px.
-- Beside it: Picked, Win chance (at least one hit that pays more than the stake: 24.2% for three
-  picks with a 2% edge) and All hit pays in Doto, then the net amount of a win and the status
-  line (hidden on a phone). Under them the board: fifteen numbers in three rows of five, each a
-  48px spot (40px on a phone) that takes a chip when picked. A sixth pick is refused with a hint.
-  Clear picks, the sound switch and the last 10 results ("2/3") share one row.
+  to a rack of five slots beside it.
+- The figures are Win chance (at least one hit that pays more than the stake: 24.2% for three picks
+  with a 2% edge), All hit pays and Picked; results read "2/3". The board is fifteen numbers in one
+  row, or in rows of five on a narrow felt, each taking a chip when picked. A sixth pick is refused
+  with a hint.
 - Under both the pay strip is printed on the felt: a column for each number of hits from 0 to the
   numbers picked, with what it pays per round (stake included, house edge taken, rounded down)
   and how often it comes up ("26.4%", or "1 in 3003"). A pay below the stake is printed soft, so
@@ -193,18 +193,15 @@ table shows "Game not found".
 - The same felt, rail and lamp. The hero is a pin board set into the felt like the slots window: a
   recessed well with eight rows of ivory pins, the outer pins making the triangle and the last
   row's pins standing on the walls of nine cups. A chrome cradle at the top holds the lacquer-red
-  ball over a gate. On a wide felt the board takes the left column (1.9 to 1) and spans two rows;
-  at 620px it moves under the figures (at most 440px wide), on a phone it takes the full width.
+  ball over a gate.
 - Under the well, a column under each cup, the pays are printed on the felt: what the cup pays per
   ball (stake included, house edge taken, rounded down to three figures: 24.12 prints as 24.1) and
   how often a ball lands there (0.4%, 3.1%, 10.9%, 21.9%, 27.3%). A pay below the stake is printed
   soft, so a partial refund never reads as a win.
-- Beside it: Win chance (28.9% at every risk with a 2% edge: the outer six cups win), Outer cups
-  and Middle cup in Doto, then the risk as three tabs (Low, Medium, High; the chosen one is a
-  paper tab, and they lock while a bet is out), the net amount of a win and the status line
-  (hidden on a phone), and the sound switch beside the last 10 results ("8.10×"). On a phone the
-  figures sit in one row and the risk tabs beside their label. The felt rule says risk changes
-  what the cups pay, never where the ball goes.
+- The figures are Win chance (28.9% at every risk with a 2% edge: the outer six cups win), Outer
+  cups and Middle cup; results read "8.10×". The risk is three tabs along the player's edge (Low,
+  Medium, High; the chosen one is a paper tab, and they lock while a bet is out). The rules say
+  risk changes what the cups pay, never where the ball goes.
 - **The ball follows the bet's chain state** (`12-motion.md` §5): it rocks in its cradle until the
   number arrives, then falls along the eight bounces the number chose, lighting each pin it hits
   and leaving a dotted trace, and bounces to rest in its cup. With several balls they rain down
@@ -222,12 +219,9 @@ table shows "Game not found".
 
 - The same felt, rail and lamp, seen from above. The hero is the coin over a ring printed on the
   felt: a thick token with a reeded edge, heads ivory with a navy sun, tails lacquer red with an
-  ivory moon, with no words on either face. The coin is 184px (140px on a phone); on a wide felt
-  it takes the left column (1.25 to 1) and spans two rows, and at 620px it moves under the
-  figures.
-- Beside it: Win chance (50.0%) and "A match pays" (1.96× at a 2% edge) in Doto, the net amount of
-  a win and the status line (hidden on a phone), and the sound switch beside the last 12 results
-  as small coins, the ones that matched your call ringed.
+  ivory moon, with no words on either face. The coin is 184px (140px on a phone).
+- The figures are Win chance (50.0%) and Pays (1.96× at a 2% edge); results are small coins, the
+  ones that matched your call ringed.
 - **The call is two spots printed on the felt** under the coin: Heads and Tails, each with a small
   coin and "Pays 1.96×". Your chip sits on the chosen spot (on a phone, on its top-right corner);
   the spots lock while a bet is out.
@@ -244,9 +238,8 @@ table shows "Game not found".
 
 ### The table (baccarat)
 
-- The same felt, rail and lamp, seen from above with the dealer's side at the top: a dark shoe at
-  the top right showing the next card's back, Win chance and "A win pays" in Doto for your side
-  beside it, then the Player and Banker hands, each a frame printed on the felt with its name, its
+- The same felt, rail and lamp, seen from above with the dealer's side at the top: a dark shoe
+  showing the next card's back, Win chance and Pays for your side, then the Player and Banker hands, each a frame printed on the felt with its name, its
   total in Doto and dashed card spots. The third spot lies sideways, outside the first two; on a
   felt of 620px or less it goes under them.
 - The cards are ivory with navy and lacquer-red ink and a navy lattice back with a paper border;
@@ -262,10 +255,9 @@ table shows "Game not found".
   rule says so. For several hands the cards are swept and the next hand is dealt, and the
   status reads "Hand k of n". On a phone the felt scrolls to the top after the bet.
 - The winning hand's frame and its spot light; the other hand dims, and a tie lights both. A tie
-  loses Player and Banker bets, and the rule printed on the felt says so, with the card values and
-  that suits are for show (the contract draws ranks only; suits are random in the browser, the
+  loses Player and Banker bets; the rules say so, with the card values and that suits are for show (the contract draws ranks only; suits are random in the browser, the
   same on the felt and the receipt).
-- Beside the sound switch, a bead road of the last results: six beads a column, twelve columns,
+- The results are a bead road of the last results: six beads a column, twelve columns,
   Player a blue bead, Banker red, a tie paper, the newest ringed.
 - Results read "Banker wins, 9 to 6. You backed Banker." (or "Last hand: Banker wins, 9 to 6. 2 of
   3 hands won."). The receipt prints the last hand under it, card by card, red for hearts and
@@ -275,10 +267,10 @@ table shows "Game not found".
 
 ### The table (sic bo)
 
-- The same felt, rail and lamp. At the top left a dark dish under a glass dome with a highlight, a
+- The same felt, rail and lamp. In the middle a dark dish under a glass dome with a highlight, a
   rim and a knob, 212px across (148px on a phone); three ivory dice of 40px (30px) lie in it, navy
-  pips with the one and the four in lacquer red. Beside it your bet's name, Win chance and "A win
-  pays" in Doto; for a single face it reads "1.96× a die".
+  pips with the one and the four in lacquer red. The figures are Win
+  chance and Pays.
 - **The layout is printed on the felt below**, as at a real table, in four rows: Small (4 to 10),
   Any triple and Big (11 to 17); the six doubles and six triples as small dice; the totals 4 to 17
   (two rows of seven on a felt of 620px or less); the single faces 1 to 6. Each area prints its
@@ -291,10 +283,9 @@ table shows "Game not found".
   several rolls the dome comes down again, shakes and lifts on the next roll, and the status reads
   "Roll k of n". On a phone the felt scrolls to the top after the bet.
 - Every area the dice make true lights, whatever you bet on; your chip turns red only on a net
-  win. The rule printed under the layout says the dice are fair VRF dice, that Small and Big lose
+  win. The rules say the dice are fair VRF dice, that Small and Big lose
   on any triple, and what a single face pays for one, two and three dice.
-- Beside the sound switch, the last results as three small dice each, a paid roll ringed: eight on
-  a wide felt, two on a phone, this visit only.
+- The results are three small dice each, a paid roll ringed, this visit only.
 - Results read "Total 14. You bet Big." after three small dice (or "Last roll, total 6. 1 of 3
   rolls paid."). The slip's line for a single face lists what one, two and three dice pay.
 - Only a net win is paid in chips, stacked on your chip at its own size.
@@ -311,6 +302,8 @@ The slip is one sheet through the whole bet, with no overlays:
    the ball rolls.
 3. **Print.** When the table has shown the result (`12-motion.md` §5) the receipt prints out of the slot ("Printing receipt", fast
    blink, then "Receipt printed"), is stamped "Paid to wallet" or "Settled" and has a torn edge.
+   It can be shared from its net result: the system's share sheet on a phone, a copied link
+   elsewhere. The full proof is one link away ("On-chain proof"), on the receipt's own page.
 4. **Tear off.** "Bet again" or "Change bet" tears the receipt off first; the room's recent
    receipts list the bet once the bet index has it.
 

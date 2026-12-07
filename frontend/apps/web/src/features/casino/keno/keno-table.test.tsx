@@ -13,7 +13,6 @@ function props(overrides: Partial<Props> = {}): Props {
     picks: [1, 2, 3],
     onPicksChange: vi.fn(),
     houseEdgeBps: 200,
-    houseEdgeRate: "2%",
     locked: false,
     phase: "idle",
     outcome: null,
@@ -91,7 +90,6 @@ describe("KenoTable", () => {
       "2.2%"
     ]);
     expect(screen.getByText("Win chance").parentElement?.textContent).toContain("24.2%");
-    expect(screen.getByText(/less a 2% house edge/)).toBeDefined();
     expect(document.querySelectorAll("[data-ball]")).toHaveLength(15);
   });
 
@@ -107,7 +105,7 @@ describe("KenoTable", () => {
     const calls = vi.mocked(p.onPicksChange).mock.calls.length;
     fireEvent.click(spot(9));
     expect(vi.mocked(p.onPicksChange).mock.calls).toHaveLength(calls);
-    expect(screen.getByText("Up to 5 numbers. Take one off to change.")).toBeDefined();
+    expect(screen.getAllByText("Up to 5 numbers. Take one off to change.").length).toBe(2);
     expect(spot(9).hasAttribute("data-dim")).toBe(true);
 
     fireEvent.click(screen.getByRole("button", { name: "Clear picks" }));
