@@ -8,7 +8,7 @@ import { useCompliance } from "../../app-shell/compliance";
 import { SECTION_GRID } from "../../components/page-styles";
 import { TERMS_VERSION } from "../../config/legal";
 import { SUPPORT_EMAIL } from "../../config/site";
-import { FOCUS_ON_CARBON, FOCUS_ON_PAPER, LINK } from "../casino/table-room/styles";
+import { FOCUS_ON_CARBON, FOCUS_ON_PAPER, LINK } from "../casino/table/styles";
 import { ANALYTICS_SECTION, LEGAL_LAYOUT, LEGAL_NAV, type LegalSlug } from "./content";
 
 function indices(count: number) {

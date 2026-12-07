@@ -9,7 +9,7 @@ import {
   FOCUS_ON_PAPER,
   LINE_BUTTON,
   MAIN_BUTTON
-} from "../../features/casino/table-room/styles";
+} from "../../features/casino/table/styles";
 import { useCompliance } from "./ComplianceProvider";
 import { formatUntil } from "./format-until";
 

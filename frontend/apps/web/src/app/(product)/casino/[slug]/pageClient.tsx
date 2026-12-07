@@ -2,62 +2,42 @@
 
 import * as React from "react";
 import dynamic from "next/dynamic";
-import { useTranslations } from "next-intl";
 
-import { GameClosedState, GameMissingState } from "../../../../features/casino/room/game-closed";
-import { useGameRoom, type GameRoom } from "../../../../features/casino/room/use-game-room";
-import { getLocalizedGameName } from "./pageClient-helpers";
+import type { GameSlug } from "../../../../features/casino/games";
+import { useRoomSetup, type RoomSetup } from "../../../../features/casino/room/use-room-setup";
+import { GameMissingState } from "../../../../features/casino/table/game-closed";
 
 // Each room loads with its own game only, so one game's table never weighs on another's page.
-const DiceRoom = dynamic(() =>
-  import("../../../../features/casino/dice-room/dice-room").then((mod) => mod.DiceRoom)
-);
-const RouletteRoom = dynamic(() =>
-  import("../../../../features/casino/roulette-room/roulette-room").then((mod) => mod.RouletteRoom)
-);
-const SlotsRoom = dynamic(() =>
-  import("../../../../features/casino/slots-room/slots-room").then((mod) => mod.SlotsRoom)
-);
-const KenoRoom = dynamic(() =>
-  import("../../../../features/casino/keno-room/keno-room").then((mod) => mod.KenoRoom)
-);
-const PlinkoRoom = dynamic(() =>
-  import("../../../../features/casino/plinko-room/plinko-room").then((mod) => mod.PlinkoRoom)
-);
-const CoinRoom = dynamic(() =>
-  import("../../../../features/casino/coin-room/coin-room").then((mod) => mod.CoinRoom)
-);
-const BaccaratRoom = dynamic(() =>
-  import("../../../../features/casino/baccarat-room/baccarat-room").then((mod) => mod.BaccaratRoom)
-);
-const SicBoRoom = dynamic(() =>
-  import("../../../../features/casino/sicbo-room/sicbo-room").then((mod) => mod.SicBoRoom)
-);
-
-/** Every game's room, all in Carbon copy. */
-const ROOMS: Record<string, React.ComponentType<{ room: GameRoom }>> = {
-  dice: DiceRoom,
-  roulette: RouletteRoom,
-  slots: SlotsRoom,
-  keno: KenoRoom,
-  plinko: PlinkoRoom,
-  "coin-toss": CoinRoom,
-  baccarat: BaccaratRoom,
-  "sic-bo": SicBoRoom
+const ROOMS: Record<GameSlug, React.ComponentType<{ setup: RoomSetup }>> = {
+  dice: dynamic(() =>
+    import("../../../../features/casino/dice/dice-room").then((mod) => mod.DiceRoom)
+  ),
+  roulette: dynamic(() =>
+    import("../../../../features/casino/roulette/roulette-room").then((mod) => mod.RouletteRoom)
+  ),
+  slots: dynamic(() =>
+    import("../../../../features/casino/slots/slots-room").then((mod) => mod.SlotsRoom)
+  ),
+  keno: dynamic(() =>
+    import("../../../../features/casino/keno/keno-room").then((mod) => mod.KenoRoom)
+  ),
+  plinko: dynamic(() =>
+    import("../../../../features/casino/plinko/plinko-room").then((mod) => mod.PlinkoRoom)
+  ),
+  "coin-toss": dynamic(() =>
+    import("../../../../features/casino/coin-toss/coin-room").then((mod) => mod.CoinRoom)
+  ),
+  baccarat: dynamic(() =>
+    import("../../../../features/casino/baccarat/baccarat-room").then((mod) => mod.BaccaratRoom)
+  ),
+  "sic-bo": dynamic(() =>
+    import("../../../../features/casino/sic-bo/sicbo-room").then((mod) => mod.SicBoRoom)
+  )
 };
 
-export { getCasinoRoomPendingStates } from "../../../../features/casino/room/use-game-room";
-
-export function GamePageClient({ slug }: { slug: string }) {
-  const t = useTranslations();
-  const room = useGameRoom(slug);
-  const { game, release, casinoPoolAsset } = room;
-
-  if (!release || !game || !casinoPoolAsset) return <GameMissingState />;
-  // No bet panel for a disabled game: it takes no new bets, but accepted ones still settle.
-  if (room.casinoRound.gameDisabled)
-    return <GameClosedState gameName={getLocalizedGameName(t, game)} />;
-
-  const Room = ROOMS[game.slug];
-  return Room ? <Room room={room} /> : <GameMissingState />;
+export function GamePageClient({ slug }: { slug: GameSlug }) {
+  const setup = useRoomSetup(slug);
+  if (!setup) return <GameMissingState />;
+  const Room = ROOMS[slug];
+  return <Room setup={setup} />;
 }

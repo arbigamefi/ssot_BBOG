@@ -7,7 +7,7 @@ import type { Address } from "@ssot/ssot/sdk";
 import { getCasinoAccess, isBettingClosed } from "../../../app-shell/casino-access";
 import { SECTION_GRID } from "../../../components/page-styles";
 import { useAffiliateBets } from "../../../features/betting/useAffiliateBets";
-import { RoomStrip } from "../../../features/casino/table-room/room-strip";
+import { RoomStrip } from "../../../features/casino/table/room-strip";
 import { useChainName } from "../../../features/portfolio/portfolio-head";
 import { EarnedSection } from "../../../features/rewards/earned-section";
 import { LinkSlip } from "../../../features/rewards/link-slip";

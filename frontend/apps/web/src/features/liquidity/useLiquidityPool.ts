@@ -10,7 +10,7 @@ import { isLpDepositEnabledForChain } from "../../app-shell/casino-access";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
 import { useSSOTSDK } from "../../ssot/sdk";
 import { getPoolAssetContext, type PoolAssetContext } from "../assets/pool-asset";
-import { parseDecimalToUnits } from "../betting/model/units";
+import { parseDecimalToUnits } from "../assets/units";
 import { thrownErrorMessage, TxCopyError, txErrorMessage } from "../tx/tx-error-copy";
 import { useTxConfirming } from "../tx/useTxConfirming";
 import { depositBlock, parseDepositAmount, parseWithdrawalPercent } from "./slip-model";

@@ -1,7 +1,7 @@
 import * as React from "react";
 
-import type { CasinoModuleSlug } from "./modules";
-import { EUROPEAN_WHEEL_ORDER, RED_NUMBER_SET } from "./room/model";
+import type { GameSlug } from "./games";
+import { pocketColour, WHEEL_ORDER } from "./roulette/roulette-rules";
 
 // Each lobby table's piece, drawn at rest on a 240 × 160 felt (lobby concept v1): the coins, the
 // dice lane, the wheel, the cards, the dice under their dome, the reels, the pin board and the
@@ -231,20 +231,23 @@ function Roulette() {
       <circle cx={cx} cy={cy} r="68" style={paint("groove")} />
       <circle cx={cx} cy={cy} r="68" style={stroke("paper", 0.16)} />
       <g className="table-tile-turn">
-        {EUROPEAN_WHEEL_ORDER.map((n, k) => {
+        {WHEEL_ORDER.map((n, k) => {
           const a0 = k * seg - 90 - seg / 2;
           const a1 = a0 + seg;
           const [x0, y0] = polar(cx, cy, 46, a0);
           const [x1, y1] = polar(cx, cy, 60, a0);
           const [x2, y2] = polar(cx, cy, 60, a1);
           const [x3, y3] = polar(cx, cy, 46, a1);
-          const pocket = n === 0 ? "green" : RED_NUMBER_SET.has(n) ? "red" : "black";
+          const colour = pocketColour(n);
           return (
             <path
               key={n}
               d={`M${x0} ${y0}L${x1} ${y1}A60 60 0 0 1 ${x2} ${y2}L${x3} ${y3}A46 46 0 0 0 ${x0} ${y0}Z`}
               strokeWidth="0.6"
-              style={{ fill: tk(`pocket-${pocket}`), stroke: tk("paper", 0.35) }}
+              style={{
+                fill: tk(`pocket-${colour === "zero" ? "green" : colour}`),
+                stroke: tk("paper", 0.35)
+              }}
             />
           );
         })}
@@ -533,7 +536,7 @@ function Keno() {
   );
 }
 
-const PIECES: Record<CasinoModuleSlug, () => React.ReactElement> = {
+const PIECES: Record<GameSlug, () => React.ReactElement> = {
   "coin-toss": Coin,
   dice: Dice,
   roulette: Roulette,
@@ -545,7 +548,7 @@ const PIECES: Record<CasinoModuleSlug, () => React.ReactElement> = {
 };
 
 /** A game's piece on its lobby table. Decorative: the tile's link names the game. */
-export function TableVignette({ slug }: { slug: CasinoModuleSlug }) {
+export function TableVignette({ slug }: { slug: GameSlug }) {
   const Piece = PIECES[slug];
   return (
     <svg

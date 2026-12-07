@@ -7,8 +7,8 @@ import { NFT_WITHDRAWAL_ONE, type DomainDepositPosition } from "@ssot/ssot/domai
 import { getAppChain } from "../../app-shell/chain-registry";
 import { requestWalletConnect } from "../../app-shell/wallet-connect-events";
 import { formatLocalDateTime } from "../../i18n/format";
-import { formatUnits } from "../betting/model/units";
-import { DIVIDER, LINE_BUTTON, LINK, MAIN_BUTTON } from "../casino/table-room/styles";
+import { formatUnits } from "../assets/units";
+import { DIVIDER, LINE_BUTTON, LINK, MAIN_BUTTON } from "../casino/table/styles";
 import { PrintedFigure } from "../receipt/printed-figure";
 import { splitAmount } from "../receipt/receipt";
 import { formatTokenAmount } from "../assets/format";

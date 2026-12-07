@@ -1,6 +1,6 @@
 import type { Address } from "@ssot/ssot/sdk";
 
-import { formatUnits } from "../betting/model/units";
+import { formatUnits } from "./units";
 
 export type ReleaseAssetLike = {
   address?: string;

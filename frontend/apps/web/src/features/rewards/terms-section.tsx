@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { HEADING, SECTION_GRID } from "../../components/page-styles";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
-import { DIVIDER } from "../casino/table-room/styles";
+import { DIVIDER } from "../casino/table/styles";
 import { exactAmount } from "../receipt/receipt";
 import { useRewardPool, useRewardTerms } from "./useRewards";
 

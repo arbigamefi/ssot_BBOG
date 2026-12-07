@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 
 import { BottomStrip } from "../../components/overlay";
 import { OUTLINE_ON_CARBON } from "../../components/page-styles";
-import { FOCUS_ON_CARBON, LINK } from "../../features/casino/table-room/styles";
+import { FOCUS_ON_CARBON, LINK } from "../../features/casino/table/styles";
 import { useCompliance } from "./ComplianceProvider";
 
 /**

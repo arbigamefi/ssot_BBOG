@@ -2,37 +2,11 @@ import * as React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { isCasinoModuleSlug } from "../../../../features/casino/modules";
+import { gameKey, isGameSlug } from "../../../../features/casino/games";
 import { SITE_URL } from "../../../../config/site";
 import { buildPageMetadata } from "../../../../i18n/metadata";
 import { getRequestI18n } from "../../../../i18n/request";
 import { GamePageClient } from "./pageClient";
-
-function localizedGameName(
-  messages: Awaited<ReturnType<typeof getRequestI18n>>["messages"],
-  slug: string
-) {
-  switch (slug) {
-    case "dice":
-      return messages.casino.room.names.dice;
-    case "roulette":
-      return messages.casino.room.names.roulette;
-    case "coin-toss":
-      return messages.casino.room.names.coinToss;
-    case "keno":
-      return messages.casino.room.names.keno;
-    case "plinko":
-      return messages.casino.room.names.plinko;
-    case "slots":
-      return messages.casino.room.names.slots;
-    case "baccarat":
-      return messages.casino.room.names.baccarat;
-    case "sic-bo":
-      return messages.casino.room.names.sicBo;
-    default:
-      return slug;
-  }
-}
 
 export async function generateMetadata({
   params
@@ -40,13 +14,13 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  if (!isCasinoModuleSlug(slug)) notFound();
+  if (!isGameSlug(slug)) notFound();
 
   const { messages } = await getRequestI18n();
   return buildPageMetadata(
     messages,
     "casinoRoom",
-    { game: localizedGameName(messages, slug) },
+    { game: messages.casino.room.names[gameKey(slug)] },
     { path: `/casino/${slug}` }
   );
 }
@@ -54,7 +28,7 @@ export async function generateMetadata({
 export default async function GameRoomPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
 
-  if (!isCasinoModuleSlug(slug)) {
+  if (!isGameSlug(slug)) {
     notFound();
   }
 
@@ -62,7 +36,7 @@ export default async function GameRoomPage({ params }: { params: Promise<{ slug:
   // links the page into the site's knowledge graph (publisher → homepage org).
   // Description is reused from page metadata so there is no duplicated copy.
   const { messages } = await getRequestI18n();
-  const name = localizedGameName(messages, slug);
+  const name = messages.casino.room.names[gameKey(slug)];
   const metadata = buildPageMetadata(
     messages,
     "casinoRoom",

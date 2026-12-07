@@ -1024,53 +1024,6 @@
         "title": "Oyun bulunamadı",
         "body": "Bu oyun bu ağda henüz yok."
       },
-      "warnings": {
-        "vrfTimeout": "Çekiliş bekleniyor... rastgelelik test ağlarında 30-120s sürebilir."
-      },
-      "result": {
-        "actions": {
-          "close": "Kapat",
-          "share": "Paylaş",
-          "nativeShare": "Sistem paylaşımı",
-          "shareToX": "X'te paylaş",
-          "shareToTelegram": "Telegram'da paylaş",
-          "shareToWhatsApp": "WhatsApp'ta paylaş",
-          "linkCopied": "Bağlantı kopyalandı"
-        }
-      },
-      "errors": {
-        "quoteFailed": "VRF ücreti tahmin edilemedi.",
-        "readRoundFailed": "Canlı tur durumu okunamadı.",
-        "roundNotFound": "Bu tur henüz mevcut GameHub'da görünmüyor. Yeni bahis yapmadan önce işlemi kontrol edin.",
-        "manualSettleFailed": "Manuel ödeme başarısız.",
-        "refundFailed": "İade başarısız.",
-        "sdkNotReady": "Oynamaya başlamak için cüzdanı bağlayın.",
-        "transactionFailedShort": "İşlem başarısız",
-        "transactionFailed": "İşlem başarısız. Lütfen tekrar deneyin.",
-        "reconcileFailed": "Mutabakat başarısız",
-        "bindFailed": "Bağlama başarısız",
-        "rouletteSelectionRequired": "Rulet tahtasında en az bir sayı veya bahis türü seçin.",
-        "kenoSelectionRequired": "Keno ızgarasında en az 1 sayı seçin.",
-        "kenoSelectionInvalid": "1 ile 15 arasında 1 ila 5 Keno sayısı seçin.",
-        "mainnetRiskInDisabled": "Casino ana ağ bahisleri, frontend erişim onayı tamamlanana kadar devre dışı.",
-        "invalidCasinoPool": "Seçili varlık havuzu kullanılamıyor. Başka bir varlık seçin.",
-        "noActiveCasinoPool": "Şu anda bu ağda aktif casino oyunu yok."
-      },
-      "poolStatus": {
-        "full": "Havuz açık pozisyon sınırına ulaştı. Mevcut bir bahis sonuçlandırıldıktan sonra yenileyin.",
-        "noLiquidity": "Havuzda şu anda yeni bahisleri kabul edecek LP sermayesi yok.",
-        "invalidAccounting": "Havuz muhasebesi kullanılamıyor veya tutarsız. Yeni bahisler devre dışı.",
-        "gameUnavailable": "Oyunun kabul koşulları veya ücret teklifi doğrulanamadı. Bahis yapmadan önce yenileyin.",
-        "invalidCount": "Seçilen tur sayısı bu oyunun güncel sınırını aşıyor. Daha az tur seçin.",
-        "playerLimit": "Bu havuzda {count} açık bahsiniz var. Biri sonuçlandıktan sonra yenisini yapın.",
-        "inactive": "{symbol} havuzu şu anda yeni bahis almıyor. Yapılmış bahisler yine sonuçlandırılır."
-      },
-      "feedback": {
-        "houseEdgeChanged": "Güncel kasa payı kabul ettiğiniz oranı aşıyor. Yeniden bahis yapmadan önce yenileyip oranı kontrol edin.",
-        "playerLimit": "Bu havuzda izin verilen en fazla açık bahse zaten sahipsiniz. Biri sonuçlandıktan sonra yenisini yapın.",
-        "gameClosed": "Bu oyun kapandı ve yeni bahis almıyor. Kapanmadan önce yapılan bahisler yine sonuçlandırılır.",
-        "inactive": "Bu havuz şu anda yeni bahis almıyor. Yapılmış bahisler yine kontrol edilebilir veya sonuçlandırılabilir."
-      },
       "closed": {
         "title": "{game} kapandı.",
         "body": "Kapanmadan önce yapılan bahisler yine sonuçlandırılır ve fişleri erişilebilir kalır.",

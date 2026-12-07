@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { requestWalletConnect } from "../../app-shell/wallet-connect-events";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
 import { useSSOTSDK } from "../../ssot/sdk";
-import { DIVIDER, LINE_BUTTON, MAIN_BUTTON } from "../casino/table-room/styles";
+import { DIVIDER, LINE_BUTTON, MAIN_BUTTON } from "../casino/table/styles";
 import { useChainName } from "../portfolio/portfolio-head";
 import { shortId } from "../receipt/receipt";
 import { buildShareIntentUrl, buildShareUrl } from "../share/share-link";

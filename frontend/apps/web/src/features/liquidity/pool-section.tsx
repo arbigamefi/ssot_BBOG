@@ -4,7 +4,7 @@ import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { getExplorerAddressUrl } from "../../app-shell/chain-registry";
-import { FOCUS_ON_PAPER, LINK } from "../casino/table-room/styles";
+import { FOCUS_ON_PAPER, LINK } from "../casino/table/styles";
 import { PrintedFigure } from "../receipt/printed-figure";
 import { splitAmount } from "../receipt/receipt";
 import { formatTokenAmount, shortHex } from "../assets/format";

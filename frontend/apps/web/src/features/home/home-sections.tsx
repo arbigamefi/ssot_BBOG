@@ -13,7 +13,7 @@ import {
 } from "../../components/page-styles";
 import { OFFICIAL_CHANNELS, SEPOLIA_CASINO_URL, TESTNET_USDC_FAUCET } from "../../config/site";
 import { GameStubList, type GameStub } from "../casino/game-stubs";
-import { FOCUS_ON_CARBON, FOCUS_ON_PAPER, LINK } from "../casino/table-room/styles";
+import { FOCUS_ON_CARBON, FOCUS_ON_PAPER, LINK } from "../casino/table/styles";
 import { PrintedFigure } from "../receipt/printed-figure";
 import type { SignedAmount } from "../receipt/receipt";
 

@@ -12,8 +12,8 @@ import { requestWalletConnect } from "../../app-shell/wallet-connect-events";
 import { PAPER_BUTTON, SECTION_GRID } from "../../components/page-styles";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
 import { useSSOTSDK } from "../../ssot/sdk";
-import { RoomStrip } from "../casino/table-room/room-strip";
-import { FOCUS_ON_CARBON } from "../casino/table-room/styles";
+import { RoomStrip } from "../casino/table/room-strip";
+import { FOCUS_ON_CARBON } from "../casino/table/styles";
 
 export function useChainName() {
   const { chainId } = useRelease();

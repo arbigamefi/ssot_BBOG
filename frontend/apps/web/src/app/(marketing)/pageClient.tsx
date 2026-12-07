@@ -7,9 +7,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { getCasinoAccess, isBettingClosed } from "../../app-shell/casino-access";
 import { getAppChain, getExplorerAddressUrl } from "../../app-shell/chain-registry";
 import { useRecentBets } from "../../features/betting/useRecentBets";
-import { gameKey } from "../../features/casino/game-key";
 import { useGameStubs } from "../../features/casino/game-stubs";
-import { isCasinoModuleSlug } from "../../features/casino/modules";
+import { gameKey, isGameSlug } from "../../features/casino/games";
 import {
   BetSteps,
   ClosedDock,
@@ -55,7 +54,7 @@ export function HomePageClient() {
       const asset = (row.asset && assetByAddress.get(row.asset.toLowerCase())) || fallbackAsset;
       const slug = row.gameId ? slugById.get(row.gameId.toLowerCase()) : undefined;
       // The printer shows settled bets; refunds and voids have their own receipts.
-      if (row.state !== "finalized" || !asset || !slug || !isCasinoModuleSlug(slug)) continue;
+      if (row.state !== "finalized" || !asset || !slug || !isGameSlug(slug)) continue;
       const receipt = receiptFromRow(row, { chainId, decimals: asset.decimals });
       if (!receipt) continue;
       printable.push({

@@ -8,7 +8,7 @@ import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
 import { useOverlayController } from "../components/overlay";
 import { LanguageList, LanguageMenu } from "./LanguageMenu";
-import { FOCUS_ON_CARBON } from "../features/casino/table-room/styles";
+import { FOCUS_ON_CARBON } from "../features/casino/table/styles";
 import { SITE_NAV, getSiteSection, type SiteSection } from "./site-nav";
 import { WalletHeaderMenu } from "./WalletHeaderMenu";
 

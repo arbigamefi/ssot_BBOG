@@ -4,7 +4,7 @@ import type { CasinoOutcome } from "@ssot/ssot/domain";
 import type { BetRow } from "@ssot/ssot/bets";
 
 import { getExplorerTxUrl } from "../../app-shell/chain-registry";
-import type { CasinoRoundResult } from "../casino/room/resolution";
+import type { CasinoRoundResult } from "../casino/room/use-result";
 import { buildReceiptPath } from "./receipt-path";
 
 // The receipt every bet prints, as data (docs/design/04-page-blueprints.md §1). The home page's

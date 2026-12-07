@@ -1,6 +1,6 @@
 import { NFT_WITHDRAWAL_ONE, type LPStatus } from "@ssot/ssot/domain";
 
-import { parseDecimalToUnits } from "../betting/model/units";
+import { parseDecimalToUnits } from "../assets/units";
 
 /** Why the slip cannot deposit, most fundamental first. */
 export type DepositBlock =

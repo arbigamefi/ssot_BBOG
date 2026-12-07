@@ -21,8 +21,8 @@ import {
   TESTNET_USDC_FAUCET
 } from "../../config/site";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
-import { RoomStrip } from "../casino/table-room/room-strip";
-import { FOCUS_ON_CARBON, FOCUS_ON_PAPER, LINK } from "../casino/table-room/styles";
+import { RoomStrip } from "../casino/table/room-strip";
+import { FOCUS_ON_CARBON, FOCUS_ON_PAPER, LINK } from "../casino/table/styles";
 
 /** Questions by the moment a player asks them (`support.groups` in every locale). */
 export const SUPPORT_GROUPS = [

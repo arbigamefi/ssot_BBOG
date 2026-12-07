@@ -4,7 +4,7 @@ import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { useCasinoTimeseries } from "../casino/useCasinoStats";
-import { FOCUS_ON_PAPER } from "../casino/table-room/styles";
+import { FOCUS_ON_PAPER } from "../casino/table/styles";
 import { PrintedFigure } from "../receipt/printed-figure";
 import { splitAmount } from "../receipt/receipt";
 import { formatTokenAmount } from "../assets/format";

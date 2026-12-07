@@ -1,4 +1,4 @@
-import { formatUnits } from "../betting/model/units";
+import { formatUnits } from "./units";
 
 export function shortHex(value?: string) {
   if (!value) return "—";

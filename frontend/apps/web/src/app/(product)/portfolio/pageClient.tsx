@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 
 import { HEADING, OUTLINE_ON_CARBON, SECTION_GRID } from "../../../components/page-styles";
 import { getExplorerAddressUrl } from "../../../app-shell/chain-registry";
-import { FOCUS_ON_PAPER, LINK, MAIN_BUTTON } from "../../../features/casino/table-room/styles";
+import { FOCUS_ON_PAPER, LINK, MAIN_BUTTON } from "../../../features/casino/table/styles";
 import { isOpenBet, type BetLine } from "../../../features/portfolio/bet-line";
 import { BetStubs } from "../../../features/portfolio/bet-list";
 import { ClaimSummary } from "../../../features/portfolio/claim-slip";

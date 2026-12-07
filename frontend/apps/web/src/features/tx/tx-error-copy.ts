@@ -1,8 +1,8 @@
 import type { DomainError } from "@ssot/ssot";
 
 /**
- * Localized copy for a failed write or read outside the casino room (the room keeps
- * `casino.room.feedback`). The SDK's English `message` and any thrown provider text are never shown:
+ * Localized copy for a failed write or read outside the casino room (the room has
+ * `betErrorKind`). The SDK's English `message` and any thrown provider text are never shown:
  * they are developer text and may carry provider details.
  */
 export type TxErrorCopyKey =

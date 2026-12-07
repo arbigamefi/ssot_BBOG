@@ -9,7 +9,7 @@ import { requestWalletConnect } from "../../app-shell/wallet-connect-events";
 import { formatLocalDateTime } from "../../i18n/format";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
 import { useSSOTSDK } from "../../ssot/sdk";
-import { DIVIDER, LINE_BUTTON, MAIN_BUTTON } from "../casino/table-room/styles";
+import { DIVIDER, LINE_BUTTON, MAIN_BUTTON } from "../casino/table/styles";
 import { ReceiptClaim } from "../receipt/receipt-claim";
 import { useSendTx } from "../tx/useSendTx";
 import { useChainName } from "./portfolio-head";

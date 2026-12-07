@@ -8,7 +8,7 @@ import type { BetRow } from "@ssot/ssot/bets";
 import { HEADING, SECTION_GRID } from "../../components/page-styles";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
 import type { AffiliateBetsResponse } from "../betting/responses";
-import { FOCUS_ON_PAPER } from "../casino/table-room/styles";
+import { FOCUS_ON_PAPER } from "../casino/table/styles";
 import { useGameName } from "../casino/use-game-name";
 import { betLine, isOpenBet, type BetStatus } from "../portfolio/bet-line";
 import { useLocalTime } from "../portfolio/portfolio-head";

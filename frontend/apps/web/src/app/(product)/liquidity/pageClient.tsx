@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { getCasinoAccess } from "../../../app-shell/casino-access";
 import { getAppChain } from "../../../app-shell/chain-registry";
 import { SECTION_GRID } from "../../../components/page-styles";
-import { RoomStrip } from "../../../features/casino/table-room/room-strip";
+import { RoomStrip } from "../../../features/casino/table/room-strip";
 import { HistorySection } from "../../../features/liquidity/history-section";
 import { LiquiditySlip } from "../../../features/liquidity/liquidity-slip";
 import { PoolSection } from "../../../features/liquidity/pool-section";

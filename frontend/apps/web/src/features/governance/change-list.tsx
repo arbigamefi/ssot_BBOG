@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { getExplorerTxUrl } from "../../app-shell/chain-registry";
 import { formatLocalDateTime } from "../../i18n/format";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
-import { formatUnits } from "../betting/model/units";
+import { formatUnits } from "../assets/units";
 import { describeGovernanceCall, shortAddress } from "./describe";
 import type { GovernanceOperationView, GovernanceQueueResponse } from "./types";
 import type { groupOperations } from "./useGovernance";

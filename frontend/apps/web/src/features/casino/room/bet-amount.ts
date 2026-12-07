@@ -1,4 +1,4 @@
-import { parseDecimalToUnits } from "../../betting/model/units";
+import { parseDecimalToUnits } from "../../assets/units";
 
 const DECIMAL_INPUT_PATTERN = /[^\d.]/g;
 

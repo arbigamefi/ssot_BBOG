@@ -12,7 +12,7 @@ import { getAppChain, getExplorerAddressUrl } from "../../app-shell/chain-regist
 import { OUTLINE_ON_CARBON, PAPER_BUTTON, SECTION_GRID } from "../../components/page-styles";
 import { useSSOTSDK } from "../../ssot/sdk";
 import { readCasinoOutcome } from "../casino/room/outcome";
-import { FOCUS_ON_CARBON } from "../casino/table-room/styles";
+import { FOCUS_ON_CARBON } from "../casino/table/styles";
 import { useGameName } from "../casino/use-game-name";
 import { buildShareUrl } from "../share/share-link";
 import { describeOutcome } from "./outcome";

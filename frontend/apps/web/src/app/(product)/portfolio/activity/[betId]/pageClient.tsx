@@ -15,7 +15,7 @@ import {
   SECTION_GRID
 } from "../../../../../components/page-styles";
 import { isTerminalBetState } from "../../../../../features/betting/bet-state";
-import { DIVIDER, FOCUS_ON_PAPER, LINK } from "../../../../../features/casino/table-room/styles";
+import { DIVIDER, FOCUS_ON_PAPER, LINK } from "../../../../../features/casino/table/styles";
 import { useGameName } from "../../../../../features/casino/use-game-name";
 import { BetActions } from "../../../../../features/portfolio/bet-actions";
 import { betResult, betSteps, type BetStep } from "../../../../../features/portfolio/bet-progress";

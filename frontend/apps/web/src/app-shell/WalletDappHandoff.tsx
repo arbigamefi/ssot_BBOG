@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import { FOCUS_ON_PAPER, LINK } from "../features/casino/table-room/styles";
+import { FOCUS_ON_PAPER, LINK } from "../features/casino/table/styles";
 import { useActiveChain } from "./ActiveChainProvider";
 import { isMobileBrowser, isWalletBrowser } from "./mobile-wallet-browser";
 import {

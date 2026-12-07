@@ -2,6 +2,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import * as React from "react";
+import { NextIntlClientProvider } from "next-intl";
+
+import en from "../../../../i18n/locales/en/common.json";
 
 const state = {
   release: null as any,
@@ -55,38 +58,8 @@ vi.mock("../../../../app-shell/wallet-entry-context", () => ({
   })
 }));
 
-vi.mock("next-intl", () => ({
-  useLocale: () => "en",
-  useTranslations: (namespace?: string) => (relativeKey: string) =>
-    ({
-      "casino.room.empty.title": "Game not found",
-      "casino.room.empty.body": "This game isn’t available on this network yet.",
-      "casino.room.names.dice": "Precision Dice",
-      "casino.room.names.roulette": "European Roulette",
-      "casino.room.names.coinToss": "Coin Toss",
-      "casino.room.names.keno": "Keno Draft",
-      "casino.room.names.plinko": "Plinko",
-      "casino.room.names.slots": "Slots",
-      "casino.room.names.baccarat": "Baccarat",
-      "casino.room.names.sicBo": "Sic Bo",
-      "casino.room.closed.title": "This game is closed.",
-      "casino.room.closed.body":
-        "Bets placed before it closed still settle, and their receipts stay available.",
-      "casino.room.closed.viewBets": "View your bets",
-      "casino.room.closed.browse": "Browse open games",
-      "casino.dice.head.title": "Dice",
-      "casino.roulette.head.title": "Roulette",
-      "casino.coin.head.title": "Coin toss",
-      "casino.baccarat.head.title": "Baccarat",
-      "casino.sicBo.head.title": "Sic bo",
-      "casino.table.strip.preview": "Preview. Betting isn't open yet.",
-      "casino.table.strip.testnet": "Test network. Test tokens have no value.",
-      "casino.table.action.telegram": "Join on Telegram",
-      "casino.table.slip.label": "Bet slip"
-    })[namespace ? `${namespace}.${relativeKey}` : relativeKey] ?? relativeKey
-}));
-
-import { GamePageClient, getCasinoRoomPendingStates } from "./pageClient";
+import type { GameSlug } from "../../../../features/casino/games";
+import { GamePageClient } from "./pageClient";
 
 const MOCK_RELEASE = {
   name: "Base Sepolia",
@@ -164,12 +137,14 @@ const MOCK_BETS = [
 ];
 
 // The app provides a query client.
-function renderRoom(slug: string) {
+function renderRoom(slug: GameSlug) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
-    <QueryClientProvider client={queryClient}>
-      <GamePageClient slug={slug} />
-    </QueryClientProvider>
+    <NextIntlClientProvider locale="en" messages={en}>
+      <QueryClientProvider client={queryClient}>
+        <GamePageClient slug={slug} />
+      </QueryClientProvider>
+    </NextIntlClientProvider>
   );
 }
 
@@ -190,104 +165,25 @@ describe("GamePageClient", () => {
     expect(screen.getByRole("heading", { name: "Game not found" })).toBeDefined();
   });
 
-  it("separates wallet transaction progress from game-stage waiting animation", () => {
-    expect(
-      getCasinoRoomPendingStates({
-        isLocalPending: false,
-        isTransactionActive: true,
-        isOutcomeTracking: false,
-        hasStageReveal: false,
-        hasCasinoOutcome: false
-      })
-    ).toEqual({
-      isBetPanelPending: true,
-      isStagePending: false
-    });
-
-    expect(
-      getCasinoRoomPendingStates({
-        isLocalPending: false,
-        isTransactionActive: false,
-        isOutcomeTracking: true,
-        hasStageReveal: false,
-        hasCasinoOutcome: false
-      })
-    ).toEqual({
-      isBetPanelPending: true,
-      isStagePending: true
-    });
-
-    expect(
-      getCasinoRoomPendingStates({
-        isLocalPending: true,
-        isTransactionActive: false,
-        isOutcomeTracking: false,
-        hasStageReveal: false,
-        hasCasinoOutcome: false
-      })
-    ).toEqual({
-      isBetPanelPending: true,
-      isStagePending: false
-    });
-
-    expect(
-      getCasinoRoomPendingStates({
-        isLocalPending: false,
-        isTransactionActive: false,
-        isOutcomeTracking: true,
-        hasStageReveal: true,
-        hasCasinoOutcome: false
-      })
-    ).toEqual({
-      isBetPanelPending: true,
-      isStagePending: false
-    });
-
-    expect(
-      getCasinoRoomPendingStates({
-        isLocalPending: false,
-        isTransactionActive: false,
-        isOutcomeTracking: false,
-        hasStageReveal: true,
-        hasCasinoOutcome: true
-      })
-    ).toEqual({
-      isBetPanelPending: true,
-      isStagePending: false
-    });
-
-    expect(
-      getCasinoRoomPendingStates({
-        isLocalPending: false,
-        isTransactionActive: false,
-        isOutcomeTracking: false,
-        hasStageReveal: false,
-        hasCasinoOutcome: true,
-        isResultVisible: true
-      })
-    ).toEqual({
-      isBetPanelPending: true,
-      isStagePending: false
-    });
-  });
-
   it("labels the room testnet on an open test chain and drops the strip on an open main chain", async () => {
     vi.stubEnv("NEXT_PUBLIC_CASINO_RISK_IN_ENABLED", "true");
     state.release = MOCK_RELEASE;
     const { unmount } = renderRoom("sic-bo");
-    expect(await screen.findByText("Test network. Test tokens have no value.")).toBeDefined();
+    expect(
+      await screen.findByText("Base Sepolia test network. Test USDC has no value.")
+    ).toBeDefined();
     expect(screen.queryByText("Preview. Betting isn't open yet.")).toBeNull();
     unmount();
 
     state.chainId = 8453;
     renderRoom("sic-bo");
     expect(await screen.findByRole("heading", { level: 1, name: "Sic bo" })).toBeDefined();
-    expect(screen.queryByText("Test network. Test tokens have no value.")).toBeNull();
+    expect(screen.queryByText("Base Sepolia test network. Test USDC has no value.")).toBeNull();
     state.chainId = 84532;
     vi.unstubAllEnvs();
   });
 
-  it("renders dice as the Carbon copy room", async () => {
+  it("renders dice", async () => {
     state.release = MOCK_RELEASE;
     state.bets = MOCK_BETS;
 
@@ -302,39 +198,15 @@ describe("GamePageClient", () => {
     );
   });
 
-  it("renders roulette as the Carbon copy room", async () => {
+  it.each([
+    ["roulette", "Roulette"],
+    ["coin-toss", "Coin toss"],
+    ["baccarat", "Baccarat"],
+    ["sic-bo", "Sic bo"]
+  ] as const)("renders %s", async (slug, title) => {
     state.release = MOCK_RELEASE;
-
-    renderRoom("roulette");
-
-    expect(await screen.findByRole("heading", { level: 1, name: "Roulette" })).toBeDefined();
-    expect(screen.getByRole("article", { name: "Bet slip" })).toBeDefined();
-  });
-
-  it("renders coin toss as the Carbon copy room", async () => {
-    state.release = MOCK_RELEASE;
-
-    renderRoom("coin-toss");
-
-    expect(await screen.findByRole("heading", { level: 1, name: "Coin toss" })).toBeDefined();
-    expect(screen.getByRole("article", { name: "Bet slip" })).toBeDefined();
-  });
-
-  it("renders baccarat as the Carbon copy room", async () => {
-    state.release = MOCK_RELEASE;
-
-    renderRoom("baccarat");
-
-    expect(await screen.findByRole("heading", { level: 1, name: "Baccarat" })).toBeDefined();
-    expect(screen.getByRole("article", { name: "Bet slip" })).toBeDefined();
-  });
-
-  it("renders sic bo as the Carbon copy room", async () => {
-    state.release = MOCK_RELEASE;
-
-    renderRoom("sic-bo");
-
-    expect(await screen.findByRole("heading", { level: 1, name: "Sic bo" })).toBeDefined();
+    renderRoom(slug);
+    expect(await screen.findByRole("heading", { level: 1, name: title })).toBeDefined();
     expect(screen.getByRole("article", { name: "Bet slip" })).toBeDefined();
   });
 
@@ -366,7 +238,7 @@ describe("GamePageClient", () => {
     renderRoom("dice");
 
     expect(await screen.findByTestId("game-closed")).toBeDefined();
-    expect(screen.getByText("This game is closed.")).toBeDefined();
+    expect(screen.getByText("Dice is closed.")).toBeDefined();
     expect(
       screen.getByText(
         "Bets placed before it closed still settle, and their receipts stay available."

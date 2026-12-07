@@ -1,7 +1,6 @@
 // Class strings every Carbon copy page shares (docs/design/01-brand.md).
 
-import { FOCUS_ON_CARBON } from "../features/casino/table-room/styles";
-
+import { FOCUS_ON_CARBON } from "../features/casino/table/styles";
 
 /** Every section sits on one 12-column grid inside the page width. */
 export const SECTION_GRID =

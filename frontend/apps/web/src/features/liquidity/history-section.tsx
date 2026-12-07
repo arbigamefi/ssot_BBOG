@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import type { VaultProviderLedgerEntry } from "@ssot/ssot/sdk";
 
 import { getExplorerTxUrl } from "../../app-shell/chain-registry";
-import { FOCUS_ON_PAPER, LINK } from "../casino/table-room/styles";
+import { FOCUS_ON_PAPER, LINK } from "../casino/table/styles";
 import { formatTokenAmount, shortHex } from "../assets/format";
 import { HEADING, SECTION_GRID } from "../../components/page-styles";
 import type { LiquidityPool } from "./useLiquidityPool";

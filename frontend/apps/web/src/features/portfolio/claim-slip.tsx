@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { useRelease } from "../../ssot/release/ReleaseProvider";
 import { useSSOTSDK } from "../../ssot/sdk";
-import { DIVIDER, LINE_BUTTON, MAIN_BUTTON } from "../casino/table-room/styles";
+import { DIVIDER, LINE_BUTTON, MAIN_BUTTON } from "../casino/table/styles";
 import { exactAmount } from "../receipt/receipt";
 import { useChainName } from "./portfolio-head";
 import { useClaimActions, type ClaimAmount, type Claims, type PoolClaims } from "./useClaims";

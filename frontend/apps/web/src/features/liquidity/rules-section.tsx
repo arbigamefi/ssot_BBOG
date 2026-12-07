@@ -2,7 +2,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { FOCUS_ON_CARBON, LINK } from "../casino/table-room/styles";
+import { FOCUS_ON_CARBON, LINK } from "../casino/table/styles";
 import { GovernanceQueue } from "../governance/governance-queue";
 import { HEADING, SECTION_GRID } from "../../components/page-styles";
 
