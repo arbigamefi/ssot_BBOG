@@ -31,7 +31,7 @@ if (rpc) {
     throw new Error("BANK_ANVIL_RPC must be an isolated http://127.0.0.1 Anvil endpoint.");
   }
 }
-const repo = fileURLToPath(new URL("../../../../../../", import.meta.url));
+const repo = fileURLToPath(new URL("../../../../../", import.meta.url));
 const ONE = 1_000_000_000_000n;
 const DAY = 86_400n;
 const FIRST_ID = 1n << 40n;
