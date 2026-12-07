@@ -243,10 +243,10 @@
     },
     "contact": {
       "title": "Ainda precisa de ajuda?",
-      "lede": "Pergunte no Telegram ou no X. Se for sobre uma aposta, inclua o link do recibo.",
+      "lede": "Escreva para nós ou pergunte no Telegram ou no X. Se for sobre uma aposta, inclua o link do recibo.",
       "telegram": "Perguntar no Telegram",
       "x": "Perguntar no X",
-      "safety": "Estas são nossas únicas contas oficiais. Ninguém da ArbiGameFi vai pedir sua frase de recuperação ou chave privada."
+      "safety": "Só este endereço e estas duas contas são oficiais. Ninguém da ArbiGameFi vai pedir sua frase de recuperação ou chave privada."
     }
   },
   "metadata": {
@@ -460,79 +460,129 @@
         "title": "Termos de Serviço",
         "description": "Estes termos regem o acesso ao frontend da ArbiGameFi e resumem as regras on-chain que se aplicam a apostas e a depósitos nos pools. Os contratos aplicam essas regras; quando esta página e um contrato divergirem, prevalece o contrato.",
         "highlights": {
-          "0": "O frontend é uma interface para sistemas públicos on-chain; os contratos decidem cada aposta e cada saque.",
-          "1": "Toda mudança em pools, jogos e parâmetros espera pelo menos 72 horas em um timelock de governança público e pode ser cancelada durante a espera.",
-          "2": "Uma pausa só impede novas apostas e novos depósitos. Liquidação, reembolsos, resgates e saques continuam.",
-          "3": "Uma aposta cujo resultado chega mas não pode ser liquidada pode ser anulada: o valor apostado é devolvido, a taxa de aleatoriedade não.",
-          "4": "O usuário continua responsável pela custódia da carteira, pela revisão das transações, pelo gas e pela conformidade local."
+          "0": "Você precisa ter pelo menos 18 anos e a idade legal, e jogar precisa ser permitido onde você está.",
+          "1": "O frontend é uma interface para sistemas públicos on-chain; os contratos decidem cada aposta e cada saque.",
+          "2": "Toda mudança em pools, jogos e parâmetros espera pelo menos 72 horas em um timelock de governança público e pode ser cancelada durante a espera.",
+          "3": "Uma pausa só impede novas apostas e novos depósitos. Liquidação, reembolsos, resgates e saques continuam.",
+          "4": "Uma aposta cujo resultado chega mas não pode ser liquidada pode ser anulada: o valor apostado é devolvido, a taxa de aleatoriedade não.",
+          "5": "O usuário continua responsável pela custódia da carteira, pela revisão das transações, pelo gas e pela conformidade local."
         },
         "sections": {
           "0": {
+            "title": "Quem pode usar este site",
+            "body": "Você precisa ter pelo menos 18 anos e a idade legal onde está, e jogar ou fornecer liquidez precisa ser permitido ali. Você não pode usar este site a partir de um país em que ele está bloqueado, se houver sanções que proíbam relações com você, ou enquanto estiver autoexcluído. Use apenas dinheiro seu, de origem lícita, e jogue apenas para si. Não oculte sua localização, por exemplo com uma VPN, para contornar um bloqueio."
+          },
+          "1": {
             "title": "Uso do frontend",
             "body": "O frontend da ArbiGameFi oferece acesso nativo por carteira a jogos on-chain e ao pool da casa. Acessar o frontend não dispensa revisar o conteúdo da transação, as taxas cotadas, as condições da rede e os contratos chamados antes de assinar."
           },
-          "1": {
+          "2": {
             "title": "Carteiras e execução",
             "body": "Os usuários mantêm a custódia de suas carteiras e chaves privadas. A ArbiGameFi não custodia carteiras, não pode recuperar chaves privadas e não pode reverter transações já confirmadas pela rede."
           },
-          "2": {
+          "3": {
             "title": "Apostas e limites",
             "body": "Uma aposta só é aceita enquanto o pool puder reservar o maior pagamento possível. No pool de USDC cada rodada aposta pelo menos 0,01 USDC, e uma aposta tem no máximo 25 rodadas. Um pool comporta no máximo 128 apostas em aberto e cada jogador no máximo 2 delas, então uma nova aposta pode ser recusada enquanto o pool estiver cheio ou enquanto duas apostas suas ainda estiverem em aberto. Ao ser aceita, a aposta fixa as regras do jogo, a vantagem da casa, os termos de indicação e o prazo de reembolso; mudanças posteriores valem apenas para novas apostas."
           },
-          "3": {
+          "4": {
             "title": "Resultados, reembolsos e anulações",
             "body": "Cada aposta solicita um valor aleatório ao Chainlink VRF e normalmente é liquidada na transação que o entrega. Se nenhum valor aleatório chegar até o prazo de reembolso da aposta (uma hora por padrão, nunca mais de um dia), qualquer pessoa pode reembolsá-la. Depois que um valor aleatório chega, ele nunca é sorteado de novo: a aposta é liquidada com ele, e qualquer pessoa pode repetir uma liquidação que falhou. Se a liquidação continuar falhando, qualquer pessoa pode anular a aposta 24 horas após o pedido, quando uma janela de anulação a cobre, ou 7 dias após o pedido sem janela. A anulação primeiro tenta liquidar a aposta mais uma vez; só se isso falhar o valor apostado é devolvido como saldo a resgatar. A taxa de aleatoriedade não é reembolsada, e uma aposta anulada não paga prêmio, mesmo que seu resultado fosse vencedor."
           },
-          "4": {
+          "5": {
             "title": "Quem decide sobre anulações",
             "body": "A janela de anulação de um pool pode ser aberta pelo timelock de governança, pelo Safe do operador ou pelo guardião do pool, e somente enquanto houver um resultado desse pool aguardando contabilização. Quem a abre escolhe o momento, depois que os valores aleatórios já são públicos; enquanto a falha durar, a ordem em que as apostas são anuladas decide quais terminam primeiro. O keeper do operador tenta cada aposta elegível na ordem dos pedidos e publica os resultados. Uma anulação precisa de cerca de 11 milhões de gas: algumas carteiras de contrato inteligente e bundlers não conseguem enviá-la, mas qualquer outra conta ou o keeper pode anular a aposta por você. A anulação também exige que a contabilidade do pool feche. Se o emissor do ativo congelar os tokens do pool, o valor devolvido é pago quando o congelamento terminar; se ele confiscar ou queimar os tokens, a contabilidade deixa de fechar e as apostas não podem ser anuladas."
           },
-          "5": {
+          "6": {
             "title": "Pausas e jogos desativados",
             "body": "O Safe do operador ou o guardião do pool pode pausar um pool imediatamente. Uma pausa só impede novas apostas e novos depósitos: liquidação, reembolsos, anulações, resgates e saques continuam. Retirar a pausa é uma mudança de governança e espera pelo menos 72 horas. O Safe também pode desativar um pool ou um jogo imediatamente; apostas já aceitas continuam sendo liquidadas, reembolsadas ou anuladas, e um jogo desativado nunca volta a ser ativado."
           },
-          "6": {
+          "7": {
             "title": "Governança e mudanças",
             "body": "Os contratos não podem ser atualizados. Toda mudança em pools, hubs, jogos e parâmetros é uma operação do timelock de governança: o Safe do operador a agenda, ela é publicada e espera pelo menos 72 horas, um prazo que pode ser aumentado mas nunca reduzido abaixo de 72 horas. Durante a espera, o Safe ou o guardião, um multisig independente cujos signatários não são signatários do Safe, pode cancelá-la; quando fica pronta, qualquer pessoa pode executá-la. Uma mudança na vantagem da casa espera ainda mais sete dias. A governança não pode tomar fundos de LP nem saldos de jogadores. Se o Safe for perdido ou abrir mão do seu papel, nenhuma regra poderá mudar de novo e os pools só poderão ser encerrados: liquidação, reembolsos, anulações após 7 dias e saques continuam, e uma pausa existente permanece."
           },
-          "7": {
+          "8": {
             "title": "Fornecer liquidez",
             "body": "Cada depósito cria seu próprio NFT com bloqueio de saque de 24 horas. Um pool pode receber depósitos antes de as apostas começarem: as apostas só começam depois que uma ativação separada espera 72 horas no timelock. Passado o bloqueio, o dono do NFT pode sacar até o capital livre do pool. O capital de LP é a contraparte de cada aposta, e depósitos anteriores e posteriores podem compartilhar resultados; o aviso de risco explica como."
           },
-          "8": {
+          "9": {
             "title": "Risco de protocolo e dos jogos",
             "body": "Os jogos dependem de contratos inteligentes, provedores de aleatoriedade ou de oráculos, indexadores, infraestrutura de RPC e provedores de carteira de terceiros. A disponibilidade do serviço e a visibilidade dos resultados podem ser afetadas por qualquer uma dessas camadas."
           },
-          "9": {
+          "10": {
             "title": "Disponibilidade não universal",
             "body": "O frontend pode não estar disponível em todas as jurisdições, condições de rede, navegadores ou canais de lançamento. Cabe ao usuário verificar se o acesso ou a participação são permitidos onde ele está. Os contratos inteligentes não verificam a localização, a idade nem a identidade do usuário, e qualquer pessoa pode chamá-los diretamente. As restrições por país, a confirmação de entrada e as ferramentas de jogo responsável deste frontend valem apenas para o frontend. Usar os contratos diretamente a partir de um lugar onde a participação não é permitida, ou para contornar essas restrições, viola estes termos."
+          },
+          "11": {
+            "title": "Jogo responsável",
+            "body": "A vantagem da casa significa que os jogadores, no conjunto, recebem de volta menos do que apostam. O jogo pode viciar: nunca aposte dinheiro que você não pode perder e não jogue para recuperar perdas. O site oferece um lembrete do tempo de jogo e autoexclusão de até 180 dias. Os dois valem apenas no navegador em que você os definiu. Se precisar de um bloqueio mais forte, use um programa de bloqueio ou procure um serviço de apoio a jogadores onde você mora."
+          },
+          "12": {
+            "title": "Usos proibidos",
+            "body": "Não use este site para lavar dinheiro, financiar crimes ou burlar sanções, para deixar um menor de idade jogar, para atacar, sobrecarregar ou interromper o site ou seus serviços, nem para se passar pela ArbiGameFi. Se fizer isso, ou se a lei exigir, podemos bloquear seu acesso ao site. Isso não retira seus fundos: as apostas abertas continuam sendo liquidadas, e seus saldos e depósitos ainda podem ser retirados pelos contratos públicos, segundo as regras deles."
+          },
+          "13": {
+            "title": "Impostos",
+            "body": "Ganhos, recompensas e resultados da liquidez podem ser tributados onde você mora. Declarar e pagar impostos é responsabilidade sua; não fazemos retenção por você."
+          },
+          "14": {
+            "title": "Sem garantia e limites de responsabilidade",
+            "body": "O site é oferecido como está e conforme a disponibilidade. Não prometemos que ele funcione sem interrupções, sem erros ou para um fim específico, e nada nele é aconselhamento financeiro, jurídico ou tributário. Na medida em que a lei permitir, não respondemos por perdas com jogos ou com o fornecimento de liquidez, por chaves perdidas ou transações equivocadas, nem por falhas da blockchain, de carteiras, do provedor de aleatoriedade, do emissor do ativo ou de outros serviços que não controlamos. Nada nestes termos limita uma responsabilidade que a lei não permite limitar, nem retira direitos que a lei do consumidor garante a você."
+          },
+          "15": {
+            "title": "Reclamações e disputas",
+            "body": "Se algo deu errado, escreva para <email></email> com o link do recibo ou da transação e diga o que você esperava. Verificamos o caso com o registro on-chain. Um resultado que os contratos já liquidaram não pode ser alterado nem revertido, por nós nem por ninguém. Você mantém todo direito que a lei lhe dá de recorrer à Justiça ou a um órgão regulador."
+          },
+          "16": {
+            "title": "Mudanças nestes termos",
+            "body": "Podemos mudar estes termos; a data no topo desta página mostra a última mudança. Depois de uma mudança importante, o site pede que você aceite os novos termos antes de abrir os jogos de novo. Uma aposta já aceita mantém as regras com que foi aceita. Se não concordar com uma mudança, pare de usar o site; você ainda pode retirar o que é seu."
           }
         }
       },
       "privacy": {
         "title": "Política de Privacidade",
-        "description": "A ArbiGameFi é construída em torno da execução em blockchain pública. Esta política explica os dados limitados que o frontend pode tratar além dos dados de carteira e de transações já visíveis on-chain.",
+        "description": "A ArbiGameFi não tem contas e nunca pergunta seu nome. Esta política diz o que é público por acontecer em uma blockchain, o que o site guarda e o que outras empresas veem quando você o usa.",
         "highlights": {
-          "0": "Endereços de carteira e hashes de transação podem ser exibidos quando já são públicos on-chain.",
-          "1": "Análises de produto e telemetria de desempenho podem ser usadas para melhorar a confiabilidade e a usabilidade.",
-          "2": "Conectores de carteira, provedores de RPC, indexadores e integrações de oráculos podem tratar metadados de requisições."
+          "0": "Você joga com uma carteira. Não há cadastro, e jogar não exige nome nem e-mail.",
+          "1": "Seu endereço de carteira, suas apostas e seus depósitos estão em uma blockchain pública. Ninguém pode ocultá-los ou apagá-los de lá.",
+          "2": "Suas configurações ficam no seu navegador, e a contagem de visualizações fica desligada, a menos que você aceite.",
+          "3": "Não vendemos dados pessoais nem os usamos para publicidade."
         },
         "sections": {
           "0": {
-            "title": "Dados públicos da blockchain",
-            "body": "Endereços de carteira, hashes de transação, estados de apostas, resultados de liquidação e atividade dos pools podem aparecer nas listas públicas de apostas porque já são visíveis on-chain."
+            "title": "O que é público na blockchain",
+            "body": "Toda aposta, depósito, retirada e resgate é uma transação pública. Ela mostra seu endereço de carteira, os valores e o resultado e, se você veio por um link de indicação, o endereço de quem indicou. Mantemos uma cópia pesquisável desses registros para mostrar listas de apostas, recibos e seu portfólio. Não podemos alterar nem apagar o que está na blockchain. Quem souber que uma carteira é sua pode ver o que ela fez."
           },
           "1": {
-            "title": "Análises do frontend",
-            "body": "O frontend pode coletar análises de produto, métricas de desempenho e sinais de engajamento para melhorar o layout das páginas, a integração de novos usuários, a visibilidade operacional e a qualidade dos lançamentos."
+            "title": "O que fica no seu navegador",
+            "body": "O site guarda no seu navegador: que você confirmou sua idade e os termos, sua escolha sobre a contagem de visualizações, um lembrete do tempo de jogo ou uma autoexclusão, a rede, o ativo e o som que você escolheu, o link de indicação pelo qual veio (por 30 dias), a conexão da carteira e uma cópia de apostas públicas para as páginas carregarem mais rápido. Seu idioma fica em um cookie por um ano. A Cloudflare pode definir um cookie de segurança para distinguir pessoas de robôs."
           },
           "2": {
-            "title": "Serviços de terceiros",
-            "body": "Conectores de carteira, provedores de RPC, indexadores, serviços de análise e integrações de oráculos podem tratar metadados de requisições como parte do funcionamento normal. Os termos e as regras de privacidade deles também se aplicam."
+            "title": "O que nossos servidores veem",
+            "body": "Como qualquer site, o nosso recebe seu endereço IP, o tipo de navegador e as páginas que você abre. Usamos o endereço IP para evitar excesso de requisições; essa contagem fica apenas na memória. A Cloudflare o usa para saber seu país, porque o site está bloqueado em alguns países. Quando uma página busca suas apostas ou seus depósitos, a requisição contém seu endereço de carteira."
           },
           "3": {
-            "title": "Minimização de dados",
-            "body": "O produto deve evitar coletar chaves privadas, frases-semente, identificadores pessoais desnecessários ou atividade bruta de carteira que não seja necessária para a confiabilidade do produto, a prevenção de fraudes ou a conformidade legal."
+            "title": "Contagem de visualizações",
+            "body": "Se você aceitar, o site conta visualizações de página com um serviço de análise que recebe o endereço da página e o da página de onde você veio. Se você recusar, ou ainda não tiver escolhido, nada é enviado a ele. A Cloudflare conta visitas e mede a velocidade das páginas de qualquer forma, sem cookies."
+          },
+          "4": {
+            "title": "Empresas que recebem dados",
+            "body": "Outras empresas operam partes do site e recebem seu endereço IP a cada requisição: a Cloudflare, que entrega e protege o site e consulta se sua carteira tem um nome ENS; os provedores da conexão com a blockchain, que veem seu endereço de carteira e o que você lê ou envia; o WalletConnect e, no celular, a MetaMask, que conectam sua carteira; e seu aplicativo de carteira. Exploradores de blocos, faucets, Telegram e X recebem dados quando você abre os links deles. As políticas de privacidade deles se aplicam, e eles podem tratar dados em outros países."
+          },
+          "5": {
+            "title": "Quando você nos escreve",
+            "body": "Se você nos enviar um e-mail ou uma mensagem no Telegram ou no X, recebemos seu endereço ou nome de conta e o que você escreveu. Usamos isso para responder e tratar reclamações, e guardamos só pelo tempo necessário ou exigido por lei. Nunca nos envie sua frase de recuperação ou chave privada."
+          },
+          "6": {
+            "title": "Por que usamos dados e quais são seus direitos",
+            "body": "Usamos dados para operar e proteger o site, responder a você, contar visualizações se você concordou e cumprir deveres legais. Você pode perguntar o que temos sobre você, pedir correção ou exclusão ou se opor ao uso: escreva para <email></email>. Também pode reclamar à autoridade de proteção de dados. O que está na blockchain não pode ser corrigido nem apagado."
+          },
+          "7": {
+            "title": "Menores de 18 anos",
+            "body": "O site é só para adultos. Não coletamos conscientemente dados de menores de 18 anos."
+          },
+          "8": {
+            "title": "Mudanças nesta política",
+            "body": "A data no topo desta página mostra a última mudança. Depois de uma mudança importante, o site pede que você aceite a nova política antes de abrir os jogos de novo."
           }
         }
       },
@@ -588,6 +638,13 @@
           }
         }
       }
+    },
+    "updated": "Última atualização: {date}",
+    "analyticsChoice": {
+      "accepted": "Você aceitou a contagem de visualizações neste navegador.",
+      "rejected": "Você recusou a contagem de visualizações neste navegador.",
+      "accept": "Aceitar a contagem",
+      "reject": "Recusar a contagem"
     }
   },
   "rewards": {

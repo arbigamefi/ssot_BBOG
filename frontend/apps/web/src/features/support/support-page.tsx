@@ -16,6 +16,7 @@ import {
 import {
   OFFICIAL_CHANNELS,
   SEPOLIA_CASINO_URL,
+  SUPPORT_EMAIL,
   TESTNET_ETH_FAUCET,
   TESTNET_USDC_FAUCET
 } from "../../config/site";
@@ -51,7 +52,7 @@ const LINKS: Partial<Record<SupportItem, ReadonlyArray<{ key: string; href: stri
 
 /**
  * Help in Carbon copy: every answer in the open, so the page can be searched and linked to, then the
- * official channels.
+ * support address and the official channels.
  */
 export function SupportPage() {
   const t = useTranslations("support");
@@ -154,11 +155,14 @@ export function SupportPage() {
             </h2>
             <p className="mt-4 max-w-[34em] text-lede text-on-carbon-muted">{t("contact.lede")}</p>
             <p className="mt-8 flex flex-wrap gap-3">
+              <a href={`mailto:${SUPPORT_EMAIL}`} className={PAPER_BUTTON}>
+                {SUPPORT_EMAIL}
+              </a>
               <a
                 href={OFFICIAL_CHANNELS.telegram}
                 target="_blank"
                 rel="noreferrer noopener"
-                className={PAPER_BUTTON}
+                className={OUTLINE_ON_CARBON}
               >
                 {t("contact.telegram")}
               </a>

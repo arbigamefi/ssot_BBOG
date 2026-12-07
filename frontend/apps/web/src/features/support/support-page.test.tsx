@@ -84,7 +84,7 @@ describe("SupportPage", () => {
     }
   );
 
-  it("links only the official channels and opens the responsible gambling tools", () => {
+  it("links only the support address and the official channels, and opens the responsible gambling tools", () => {
     const { container } = renderPage();
     expect(screen.getByRole("link", { name: "Ask on Telegram" })).toHaveAttribute(
       "href",
@@ -94,7 +94,11 @@ describe("SupportPage", () => {
       "href",
       "https://x.com/arbi_game_fi"
     );
-    expect(container.querySelector('a[href^="mailto:"]')).toBeNull();
+    expect(screen.getByRole("link", { name: "support@arbigamefi.com" })).toHaveAttribute(
+      "href",
+      "mailto:support@arbigamefi.com"
+    );
+    expect(container.querySelectorAll("#contact a")).toHaveLength(3);
     fireEvent.click(screen.getByRole("button", { name: "Responsible gambling" }));
     expect(state.openRgDialog).toHaveBeenCalledOnce();
   });

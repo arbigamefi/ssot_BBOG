@@ -10,6 +10,7 @@ import {
   SelfExclusionGate,
   useCompliance
 } from "./index";
+import { TERMS_VERSION } from "../../config/legal";
 
 vi.mock("@ssot/ui", () => ({
   cn: (...v: Array<string | false | null | undefined>) => v.filter(Boolean).join(" "),
@@ -126,7 +127,7 @@ describe("compliance", () => {
     window.localStorage.setItem("arbigamefi.compliance.age.v1", "true");
     window.localStorage.setItem(
       "arbigamefi.compliance.terms.v1",
-      JSON.stringify({ version: "2026-05-28", acceptedAt: 1 })
+      JSON.stringify({ version: TERMS_VERSION, acceptedAt: 1 })
     );
 
     render(
@@ -146,7 +147,7 @@ describe("compliance", () => {
     window.localStorage.setItem("arbigamefi.compliance.age.v1", "true");
     window.localStorage.setItem(
       "arbigamefi.compliance.terms.v1",
-      JSON.stringify({ version: "2026-05-28", acceptedAt: 1 })
+      JSON.stringify({ version: TERMS_VERSION, acceptedAt: 1 })
     );
     window.localStorage.setItem(
       "arbigamefi.compliance.rg.v1",

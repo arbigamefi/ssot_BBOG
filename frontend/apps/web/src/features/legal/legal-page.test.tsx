@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
 import * as React from "react";
 
 import en from "../../i18n/locales/en/common.json";
@@ -36,36 +37,36 @@ vi.mock("next/link", () => ({
   )
 }));
 
-vi.mock("next-intl", async () => {
-  const messages = (await import("../../i18n/locales/en/common.json")).default as Record<
-    string,
-    unknown
-  >;
+const state = vi.hoisted(() => ({
+  cookieConsent: null as "accepted" | "rejected" | null,
+  setCookieConsent: vi.fn()
+}));
+vi.mock("../../app-shell/compliance", () => ({ useCompliance: () => state }));
 
-  function resolveMessage(key: string) {
-    return key.split(".").reduce<unknown>((value, part) => {
-      if (value && typeof value === "object" && part in value) {
-        return (value as Record<string, unknown>)[part];
-      }
-      return undefined;
-    }, messages);
-  }
+function renderPage(slug: LegalSlug) {
+  return render(
+    <NextIntlClientProvider
+      locale="en"
+      messages={en}
+      timeZone="UTC"
+      onError={(error) => {
+        throw error;
+      }}
+    >
+      <LegalPage slug={slug} />
+    </NextIntlClientProvider>
+  );
+}
 
-  function translate(key: string) {
-    const message = resolveMessage(`legal.${key}`);
-    return typeof message === "string" ? message : key;
-  }
-
-  return {
-    useTranslations: () => translate
-  };
+afterEach(() => {
+  cleanup();
+  state.cookieConsent = null;
+  state.setCookieConsent.mockReset();
 });
-
-afterEach(cleanup);
 
 describe("LegalPage", () => {
   it("renders the active legal document and peer navigation", () => {
-    render(<LegalPage slug="terms" />);
+    renderPage("terms");
 
     expect(screen.getByRole("heading", { name: "Terms of Service" })).toBeDefined();
     expect(screen.getByText("Use of the frontend")).toBeDefined();
@@ -79,7 +80,7 @@ describe("LegalPage", () => {
   });
 
   it("keeps risk content in the disclaimer surface", () => {
-    render(<LegalPage slug="disclaimer" />);
+    renderPage("disclaimer");
 
     expect(screen.getByRole("heading", { name: "Risk Disclaimer" })).toBeDefined();
     expect(screen.getByText("Protocol risk")).toBeDefined();
@@ -89,7 +90,7 @@ describe("LegalPage", () => {
   });
 
   it("renders every configured section of the terms, from bets and voids to governance", () => {
-    render(<LegalPage slug="terms" />);
+    renderPage("terms");
 
     for (const name of [
       "Bets and limits",
@@ -106,6 +107,37 @@ describe("LegalPage", () => {
     expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(
       LEGAL_LAYOUT.terms.sections + 1
     );
+  });
+
+  it("says who may use the site, how to complain and when the text last changed", () => {
+    renderPage("terms");
+    for (const name of [
+      "Who can use this site",
+      "Responsible gambling",
+      "No warranty and limits of liability",
+      "Complaints and disputes",
+      "Changes to these terms"
+    ]) {
+      expect(screen.getByRole("heading", { name })).toBeDefined();
+    }
+    expect(screen.getByRole("link", { name: "support@arbigamefi.com" }).getAttribute("href")).toBe(
+      "mailto:support@arbigamefi.com"
+    );
+    expect(screen.getByText("Last updated December 7, 2026")).toBeDefined();
+  });
+
+  it("names the services that receive data and lets a visitor change the analytics choice", () => {
+    renderPage("privacy");
+    expect(screen.getByText(/WalletConnect and, on phones, MetaMask/)).toBeDefined();
+    expect(screen.getByText(/Cloudflare counts visits/)).toBeDefined();
+    // Nothing to change until the cookie banner has been answered.
+    expect(screen.queryByRole("button")).toBeNull();
+
+    cleanup();
+    state.cookieConsent = "accepted";
+    renderPage("privacy");
+    fireEvent.click(screen.getByRole("button", { name: "Reject analytics" }));
+    expect(state.setCookieConsent).toHaveBeenCalledWith("rejected");
   });
 
   it.each(Object.keys(LOCALES) as LocaleName[])(

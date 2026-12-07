@@ -425,8 +425,10 @@ not support.
 
 - `/support` groups its questions by the moment a player asks them and shows every answer in the
   open. How to start follows the site state; the faucets appear on a test network only. Its only
-  contacts are the official channels.
-- `/legal/*` sets the key points on carbon beside the title and the full text on paper.
+  contacts are the support address and the official channels.
+- `/legal/*` sets the key points on carbon beside the title and the full text on paper. The date
+  under the title is `TERMS_VERSION` (`config/legal.ts`); moving it asks every player to accept the
+  terms again.
 
 ## 13. Cross-Page Requirements
 

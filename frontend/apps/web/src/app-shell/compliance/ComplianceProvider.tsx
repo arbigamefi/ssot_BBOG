@@ -2,6 +2,8 @@
 
 import * as React from "react";
 
+import { TERMS_VERSION } from "../../config/legal";
+
 /**
  * Single source of truth for client-side compliance state.
  *
@@ -9,11 +11,7 @@ import * as React from "react";
  * real teeth (geo-blocking, sanctions screening, deposit/loss enforcement)
  * must live server-side / on-chain. This provider exists so those rules have
  * a place to hook in with ZERO additional UI work once they land.
- *
- * Bump TERMS_VERSION whenever the Terms / Privacy change materially — it
- * forces every returning user back through the acceptance gate.
  */
-export const TERMS_VERSION = "2026-05-28";
 
 export type CookieConsent = "accepted" | "rejected";
 
