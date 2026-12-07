@@ -1,7 +1,7 @@
 {
   "app": {
     "skipToContent": "İçeriğe geç",
-    "readOnlyTitle": "Salt okunur",
+    "readOnlyTitle": "Bahisler ve yatırımlar şu anda kapalı",
     "nav": {
       "label": "Ana menü",
       "menu": "Menü",
@@ -42,15 +42,17 @@
     "connectWalletButton": "Cüzdan bağla",
     "connectWalletDescription": "Bu özelliği kullanmak için bir cüzdan bağlayın.",
     "walletRequired": "Cüzdan gerekli",
-    "writesDisabled": "İşlemler devre dışı.",
+    "writesDisabled": "Siteye göz atmaya devam edebilirsiniz.",
     "errors": {
-      "boundaryTitle": "Bir şeyler ters gitti",
-      "unexpected": "Beklenmeyen bir hata oluştu.",
+      "boundaryTitle": "Sayfa yüklenemedi.",
+      "unexpected": "Tekrar deneyin. Sürerse hata kimliğini bize iletin. Sayfa hatası bahislerinizi veya paranızı değiştirmez: onlar blokzincirdedir.",
       "transactionFailed": "İşlem başarısız",
       "recentBetsFailed": "Son bahisler yüklenemedi",
       "playerBetsFailed": "Bahisleriniz yüklenemedi",
-      "errorId": "Hata kimliği: {digest}",
-      "tryAgain": "Tekrar dene"
+      "errorId": "Hata kimliği",
+      "tryAgain": "Tekrar dene",
+      "getHelp": "Yardım al",
+      "unexpectedNoId": "Tekrar deneyin. Sayfa hatası bahislerinizi veya paranızı değiştirmez: onlar blokzincirdedir."
     },
     "walletMenu": {
       "connect": "Cüzdan bağla",
@@ -73,10 +75,10 @@
       "viewOnExplorer": "Blok gezgininde görüntüle"
     },
     "install": {
-      "title": "ArbiGameFi'yi yükle",
-      "description": "Uygulama gibi daha hızlı bir deneyim için ana ekrana ekleyin.",
+      "title": "ArbiGameFi’yi yükle",
+      "description": "Uygulama gibi açmak için ana ekrana ekleyin.",
       "action": "Yükle",
-      "dismiss": "Kapat"
+      "dismiss": "Şimdi değil"
     },
     "txErrors": {
       "canceled": "İsteği cüzdanınızda iptal ettiniz.",
@@ -99,7 +101,14 @@
       "readFailed": "Bu bilgi şu anda zincirden okunamadı. Sıfır kabul edilmez; birazdan tekrar kontrol edin.",
       "unknown": "İşlem tamamlanamadı. Tekrar denemeden önce cüzdan geçmişinizi kontrol edin."
     },
-    "asset": "Varlık"
+    "asset": "Varlık",
+    "mobileWallet": {
+      "browserHint": "Bu sayfayı kendi tarayıcısında açmak için bir cüzdan seçin. WalletConnect ile bu tarayıcıda kalırsınız.",
+      "notOpened": "{wallet} açılmadı mı? Tekrar deneyin veya yüklü değilse indirin.",
+      "retryOpen": "Cüzdanı yeniden aç",
+      "downloadWallet": "Cüzdanı indir"
+    },
+    "closeMessage": "Mesajı kapat"
   },
   "locale": {
     "label": "Dil"
@@ -108,22 +117,20 @@
     "games": "Oyunlar"
   },
   "notFound": {
-    "title": "Sayfa bulunamadı",
-    "description": "Aradığınız sayfa mevcut değil veya taşındı.",
-    "home": "Ana sayfaya dön",
-    "casino": "Oyunlara göz at"
+    "title": "Böyle bir sayfa yok.",
+    "description": "Adresi kontrol edin veya buradan başlayın.",
+    "home": "Ana sayfa",
+    "casino": "Oyunlara bak"
   },
   "compliance": {
     "gate": {
       "title": "Girmeden önce",
-      "subtitle": "Devam etmek için birkaç şeyi onaylayın",
-      "age": "En az 18 yaşındayım (veya bulunduğum yargı bölgesindeki yasal yaştayım).",
-      "jurisdiction": "Yaşadığım yerde çevrimiçi oyun yasaldır ve yerel yasalara uymaktan yalnızca ben sorumluyum.",
-      "termsPrefix": "Okudum ve kabul ediyorum:",
-      "termsLink": "Hizmet Koşulları",
-      "and": "ve",
-      "privacyLink": "Gizlilik Politikası",
-      "termsSuffix": ".",
+      "lede": "Oyunları açmak için her satırı onaylayın.",
+      "changedTitle": "Koşullarımız değişti",
+      "changedLede": "Yeni Hizmet Koşulları’nı ve Gizlilik Politikası’nı okuyun, sonra oyunları açmak için her satırı yeniden onaylayın.",
+      "age": "En az 18 yaşındayım ve bulunduğum yerde yasal yaştayım.",
+      "jurisdiction": "Bulunduğum yerde burada oynamak yasaldır ve yerel yasalara uymak benim sorumluluğumdur.",
+      "terms": "<terms>Hizmet Koşulları</terms>’nı ve <privacy>Gizlilik Politikası</privacy>’nı okudum, kabul ediyorum.",
       "enter": "Gir",
       "leave": "Ayrıl"
     },
@@ -137,22 +144,28 @@
     "responsible": {
       "title": "Sorumlu oyun",
       "close": "Kapat",
-      "sessionReminder": "Oturum hatırlatıcısı",
-      "minutes": "dk",
+      "intro": "Ne kadar süredir oynadığınızı söyleyen bir hatırlatıcı kurun. Yalnızca bu tarayıcıda saklanır. Kapatmak için alanı boş bırakın.",
+      "sessionReminder": "Hatırlatma aralığı",
+      "minutes": "dakika",
       "off": "Kapalı",
       "saveReminder": "Hatırlatıcıyı kaydet",
       "selfExclude": {
         "title": "Kendini hariç tut",
+        "description": "Bu tarayıcıda bahisleri belirli bir süre için engelleyin. Süre dolmadan buradan geri alınamaz; başka tarayıcı veya cihazlarda geçerli olmaz.",
+        "active": "Bu tarayıcıda bahisler {until} tarihine kadar engelli. Daha uzun bir süre seçebilirsiniz, daha kısa değil.",
         "d1": "1 gün",
         "d7": "7 gün",
         "d30": "30 gün",
-        "d180": "180 gün"
+        "d180": "180 gün",
+        "confirm": "Bu tarayıcıda bahisler {period} süreyle engellensin mi? Süre dolmadan geri alınamaz.",
+        "confirmAction": "Bahisleri {period} engelle",
+        "back": "Geri dön"
       }
     },
     "selfExcludedGate": {
-      "title": "Kendinizi hariç tuttunuz",
-      "description": "Bu cihazda bahisler {until} tarihine kadar duraklatıldı. Geçmişinizi görüntülemeye ve destek kaynaklarına ulaşmaya devam edebilirsiniz.",
-      "viewHistory": "Geçmişi görüntüle",
+      "title": "Kendinizi hariç tuttunuz.",
+      "description": "Bu tarayıcıda bahisler {until} tarihine kadar engelli. Bahislerinizi görmeye ve alacaklarınızı talep etmeye devam edebilirsiniz.",
+      "viewHistory": "Bahisleriniz",
       "getHelp": "Yardım al"
     },
     "realityCheck": {
@@ -1014,8 +1027,8 @@
         "sicBo": "Sic Bo"
       },
       "empty": {
-        "moduleNotFound": "Oyun bulunamadı",
-        "gameNotFound": "Oyun bulunamadı."
+        "title": "Oyun bulunamadı",
+        "body": "Bu oyun bu ağda henüz yok."
       },
       "warnings": {
         "vrfTimeout": "Çekiliş bekleniyor... rastgelelik test ağlarında 30-120s sürebilir."
@@ -1065,8 +1078,8 @@
         "inactive": "Bu havuz şu anda yeni bahis almıyor. Yapılmış bahisler yine kontrol edilebilir veya sonuçlandırılabilir."
       },
       "closed": {
-        "title": "Bu oyun kapandı.",
-        "body": "Kapanmadan önce yapılan bahisler yine sonuçlandırılır ve makbuzları erişilebilir kalır.",
+        "title": "{game} kapandı.",
+        "body": "Kapanmadan önce yapılan bahisler yine sonuçlandırılır ve fişleri erişilebilir kalır.",
         "viewBets": "Bahislerinizi görün",
         "browse": "Açık oyunlara göz atın"
       },

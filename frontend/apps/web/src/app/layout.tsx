@@ -98,7 +98,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ProductProviders defaultChainId={defaultChainId}>
             <AppShell>{children}</AppShell>
-            <Toaster />
+            <Toaster closeLabel={messages.app.closeMessage} />
           </ProductProviders>
         </NextIntlClientProvider>
       </body>

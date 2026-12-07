@@ -1,7 +1,7 @@
 {
   "app": {
     "skipToContent": "跳至主要内容",
-    "readOnlyTitle": "只读模式",
+    "readOnlyTitle": "目前不能下注或存款",
     "nav": {
       "label": "主导航",
       "menu": "菜单",
@@ -43,15 +43,17 @@
     "connectWalletDescription": "连接钱包以使用此功能。",
     "indexerWorkerFailed": "索引器 worker 启动失败",
     "walletRequired": "需要钱包",
-    "writesDisabled": "当前写入已关闭。",
+    "writesDisabled": "你仍可浏览各个页面。",
     "errors": {
-      "boundaryTitle": "页面出现错误",
-      "unexpected": "发生了非预期错误。",
+      "boundaryTitle": "页面没能打开。",
+      "unexpected": "请重试。如果一直这样，请把错误编号告诉我们。页面出错不影响你的投注和资金，它们都在区块链上。",
       "transactionFailed": "交易失败",
       "recentBetsFailed": "最近投注读取失败",
       "playerBetsFailed": "玩家投注读取失败",
-      "errorId": "错误 ID: {digest}",
-      "tryAgain": "重试"
+      "errorId": "错误编号",
+      "tryAgain": "重试",
+      "getHelp": "获取帮助",
+      "unexpectedNoId": "请重试。页面出错不影响你的投注和资金，它们都在区块链上。"
     },
     "walletMenu": {
       "connect": "连接钱包",
@@ -75,13 +77,11 @@
     },
     "install": {
       "title": "安装 ArbiGameFi",
-      "description": "添加到主屏幕,获得更快、类原生 app 的体验。",
+      "description": "添加到主屏幕，像应用一样打开。",
       "action": "安装",
-      "dismiss": "关闭"
+      "dismiss": "暂不"
     },
     "mobileWallet": {
-      "title": "连接钱包",
-      "hint": "在钱包内打开当前页面，连接与交易都在钱包中确认。",
       "browserHint": "选择钱包，在其内置浏览器打开当前页面。WalletConnect 可留在此浏览器连接。",
       "notOpened": "没有打开 {wallet}？可重试，或在尚未安装时下载。",
       "retryOpen": "再次打开钱包",
@@ -108,7 +108,8 @@
       "readFailed": "暂时无法从链上读取，不会默认为零，请稍后再查看。",
       "unknown": "交易未能完成，请先查看钱包记录再重试。"
     },
-    "asset": "资产"
+    "asset": "资产",
+    "closeMessage": "关闭提示"
   },
   "metadata": {
     "siteTitle": "ArbiGameFi",
@@ -171,8 +172,8 @@
   "casino": {
     "room": {
       "empty": {
-        "moduleNotFound": "没找到这个游戏",
-        "gameNotFound": "未找到该游戏。"
+        "title": "没找到这个游戏",
+        "body": "这个游戏在当前网络上还没有开放。"
       },
       "names": {
         "dice": "骰子",
@@ -254,8 +255,8 @@
         "inactive": "{symbol} 金库目前不接受新投注，已下的投注仍会结算。"
       },
       "closed": {
-        "title": "该游戏已关闭。",
-        "body": "关闭前已下的投注仍会结算，相关收据也会一直保留。",
+        "title": "{game}已关闭。",
+        "body": "关闭前已下的投注仍会结算，凭证也会一直保留。",
         "viewBets": "查看我的投注",
         "browse": "浏览开放中的游戏"
       },
@@ -2229,14 +2230,12 @@
   "compliance": {
     "gate": {
       "title": "进入前请确认",
-      "subtitle": "确认以下几项后继续",
-      "age": "我已年满 18 周岁(或所在地区的法定年龄)。",
-      "jurisdiction": "在我居住地在线博彩合法,且我自行负责遵守当地法律。",
-      "termsPrefix": "我已阅读并接受",
-      "termsLink": "服务条款",
-      "and": "和",
-      "privacyLink": "隐私政策",
-      "termsSuffix": "。",
+      "lede": "逐条确认后即可打开游戏。",
+      "changedTitle": "我们的条款有更新",
+      "changedLede": "请阅读新的服务条款和隐私政策，再逐条确认，即可打开游戏。",
+      "age": "我已年满 18 岁，并达到所在地的法定年龄。",
+      "jurisdiction": "在我所在的地方参与游戏是合法的，遵守当地法律由我自己负责。",
+      "terms": "我已阅读并接受<terms>服务条款</terms>和<privacy>隐私政策</privacy>。",
       "enter": "进入",
       "leave": "离开"
     },
@@ -2251,24 +2250,27 @@
       "title": "责任游戏",
       "close": "关闭",
       "intro": "设置一个提醒，告诉你已经玩了多久。它只保存在当前浏览器中。清空即可关闭。",
-      "sessionReminder": "会话提醒",
+      "sessionReminder": "提醒间隔",
       "minutes": "分钟",
       "off": "关闭",
       "saveReminder": "保存提醒",
       "selfExclude": {
         "title": "自我排除",
         "description": "在固定期限内禁止在当前浏览器下注。到期前无法在这里撤销，也不适用于其他浏览器或设备。",
+        "active": "当前浏览器已禁止下注，直到 {until}。只能改成更长的期限，不能缩短。",
         "d1": "1 天",
         "d7": "7 天",
         "d30": "30 天",
         "d180": "180 天",
-        "confirm": "确认自我排除 {period}？到期前你将无法在当前浏览器下注。"
+        "confirm": "要在当前浏览器禁止下注 {period}吗？到期前无法撤销。",
+        "confirmAction": "禁止下注 {period}",
+        "back": "返回"
       }
     },
     "selfExcludedGate": {
-      "title": "你已自我排除",
-      "description": "本设备上的下注已暂停,直到 {until}。你仍可查看历史记录和获取帮助资源。",
-      "viewHistory": "查看历史",
+      "title": "你已自我排除。",
+      "description": "当前浏览器已禁止下注，直到 {until}。你仍可查看自己的投注，领取应得的款项。",
+      "viewHistory": "我的投注",
       "getHelp": "获取帮助"
     },
     "realityCheck": {
@@ -2276,10 +2278,10 @@
     }
   },
   "notFound": {
-    "title": "页面不存在",
-    "description": "你要找的页面不存在或已移动。",
-    "home": "返回首页",
-    "casino": "浏览游戏"
+    "title": "没有这个页面。",
+    "description": "检查一下网址，或者从这里开始。",
+    "home": "首页",
+    "casino": "看看游戏"
   },
   "support": {
     "title": "帮助",

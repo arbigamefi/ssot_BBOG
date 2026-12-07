@@ -7,14 +7,17 @@ import { AppShell, isCarbonCopyPage } from "./AppShell";
 
 const state = {
   pathname: "/liquidity",
-  readOnly: false
+  readOnly: false,
+  walletChainMismatch: false
 };
 
 vi.mock("../ssot/release/ReleaseProvider", () => ({
   useRelease: () => ({
     readOnly: state.readOnly,
-    readOnlyReason: null,
-    warnings: [],
+    readOnlyReason: "No embedded release for chainId=84532",
+    warnings: ["isPlaceholder=true"],
+    selectedChainName: "Base Sepolia",
+    walletChainMismatch: state.walletChainMismatch,
     chainId: 84532
   })
 }));
@@ -101,6 +104,7 @@ describe("AppShell", () => {
     cleanup();
     state.pathname = "/liquidity";
     state.readOnly = false;
+    state.walletChainMismatch = false;
   });
 
   it("puts one navigation bar on carbon above the page", () => {
@@ -213,34 +217,10 @@ describe("AppShell", () => {
     expect(screen.getByRole("contentinfo")).toBeDefined();
   });
 
-  it("runs every rebuilt page edge to edge and leaves the rest on the old tokens", () => {
-    const rooms = [
-      "dice",
-      "roulette",
-      "slots",
-      "keno",
-      "plinko",
-      "coin-toss",
-      "baccarat",
-      "sic-bo"
-    ];
-    for (const pathname of [
-      "/",
-      "/casino",
-      "/liquidity",
-      "/rewards",
-      "/support",
-      "/status",
-      "/legal/terms",
-      "/portfolio",
-      "/portfolio/activity",
-      "/portfolio/activity/42",
-      "/portfolio/claims",
-      ...rooms.map((slug) => `/casino/${slug}`)
-    ]) {
+  it("runs every page edge to edge, a missing one too, and leaves Operations on the old tokens", () => {
+    for (const pathname of ["/", "/casino/dice", "/legal/terms", "/no-such-page"]) {
       expect(isCarbonCopyPage(pathname), pathname).toBe(true);
     }
-    expect(isCarbonCopyPage("/casino/no-such-game")).toBe(false);
 
     state.pathname = "/ops";
     const { container } = renderShell();
@@ -256,8 +236,17 @@ describe("AppShell", () => {
       "#main-content"
     );
     const banner = screen.getByRole("status");
-    expect(banner.textContent).toContain("Read-only");
-    expect(banner.textContent).toContain("Writes are disabled.");
+    // The site's own words, never the release loader's.
+    expect(banner.textContent).toBe(
+      "Bets and deposits are off right nowYou can still look around."
+    );
     expect(screen.getByText("page content")).toBeDefined();
+  });
+
+  it("asks a wallet on another chain to switch", () => {
+    state.readOnly = true;
+    state.walletChainMismatch = true;
+    renderShell();
+    expect(screen.getByRole("status").textContent).toContain("Wallet on a different chain");
   });
 });

@@ -8,7 +8,6 @@ import { useTranslations } from "next-intl";
 
 import { useRelease } from "../ssot/release/ReleaseProvider";
 import { DISABLE_AGE_GATE_IN_DEV } from "../config/dev-flags";
-import { isCasinoModuleSlug } from "../features/casino/modules";
 import {
   AgeTermsGate,
   CookieConsentBanner,
@@ -21,32 +20,15 @@ import { InstallPrompt } from "./pwa/InstallPrompt";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
-function isCasinoGameRoom(pathname: string) {
-  const match = /^\/casino\/([^/?#]+)$/.exec(pathname);
-  return match ? isCasinoModuleSlug(match[1] ?? "") : false;
-}
-
-/** Pages rebuilt in Carbon copy run edge to edge and print their own site state (01-brand §11). */
+/** Every page runs edge to edge in Carbon copy but Operations, the last on the old tokens. */
 export function isCarbonCopyPage(pathname: string) {
-  return (
-    pathname === "/" ||
-    pathname === "/casino" ||
-    pathname === "/liquidity" ||
-    pathname === "/rewards" ||
-    pathname === "/support" ||
-    pathname === "/status" ||
-    pathname.startsWith("/legal/") ||
-    pathname === "/portfolio" ||
-    pathname.startsWith("/portfolio/") ||
-    pathname.startsWith("/casino/receipt/") ||
-    isCasinoGameRoom(pathname)
-  );
+  return pathname !== "/ops";
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const t = useTranslations();
-  const { readOnly, readOnlyReason, warnings } = useRelease();
+  const { readOnly, selectedChainName, chainId, walletChainMismatch } = useRelease();
 
   return (
     <MobileWalletEntryProvider>
@@ -57,11 +39,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         header={<SiteHeader />}
         readOnlyBanner={
           readOnly ? (
-            <ReadOnlyBanner
-              title={t("app.readOnlyTitle")}
-              reason={readOnlyReason ?? t("app.writesDisabled")}
-              details={warnings}
-            />
+            walletChainMismatch ? (
+              <ReadOnlyBanner
+                title={t("app.walletMenu.mismatch.title")}
+                reason={t("app.walletMenu.mismatch.description", {
+                  target: selectedChainName ?? String(chainId)
+                })}
+              />
+            ) : (
+              <ReadOnlyBanner title={t("app.readOnlyTitle")} reason={t("app.writesDisabled")} />
+            )
           ) : undefined
         }
       >

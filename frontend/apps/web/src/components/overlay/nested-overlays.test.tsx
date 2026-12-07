@@ -2,11 +2,10 @@ import * as React from "react";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { Sheet } from "./Sheet";
 import { useOverlayController } from "./use-overlay-controller";
 
-/** A phone-only side panel built on the shared controller, as a parent layer for the sheet. */
-function Drawer({
+/** A panel built on the shared controller. */
+function Panel({
   children,
   closeLabel,
   onClose,
@@ -21,7 +20,6 @@ function Drawer({
 }) {
   const { panelRef } = useOverlayController<HTMLDivElement>({
     lockScroll: true,
-    mobileOnly: true,
     onClose,
     open,
     trapFocus: true
@@ -41,7 +39,7 @@ function NestedMenus() {
   return (
     <>
       <button onClick={() => setDrawer(true)}>Open navigation</button>
-      <Drawer
+      <Panel
         open={drawer}
         onClose={() => setDrawer(false)}
         closeLabel="Close navigation"
@@ -49,8 +47,8 @@ function NestedMenus() {
       >
         <button onClick={() => setSheet(true)}>Choose language</button>
         <a href="/casino">Games</a>
-      </Drawer>
-      <Sheet
+      </Panel>
+      <Panel
         open={sheet}
         onClose={() => setSheet(false)}
         closeLabel="Close language"
@@ -58,12 +56,12 @@ function NestedMenus() {
       >
         <button>English</button>
         <button>中文</button>
-      </Sheet>
+      </Panel>
     </>
   );
 }
 
-describe("nested mobile overlays", () => {
+describe("nested overlays", () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
@@ -97,35 +95,5 @@ describe("nested mobile overlays", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.activeElement).toBe(trigger);
     expect(document.body.style.overflow).toBe("");
-  });
-
-  it("closes both mobile layers on desktop resize and restores the original overflow", () => {
-    let matches = false;
-    const listeners = new Set<() => void>();
-    vi.stubGlobal(
-      "matchMedia",
-      vi.fn(() => ({
-        get matches() {
-          return matches;
-        },
-        addEventListener: (_: string, fn: () => void) => listeners.add(fn),
-        removeEventListener: (_: string, fn: () => void) => listeners.delete(fn)
-      }))
-    );
-    document.body.style.overflow = "auto";
-    render(<NestedMenus />);
-    fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
-    fireEvent.click(screen.getByRole("button", { name: "Choose language" }));
-    // A real media-query event can close the parent before its child.
-    fireEvent(window, new Event("resize"));
-    matches = true;
-    // React flushes updates made by the simulated event handler.
-    const resize = () => [...listeners].forEach((listener) => listener());
-    window.addEventListener("resize", resize);
-    fireEvent(window, new Event("resize"));
-    window.removeEventListener("resize", resize);
-    expect(screen.queryByRole("dialog")).toBeNull();
-    expect(document.body.style.overflow).toBe("auto");
-    expect(listeners.size).toBe(0);
   });
 });

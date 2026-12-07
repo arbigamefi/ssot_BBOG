@@ -1,5 +1,3 @@
-export { Modal } from "./Modal";
-export { Popover } from "./Popover";
-export { Sheet } from "./Sheet";
+export { BottomStrip } from "./bottom-strip";
+export { SlipDialog } from "./slip-dialog";
 export { useOverlayController } from "./use-overlay-controller";
-export { overlayZ } from "./z";

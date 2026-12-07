@@ -1,10 +1,16 @@
 "use client";
 
 import * as React from "react";
+import { useLocale } from "next-intl";
 import { embeddedChainIds } from "@ssot/ssot/release";
 import { WagmiProvider, createConfig, http } from "wagmi";
 import { arbitrum, arbitrumSepolia, base, baseSepolia, mainnet } from "wagmi/chains";
-import { RainbowKitProvider, connectorsForWallets, darkTheme } from "@rainbow-me/rainbowkit";
+import {
+  RainbowKitProvider,
+  connectorsForWallets,
+  lightTheme,
+  type Theme
+} from "@rainbow-me/rainbowkit";
 import {
   coinbaseWallet,
   metaMaskWallet,
@@ -17,6 +23,7 @@ import { browserWalletWhenAvailable } from "./wallet-connectors";
 import { WalletDappHandoff } from "./WalletDappHandoff";
 
 import { QueryProvider } from "./QueryProvider";
+import type { AppLocale } from "../i18n/config";
 import { resolveMainnetEnsRpcUrl, resolvePublicRpcUrl, withConfiguredRpc } from "./rpc";
 
 const CHAIN_BY_ID: Record<number, any> = {
@@ -123,33 +130,68 @@ const wagmiConfig = createConfig({
   batch: { multicall: true }
 });
 
-// The connect modal is the one surface a first-time player sees before anything
-// else works, and RainbowKit defaults to its light theme. Left unset it renders
-// a white dialog over a dark product, which reads as leaving the site at the
-// exact moment trust matters most.
-//
-// Colors come from the shipped design tokens rather than literals, so the modal
-// follows the app's palette instead of drifting from it.
-// Radius matches for the same reason. Measured on the running modal, the
-// "large" scale gives a 24px dialog, 12px wallet rows and a fully round
-// "get a wallet" button -- a 24px surface appears nowhere in this product, and
-// `rounded-full` here is for dots, avatars and badges, never a text button.
-// "medium" lands on radii the site already uses: 8px rows are `rounded-lg`,
-// and its 16px dialog is exactly the corner of our own mobile Sheet
-// (`rounded-t-2xl`). Only the 28px circular close button stays round.
-const walletModalTheme = darkTheme({
-  accentColor: "hsl(var(--brand))",
-  accentColorForeground: "hsl(var(--fg-inverse))",
-  borderRadius: "medium",
-  overlayBlur: "small"
+// The connect dialog is the first thing a new player opens, so it is a slip like the site's own
+// dialogs: paper over the darkened page, ink for what can be pressed, the same corners and face.
+const token = (name: string, alpha?: number) =>
+  alpha == null ? `hsl(var(--${name}))` : `hsl(var(--${name}) / ${alpha})`;
+const paperTheme = lightTheme({
+  accentColor: token("ink"),
+  accentColorForeground: token("paper"),
+  borderRadius: "small",
+  overlayBlur: "none"
 });
+const walletModalTheme: Theme = {
+  ...paperTheme,
+  colors: {
+    ...paperTheme.colors,
+    actionButtonBorder: token("thermal"),
+    actionButtonBorderMobile: token("thermal"),
+    actionButtonSecondaryBackground: token("thermal", 0.35),
+    closeButton: token("ink"),
+    closeButtonBackground: token("thermal", 0.35),
+    downloadBottomCardBackground: token("paper"),
+    downloadTopCardBackground: token("paper"),
+    error: token("ink"),
+    generalBorder: token("thermal"),
+    generalBorderDim: token("thermal", 0.5),
+    menuItemBackground: token("thermal", 0.35),
+    modalBackdrop: token("carbon-deep", 0.95),
+    modalBackground: token("paper"),
+    modalBorder: "transparent",
+    modalText: token("carbon"),
+    modalTextDim: token("faded"),
+    modalTextSecondary: token("faded"),
+    selectedOptionBorder: token("ink"),
+    standby: token("ink")
+  },
+  fonts: {
+    body: 'var(--font-schibsted, "Schibsted Grotesk"), "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", var(--font-inter, "Inter"), system-ui, sans-serif'
+  },
+  radii: {
+    actionButton: "var(--corner-print)",
+    connectButton: "var(--corner-print)",
+    menuButton: "var(--corner-print)",
+    modal: "var(--corner-sheet)",
+    modalMobile: "var(--corner-sheet)"
+  },
+  shadows: {
+    ...paperTheme.shadows,
+    dialog: "none",
+    selectedOption: "none",
+    selectedWallet: "none",
+    walletLogo: "none"
+  }
+};
 
 export function WalletProviderIsland({ children }: { children: React.ReactNode }) {
+  const locale = useLocale() as AppLocale;
   return (
     <WagmiProvider config={wagmiConfig}>
       <QueryProvider>
         <RainbowKitProvider
           appInfo={{ appName: "ArbiGameFi", disclaimer: WalletDappHandoff }}
+          // RainbowKit names the site's five languages the same way.
+          locale={locale}
           modalSize="wide"
           showRecentTransactions={false}
           theme={walletModalTheme}

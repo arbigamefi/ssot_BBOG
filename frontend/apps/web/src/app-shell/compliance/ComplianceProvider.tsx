@@ -112,7 +112,9 @@ export function ComplianceProvider({ children }: { children: React.ReactNode }) 
 
   const selfExclude = React.useCallback((durationMs: number) => {
     setLimitsState((prev) => {
-      const next = { ...prev, selfExcludedUntil: Date.now() + durationMs };
+      // A running exclusion can be extended, never cut short.
+      const until = Math.max(prev.selfExcludedUntil ?? 0, Date.now() + durationMs);
+      const next = { ...prev, selfExcludedUntil: until };
       writeJSON(KEY_LIMITS, next);
       return next;
     });

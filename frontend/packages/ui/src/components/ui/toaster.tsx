@@ -28,6 +28,8 @@ type ToastEventDetail =
 
 export type ToasterProps = {
   className?: string;
+  /** The name of the button that closes a message. */
+  closeLabel: string;
 };
 
 const TOAST_EVENT = "ssot-ui-toast";
@@ -72,22 +74,6 @@ export const toast = {
   }
 };
 
-const toneClassName: Record<ToastTone, string> = {
-  error: "border-danger/35",
-  info: "border-info/35",
-  loading: "border-border",
-  success: "border-success/35",
-  warning: "border-warn/35"
-};
-
-const toneIconClassName: Record<ToastTone, string> = {
-  error: "text-danger",
-  info: "text-info",
-  loading: "text-fg-muted",
-  success: "text-success",
-  warning: "text-warn"
-};
-
 function ToastIcon({ tone }: { tone: ToastTone }) {
   if (tone === "loading") {
     return (
@@ -126,7 +112,8 @@ function removeToast(toasts: ToastRecord[], id?: ToastId) {
   return toasts.filter((toastItem) => toastItem.id !== id);
 }
 
-export function Toaster({ className }: ToasterProps) {
+/** Messages on carbon, bottom right. The icon and the words tell a failure from a success, not colour. */
+export function Toaster({ className, closeLabel }: ToasterProps) {
   const [toasts, setToasts] = React.useState<ToastRecord[]>([]);
 
   React.useEffect(() => {
@@ -163,35 +150,30 @@ export function Toaster({ className }: ToasterProps) {
       aria-live="polite"
       aria-relevant="additions removals"
       className={cn(
-        "pointer-events-none fixed bottom-4 right-4 z-[100] flex w-[min(360px,calc(100vw-2rem))] flex-col gap-3",
+        "pointer-events-none fixed right-4 bottom-4 z-[100] flex w-[min(380px,calc(100vw-2rem))] flex-col gap-3 font-text",
         className
       )}
     >
       {toasts.map((toastItem) => (
         <div
           key={toastItem.id}
-          className={cn(
-            "pointer-events-auto rounded-lg border bg-surface-1 p-4 font-sans text-fg shadow-e3 backdrop-blur-xl",
-            toneClassName[toastItem.tone]
-          )}
+          className="pointer-events-auto rounded-sheet border border-rule-carbon bg-carbon-deep p-4 text-note text-paper"
         >
           <div className="flex items-start gap-3">
-            <span className={cn("shrink-0", toneIconClassName[toastItem.tone])}>
+            <span className="shrink-0 text-on-carbon-muted">
               <ToastIcon tone={toastItem.tone} />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="text-sm font-bold text-fg">{toastItem.message}</div>
+              <div className="font-semibold">{toastItem.message}</div>
               {toastItem.description ? (
-                <div className="mt-1 text-xs leading-relaxed text-fg-muted">
-                  {toastItem.description}
-                </div>
+                <div className="mt-1 text-on-carbon-muted">{toastItem.description}</div>
               ) : null}
             </div>
             {toastItem.tone !== "loading" ? (
               <button
                 type="button"
-                className="-mr-1 -mt-1 rounded-md p-1 text-fg-subtle transition-colors duration-base hover:bg-surface-2 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                aria-label="Dismiss notification"
+                className="-m-3 grid size-11 shrink-0 place-items-center rounded-print text-on-carbon-muted hover:text-paper focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-paper"
+                aria-label={closeLabel}
                 onClick={() => setToasts((current) => removeToast(current, toastItem.id))}
               >
                 <svg

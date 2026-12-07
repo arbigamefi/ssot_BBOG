@@ -61,7 +61,7 @@ function ToastDemo() {
           Loading
         </Button>
       </div>
-      <Toaster />
+      <Toaster closeLabel="Close message" />
     </div>
   );
 }

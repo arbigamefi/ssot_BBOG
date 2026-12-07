@@ -9,13 +9,11 @@ const scrollLocks = new Set<symbol>();
 let unlockedOverflow = "";
 
 export function useOverlayController<T extends HTMLElement>({
-  mobileOnly = false,
   lockScroll = false,
   onClose,
   open,
   trapFocus = false
 }: {
-  mobileOnly?: boolean;
   lockScroll?: boolean;
   onClose: () => void;
   open: boolean;
@@ -55,23 +53,5 @@ export function useOverlayController<T extends HTMLElement>({
     };
   }, [open]);
 
-  React.useEffect(() => {
-    if (!open || !mobileOnly || typeof window.matchMedia !== "function") return;
-    const desktop = window.matchMedia("(min-width: 768px)");
-    const closeHiddenOverlay = () => {
-      if (desktop.matches) onCloseRef.current();
-    };
-    closeHiddenOverlay();
-    desktop.addEventListener("change", closeHiddenOverlay);
-    return () => desktop.removeEventListener("change", closeHiddenOverlay);
-  }, [mobileOnly, open]);
-
-  const onBackdropMouseDown = React.useCallback(
-    (event: React.MouseEvent<HTMLElement>) => {
-      if (event.target === event.currentTarget) onClose();
-    },
-    [onClose]
-  );
-
-  return { onBackdropMouseDown, panelRef };
+  return { panelRef };
 }

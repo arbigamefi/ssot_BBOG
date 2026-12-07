@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
+import * as React from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { Button, Card, CardContent, CardFooter, CardHeader, CardTitle } from "@ssot/ui";
 
+import { OUTLINE_ON_CARBON, PAPER_BUTTON } from "../components/page-styles";
+import { StatePage } from "../components/state-page";
+
+/** A page that crashed: try again, or bring the printed error number to support. */
 export default function ErrorPage({
   error,
   reset
@@ -11,9 +15,9 @@ export default function ErrorPage({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  const t = useTranslations();
+  const t = useTranslations("app.errors");
 
-  useEffect(() => {
+  React.useEffect(() => {
     console.error("[ErrorBoundary]", error);
     (
       window as Window & { __ssotCaptureException?: (error: unknown) => void }
@@ -21,25 +25,28 @@ export default function ErrorPage({
   }, [error]);
 
   return (
-    <div className="flex min-h-[60vh] items-center justify-center p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle>{t("app.errors.boundaryTitle")}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm text-fg-muted">{t("app.errors.unexpected")}</p>
-          {error.digest && (
-            <p className="mt-2 font-mono text-xs text-fg-muted">
-              {t("app.errors.errorId", { digest: error.digest })}
-            </p>
-          )}
-        </CardContent>
-        <CardFooter>
-          <Button onClick={reset} variant="outline" size="sm">
-            {t("app.errors.tryAgain")}
-          </Button>
-        </CardFooter>
-      </Card>
-    </div>
+    <StatePage
+      title={t("boundaryTitle")}
+      lede={t(error.digest ? "unexpected" : "unexpectedNoId")}
+      actions={
+        <>
+          <button type="button" onClick={reset} className={PAPER_BUTTON}>
+            {t("tryAgain")}
+          </button>
+          <Link href="/support#contact" className={OUTLINE_ON_CARBON}>
+            {t("getHelp")}
+          </Link>
+        </>
+      }
+      paper={
+        error.digest ? (
+          <p className="flex items-baseline gap-2">
+            <span>{t("errorId")}</span>
+            <span aria-hidden="true" className="print-leader" />
+            <span className="font-print font-extrabold break-all">{error.digest}</span>
+          </p>
+        ) : undefined
+      }
+    />
   );
 }

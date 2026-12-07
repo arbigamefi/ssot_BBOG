@@ -51,7 +51,7 @@ export async function gotoReady(page: Page, path: string) {
   expect(response?.status(), path).toBeLessThan(400);
   await expect(page.getByRole("main")).toBeVisible();
   await expect(page.locator("body")).not.toContainText(
-    /Application error|Internal Server Error|Something went wrong/i
+    /Application error|Internal Server Error|This page didn’t load/i
   );
   return response;
 }

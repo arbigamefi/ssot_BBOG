@@ -1,7 +1,7 @@
 {
   "app": {
     "skipToContent": "Pular para o conteúdo",
-    "readOnlyTitle": "Somente leitura",
+    "readOnlyTitle": "Apostas e depósitos estão desligados no momento",
     "nav": {
       "label": "Principal",
       "menu": "Menu",
@@ -42,15 +42,17 @@
     "connectWalletButton": "Conectar carteira",
     "connectWalletDescription": "Conecte uma carteira para usar este recurso.",
     "walletRequired": "Carteira necessária",
-    "writesDisabled": "Operações desativadas.",
+    "writesDisabled": "Você ainda pode navegar pelo site.",
     "errors": {
-      "boundaryTitle": "Algo deu errado",
-      "unexpected": "Ocorreu um erro inesperado.",
+      "boundaryTitle": "A página não carregou.",
+      "unexpected": "Tente novamente. Se continuar acontecendo, informe o ID do erro. Um erro de página não altera suas apostas nem seu dinheiro: eles estão na blockchain.",
       "transactionFailed": "Falha na transação",
       "recentBetsFailed": "Falha ao carregar apostas recentes",
       "playerBetsFailed": "Falha ao carregar suas apostas",
-      "errorId": "ID do erro: {digest}",
-      "tryAgain": "Tentar novamente"
+      "errorId": "ID do erro",
+      "tryAgain": "Tentar novamente",
+      "getHelp": "Obter ajuda",
+      "unexpectedNoId": "Tente novamente. Um erro de página não altera suas apostas nem seu dinheiro: eles estão na blockchain."
     },
     "walletMenu": {
       "connect": "Conectar carteira",
@@ -74,9 +76,9 @@
     },
     "install": {
       "title": "Instalar o ArbiGameFi",
-      "description": "Adicione à tela inicial para uma experiência mais rápida, como um app.",
+      "description": "Adicione à tela inicial para abrir como um aplicativo.",
       "action": "Instalar",
-      "dismiss": "Dispensar"
+      "dismiss": "Agora não"
     },
     "txErrors": {
       "canceled": "Você cancelou a solicitação na carteira.",
@@ -99,7 +101,14 @@
       "readFailed": "Não foi possível ler isto da blockchain agora. O valor não é considerado zero; verifique novamente em instantes.",
       "unknown": "Não foi possível concluir a transação. Confira a atividade da carteira antes de tentar de novo."
     },
-    "asset": "Ativo"
+    "asset": "Ativo",
+    "mobileWallet": {
+      "browserHint": "Escolha uma carteira para abrir esta página no navegador dela. Com o WalletConnect, você continua neste navegador.",
+      "notOpened": "{wallet} não abriu? Tente de novo ou baixe o aplicativo, se ainda não tiver.",
+      "retryOpen": "Abrir a carteira de novo",
+      "downloadWallet": "Baixar a carteira"
+    },
+    "closeMessage": "Fechar mensagem"
   },
   "locale": {
     "label": "Idioma"
@@ -108,22 +117,20 @@
     "games": "Jogos"
   },
   "notFound": {
-    "title": "Página não encontrada",
-    "description": "A página que você procura não existe ou foi movida.",
-    "home": "Voltar ao início",
-    "casino": "Ver jogos"
+    "title": "Esta página não existe.",
+    "description": "Confira o endereço ou comece por aqui.",
+    "home": "Página inicial",
+    "casino": "Ver os jogos"
   },
   "compliance": {
     "gate": {
       "title": "Antes de entrar",
-      "subtitle": "Confirme alguns pontos para continuar",
-      "age": "Tenho pelo menos 18 anos (ou a idade legal na minha jurisdição).",
-      "jurisdiction": "O jogo online é legal onde moro, e sou o único responsável por cumprir as leis locais.",
-      "termsPrefix": "Li e aceito os",
-      "termsLink": "Termos de Serviço",
-      "and": "e a",
-      "privacyLink": "Política de Privacidade",
-      "termsSuffix": ".",
+      "lede": "Confirme cada linha para abrir os jogos.",
+      "changedTitle": "Nossos termos mudaram",
+      "changedLede": "Leia os novos Termos de Serviço e a nova Política de Privacidade e confirme cada linha de novo para abrir os jogos.",
+      "age": "Tenho pelo menos 18 anos e a idade legal onde estou.",
+      "jurisdiction": "Jogar aqui é permitido onde estou, e cumprir a lei local é responsabilidade minha.",
+      "terms": "Li e aceito os <terms>Termos de Serviço</terms> e a <privacy>Política de Privacidade</privacy>.",
       "enter": "Entrar",
       "leave": "Sair"
     },
@@ -137,22 +144,28 @@
     "responsible": {
       "title": "Jogo responsável",
       "close": "Fechar",
-      "sessionReminder": "Lembrete de sessão",
-      "minutes": "min",
+      "intro": "Defina um lembrete que diz há quanto tempo você está jogando. Ele fica salvo só neste navegador. Deixe o campo vazio para desligar.",
+      "sessionReminder": "Lembrar a cada",
+      "minutes": "minutos",
       "off": "Desligado",
       "saveReminder": "Salvar lembrete",
       "selfExclude": {
         "title": "Autoexclusão",
+        "description": "Bloqueie apostas neste navegador por um período fixo. Não dá para desfazer aqui antes do fim, e não vale em outros navegadores ou dispositivos.",
+        "active": "As apostas estão bloqueadas neste navegador até {until}. Você pode escolher um período maior, não um menor.",
         "d1": "1 dia",
         "d7": "7 dias",
         "d30": "30 dias",
-        "d180": "180 dias"
+        "d180": "180 dias",
+        "confirm": "Bloquear apostas neste navegador por {period}? Não dá para desfazer antes do fim.",
+        "confirmAction": "Bloquear apostas por {period}",
+        "back": "Voltar"
       }
     },
     "selfExcludedGate": {
-      "title": "Você está autoexcluído",
-      "description": "As apostas estão pausadas neste dispositivo até {until}. Você ainda pode ver seu histórico e buscar suporte.",
-      "viewHistory": "Ver histórico",
+      "title": "Sua autoexclusão está ativa.",
+      "description": "As apostas estão bloqueadas neste navegador até {until}. Você ainda pode ver suas apostas e resgatar o que tem a receber.",
+      "viewHistory": "Suas apostas",
       "getHelp": "Obter ajuda"
     },
     "realityCheck": {
@@ -1014,8 +1027,8 @@
         "sicBo": "Sic Bo"
       },
       "empty": {
-        "moduleNotFound": "Jogo não encontrado",
-        "gameNotFound": "Jogo não encontrado."
+        "title": "Jogo não encontrado",
+        "body": "Este jogo ainda não está disponível nesta rede."
       },
       "warnings": {
         "vrfTimeout": "Aguardando o sorteio... a aleatoriedade pode levar 30-120s em testnets."
@@ -1065,7 +1078,7 @@
         "inactive": "Este pool não está aceitando novas apostas agora. As apostas já feitas ainda podem ser consultadas ou liquidadas."
       },
       "closed": {
-        "title": "Este jogo está fechado.",
+        "title": "O jogo {game} está fechado.",
         "body": "As apostas feitas antes do fechamento continuam sendo liquidadas, e seus recibos continuam disponíveis.",
         "viewBets": "Ver suas apostas",
         "browse": "Ver jogos abertos"
