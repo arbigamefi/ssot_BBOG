@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { getCasinoAccess } from "../../../app-shell/casino-access";
+import { getCasinoAccess, isBettingClosed } from "../../../app-shell/casino-access";
 import { getAppChain } from "../../../app-shell/chain-registry";
 import { TESTNET_USDC_FAUCET } from "../../../config/site";
 import { getDefaultCasinoPoolAssetContext } from "../../../features/assets/pool-asset";
@@ -11,7 +11,7 @@ import { useGameStubs } from "../../../features/casino/game-stubs";
 import { LobbyTables, type LobbyTable } from "../../../features/casino/lobby-tables";
 import { useCasinoStats } from "../../../features/casino/useCasinoStats";
 import { formatWinChance, winChanceRange } from "../../../features/casino/win-chances";
-import { TelegramDock, TelegramFollow } from "../../../features/home/home-sections";
+import { BettingClosed, ClosedDock } from "../../../features/home/home-sections";
 import { PrintedFigure } from "../../../features/receipt/printed-figure";
 import { splitAmount, type SignedAmount } from "../../../features/receipt/receipt";
 import { useRelease } from "../../../ssot/release/ReleaseProvider";
@@ -75,8 +75,8 @@ export function CasinoLobbyClient() {
           </div>
           {release && access !== "live" ? (
             <div className="pt-8 lg:col-span-7 lg:pt-12">
-              {access === "preview" ? (
-                <TelegramFollow note={t("preview.note")} />
+              {isBettingClosed(access) ? (
+                <BettingClosed access={access} />
               ) : (
                 <div className="max-w-[520px]">
                   <p className="mb-4 text-on-carbon-muted">
@@ -131,7 +131,7 @@ export function CasinoLobbyClient() {
           </div>
         </section>
       ) : null}
-      {access === "preview" && release ? <TelegramDock /> : null}
+      {release && isBettingClosed(access) ? <ClosedDock access={access} /> : null}
     </div>
   );
 }

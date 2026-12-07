@@ -4,9 +4,14 @@ import * as React from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 
-import type { CasinoAccess } from "../../../app-shell/casino-access";
+import { isBettingClosed, type CasinoAccess } from "../../../app-shell/casino-access";
 import { requestWalletConnect } from "../../../app-shell/wallet-connect-events";
-import { OFFICIAL_CHANNELS, TESTNET_ETH_FAUCET, TESTNET_USDC_FAUCET } from "../../../config/site";
+import {
+  OFFICIAL_CHANNELS,
+  SEPOLIA_CASINO_URL,
+  TESTNET_ETH_FAUCET,
+  TESTNET_USDC_FAUCET
+} from "../../../config/site";
 import { betAmountInputToRaw, normalizeBetAmountInput } from "../room/bet-amount";
 import { casinoVrfFeeBudget, formatNativeFee, toUnixMs } from "../room/casino-round";
 import { getBetErrorKind } from "../room/feedback";
@@ -214,7 +219,7 @@ function QuoteSlip({
   });
   const minStake = quoteRaw(minPerRound, decimals, "up");
   const maxStake = slipMaxStake({ poolMaxPerRound, balance, rounds, decimals });
-  const locked = signing || access === "preview";
+  const locked = signing || isBettingClosed(access);
   const amount = (raw: bigint) => formatQuote(raw, decimals);
   const setStake = (raw: bigint) => room.setBetAmount(stakeText(raw, decimals));
 
@@ -390,7 +395,7 @@ function QuoteSlip({
         </div>
       </div>
 
-      {access === "preview" ? null : (
+      {isBettingClosed(access) ? null : (
         <p className={`mt-4 text-note text-faded ${SHEET_FULL}`}>
           {hasAccount
             ? room.walletBalance
@@ -426,8 +431,8 @@ function SlipNoticeText({
   const amount = (raw: bigint) => formatQuote(raw, room.assetDecimals);
   const [lead, body] = (() => {
     switch (notice.kind) {
-      case "preview":
-        return [t("preview.lead"), t("preview.body")];
+      case "closed":
+        return [t("preview.lead"), t(notice.access === "lp" ? "preview.bodyLp" : "preview.body")];
       case "network":
         return [t("network.lead"), t("network.body", { chain: chainName })];
       case "pool":
@@ -497,6 +502,7 @@ function MainButton({
   onSetStake: (raw: bigint) => void;
 }) {
   const t = useTranslations("casino.table.action");
+  const closed = useTranslations("casino.closed");
   const symbol = room.assetSymbol;
   const amount = (raw: bigint) => formatQuote(raw, room.assetDecimals);
   const { casinoRound } = room;
@@ -521,6 +527,8 @@ function MainButton({
   switch (action.kind) {
     case "telegram":
       return link(t("telegram"), OFFICIAL_CHANNELS.telegram);
+    case "playOnSepolia":
+      return link(closed("play"), SEPOLIA_CASINO_URL);
     case "connect":
       return button(t("connect"), requestWalletConnect);
     case "switchNetwork":

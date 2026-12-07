@@ -41,8 +41,6 @@
     "connectWalletActionDescription": "{action} için bir cüzdan bağlayın.",
     "connectWalletButton": "Cüzdan bağla",
     "connectWalletDescription": "Bu özelliği kullanmak için bir cüzdan bağlayın.",
-    "connectingWallet": "Bağlanıyor...",
-    "unknownNetwork": "Bilinmeyen ağ",
     "walletRequired": "Cüzdan gerekli",
     "writesDisabled": "İşlemler devre dışı.",
     "errors": {
@@ -278,14 +276,13 @@
       "lede": "Base üzerinde casino oyunları. Her sonucu Chainlink VRF seçer, kazanç doğrudan cüzdanınıza ödenir ve fiş, herkesin kontrol edebileceği zincirde kalır.",
       "browse": "Oyunlara göz atın",
       "preview": {
-        "note": "Bahisler, denetim raporu yayımlandıktan sonra Base üzerinde açılır.",
         "channel": "Telegram",
         "join": "Kanala katıl",
         "fine": "X'te de varız: <x>@arbi_game_fi</x>. Kısıtlı bölgelerde sunulmaz.",
         "dock": "Telegram'a katıl"
       },
       "testnet": {
-        "note": "{chain} üzerindeki bahisler değeri olmayan test USDC ile yapılır. Gerçek USDC ile bahis, denetim raporu yayımlandıktan sonra Base üzerinde açılır.",
+        "note": "{chain} üzerindeki bahisler değeri olmayan test USDC ile yapılır.",
         "play": "Testnet'te oyna",
         "faucet": "Test USDC al"
       },
@@ -329,11 +326,6 @@
         "title": "Sistem durumu",
         "detail": "Sonuçlandırma, rastgelelik ve bahis dizini şu anda çalışıyor mu.",
         "action": "Durum sayfasını aç"
-      },
-      "audit": {
-        "title": "Denetim",
-        "detail": "Dış denetim raporu bahisler açılmadan önce burada yayımlanır.",
-        "pending": "Henüz yayımlanmadı"
       }
     },
     "games": {
@@ -904,11 +896,8 @@
     "lobby": {
       "title": "Bir oyun seçin.",
       "lede": "Base üzerinde casino oyunları. Her sonucu Chainlink VRF seçer, kazanç doğrudan cüzdanınıza ödenir ve sonuçlanan her bahsin herkesin kontrol edebileceği bir fişi vardır.",
-      "preview": {
-        "note": "Bahisler, denetim raporu yayımlandıktan sonra Base üzerinde açılır. O zamana kadar her oyunun kurallarını ve şanslarını okuyabilirsiniz."
-      },
       "testnet": {
-        "note": "{chain} üzerindeki bahisler değeri olmayan test USDC ile yapılır; gas için biraz test ETH de gerekir. Gerçek USDC ile bahis, denetim raporu yayımlandıktan sonra Base üzerinde açılır.",
+        "note": "{chain} üzerindeki bahisler değeri olmayan test USDC ile yapılır; gas için biraz test ETH de gerekir.",
         "faucet": "Test USDC al"
       },
       "noRelease": "Bu ağda oyunlar henüz kullanılamıyor.",
@@ -964,19 +953,12 @@
       "result": {
         "actions": {
           "close": "Kapat",
-          "playAgain": "Tekrar oyna",
-          "viewSettlement": "Ödemeyi gör",
-          "settlementPending": "Ödeme beklemede",
-          "copyProof": "Adalet kanıtını kopyala",
-          "proofCopied": "Kanıt kopyalandı",
           "share": "Paylaş",
           "nativeShare": "Sistem paylaşımı",
-          "copyResultLink": "Sonuç bağlantısını kopyala",
           "shareToX": "X'te paylaş",
           "shareToTelegram": "Telegram'da paylaş",
           "shareToWhatsApp": "WhatsApp'ta paylaş",
-          "linkCopied": "Bağlantı kopyalandı",
-          "openClaims": "Taleplere git"
+          "linkCopied": "Bağlantı kopyalandı"
         }
       },
       "receipt": {
@@ -987,9 +969,6 @@
           "refunded": "İade edildi",
           "voided": "Geçersiz kılındı"
         }
-      },
-      "audit": {
-        "loading": "Denetim akışı yükleniyor"
       },
       "errors": {
         "quoteFailed": "VRF ücreti tahmin edilemedi.",
@@ -1011,21 +990,12 @@
       },
       "poolStatus": {
         "full": "Havuz açık pozisyon sınırına ulaştı. Mevcut bir bahis sonuçlandırıldıktan sonra yenileyin.",
-        "fullLabel": "Havuz kapasitesi dolu",
         "noLiquidity": "Havuzda şu anda yeni bahisleri kabul edecek LP sermayesi yok.",
-        "noLiquidityLabel": "LP sermayesi yok",
         "invalidAccounting": "Havuz muhasebesi kullanılamıyor veya tutarsız. Yeni bahisler devre dışı.",
-        "invalidAccountingLabel": "Muhasebe verileri alınamıyor",
         "gameUnavailable": "Oyunun kabul koşulları veya ücret teklifi doğrulanamadı. Bahis yapmadan önce yenileyin.",
-        "gameUnavailableLabel": "Oyun ayarları alınamıyor",
         "invalidCount": "Seçilen tur sayısı bu oyunun güncel sınırını aşıyor. Daha az tur seçin.",
-        "invalidCountLabel": "Tur sayısını ayarlayın",
         "playerLimit": "Bu havuzda {count} açık bahsiniz var. Biri sonuçlandıktan sonra yenisini yapın.",
-        "playerLimitLabel": "Bir bahsin sonuçlanmasını bekleyin",
-        "checkAgain": "Tekrar kontrol et",
-        "viewOpenBets": "Açık bahislerinizi görün",
-        "inactive": "{symbol} havuzu şu anda yeni bahis almıyor. Yapılmış bahisler yine sonuçlandırılır.",
-        "inactiveLabel": "Havuz bahse kapalı"
+        "inactive": "{symbol} havuzu şu anda yeni bahis almıyor. Yapılmış bahisler yine sonuçlandırılır."
       },
       "feedback": {
         "houseEdgeChanged": "Güncel kasa payı kabul ettiğiniz oranı aşıyor. Yeniden bahis yapmadan önce yenileyip oranı kontrol edin.",
@@ -1033,31 +1003,17 @@
         "gameClosed": "Bu oyun kapandı ve yeni bahis almıyor. Kapanmadan önce yapılan bahisler yine sonuçlandırılır.",
         "inactive": "Bu havuz şu anda yeni bahis almıyor. Yapılmış bahisler yine kontrol edilebilir veya sonuçlandırılabilir."
       },
-      "payment": {
-        "payable": "Bu sonuçlandırmada transfer tamamlanamadı; tutar cüzdanınız için ayrıldı. Transfer mümkün olduğunda size otomatik olarak ödenir; isterseniz Talepler sayfasından kendiniz de alabilirsiniz."
-      },
       "closed": {
         "title": "Bu oyun kapandı.",
         "body": "Kapanmadan önce yapılan bahisler yine sonuçlandırılır ve makbuzları erişilebilir kalır.",
         "viewBets": "Bahislerinizi görün",
         "browse": "Açık oyunlara göz atın"
-      }
-    },
-    "availability": {
-      "title": "Bahisler henüz açık değil",
-      "description": "Oyunları ve kurallarını inceleyebilirsiniz. Bu sitede bahisler kapalı.",
-      "followTelegram": "Lansman haberleri Telegram'da",
-      "testnet": {
-        "title": "Testnet",
-        "description": "Burada {chain} ağında parasal değeri olmayan test USDC ile bahis oynanır. Ağ ücreti için az miktarda test ETH gerekir.",
-        "faucet": "Test USDC al"
       },
-      "lpDescription": "Base ana ağındaki 1 numaralı havuz USDC likidite yatırımlarını kabul ediyor. Ana ağda bahisler kapalı. Base Sepolia’da test USDC ile oynayabilirsiniz.",
-      "playOnSepolia": "Base Sepolia’da oyna"
+      "loading": "Oyun yükleniyor…"
     },
     "table": {
       "strip": {
-        "preview": "Önizleme. Bahisler, denetim raporu yayımlandıktan sonra Base üzerinde açılır.",
+        "preview": "Önizleme. Bahisler henüz açılmadı.",
         "testnet": "{chain} test ağı. Test {symbol} tokenlarının değeri yoktur."
       },
       "slip": {
@@ -1130,7 +1086,8 @@
       "notice": {
         "preview": {
           "lead": "Bahisler henüz açılmadı.",
-          "body": "Denetim raporu yayımlandıktan sonra açılır."
+          "body": "Açılana kadar kuralları ve şansları okuyabilirsiniz.",
+          "bodyLp": "Base Sepolia’da test USDC ile oynayabilirsiniz."
         },
         "network": {
           "lead": "Cüzdanınız başka bir ağda.",
@@ -1404,7 +1361,7 @@
         },
         "payout": {
           "title": "Ödeme",
-          "body": "Kazanç, bahsinizin 100 katının kazanma şansınıza bölümünü öder; bu ödemeden {rate} casino avantajı düşülür. %50 şansta bu, bahsinizin {pays} katıdır."
+          "body": "Kazanç, bahsinizin 100 katının kazanma şansınıza bölümünü öder; bu ödemeden {rate} casino avantajı düşülür. %50 şansta bu, bahsinizin {pays} katıdır. Birden çok turda kazanılan her turun ödemesi aşağı yuvarlanır ve kasa avantajı toplam ödemeden bir kez düşülür."
         },
         "limits": {
           "title": "Limitler",
@@ -1412,7 +1369,7 @@
         },
         "fees": {
           "title": "Ücretler",
-          "body": "Her bahis ETH ile bir rastgelelik ücreti ve ağ ücreti öder; bahsin tüm turları bu ücreti paylaşır. Cüzdanınız bugün bunun için en fazla {fee} ekler. Chainlink, bahis işlendiğindeki gas fiyatıyla ücret alır, kalanı aynı işlemde geri döner."
+          "body": "Her bahis ETH ile bir rastgelelik ücreti ve ağ ücreti öder; bahsin tüm turları bu ücreti paylaşır. Cüzdanınız bugün bunun için en fazla {fee} ekler. Chainlink, bahis işlendiğindeki gas fiyatıyla ücret alır. Fazla ETH iade edilir; cüzdanınız kabul edemezse talep edebileceğiniz bakiye olarak kaydedilir."
         },
         "refund": {
           "title": "Sayı gelmezse",
@@ -1715,7 +1672,7 @@
         "spot": "{m}× öder",
         "spotLabel": "{side}, bahsin {m} katını öder, ellerin %{chance} kadarını kazanır",
         "history": "Son sonuçlar",
-        "rule": "Her kart Chainlink VRF'nin ayrı bir çekilişidir; kart renkleri yalnızca görünüş içindir. As 1, onlu ve resimli kartlar 0 sayılır ve toplamın yalnızca son hanesi geçer. Beraberlikte Oyuncu ve Banko bahisleri kaybeder. Ödemelere {rate} kasa avantajı dahildir.",
+        "rule": "Her kart Chainlink VRF'nin ayrı bir çekilişidir; kart renkleri yalnızca görünüş içindir. As 1, onlu ve resimli kartlar 0 sayılır ve toplamın yalnızca son hanesi geçer. Beraberlikte yalnızca Beraberlik bahsi kazanır; Oyuncu ve Banko bahisleri kaybeder. Eli yeniden hesaplarken beşinci rastgele sayı Oyuncuya, altıncısı Bankoya ayrılır; Oyuncu kart çekmese de bu değişmez. Ödemelere {rate} kasa avantajı dahildir.",
         "status": {
           "ready": "Fişinizi Oyuncu, Banko ya da Beraberlik üzerine koyun, sonra bahis fişinden bahsinizi yapın.",
           "waiting": "Kartlar kapalı dağıtıldı. Rastgele sayı gelince açılacaklar.",
@@ -1781,6 +1738,11 @@
         "came": "Toplam {total}. Bahsiniz: {bet}.",
         "cameMany": "Son atış, toplam {total}. {n} atışın {hits} tanesi ödedi."
       }
+    },
+    "closed": {
+      "preview": "Bahisler henüz açılmadı. Açılana kadar her oyunun kurallarını ve şanslarını okuyabilirsiniz.",
+      "lp": "Base ana ağındaki 1 numaralı havuz USDC likidite yatırımlarını kabul ediyor. Ana ağda bahisler kapalı. Base Sepolia’da test USDC ile oynayabilirsiniz.",
+      "play": "Base Sepolia’da oyna"
     }
   },
   "receipt": {

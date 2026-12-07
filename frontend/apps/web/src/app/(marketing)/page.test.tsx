@@ -180,7 +180,9 @@ describe("home page", () => {
   it("before launch, points to the official channels and nowhere to play", () => {
     renderHome();
     expect(
-      screen.getByText("Betting opens on Base after the audit report is published.")
+      screen.getByText(
+        "Betting isn't open yet. Until it opens, you can read each game's rules and odds."
+      )
     ).toBeVisible();
     expect(screen.getByRole("link", { name: /Join the channel/ })).toHaveAttribute(
       "href",
@@ -191,6 +193,19 @@ describe("home page", () => {
       "https://x.com/arbi_game_fi"
     );
     expect(screen.queryByText("Play on testnet")).toBeNull();
+    expect(screen.queryByText("Play now")).toBeNull();
+  });
+
+  it("while Base takes only liquidity deposits, says so and points to the Sepolia tables", () => {
+    vi.stubEnv("NEXT_PUBLIC_LP_DEPOSITS_ENABLED", "true");
+    state.chainId = 8453;
+    state.release = release(8453);
+    renderHome();
+    expect(screen.getByText(/Mainnet betting is closed/)).toBeVisible();
+    expect(screen.getByRole("link", { name: "Play on Base Sepolia" })).toHaveAttribute(
+      "href",
+      "https://sepolia.arbigamefi.com/casino"
+    );
     expect(screen.queryByText("Play now")).toBeNull();
   });
 
@@ -241,7 +256,7 @@ describe("home page", () => {
         "Every game keeps 2% of a win. It is already counted in the multipliers below."
       )
     ).toBeVisible();
-    expect(within(ledger).getByText("Not yet published")).toBeVisible();
+    expect(within(ledger).queryByText(/audit/i)).toBeNull();
   });
 
   it("prints a ticket stub for each enabled game with its top multiplier", () => {

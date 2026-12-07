@@ -127,9 +127,25 @@ describe("casino lobby", () => {
       "href",
       "https://t.me/arbigamefi"
     );
-    expect(within(header).getByText(/Until then you can read each game's rules/)).toBeVisible();
+    expect(
+      within(header).getByText(/Until it opens, you can read each game's rules/)
+    ).toBeVisible();
     expect(screen.queryByRole("link", { name: /play/i })).toBeNull();
     expect(screen.queryByRole("link", { name: "Get test USDC" })).toBeNull();
+  });
+
+  it("points to the Sepolia tables while Base takes only liquidity deposits", () => {
+    vi.stubEnv("NEXT_PUBLIC_LP_DEPOSITS_ENABLED", "true");
+    state.chainId = 8453;
+    state.release = release(8453);
+    renderLobby();
+
+    const header = screen.getByRole("banner");
+    expect(within(header).getByText(/accepts USDC liquidity deposits on Base/)).toBeVisible();
+    expect(within(header).getByRole("link", { name: "Play on Base Sepolia" })).toHaveAttribute(
+      "href",
+      "https://sepolia.arbigamefi.com/casino"
+    );
   });
 
   it("marks a test chain and links the test USDC faucet once betting opens there", () => {

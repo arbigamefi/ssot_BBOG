@@ -41,8 +41,6 @@
     "connectWalletActionDescription": "Conecte uma carteira para {action}.",
     "connectWalletButton": "Conectar carteira",
     "connectWalletDescription": "Conecte uma carteira para usar este recurso.",
-    "connectingWallet": "Conectando...",
-    "unknownNetwork": "Rede desconhecida",
     "walletRequired": "Carteira necessária",
     "writesDisabled": "Operações desativadas.",
     "errors": {
@@ -278,14 +276,13 @@
       "lede": "Jogos de cassino na Base. O Chainlink VRF escolhe cada resultado, um ganho vai direto para a sua carteira e o recibo fica on-chain, onde qualquer pessoa pode conferir.",
       "browse": "Conheça os jogos",
       "preview": {
-        "note": "As apostas abrem na Base depois que o relatório de auditoria for publicado.",
         "channel": "Telegram",
         "join": "Entrar no canal",
         "fine": "Também no X: <x>@arbi_game_fi</x>. Indisponível em regiões restritas.",
         "dock": "Entrar no Telegram"
       },
       "testnet": {
-        "note": "As apostas na {chain} usam USDC de teste, que não tem valor. As apostas com USDC real abrem na Base depois que o relatório de auditoria for publicado.",
+        "note": "As apostas na {chain} usam USDC de teste, que não tem valor.",
         "play": "Jogar na testnet",
         "faucet": "Obter USDC de teste"
       },
@@ -329,11 +326,6 @@
         "title": "Status do sistema",
         "detail": "Se a liquidação, a aleatoriedade e o índice de apostas estão funcionando agora.",
         "action": "Abrir a página de status"
-      },
-      "audit": {
-        "title": "Auditoria",
-        "detail": "O relatório da auditoria externa será publicado aqui antes de as apostas abrirem.",
-        "pending": "Ainda não publicado"
       }
     },
     "games": {
@@ -904,11 +896,8 @@
     "lobby": {
       "title": "Escolha um jogo.",
       "lede": "Jogos de cassino na Base. O Chainlink VRF escolhe cada resultado, um ganho vai direto para a sua carteira e toda aposta liquidada tem um recibo que qualquer pessoa pode conferir.",
-      "preview": {
-        "note": "As apostas abrem na Base depois que o relatório de auditoria for publicado. Até lá, você pode ler as regras e as chances de cada jogo."
-      },
       "testnet": {
-        "note": "As apostas na {chain} usam USDC de teste, que não tem valor, além de um pouco de ETH de teste para o gas. As apostas com USDC real abrem na Base depois que o relatório de auditoria for publicado.",
+        "note": "As apostas na {chain} usam USDC de teste, que não tem valor, além de um pouco de ETH de teste para o gas.",
         "faucet": "Obter USDC de teste"
       },
       "noRelease": "Os jogos ainda não estão disponíveis nesta rede.",
@@ -964,19 +953,12 @@
       "result": {
         "actions": {
           "close": "Fechar",
-          "playAgain": "Jogar de novo",
-          "viewSettlement": "Ver liquidação",
-          "settlementPending": "Liquidação pendente",
-          "copyProof": "Copiar prova de imparcialidade",
-          "proofCopied": "Prova copiada",
           "share": "Compartilhar",
           "nativeShare": "Compartilhar no sistema",
-          "copyResultLink": "Copiar link do resultado",
           "shareToX": "Compartilhar no X",
           "shareToTelegram": "Compartilhar no Telegram",
           "shareToWhatsApp": "Compartilhar no WhatsApp",
-          "linkCopied": "Link copiado",
-          "openClaims": "Ir para Resgates"
+          "linkCopied": "Link copiado"
         }
       },
       "receipt": {
@@ -987,9 +969,6 @@
           "refunded": "Reembolsado",
           "voided": "Anulado"
         }
-      },
-      "audit": {
-        "loading": "Carregando o fluxo de auditoria"
       },
       "errors": {
         "quoteFailed": "Não foi possível estimar a taxa do VRF.",
@@ -1011,21 +990,12 @@
       },
       "poolStatus": {
         "full": "O pool atingiu o limite de posições abertas. Atualize após a liquidação de uma aposta existente.",
-        "fullLabel": "Pool no limite de capacidade",
         "noLiquidity": "O pool não tem capital dos LPs disponível para aceitar novas apostas.",
-        "noLiquidityLabel": "Sem capital dos LPs",
         "invalidAccounting": "A contabilidade do pool está indisponível ou apresenta inconsistências. Novas apostas estão desativadas.",
-        "invalidAccountingLabel": "Contabilidade indisponível",
         "gameUnavailable": "Não foi possível confirmar a habilitação do jogo ou a cotação de sua taxa. Atualize antes de apostar.",
-        "gameUnavailableLabel": "Configurações do jogo indisponíveis",
         "invalidCount": "A quantidade de rodadas selecionada excede o limite atual deste jogo. Escolha menos rodadas.",
-        "invalidCountLabel": "Ajustar quantidade de rodadas",
         "playerLimit": "Você tem {count, plural, one {# aposta aberta} other {# apostas abertas}} neste pool. Faça a próxima depois que uma for liquidada.",
-        "playerLimitLabel": "Aguarde uma aposta ser liquidada",
-        "checkAgain": "Verificar de novo",
-        "viewOpenBets": "Ver suas apostas abertas",
-        "inactive": "O pool de {symbol} não está aceitando novas apostas agora. As apostas já feitas continuam sendo liquidadas.",
-        "inactiveLabel": "Pool fechado para apostas"
+        "inactive": "O pool de {symbol} não está aceitando novas apostas agora. As apostas já feitas continuam sendo liquidadas."
       },
       "feedback": {
         "houseEdgeChanged": "A margem atual da casa excede a taxa que você aceitou. Atualize e confira a taxa antes de apostar novamente.",
@@ -1033,31 +1003,17 @@
         "gameClosed": "Este jogo está fechado e não aceita novas apostas. As apostas feitas antes do fechamento continuam sendo liquidadas.",
         "inactive": "Este pool não está aceitando novas apostas agora. As apostas já feitas ainda podem ser consultadas ou liquidadas."
       },
-      "payment": {
-        "payable": "A transferência não foi concluída nesta liquidação, então o valor fica reservado para a sua carteira. Ele é pago automaticamente quando a transferência puder ser feita; você também pode resgatá-lo na página Resgates."
-      },
       "closed": {
         "title": "Este jogo está fechado.",
         "body": "As apostas feitas antes do fechamento continuam sendo liquidadas, e seus recibos continuam disponíveis.",
         "viewBets": "Ver suas apostas",
         "browse": "Ver jogos abertos"
-      }
-    },
-    "availability": {
-      "title": "As apostas ainda não estão abertas",
-      "description": "Explore os jogos e suas regras. As apostas estão fechadas neste site.",
-      "followTelegram": "Novidades do lançamento no Telegram",
-      "testnet": {
-        "title": "Testnet",
-        "description": "Aqui você aposta com USDC de teste sem valor monetário na rede {chain} e usa um pouco de ETH de teste para pagar o gás.",
-        "faucet": "Obter USDC de teste"
       },
-      "lpDescription": "O pool 1 aceita depósitos de liquidez em USDC na Base. As apostas na rede principal estão fechadas. Jogue com USDC de teste na Base Sepolia.",
-      "playOnSepolia": "Jogar na Base Sepolia"
+      "loading": "Carregando o jogo…"
     },
     "table": {
       "strip": {
-        "preview": "Prévia. As apostas abrem na Base depois que o relatório de auditoria for publicado.",
+        "preview": "Prévia. As apostas ainda não abriram.",
         "testnet": "Rede de teste {chain}. O {symbol} de teste não tem valor."
       },
       "slip": {
@@ -1130,7 +1086,8 @@
       "notice": {
         "preview": {
           "lead": "As apostas ainda não abriram.",
-          "body": "Elas abrem depois que o relatório de auditoria for publicado."
+          "body": "Até lá, você pode ler as regras e as chances.",
+          "bodyLp": "Você pode jogar com USDC de teste na Base Sepolia."
         },
         "network": {
           "lead": "Sua carteira está em outra rede.",
@@ -1404,7 +1361,7 @@
         },
         "payout": {
           "title": "O pagamento",
-          "body": "Um ganho paga sua aposta vezes 100, dividido pela sua chance de ganhar, menos uma vantagem da casa de {rate} tirada desse pagamento. Com 50% de chance, isso dá {pays} vezes a aposta."
+          "body": "Um ganho paga sua aposta vezes 100, dividido pela sua chance de ganhar, menos uma vantagem da casa de {rate} tirada desse pagamento. Com 50% de chance, isso dá {pays} vezes a aposta. Com várias rodadas, o pagamento de cada rodada vencedora é arredondado para baixo e a vantagem da casa é descontada uma vez, do total."
         },
         "limits": {
           "title": "Limites",
@@ -1412,7 +1369,7 @@
         },
         "fees": {
           "title": "Taxas",
-          "body": "Cada aposta paga uma taxa de aleatoriedade em ETH, mais o gás da rede, e todas as rodadas dividem essa taxa. Hoje sua carteira anexa até {fee} para ela. O Chainlink cobra pelo preço do gás quando a aposta entra, e o resto volta na mesma transação."
+          "body": "Cada aposta paga uma taxa de aleatoriedade em ETH, mais o gás da rede, e todas as rodadas dividem essa taxa. Hoje sua carteira anexa até {fee} para ela. O Chainlink cobra pelo preço do gás quando a aposta entra. O ETH excedente é devolvido ou, se a sua carteira não puder recebê-lo, fica como crédito para você resgatar."
         },
         "refund": {
           "title": "Se nenhum número chegar",
@@ -1715,7 +1672,7 @@
         "spot": "Paga {m}×",
         "spotLabel": "{side}, paga {m} vezes a aposta, vence {chance}% das mãos",
         "history": "Últimos resultados",
-        "rule": "Cada carta é um sorteio novo do Chainlink VRF; os naipes são só para mostrar. Ás vale 1, dez e figuras valem 0, e só conta o último dígito do total. Um empate perde as apostas no Jogador e na Banca. Os pagamentos já descontam a vantagem da casa de {rate}.",
+        "rule": "Cada carta é um sorteio novo do Chainlink VRF; os naipes são só para mostrar. Ás vale 1, dez e figuras valem 0, e só conta o último dígito do total. No empate, só ganha a aposta em Empate; as apostas no Jogador e na Banca perdem. Ao reproduzir a mão, o quinto sorteio fica reservado ao Jogador e o sexto à Banca, mesmo que o Jogador não compre carta. Os pagamentos já descontam a vantagem da casa de {rate}.",
         "status": {
           "ready": "Coloque sua ficha no Jogador, na Banca ou no Empate e faça a aposta no boletim.",
           "waiting": "As cartas são dadas viradas para baixo. Elas viram quando o número aleatório chegar.",
@@ -1781,6 +1738,11 @@
         "came": "Total {total}. Você apostou em {bet}.",
         "cameMany": "Última jogada, total {total}. {hits} de {n} jogadas pagaram."
       }
+    },
+    "closed": {
+      "preview": "As apostas ainda não abriram. Até lá, você pode ler as regras e as chances de cada jogo.",
+      "lp": "O pool 1 aceita depósitos de liquidez em USDC na Base. As apostas na rede principal estão fechadas. Jogue com USDC de teste na Base Sepolia.",
+      "play": "Jogar na Base Sepolia"
     }
   },
   "receipt": {

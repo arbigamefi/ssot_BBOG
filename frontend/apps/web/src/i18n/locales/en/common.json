@@ -41,9 +41,7 @@
     "connectWalletActionDescription": "Connect a wallet to {action}.",
     "connectWalletButton": "Connect Wallet",
     "connectWalletDescription": "Connect a wallet to use this feature.",
-    "connectingWallet": "Connecting...",
     "indexerWorkerFailed": "Indexer worker failed to start",
-    "unknownNetwork": "Unknown network",
     "walletRequired": "Wallet required",
     "writesDisabled": "Writes are disabled.",
     "errors": {
@@ -87,8 +85,7 @@
       "browserHint": "Choose a wallet to open this page in its browser. WalletConnect keeps you in this browser.",
       "notOpened": "Didn't open {wallet}? Retry, or download it if you don't have it.",
       "retryOpen": "Open wallet again",
-      "downloadWallet": "Download wallet",
-      "unavailableHint": "Mainnet betting is not yet available."
+      "downloadWallet": "Download wallet"
     },
     "txErrors": {
       "canceled": "You canceled the request in your wallet.",
@@ -182,9 +179,6 @@
         "baccarat": "Baccarat",
         "sicBo": "Sic Bo"
       },
-      "audit": {
-        "loading": "Loading audit stream"
-      },
       "errors": {
         "quoteFailed": "Unable to estimate VRF fee.",
         "readRoundFailed": "Unable to read the live round state.",
@@ -209,19 +203,12 @@
       "result": {
         "actions": {
           "close": "Close",
-          "playAgain": "Play again",
-          "viewSettlement": "View settlement",
-          "settlementPending": "Settlement pending",
-          "copyProof": "Copy proof of fairness",
-          "proofCopied": "Proof copied",
           "share": "Share",
           "nativeShare": "Share sheet",
-          "copyResultLink": "Copy result link",
           "shareToX": "Share to X",
           "shareToTelegram": "Share to Telegram",
           "shareToWhatsApp": "Share to WhatsApp",
-          "linkCopied": "Link copied",
-          "openClaims": "Go to Claims"
+          "linkCopied": "Link copied"
         }
       },
       "receipt": {
@@ -234,7 +221,6 @@
         }
       },
       "feedback": {
-        "viewApproval": "View approval transaction",
         "notSubmitted": "The bet has not been sent: the pre-submit check failed. Try again shortly; any confirmed approval will be reused.",
         "paused": "This pool has paused new bets. Wait for it to reopen; existing bets can still be checked or settled.",
         "inactive": "This pool is not taking new bets right now. Existing bets can still be checked or settled.",
@@ -252,16 +238,6 @@
         "reverted": "This transaction reverted on-chain. Its operation did not take effect, but gas was spent. Check the record before trying again.",
         "input": "Check your selection, amount, round count and current fee settings.",
         "unknown": "Unable to complete this step. Check wallet activity first; if there is no transaction, review the settings before trying again.",
-        "checkTransaction": "Check transaction status",
-        "checking": "Checking transaction…",
-        "viewTransaction": "View transaction",
-        "viewActivity": "View activity",
-        "pendingLabel": "Transaction not yet confirmed",
-        "tryAgain": "Review and try again",
-        "reviewAgain": "Check settings and continue",
-        "approving": "Approving tokens · waiting for confirmation",
-        "placing": "Placing bet · waiting for confirmation",
-        "cost": "Total {total} {symbol} · Randomness fee up to {fee}; excess ETH is returned or credited for later claim. Network gas is extra.",
         "contextChanged": "Your wallet, network or bet settings changed. The next step was stopped; review the current settings before continuing.",
         "capacity": "This pool is temporarily full. Try again after an open bet settles.",
         "minimumStake": "The amount per round is below the pool minimum. Refresh pool state and increase the amount per round.",
@@ -273,48 +249,27 @@
         "loading": "Checking the {symbol} pool before new bets…",
         "unavailable": "Cannot verify the {symbol} pool status. New bets are disabled until the check succeeds.",
         "paused": "The {symbol} pool has paused new bets. Existing bets can still be checked and settled.",
-        "loadingLabel": "Checking pool…",
-        "unavailableLabel": "Pool status unavailable",
-        "pausedLabel": "Pool paused",
-        "refresh": "Check pool status",
         "full": "The pool is at its open-position limit. Refresh after an existing bet settles.",
-        "fullLabel": "Pool at capacity",
         "noLiquidity": "The pool currently has no LP capital to accept new bets.",
-        "noLiquidityLabel": "No LP capital",
         "invalidAccounting": "Pool accounting is unavailable or inconsistent. New betting is disabled.",
-        "invalidAccountingLabel": "Accounting unavailable",
         "gameUnavailable": "Game admission or its fee quote could not be confirmed. Refresh before betting.",
-        "gameUnavailableLabel": "Game settings unavailable",
         "invalidCount": "The selected round count exceeds this game’s current limit. Choose fewer rounds.",
-        "invalidCountLabel": "Adjust round count",
         "playerLimit": "You have {count, plural, one {# open bet} other {# open bets}} in this pool. Place the next one after one settles.",
-        "playerLimitLabel": "Wait for a bet to settle",
-        "checkAgain": "Check again",
-        "viewOpenBets": "View your open bets",
-        "inactive": "The {symbol} pool is not taking new bets right now. Bets already placed still settle.",
-        "inactiveLabel": "Pool not open for bets"
-      },
-      "payment": {
-        "transferred": "This settlement transaction transferred the settlement amount to the player wallet.",
-        "payable": "The transfer did not complete during this settlement, so the amount is held for your wallet. It is paid to you automatically once the transfer can go through; you can also claim it yourself on the Claims page.",
-        "unknown": "The settlement amount is confirmed; the wallet transfer for this bet has not been verified.",
-        "noPayment": "No player transfer is due for this bet."
+        "inactive": "The {symbol} pool is not taking new bets right now. Bets already placed still settle."
       },
       "closed": {
         "title": "This game is closed.",
         "body": "Bets placed before it closed still settle, and their receipts stay available.",
         "viewBets": "View your bets",
         "browse": "Browse open games"
-      }
+      },
+      "loading": "Loading the game…"
     },
     "lobby": {
       "title": "Pick a game.",
       "lede": "Casino games on Base. Chainlink VRF picks every result, a win pays straight to your wallet, and every settled bet has a receipt anyone can check.",
-      "preview": {
-        "note": "Betting opens on Base after the audit report is published. Until then you can read each game's rules and odds."
-      },
       "testnet": {
-        "note": "Bets on {chain} use test USDC, which has no value, plus a little test ETH for gas. Betting with real USDC opens on Base after the audit report is published.",
+        "note": "Bets on {chain} use test USDC, which has no value, plus a little test ETH for gas.",
         "faucet": "Get test USDC"
       },
       "noRelease": "Games aren't available on this network yet.",
@@ -349,21 +304,9 @@
         "turnover": "Total staked"
       }
     },
-    "availability": {
-      "title": "Betting isn't open yet",
-      "description": "Explore the games and their rules. Betting is closed on this site.",
-      "followTelegram": "Launch news on Telegram",
-      "testnet": {
-        "title": "Testnet",
-        "description": "Bets here use test USDC on {chain}, which has no value, plus a little test ETH for gas.",
-        "faucet": "Get test USDC"
-      },
-      "lpDescription": "Pool 1 accepts USDC liquidity deposits on Base. Mainnet betting is closed. You can play with test USDC on Base Sepolia.",
-      "playOnSepolia": "Play on Base Sepolia"
-    },
     "table": {
       "strip": {
-        "preview": "Preview. Betting opens on Base after the audit report is published.",
+        "preview": "Preview. Betting isn't open yet.",
         "testnet": "{chain} test network. Test {symbol} has no value."
       },
       "slip": {
@@ -436,7 +379,8 @@
       "notice": {
         "preview": {
           "lead": "Betting isn't open yet.",
-          "body": "It opens after the audit report is published."
+          "body": "Until it opens, you can read the rules and odds.",
+          "bodyLp": "You can play with test USDC on Base Sepolia."
         },
         "network": {
           "lead": "Your wallet is on another network.",
@@ -710,7 +654,7 @@
         },
         "payout": {
           "title": "The payout",
-          "body": "A win pays your stake times 100, divided by your win chance, less a {rate} house edge taken from that payout. At a 50% chance that is {pays} times your stake."
+          "body": "A win pays your stake times 100, divided by your win chance, less a {rate} house edge taken from that payout. At a 50% chance that is {pays} times your stake. Over several rounds, each winning roll rounds down and the edge is taken once, from the total."
         },
         "limits": {
           "title": "Limits",
@@ -718,7 +662,7 @@
         },
         "fees": {
           "title": "Fees",
-          "body": "Each bet pays one randomness fee in ETH, plus network gas, and all its rounds share it. Your wallet attaches up to {fee} for it today. Chainlink charges at the gas price when the bet goes through, and the rest comes back in the same transaction."
+          "body": "Each bet pays one randomness fee in ETH, plus network gas, and all its rounds share it. Your wallet attaches up to {fee} for it today. Chainlink charges at the gas price when the bet goes through. The excess ETH is returned, or credited for you to claim if your wallet can't receive it."
         },
         "refund": {
           "title": "If no number comes",
@@ -1021,7 +965,7 @@
         "spot": "Pays {m}×",
         "spotLabel": "{side}, pays {m} times the stake, wins {chance}% of hands",
         "history": "Last results",
-        "rule": "Every card is a fresh draw from Chainlink VRF; suits are for show. Ace counts 1, tens and pictures 0, and only the last digit of a total counts. A tie loses Player and Banker bets. Pays include a {rate} house edge.",
+        "rule": "Every card is a fresh draw from Chainlink VRF; suits are for show. Ace counts 1, tens and pictures 0, and only the last digit of a total counts. A tie pays only a Tie bet; Player and Banker bets lose. If you replay a hand, the fifth draw is reserved for Player and the sixth for Banker, even when Player stands. Pays include a {rate} house edge.",
         "status": {
           "ready": "Put your chip on Player, Banker or Tie, then place the bet on the slip.",
           "waiting": "The cards are dealt face down. They turn over when the random number arrives.",
@@ -1087,6 +1031,11 @@
         "came": "Total {total}. You bet {bet}.",
         "cameMany": "Last roll, total {total}. {hits} of {n} rolls paid."
       }
+    },
+    "closed": {
+      "preview": "Betting isn't open yet. Until it opens, you can read each game's rules and odds.",
+      "lp": "Pool 1 accepts USDC liquidity deposits on Base. Mainnet betting is closed. You can play with test USDC on Base Sepolia.",
+      "play": "Play on Base Sepolia"
     }
   },
   "receipt": {
@@ -2319,14 +2268,13 @@
       "lede": "Casino games on Base. Chainlink VRF picks every result, a win pays straight to your wallet, and the receipt stays on-chain where anyone can check it.",
       "browse": "Look around the games",
       "preview": {
-        "note": "Betting opens on Base after the audit report is published.",
         "channel": "Telegram",
         "join": "Join the channel",
         "fine": "Also on X: <x>@arbi_game_fi</x>. Not offered in restricted regions.",
         "dock": "Join on Telegram"
       },
       "testnet": {
-        "note": "Bets on {chain} use test USDC, which has no value. Betting with real USDC opens on Base after the audit report is published.",
+        "note": "Bets on {chain} use test USDC, which has no value.",
         "play": "Play on testnet",
         "faucet": "Get test USDC"
       },
@@ -2370,11 +2318,6 @@
         "title": "System status",
         "detail": "Whether settlement, randomness and the bet index are working right now.",
         "action": "Open the status page"
-      },
-      "audit": {
-        "title": "Audit",
-        "detail": "The external audit report is published here before betting opens.",
-        "pending": "Not yet published"
       }
     },
     "games": {

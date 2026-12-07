@@ -41,9 +41,7 @@
     "connectWalletActionDescription": "连接钱包以{action}。",
     "connectWalletButton": "连接钱包",
     "connectWalletDescription": "连接钱包以使用此功能。",
-    "connectingWallet": "连接中...",
     "indexerWorkerFailed": "索引器 worker 启动失败",
-    "unknownNetwork": "未知网络",
     "walletRequired": "需要钱包",
     "writesDisabled": "当前写入已关闭。",
     "errors": {
@@ -87,8 +85,7 @@
       "browserHint": "选择钱包，在其内置浏览器打开当前页面。WalletConnect 可留在此浏览器连接。",
       "notOpened": "没有打开 {wallet}？可重试，或在尚未安装时下载。",
       "retryOpen": "再次打开钱包",
-      "downloadWallet": "下载钱包",
-      "unavailableHint": "主网投注暂未开放。"
+      "downloadWallet": "下载钱包"
     },
     "txErrors": {
       "canceled": "你已在钱包中取消了这次请求。",
@@ -182,9 +179,6 @@
         "baccarat": "百家乐",
         "sicBo": "骰宝"
       },
-      "audit": {
-        "loading": "正在加载审计流"
-      },
       "errors": {
         "quoteFailed": "无法估算 VRF 费用。",
         "readRoundFailed": "无法读取最新回合状态。",
@@ -209,19 +203,12 @@
       "result": {
         "actions": {
           "close": "关闭",
-          "playAgain": "再玩一次",
-          "viewSettlement": "查看结算",
-          "settlementPending": "结算确认中",
-          "copyProof": "复制公平性证明",
-          "proofCopied": "已复制证明",
           "share": "分享",
           "nativeShare": "系统分享",
-          "copyResultLink": "复制结果链接",
           "shareToX": "分享到 X",
           "shareToTelegram": "分享到 Telegram",
           "shareToWhatsApp": "分享到 WhatsApp",
-          "linkCopied": "链接已复制",
-          "openClaims": "前往领取"
+          "linkCopied": "链接已复制"
         }
       },
       "receipt": {
@@ -234,7 +221,6 @@
         }
       },
       "feedback": {
-        "viewApproval": "查看授权交易",
         "notSubmitted": "投注尚未发送：提交前检查未通过。请稍后重试；已确认的授权会自动复用。",
         "paused": "金库已暂停新投注，请等待恢复；已有投注仍可查询或结算。",
         "inactive": "该金库目前不接受新投注；已有投注仍可查询或结算。",
@@ -252,16 +238,6 @@
         "reverted": "这笔交易已在链上回滚，操作未生效，但已消耗 Gas。请先查看记录并核对原因。",
         "input": "请检查玩法选择、金额、轮数和当前费用设置。",
         "unknown": "暂时无法完成此步骤。请先检查钱包记录；确认没有已提交交易后，再核对设置。",
-        "checkTransaction": "检查交易状态",
-        "checking": "正在检查交易…",
-        "viewTransaction": "查看这笔交易",
-        "viewActivity": "查看交易记录",
-        "pendingLabel": "交易结果待确认",
-        "tryAgain": "核对后重新发起",
-        "reviewAgain": "检查设置后继续",
-        "approving": "正在授权代币 · 等待确认",
-        "placing": "正在提交投注 · 等待确认",
-        "cost": "合计 {total} {symbol} · 随机数费用最多 {fee}，多付的 ETH 会退回，若钱包拒收则记为可领取余额；网络 Gas 另计。",
         "contextChanged": "钱包、网络或投注设置已变化，已停止后续提交。请核对当前设置后继续。",
         "capacity": "该池暂时满额，请等待已有投注结算后重试。",
         "minimumStake": "每轮下注额低于该池最低要求，请刷新池状态并提高每轮金额。",
@@ -273,48 +249,27 @@
         "loading": "正在检查 {symbol} 金库状态…",
         "unavailable": "暂时无法确认 {symbol} 金库状态，检查成功后才能发起新投注。",
         "paused": "{symbol} 金库已暂停新投注，已有投注仍可查询和结算。",
-        "loadingLabel": "正在检查金库…",
-        "unavailableLabel": "金库状态暂不可用",
-        "pausedLabel": "金库已暂停",
-        "refresh": "检查金库状态",
         "full": "仓位暂时满额，请等待已接投注结算后刷新。",
-        "fullLabel": "仓位已满",
         "noLiquidity": "池内当前没有 LP 资本，暂不能下注。",
-        "noLiquidityLabel": "暂无承保资本",
         "invalidAccounting": "池子账本读取不一致，当前不能下注。",
-        "invalidAccountingLabel": "账本不可用",
         "gameUnavailable": "无法确认本游戏的链上准入或费用，请刷新。",
-        "gameUnavailableLabel": "游戏配置不可用",
         "invalidCount": "所选轮数超过本游戏的当前上限，请减少轮数。",
-        "invalidCountLabel": "调整下注轮数",
         "playerLimit": "你在这个金库有 {count} 笔未结算的投注。请等其中一笔结算后再下注。",
-        "playerLimitLabel": "等待投注结算",
-        "checkAgain": "重新检查",
-        "viewOpenBets": "查看未结算投注",
-        "inactive": "{symbol} 金库目前不接受新投注，已下的投注仍会结算。",
-        "inactiveLabel": "金库暂不接受投注"
-      },
-      "payment": {
-        "transferred": "本笔结算交易已将结算金额转入玩家钱包。",
-        "payable": "本笔结算时转账未完成，金额已为你的钱包保留。转账恢复后会自动支付给你，你也可以在领取页面自行领取。",
-        "unknown": "结算金额已确认，尚未核实本笔钱包转账。",
-        "noPayment": "本笔无须向玩家转账。"
+        "inactive": "{symbol} 金库目前不接受新投注，已下的投注仍会结算。"
       },
       "closed": {
         "title": "该游戏已关闭。",
         "body": "关闭前已下的投注仍会结算，相关收据也会一直保留。",
         "viewBets": "查看我的投注",
         "browse": "浏览开放中的游戏"
-      }
+      },
+      "loading": "正在加载游戏…"
     },
     "lobby": {
       "title": "选一个游戏。",
       "lede": "Base 上的链上游戏。每个结果由 Chainlink VRF 决定，赢了直接打到你的钱包，每一注结算后都有一张任何人都能查的凭证。",
-      "preview": {
-        "note": "审计报告公布后，Base 上即开放下注。在此之前，你可以先看每个游戏的规则和赔率。"
-      },
       "testnet": {
-        "note": "{chain} 上的下注使用测试 USDC，没有价值，另需少量测试 ETH 付 gas。审计报告公布后，Base 上开放真实 USDC 下注。",
+        "note": "{chain} 上的下注使用测试 USDC，没有价值，另需少量测试 ETH 付 gas。",
         "faucet": "领取测试 USDC"
       },
       "noRelease": "当前网络上还没有可玩的游戏。",
@@ -349,21 +304,9 @@
         "turnover": "累计下注额"
       }
     },
-    "availability": {
-      "title": "下注尚未开放",
-      "description": "你可以查看游戏和规则。本网站的投注入口已关闭。",
-      "followTelegram": "在 Telegram 获取上线消息",
-      "testnet": {
-        "title": "测试网",
-        "description": "这里使用 {chain} 上没有货币价值的测试 USDC 投注，并用少量测试 ETH 支付 gas。",
-        "faucet": "领取测试 USDC"
-      },
-      "lpDescription": "Base 主网池 1 已开放 USDC 流动性入金，主网投注仍关闭。你可以在 Base Sepolia 使用测试 USDC 试玩。",
-      "playOnSepolia": "在 Base Sepolia 试玩"
-    },
     "table": {
       "strip": {
-        "preview": "预览版。审计报告公布后，Base 上开放下注。",
+        "preview": "预览版，下注尚未开放。",
         "testnet": "{chain} 测试网。测试 {symbol} 没有价值。"
       },
       "slip": {
@@ -436,7 +379,8 @@
       "notice": {
         "preview": {
           "lead": "还没开放下注。",
-          "body": "审计报告公布后开放。"
+          "body": "开放之前，可以先看规则和赔率。",
+          "bodyLp": "可以在 Base Sepolia 用测试 USDC 试玩。"
         },
         "network": {
           "lead": "钱包连在另一个网络上。",
@@ -710,7 +654,7 @@
         },
         "payout": {
           "title": "赔付",
-          "body": "赢一局得到下注额乘以 100、再除以中奖概率，并从这笔赔付里扣除 {rate} 庄家优势。中奖概率 50% 时，就是下注额的 {pays} 倍。"
+          "body": "赢一局得到下注额乘以 100、再除以中奖概率，并从这笔赔付里扣除 {rate} 庄家优势。中奖概率 50% 时，就是下注额的 {pays} 倍。一注多局时，每局中奖金额向下取整，庄家优势按各局赔付之和一次扣除。"
         },
         "limits": {
           "title": "限额",
@@ -718,7 +662,7 @@
         },
         "fees": {
           "title": "费用",
-          "body": "每一注付一次随机数费用（ETH），另加网络费，一注里的所有局共用。今天你的钱包最多为它附带 {fee}。Chainlink 按下注上链时的 gas 价格收费，剩下的在同一笔交易里退回。"
+          "body": "每一注付一次随机数费用（ETH），另加网络费，一注里的所有局共用。今天你的钱包最多为它附带 {fee}。Chainlink 按下注上链时的 gas 价格收费。多付的 ETH 会退回，若钱包拒收则记为可领取余额。"
         },
         "refund": {
           "title": "如果随机数没来",
@@ -1021,7 +965,7 @@
         "spot": "赔 {m}×",
         "spotLabel": "押{side}，赔下注额的 {m} 倍，赢面 {chance}%",
         "history": "最近结果",
-        "rule": "每张牌都是 Chainlink VRF 的一次独立抽取，花色只作展示。A 算 1 点，10 和人头牌算 0 点，总点数只看个位。和局时押闲或押庄的下注不退还。赔付已扣 {rate} 庄家优势。",
+        "rule": "每张牌都是 Chainlink VRF 的一次独立抽取，花色只作展示。A 算 1 点，10 和人头牌算 0 点，总点数只看个位。和局时只有押和获赔，押闲或押庄的下注不退还。复算牌局时，第五个随机数预留给闲家，第六个预留给庄家，即使闲家停牌也一样。赔付已扣 {rate} 庄家优势。",
         "status": {
           "ready": "把筹码放在闲、庄或和上，再在下注单上下注。",
           "waiting": "牌已扣着发好，随机数到了就翻开。",
@@ -1087,6 +1031,11 @@
         "came": "共 {total} 点。你押的是{bet}。",
         "cameMany": "最后一次 {total} 点。{n} 次里中 {hits} 次。"
       }
+    },
+    "closed": {
+      "preview": "下注尚未开放。开放之前，你可以先看每个游戏的规则和赔率。",
+      "lp": "Base 主网池 1 已开放 USDC 流动性入金，主网投注仍关闭。你可以在 Base Sepolia 使用测试 USDC 试玩。",
+      "play": "在 Base Sepolia 试玩"
     }
   },
   "receipt": {
@@ -2319,14 +2268,13 @@
       "lede": "Base 上的链上游戏。每个结果由 Chainlink VRF 决定，赢了直接打到你的钱包，凭证永久留在链上，任何人都能查。",
       "browse": "先看看有哪些游戏",
       "preview": {
-        "note": "审计报告公布后，Base 上即开放下注。",
         "channel": "Telegram",
         "join": "加入频道",
         "fine": "X 上也有：<x>@arbi_game_fi</x>。受限地区不提供服务。",
         "dock": "加入 Telegram 频道"
       },
       "testnet": {
-        "note": "{chain} 上的下注使用测试 USDC，没有价值。审计报告公布后，Base 上开放真实 USDC 下注。",
+        "note": "{chain} 上的下注使用测试 USDC，没有价值。",
         "play": "在测试网上玩",
         "faucet": "领取测试 USDC"
       },
@@ -2370,11 +2318,6 @@
         "title": "系统状态",
         "detail": "结算、随机数和下注索引此刻是否正常。",
         "action": "打开状态页"
-      },
-      "audit": {
-        "title": "审计",
-        "detail": "外部审计报告会在开放下注前公布在这里。",
-        "pending": "尚未公布"
       }
     },
     "games": {

@@ -96,8 +96,6 @@ describe("WalletHeaderMenu", () => {
       <WalletEntryContext.Provider
         value={{
           eligible: false,
-          dismissed: false,
-          mainnetUnavailable: false,
           open: openConnectModal
         }}
       >

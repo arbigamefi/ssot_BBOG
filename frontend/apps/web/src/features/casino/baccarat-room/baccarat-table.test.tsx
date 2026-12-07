@@ -102,7 +102,7 @@ describe("BaccaratTable", () => {
     renderTable();
     expect(screen.getByText("Win chance").parentElement?.textContent).toContain("44.6%");
     expect(screen.getByText("A win pays").parentElement?.textContent).toContain("2.19×");
-    expect(screen.getByText(/A tie loses Player and Banker bets/)).toBeDefined();
+    expect(screen.getByText(/A tie pays only a Tie bet/)).toBeDefined();
     const bets = screen.getByRole("group", { name: "Your bet" });
     const names = within(bets)
       .getAllByRole("button")

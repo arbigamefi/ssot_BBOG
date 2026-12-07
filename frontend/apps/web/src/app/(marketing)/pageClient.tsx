@@ -4,17 +4,17 @@ import * as React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 
-import { getCasinoAccess } from "../../app-shell/casino-access";
+import { getCasinoAccess, isBettingClosed } from "../../app-shell/casino-access";
 import { getAppChain, getExplorerAddressUrl } from "../../app-shell/chain-registry";
 import { useRecentBets } from "../../features/betting/useRecentBets";
 import { gameKey, useGameStubs } from "../../features/casino/game-stubs";
 import { isCasinoModuleSlug } from "../../features/casino/modules";
 import {
   BetSteps,
+  ClosedDock,
   GameStubs,
   HomeHero,
   LiquiditySection,
-  TelegramDock,
   VerifyLedger,
   type PoolFigures
 } from "../../features/home/home-sections";
@@ -138,7 +138,7 @@ export function HomePageClient() {
       <GameStubs stubs={stubs} houseEdgeRate={houseEdgeRate} maxRounds={maxRounds || undefined} />
       <BetSteps refundWait={refundWait} />
       <LiquiditySection figures={poolFigures} />
-      {access === "preview" ? <TelegramDock /> : null}
+      {isBettingClosed(access) ? <ClosedDock access={access} /> : null}
     </div>
   );
 }

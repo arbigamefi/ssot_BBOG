@@ -4,8 +4,8 @@ import * as React from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import type { CasinoAccess } from "../../app-shell/casino-access";
-import { OFFICIAL_CHANNELS, TESTNET_USDC_FAUCET } from "../../config/site";
+import { isBettingClosed, type CasinoAccess } from "../../app-shell/casino-access";
+import { OFFICIAL_CHANNELS, SEPOLIA_CASINO_URL, TESTNET_USDC_FAUCET } from "../../config/site";
 import { GameStubList, type GameStub } from "../casino/game-stubs";
 import { PrintedFigure } from "../receipt/printed-figure";
 import type { SignedAmount } from "../receipt/receipt";
@@ -66,10 +66,10 @@ export function HomeHero({
 
 function HeroAction({ access, chainName }: { access: CasinoAccess; chainName: string }) {
   const t = useTranslations("home.hero");
-  if (access === "preview") {
+  if (isBettingClosed(access)) {
     return (
       <>
-        <TelegramFollow note={t("preview.note")} />
+        <BettingClosed access={access} />
         <a href="#home-games" className={`mt-8 inline-block ${LINK} ${FOCUS_ON_CARBON}`}>
           {t("browse")}
         </a>
@@ -101,29 +101,52 @@ function HeroAction({ access, chainName }: { access: CasinoAccess; chainName: st
 }
 
 /**
- * While betting is closed a page on carbon offers one action: the official Telegram channel, with
- * X as the fine print. It carries FOLLOW_ID, so the phone dock hides while it is in view.
+ * While betting is closed a page on carbon offers one main action: the official Telegram channel,
+ * or test play on Base Sepolia while the mainnet pool takes deposits. X is the fine print. It
+ * carries FOLLOW_ID, so the phone dock hides while it is in view.
  */
-export function TelegramFollow({ note }: { note: string }) {
+export function BettingClosed({ access }: { access: "preview" | "lp" }) {
   const t = useTranslations("home.hero.preview");
+  const closed = useTranslations("casino.closed");
   return (
     <div id={FOLLOW_ID} className="max-w-[520px]">
-      <p className="mb-3 font-semibold">{note}</p>
-      {/* One link: the paper strip carries the ink button as the page's main action. */}
-      <a
-        href={OFFICIAL_CHANNELS.telegram}
-        target="_blank"
-        rel="noreferrer noopener"
-        className={`group flex flex-wrap gap-1 rounded-sheet bg-paper p-1 ${FOCUS_ON_CARBON}`}
-      >
-        <span className="flex min-h-12 flex-[1000_1_auto] items-center px-4 text-carbon">
-          {t("channel")}
-          <b className="ml-[0.3em] font-semibold">@arbigamefi</b>
-        </span>
-        <span className="grid min-h-12 flex-[1_0_auto] place-items-center rounded-print bg-ink px-5 font-semibold whitespace-nowrap text-paper group-hover:bg-ink-bright">
-          {t("join")}
-        </span>
-      </a>
+      <p className="mb-3 font-semibold">{closed(access)}</p>
+      {access === "lp" ? (
+        <div className="flex flex-wrap gap-3">
+          <a
+            href={SEPOLIA_CASINO_URL}
+            target="_blank"
+            rel="noreferrer noopener"
+            className={PAPER_BUTTON}
+          >
+            {closed("play")}
+          </a>
+          <a
+            href={OFFICIAL_CHANNELS.telegram}
+            target="_blank"
+            rel="noreferrer noopener"
+            className={OUTLINE_ON_CARBON}
+          >
+            {t("dock")}
+          </a>
+        </div>
+      ) : (
+        /* One link: the paper strip carries the ink button as the page's main action. */
+        <a
+          href={OFFICIAL_CHANNELS.telegram}
+          target="_blank"
+          rel="noreferrer noopener"
+          className={`group flex flex-wrap gap-1 rounded-sheet bg-paper p-1 ${FOCUS_ON_CARBON}`}
+        >
+          <span className="flex min-h-12 flex-[1000_1_auto] items-center px-4 text-carbon">
+            {t("channel")}
+            <b className="ml-[0.3em] font-semibold">@arbigamefi</b>
+          </span>
+          <span className="grid min-h-12 flex-[1_0_auto] place-items-center rounded-print bg-ink px-5 font-semibold whitespace-nowrap text-paper group-hover:bg-ink-bright">
+            {t("join")}
+          </span>
+        </a>
+      )}
       <p className="mt-3 text-note text-on-carbon-muted">
         {t.rich("fine", {
           x: (chunks) => (
@@ -159,7 +182,7 @@ export function VerifyLedger({
 }) {
   const t = useTranslations("home.verify");
   const rows: Array<{
-    key: "results" | "rules" | "houseEdge" | "changes" | "status" | "audit";
+    key: "results" | "rules" | "houseEdge" | "changes" | "status";
     href?: string | null;
     internal?: boolean;
   }> = [
@@ -167,8 +190,7 @@ export function VerifyLedger({
     { key: "rules", href: links.rules },
     { key: "houseEdge", href: links.houseEdge },
     { key: "changes", href: links.changes },
-    { key: "status", href: "/status", internal: true },
-    { key: "audit" }
+    { key: "status", href: "/status", internal: true }
   ];
   return (
     <section aria-labelledby="home-verify-title" className="bg-paper py-section text-carbon">
@@ -184,11 +206,7 @@ export function VerifyLedger({
               <p className="text-faded lg:col-span-5">
                 {t(`${row.key}.detail`, { rate: houseEdgeRate })}
               </p>
-              {row.key === "audit" ? (
-                <span className="text-faded lg:col-span-3 lg:justify-self-end">
-                  {t("audit.pending")}
-                </span>
-              ) : row.href ? (
+              {row.href ? (
                 row.internal ? (
                   <Link
                     href={row.href}
@@ -353,8 +371,9 @@ export function LiquiditySection({ figures }: { figures: readonly PoolFigures[] 
  * On phones the Telegram link rides along the bottom while the follow strip and the
  * footer are out of view. Without a follow strip on the page it never shows.
  */
-export function TelegramDock() {
+export function ClosedDock({ access }: { access: "preview" | "lp" }) {
   const t = useTranslations("home.hero.preview");
+  const closed = useTranslations("casino.closed");
   const [show, setShow] = React.useState(false);
 
   React.useEffect(() => {
@@ -390,13 +409,13 @@ export function TelegramDock() {
       }`}
     >
       <a
-        href={OFFICIAL_CHANNELS.telegram}
+        href={access === "lp" ? SEPOLIA_CASINO_URL : OFFICIAL_CHANNELS.telegram}
         target="_blank"
         rel="noreferrer noopener"
         tabIndex={show ? undefined : -1}
         className={`grid min-h-12 place-items-center rounded-print bg-ink px-5 font-semibold text-paper hover:bg-ink-bright ${FOCUS_ON_PAPER}`}
       >
-        {t("dock")}
+        {access === "lp" ? closed("play") : t("dock")}
       </a>
     </div>
   );

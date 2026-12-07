@@ -4,29 +4,14 @@ import * as React from "react";
 import { WalletEntryContext } from "./wallet-entry-context";
 import { useConnectModal } from "@rainbow-me/rainbowkit";
 import { useAccount } from "wagmi";
-import { useActiveChain } from "./ActiveChainProvider";
-import { isCasinoRiskInEnabledForChain } from "./casino-access";
 import { WALLET_CONNECT_REQUEST_EVENT } from "./wallet-connect-events";
 import { isMobileBrowser, isWalletBrowser } from "./mobile-wallet-browser";
-
-const DISMISS_KEY = "arbigamefi.mobileDeepLink.dismissedV1";
-
-function readSession(key: string) {
-  try {
-    return window.sessionStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
 
 export function MobileWalletEntryProvider({ children }: { children: React.ReactNode }) {
   const { isConnected, isConnecting, isReconnecting } = useAccount();
   const { openConnectModal } = useConnectModal();
-  const { selectedChainId } = useActiveChain();
   const [eligibleBrowser, setEligibleBrowser] = React.useState(false);
-  const [dismissed, setDismissed] = React.useState(false);
   const eligible = eligibleBrowser && !isConnected && !isConnecting && !isReconnecting;
-  const mainnetUnavailable = !isCasinoRiskInEnabledForChain(selectedChainId);
 
   React.useEffect(() => {
     let announced = false;
@@ -40,7 +25,6 @@ export function MobileWalletEntryProvider({ children }: { children: React.ReactN
       setEligibleBrowser(false);
     };
     refresh();
-    setDismissed(readSession(DISMISS_KEY) === "1");
     narrow.addEventListener("change", refresh);
     window.addEventListener("focus", refresh);
     window.addEventListener("ethereum#initialized", refresh);
@@ -63,9 +47,6 @@ export function MobileWalletEntryProvider({ children }: { children: React.ReactN
     return () => window.removeEventListener(WALLET_CONNECT_REQUEST_EVENT, connect);
   }, [connect]);
 
-  const value = React.useMemo(
-    () => ({ eligible, dismissed, mainnetUnavailable, open: connect }),
-    [eligible, dismissed, mainnetUnavailable, connect]
-  );
+  const value = React.useMemo(() => ({ eligible, open: connect }), [eligible, connect]);
   return <WalletEntryContext.Provider value={value}>{children}</WalletEntryContext.Provider>;
 }

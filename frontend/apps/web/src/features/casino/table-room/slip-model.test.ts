@@ -85,7 +85,11 @@ describe("deriveSlipQuote", () => {
   it("sends a preview to Telegram before anything else", () => {
     expect(deriveSlipQuote({ ...READY, access: "preview", hasAccount: false })).toEqual({
       action: { kind: "telegram" },
-      notice: { kind: "preview" }
+      notice: { kind: "closed", access: "preview" }
+    });
+    expect(deriveSlipQuote({ ...READY, access: "lp" })).toEqual({
+      action: { kind: "playOnSepolia" },
+      notice: { kind: "closed", access: "lp" }
     });
   });
 

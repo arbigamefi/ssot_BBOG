@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 
-import { getCasinoAccess } from "../../../app-shell/casino-access";
+import { getCasinoAccess, isBettingClosed } from "../../../app-shell/casino-access";
 import { getAppChain, getExplorerAddressUrl } from "../../../app-shell/chain-registry";
 import { casinoVrfFeeBudget, formatNativeFee } from "../room/casino-round";
 import type { GameRoom } from "../room/use-game-room";
@@ -92,7 +92,7 @@ export function DiceRoom({ room }: { room: GameRoom }) {
             line={room.diceTarget}
             houseEdgeBps={houseEdgeBps}
             houseEdgeRate={houseEdgeRate}
-            locked={room.isBetPanelPending || access === "preview"}
+            locked={room.isBetPanelPending || isBettingClosed(access)}
             phase={room.placeBetButtonPhase}
             outcome={shownOutcome}
             revealing={printer.revealing}

@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 
-import { getCasinoAccess } from "../../../app-shell/casino-access";
+import { getCasinoAccess, isBettingClosed } from "../../../app-shell/casino-access";
 import { getAppChain } from "../../../app-shell/chain-registry";
 import type { GameRoom } from "../room/use-game-room";
 import { Printer, usePrinter } from "../table-room/printer";
@@ -61,7 +61,7 @@ export function BaccaratRoom({ room }: { room: GameRoom }) {
             onSideChange={room.setBaccaratSide}
             houseEdgeBps={houseEdgeBps}
             houseEdgeRate={houseEdgeRate}
-            locked={room.isBetPanelPending || access === "preview"}
+            locked={room.isBetPanelPending || isBettingClosed(access)}
             phase={room.placeBetButtonPhase}
             outcome={shownOutcome}
             revealing={printer.revealing}

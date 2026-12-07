@@ -94,8 +94,7 @@ vi.mock("next-intl", () => ({
       "casino.coin.head.title": "Coin toss",
       "casino.baccarat.head.title": "Baccarat",
       "casino.sicBo.head.title": "Sic bo",
-      "casino.table.strip.preview":
-        "Preview. Betting opens on Base after the audit report is published.",
+      "casino.table.strip.preview": "Preview. Betting isn't open yet.",
       "casino.table.strip.testnet": "Test network. Test tokens have no value.",
       "casino.table.action.telegram": "Join on Telegram",
       "casino.table.slip.label": "Bet slip"
@@ -109,10 +108,6 @@ vi.mock("../../../../components/ProductStateCard", () => ({
       <p>{description}</p>
     </div>
   )
-}));
-
-vi.mock("../../../../components/ConnectWalletPrompt", () => ({
-  ConnectWalletPrompt: ({ action }: any) => <div data-testid="connect-wallet-prompt">{action}</div>
 }));
 
 vi.mock("../../../../components/PageTransition", () => ({
@@ -325,9 +320,7 @@ describe("GamePageClient", () => {
     state.release = MOCK_RELEASE;
     const { unmount } = renderRoom("sic-bo");
     expect(await screen.findByText("Test network. Test tokens have no value.")).toBeDefined();
-    expect(
-      screen.queryByText("Preview. Betting opens on Base after the audit report is published.")
-    ).toBeNull();
+    expect(screen.queryByText("Preview. Betting isn't open yet.")).toBeNull();
     unmount();
 
     state.chainId = 8453;
@@ -346,9 +339,7 @@ describe("GamePageClient", () => {
 
     // Each room loads as its own chunk.
     expect(await screen.findByRole("heading", { level: 1, name: "Dice" })).toBeDefined();
-    expect(
-      screen.getByText("Preview. Betting opens on Base after the audit report is published.")
-    ).toBeDefined();
+    expect(screen.getByText("Preview. Betting isn't open yet.")).toBeDefined();
     expect(screen.getByRole("article", { name: "Bet slip" })).toBeDefined();
     expect(screen.getByRole("link", { name: "Join on Telegram" }).getAttribute("href")).toBe(
       "https://t.me/arbigamefi"

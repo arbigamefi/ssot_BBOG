@@ -1,4 +1,4 @@
-import type { CasinoAccess } from "../../../app-shell/casino-access";
+import { isBettingClosed, type CasinoAccess } from "../../../app-shell/casino-access";
 import { fractionDigits, joined, splitAmount, type SignedAmount } from "../../receipt/receipt";
 import type { PoolAvailability } from "../room/hooks";
 
@@ -59,7 +59,7 @@ export function stakeText(raw: bigint, decimals: number) {
 }
 
 export type SlipNotice =
-  | { kind: "preview" }
+  | { kind: "closed"; access: "preview" | "lp" }
   | { kind: "network" }
   | { kind: "pool"; status: Exclude<PoolAvailability, "ready"> }
   | { kind: "min"; min: bigint }
@@ -71,6 +71,7 @@ export type SlipNotice =
 
 export type SlipAction =
   | { kind: "telegram" }
+  | { kind: "playOnSepolia" }
   | { kind: "connect" }
   | { kind: "switchNetwork" }
   | { kind: "signing"; step: "prepare" | "one" | "allow" | "bet" }
@@ -114,8 +115,11 @@ export type SlipQuoteInput = {
  */
 export function deriveSlipQuote(input: SlipQuoteInput): SlipQuote {
   const { errorKind } = input;
-  if (input.access === "preview")
-    return { action: { kind: "telegram" }, notice: { kind: "preview" } };
+  if (isBettingClosed(input.access))
+    return {
+      action: { kind: input.access === "lp" ? "playOnSepolia" : "telegram" },
+      notice: { kind: "closed", access: input.access }
+    };
   if (!input.hasAccount) return { action: { kind: "connect" } };
   if (input.wrongNetwork || errorKind === "network")
     return { action: { kind: "switchNetwork" }, notice: { kind: "network" } };
