@@ -68,7 +68,7 @@ This covers the worst case where every roll lands in an edge bucket for the sele
 
 ## Frontend
 
-The room is a Carbon copy table (`frontend/apps/web/src/features/casino/plinko-room/`;
+The room is a Carbon copy table (`frontend/apps/web/src/features/casino/plinko/`;
 `docs/design/04-page-blueprints.md` §4, `12-motion.md` §5). Its pays come from the factor table
 above (`PLINKO_FACTOR_TABLE` in `room/payouts.ts`): one ball pays `floor(stake * factor / 10000)`
 gross, less the release's house edge (`plinko-model.ts`). The cups print the pay cut down to three

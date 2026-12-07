@@ -15,7 +15,7 @@ const state = vi.hoisted(() => ({
 }));
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/portfolio/activity" }));
-vi.mock("../../../../ssot/release/ReleaseProvider", () => ({
+vi.mock("../../../../ssot/release/release-provider", () => ({
   useRelease: () => ({
     chainId: 84532,
     release: {
@@ -27,7 +27,9 @@ vi.mock("../../../../ssot/release/ReleaseProvider", () => ({
 vi.mock("../../../../ssot/sdk", () => ({
   useSSOTSDK: () => ({ sdk: { account: state.account } })
 }));
-vi.mock("../../../../features/betting/usePlayerBets", () => ({ usePlayerBets: () => state.bets }));
+vi.mock("../../../../features/betting/use-player-bets", () => ({
+  usePlayerBets: () => state.bets
+}));
 
 import { PortfolioActivityPageClient } from "./pageClient";
 

@@ -3,7 +3,7 @@ import type { PublicClient } from "viem";
 /** Base's fastest block rate (Denim): stepping back this many blocks per second reaches at least that far. */
 const MAX_BLOCKS_PER_SECOND = 5n;
 
-export type BlockStamp = { number: bigint; timestamp: bigint };
+type BlockStamp = { number: bigint; timestamp: bigint };
 
 /**
  * The last block at or before `timestamp`, no lower than `low`, or `low - 1n` when even `low` is later. Block

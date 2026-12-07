@@ -27,9 +27,9 @@ export type RoundPhase =
   | "failed";
 
 /** How long until a number counts as slow. */
-export const SLOW_MS = 60_000;
+const SLOW_MS = 60_000;
 /** How long the keeper has to settle a bet before the player is offered to. */
-export const SETTLE_OFFER_MS = 30_000;
+const SETTLE_OFFER_MS = 30_000;
 
 /** A chain time in seconds or a browser time in milliseconds, as milliseconds. */
 export function toUnixMs(value: number | undefined) {

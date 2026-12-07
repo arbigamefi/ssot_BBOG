@@ -47,7 +47,7 @@ export function useWalletBalance({
   return balance;
 }
 
-export type PoolSnapshot = {
+type PoolSnapshot = {
   L: bigint;
   G: bigint;
   R: bigint;

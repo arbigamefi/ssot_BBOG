@@ -6,9 +6,9 @@ import { useTranslations } from "next-intl";
 import type { Address } from "@ssot/ssot/sdk";
 
 import { requestWalletConnect } from "../../lib/wallet-connect-events";
-import { useRelease } from "../../ssot/release/ReleaseProvider";
+import { useRelease } from "../../ssot/release/release-provider";
 import { useSSOTSDK } from "../../ssot/sdk";
-import { useClaimPlayerPayable, usePlayerPayable } from "../portfolio/usePlayerPayable";
+import { useClaimPlayerPayable, usePlayerPayable } from "../portfolio/use-player-payable";
 import { RECEIPT_LINK } from "./printed-receipt";
 import { exactAmount } from "../../lib/amount";
 

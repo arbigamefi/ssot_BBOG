@@ -33,7 +33,7 @@ export const dropsOf = (outcome: OutcomeOf<"plinko">, houseEdgeBps: number): Dro
  * A ball's path as eight printed ticks, \ for a left and / for a right. Decorative: the sentence
  * around it is read out with the path in words.
  */
-export function PlinkoPath({ bits }: { bits: readonly boolean[] }) {
+function PlinkoPath({ bits }: { bits: readonly boolean[] }) {
   return (
     <span aria-hidden="true" className="plinko-path">
       {bits.map((right, r) => (

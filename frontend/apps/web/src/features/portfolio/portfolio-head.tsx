@@ -10,7 +10,7 @@ import { getAppChain } from "../../config/chain-registry";
 import { WALLET_NAV } from "../../config/site-nav";
 import { requestWalletConnect } from "../../lib/wallet-connect-events";
 import { FOCUS_ON_CARBON, PAPER_BUTTON, SECTION_GRID } from "../../components/styles";
-import { useRelease } from "../../ssot/release/ReleaseProvider";
+import { useRelease } from "../../ssot/release/release-provider";
 import { useSSOTSDK } from "../../ssot/sdk";
 import { SiteStrip } from "../../components/site-strip";
 

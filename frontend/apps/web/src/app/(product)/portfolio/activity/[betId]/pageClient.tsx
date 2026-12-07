@@ -3,7 +3,6 @@
 import * as React from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { useQuery } from "@tanstack/react-query";
 import type { DomainBet } from "@ssot/ssot";
 import type { GameHubTerminalProof } from "@ssot/ssot/sdk";
 
@@ -21,56 +20,13 @@ import { isTerminalBetState } from "../../../../../features/betting/bet-state";
 import { useGameName } from "../../../../../features/casino/use-game-name";
 import { BetActions } from "../../../../../features/portfolio/bet-actions";
 import { betResult, betSteps, type BetStep } from "../../../../../features/portfolio/bet-progress";
+import { useBet } from "../../../../../features/portfolio/use-bet";
 import { PortfolioHead, useChainName } from "../../../../../features/portfolio/portfolio-head";
 import { exactAmount, splitAmount } from "../../../../../lib/amount";
 import { shortId } from "../../../../../lib/format";
 import { buildReceiptPath } from "../../../../../features/receipt/receipt-path";
 import { formatLocalDateTime } from "../../../../../i18n/format";
-import { useRelease } from "../../../../../ssot/release/ReleaseProvider";
-import { useSSOTSDK } from "../../../../../ssot/sdk";
-
-function parseBetId(value: string) {
-  return /^\d+$/.test(value) ? BigInt(value) : undefined;
-}
-
-/** The bet from the chain, and once it is finished what it paid. */
-function useBet(betId: string) {
-  const { sdk } = useSSOTSDK();
-  const { chainId } = useRelease();
-  const gameHub = sdk?.release.contracts.gameHub;
-  const id = parseBetId(betId);
-  const bet = useQuery({
-    queryKey: ["ssot", "getBet", chainId, gameHub, betId],
-    enabled: Boolean(sdk && id !== undefined),
-    queryFn: async (): Promise<DomainBet | null> => {
-      try {
-        return await sdk!.gameHub.getBet(id!);
-      } catch {
-        return null;
-      }
-    },
-    // A finished bet never changes, so it is not asked for again.
-    refetchInterval: (query) => (isTerminalBetState(query.state.data?.state) ? false : 5_000)
-  });
-  const proof = useQuery({
-    queryKey: ["ssot", "terminalProof", chainId, gameHub, betId],
-    enabled: Boolean(sdk && isTerminalBetState(bet.data?.state)),
-    queryFn: async (): Promise<GameHubTerminalProof | null> => {
-      try {
-        return await sdk!.gameHub.getTerminalProof(id!);
-      } catch {
-        return null;
-      }
-    },
-    refetchInterval: (query) => (query.state.data ? false : 5_000)
-  });
-  return {
-    bet: bet.data ?? null,
-    proof: proof.data ?? null,
-    loading: id !== undefined && bet.isPending,
-    refetch: () => void bet.refetch()
-  };
-}
+import { useRelease } from "../../../../../ssot/release/release-provider";
 
 /** One bet for its player: where it stands, what can be done about it, and its proof on chain. */
 export function BetDetailPageClient({ betId }: { betId: string }) {

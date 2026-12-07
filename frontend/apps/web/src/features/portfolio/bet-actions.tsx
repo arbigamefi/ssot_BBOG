@@ -2,17 +2,16 @@
 
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { useQuery } from "@tanstack/react-query";
 import type { DomainBet } from "@ssot/ssot";
 
 import { requestWalletConnect } from "../../lib/wallet-connect-events";
 import { formatLocalDateTime } from "../../i18n/format";
-import { useRelease } from "../../ssot/release/ReleaseProvider";
+import { useRelease } from "../../ssot/release/release-provider";
 import { useSSOTSDK } from "../../ssot/sdk";
 import { DIVIDER, LINE_BUTTON, MAIN_BUTTON } from "../../components/styles";
 import { ReceiptClaim } from "../receipt/receipt-claim";
-import { useSendTx } from "../tx/useSendTx";
 import { useChainName } from "./portfolio-head";
+import { useOpenBet } from "./use-open-bet";
 
 /** A button that sends one transaction, or first asks for the wallet or the network it needs. */
 function TxButton({
@@ -91,57 +90,11 @@ function OpenBetActions({ bet, onSent }: { bet: DomainBet; onSent: () => void })
   const t = useTranslations("portfolio.bet");
   const receipt = useTranslations("receipt.printing");
   const locale = useLocale();
-  const { sdk } = useSSOTSDK();
-  const { send, sending } = useSendTx();
-  // A result that arrived but is not booked can no longer be refunded; it settles or is voided.
-  const status = useQuery({
-    queryKey: ["ssot", "voidStatus", sdk?.release.chainId, bet.betId.toString()],
-    enabled: Boolean(sdk),
-    queryFn: () => sdk!.gameHub.getVoidStatus(bet.betId),
-    refetchInterval: 30_000
-  });
-  const stuck = status.data?.resultReceived ? status.data : undefined;
-  const refundable = !bet.refundDeadline || Date.now() >= bet.refundDeadline * 1000;
-  const sent = () => {
-    onSent();
-    void status.refetch();
-  };
-
-  const refund = async () => {
-    if (!sdk) return;
-    await send(
-      () => sdk.gameHub.refund(bet.betId),
-      () => t("toast.refunded")
-    );
-    sent();
-  };
-  const settle = async () => {
-    if (!sdk) return;
-    await send(
-      () => sdk.gameHub.finalize(bet.betId),
-      () => t("toast.settled")
-    );
-    sent();
-  };
-  const voidBet = async () => {
-    if (!sdk) return;
-    await send(
-      () => sdk.gameHub.voidBet(bet.betId),
-      (result) =>
-        t(
-          result.outcome === "settled"
-            ? "void.toast.settled"
-            : result.outcome === "voided"
-              ? "void.toast.voided"
-              : "void.toast.sent"
-        )
-    );
-    sent();
-  };
+  const { checked, stuck, refundable, refund, settle, voidBet, sending } = useOpenBet(bet, onSent);
 
   return (
     <>
-      {bet.state === "placed" && !status.isPending && !stuck ? (
+      {bet.state === "placed" && checked && !stuck ? (
         <div className="mt-4">
           <p className="text-note">
             {refundable
@@ -153,7 +106,7 @@ function OpenBetActions({ bet, onSent }: { bet: DomainBet; onSent: () => void })
               label={t("refund.action")}
               busyLabel={t("refund.busy")}
               busy={sending}
-              onClick={() => void refund()}
+              onClick={refund}
             />
           ) : null}
         </div>
@@ -166,7 +119,7 @@ function OpenBetActions({ bet, onSent }: { bet: DomainBet; onSent: () => void })
             busyLabel={t("settle.busy")}
             busy={sending}
             quiet={stuck?.voidable}
-            onClick={() => void settle()}
+            onClick={settle}
           />
         </div>
       ) : null}
@@ -185,7 +138,7 @@ function OpenBetActions({ bet, onSent }: { bet: DomainBet; onSent: () => void })
                 label={t("void.action")}
                 busyLabel={t("void.busy")}
                 busy={sending}
-                onClick={() => void voidBet()}
+                onClick={voidBet}
               />
               <p className="mt-2 text-note text-faded">{t("void.keeper")}</p>
             </>

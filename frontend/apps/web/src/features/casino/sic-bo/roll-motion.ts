@@ -77,7 +77,7 @@ export function faceUp(rx: number, ry: number) {
   return 0;
 }
 
-export type DieState = {
+type DieState = {
   x: number;
   y: number;
   rx: number;
@@ -89,7 +89,7 @@ export type DieState = {
 
 type Timer = ReturnType<typeof setTimeout>;
 
-export type RollEvents = {
+type RollEvents = {
   /** A die knocks the glass while the dome is shaken. */
   onRattle?: () => void;
   /** The dice come to rest on the dish. */

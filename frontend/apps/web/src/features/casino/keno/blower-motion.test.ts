@@ -6,7 +6,6 @@ import {
   createBlowerMotion,
   deadlineMs,
   LAST_ROUND_GAP_MS,
-  DRAWN,
   GLOBE,
   LIMIT,
   PACE,
@@ -16,6 +15,7 @@ import {
   tubePoint
 } from "./blower-motion";
 import { keno } from "./keno-game";
+import { DRAWN } from "./keno-rules";
 
 const FRAME = 1000 / 60;
 

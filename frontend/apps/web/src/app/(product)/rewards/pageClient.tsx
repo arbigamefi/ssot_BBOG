@@ -6,15 +6,15 @@ import type { Address } from "@ssot/ssot/sdk";
 
 import { getCasinoAccess, isBettingClosed } from "../../../config/casino-access";
 import { SECTION_GRID } from "../../../components/styles";
-import { useAffiliateBets } from "../../../features/betting/useAffiliateBets";
+import { useAffiliateBets } from "../../../features/betting/use-affiliate-bets";
 import { SiteStrip } from "../../../components/site-strip";
 import { useChainName } from "../../../features/portfolio/portfolio-head";
 import { EarnedSection } from "../../../features/rewards/earned-section";
 import { LinkSlip } from "../../../features/rewards/link-slip";
 import { ReferredSection } from "../../../features/rewards/referred-section";
 import { HowSection, TermsSection } from "../../../features/rewards/terms-section";
-import { useRewardPool } from "../../../features/rewards/useRewards";
-import { useRelease } from "../../../ssot/release/ReleaseProvider";
+import { useRewardPool } from "../../../features/rewards/use-rewards";
+import { useRelease } from "../../../ssot/release/release-provider";
 import { useSSOTSDK } from "../../../ssot/sdk";
 
 /** Referred bets read for the newest of them and for the players rewards may be locked for. */

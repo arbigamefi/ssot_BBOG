@@ -4,13 +4,13 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import { requestWalletConnect } from "../../lib/wallet-connect-events";
-import { useRelease } from "../../ssot/release/ReleaseProvider";
+import { useRelease } from "../../ssot/release/release-provider";
 import { useSSOTSDK } from "../../ssot/sdk";
 import { DIVIDER, LINE_BUTTON, MAIN_BUTTON } from "../../components/styles";
 import { useChainName } from "../portfolio/portfolio-head";
 import { shortId } from "../../lib/format";
 import { buildShareIntentUrl, buildShareUrl } from "../share/share-link";
-import { useReferrer } from "./useRewards";
+import { useReferrer } from "./use-rewards";
 
 const SHARE = ["telegram", "x"] as const;
 

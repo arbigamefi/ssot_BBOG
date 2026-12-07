@@ -5,7 +5,7 @@ import type { DomainError } from "@ssot/ssot";
  * `betErrorKind`). The SDK's English `message` and any thrown provider text are never shown:
  * they are developer text and may carry provider details.
  */
-export type TxErrorCopyKey =
+type TxErrorCopyKey =
   | "canceled"
   | "wallet"
   | "network"

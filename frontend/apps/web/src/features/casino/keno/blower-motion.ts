@@ -8,12 +8,12 @@
 //   the receipt never waits on them. Under reduced motion the balls are placed at once.
 // Coordinates are the blower SVG's (viewBox 0 0 340 292).
 
-export const POOL = 15;
-export const DRAWN = 5;
+import { DRAWN, POOL } from "./keno-rules";
+
 export const GLOBE = { x: 132, y: 150, r: 116 } as const;
 export const BALL = 16;
 /** Where the tube leaves the globe. */
-export const MOUTH = { x: GLOBE.x, y: GLOBE.y - GLOBE.r + 2 } as const;
+const MOUTH = { x: GLOBE.x, y: GLOBE.y - GLOBE.r + 2 } as const;
 /** The rack's x, and the height of its slot `k`, the first at the bottom. */
 export const RACK_X = 314;
 export const slotY = (k: number) => 256 - k * 34;
@@ -112,7 +112,7 @@ export type Ball = {
 
 type Timer = ReturnType<typeof setTimeout>;
 
-export type BlowerEvents = {
+type BlowerEvents = {
   /** Round `round`'s draw starts: the rack is empty and the balls are back in the globe. */
   onRound?: (round: number) => void;
   /** Ball `n` drops into slot `k` of round `round`. */

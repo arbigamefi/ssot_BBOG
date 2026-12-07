@@ -7,7 +7,7 @@ import { coveredNumbers, rouletteSelection, rouletteSpot } from "./roulette-rule
 export type RouletteBet = readonly string[];
 
 /** One chip is a bet of its spot's kind; several are the set of numbers they cover. */
-export function rouletteParams(spots: RouletteBet): RouletteParamsInput {
+function rouletteParams(spots: RouletteBet): RouletteParamsInput {
   const name = spots.length === 1 ? rouletteSpot(spots[0]!)?.name : undefined;
   if (!name)
     return {

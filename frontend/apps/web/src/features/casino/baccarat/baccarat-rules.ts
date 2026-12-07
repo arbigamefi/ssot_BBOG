@@ -52,7 +52,7 @@ export const handTotal = (ranks: readonly number[]) =>
   ranks.reduce((sum, rank) => sum + points(rank), 0) % 10;
 
 /** A rank as printed on the card's corner: A, 2 to 10, J, Q, K. */
-export const RANK_LABELS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+const RANK_LABELS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
 export const rankLabel = (rank: number) => RANK_LABELS[rank] ?? "";
 
 /** The four suits: spade, heart, diamond, club. Hearts and diamonds are red. */

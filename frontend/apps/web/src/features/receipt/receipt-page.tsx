@@ -3,12 +3,11 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import type { Address } from "@ssot/ssot/sdk";
 
 import { getCasinoAccess } from "../../config/casino-access";
-import { getAppChain, getExplorerAddressUrl } from "../../config/chain-registry";
+import { getAppChain } from "../../config/chain-registry";
 import {
   FOCUS_ON_CARBON,
   OUTLINE_ON_CARBON,
@@ -16,45 +15,20 @@ import {
   SECTION_GRID
 } from "../../components/styles";
 import { useSSOTSDK } from "../../ssot/sdk";
-import { readCasinoOutcome } from "../casino/room/outcome";
 import { useGameName } from "../casino/use-game-name";
 import { buildShareUrl } from "../share/share-link";
 import { describeOutcome } from "./outcome";
-import { PrintedReceipt, RECEIPT_LINK, type ReceiptProofRow } from "./printed-receipt";
+import { PrintedReceipt, type ReceiptProofRow } from "./printed-receipt";
 import { exactAmount } from "../../lib/amount";
-import { shortId } from "../../lib/format";
 import { ReceiptClaim } from "./receipt-claim";
+import { ReceiptDetails } from "./receipt-details";
 import type { ReceiptPageBet, ReceiptPageView } from "./receipt-page-model";
 import { buildReceiptPath } from "./receipt-path";
+import { UnprintedReceipt } from "./unprinted-receipt";
+import { useChainFacts } from "./use-chain-facts";
 
 /** How often a page waiting on its bet asks the server again. */
 const PENDING_REFRESH_MS = 10_000;
-
-/**
- * What the chain holds beyond the index: the randomness fee charged and what the game drew. Read
- * only for a bet of the release this site runs, whose GameHub the SDK reads.
- */
-function useChainFacts(bet: ReceiptPageBet, enabled: boolean) {
-  const { sdk } = useSSOTSDK();
-  const sameHub = Boolean(
-    sdk &&
-    bet.gameHub &&
-    sdk.release.chainId === bet.chainId &&
-    sdk.release.contracts.gameHub === bet.gameHub
-  );
-  return useQuery({
-    queryKey: ["receipt", "chain", bet.chainId, bet.gameHub, bet.betId],
-    enabled: enabled && sameHub,
-    staleTime: Infinity,
-    retry: 3,
-    queryFn: async () => {
-      const gameHub = sdk!.gameHub;
-      const onChain = await gameHub.getBet(BigInt(bet.betId));
-      const outcome = await readCasinoOutcome({ gameHub, bet: onChain, gameSlug: bet.gameSlug });
-      return { fee: onChain.vrfFeeCharged, outcome };
-    }
-  });
-}
 
 /** The public receipt of one bet, in Carbon copy: the printed receipt, then where its facts come from. */
 export function ReceiptPage({ view }: { view: ReceiptPageView }) {
@@ -96,13 +70,13 @@ export function ReceiptPage({ view }: { view: ReceiptPageView }) {
               {view.kind === "printed" ? (
                 <Printed view={view} game={game ?? "—"} chainName={chainName} />
               ) : (
-                <Printing view={view} game={game ?? "—"} chainName={chainName} />
+                <UnprintedReceipt view={view} game={game ?? "—"} chainName={chainName} />
               )}
             </div>
           </div>
         ) : null}
       </div>
-      {view.kind === "printed" ? <Details view={view} /> : null}
+      {view.kind === "printed" ? <ReceiptDetails view={view} /> : null}
       {view.kind === "pending" || view.kind === "indexing" ? <RefreshWhileWaiting /> : null}
     </div>
   );
@@ -199,7 +173,7 @@ function Printed({
   const tRoot = useTranslations();
   const locale = useLocale();
   const { bet, receipt } = view;
-  const chain = useChainFacts(bet, true);
+  const chain = useChainFacts(bet);
   const outcome = chain.data?.outcome;
   const sentences = outcome ? describeOutcome(outcome, tRoot, locale) : [];
   const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 2 });
@@ -245,195 +219,6 @@ function Printed({
     </PrintedReceipt>
   );
 }
-
-/** A bet still on its way, or whose amounts are not all indexed: paper still printing, no stamp. */
-function Printing({
-  view,
-  game,
-  chainName
-}: {
-  view: Extract<ReceiptPageView, { kind: "pending" | "indexing" }>;
-  game: string;
-  chainName: string;
-}) {
-  const t = useTranslations("receipt");
-  const locale = useLocale();
-  const { bet } = view;
-  const deadline =
-    view.kind === "pending" && view.refundDeadline
-      ? new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(
-          new Date(view.refundDeadline)
-        )
-      : undefined;
-  return (
-    <article
-      aria-label={t("label", { id: bet.betId })}
-      className="print-sheet relative rounded-b-sheet px-5 pt-6 pb-6 md:px-7 md:pt-8"
-    >
-      <header className="flex items-baseline justify-between gap-3 text-note text-faded">
-        <b className="font-semibold text-ink">ArbiGameFi</b>
-        <span>{t("bet", { id: bet.betId })}</span>
-      </header>
-      <p className="mt-4 text-lede font-semibold">{game}</p>
-      <p className="text-note text-faded">
-        {view.kind === "pending" && view.placedBlock != null
-          ? t("where", { chain: chainName, block: view.placedBlock.toLocaleString("en-US") })
-          : chainName}
-      </p>
-      <hr className="my-4 border-0 border-t-2 border-dashed border-thermal" />
-      <p role="status" className="font-semibold">
-        {t(`printing.${view.kind === "pending" ? view.state : "indexing"}`)}
-      </p>
-      <div aria-hidden="true" className="print-feed mt-3 h-3 motion-safe:animate-feed" />
-      {view.kind === "pending" && view.stake ? (
-        <ul className="mt-4">
-          <li className="flex items-baseline gap-2 py-1">
-            <span>{t("lines.stake")}</span>
-            <span aria-hidden="true" className="print-leader" />
-            <span className="font-semibold tabular-nums">
-              {view.stake} {bet.symbol}
-            </span>
-          </li>
-        </ul>
-      ) : null}
-      {deadline ? (
-        <p className="mt-2 text-note">{t("printing.refund", { time: deadline })}</p>
-      ) : null}
-      {view.kind === "pending" && view.requestId ? (
-        <>
-          <hr className="my-4 border-0 border-t-2 border-dashed border-thermal" />
-          <dl className="grid grid-cols-[8em_minmax(0,1fr)] gap-2 text-note">
-            <dt className="text-faded">{t("proof.request")}</dt>
-            <dd className="font-semibold tabular-nums">{shortId(view.requestId)}</dd>
-          </dl>
-        </>
-      ) : null}
-    </article>
-  );
-}
-
-/** Where the receipt's facts come from, on paper: addresses, the index, the turnover allocation. */
-function Details({ view }: { view: Extract<ReceiptPageView, { kind: "printed" }> }) {
-  const t = useTranslations("receipt.page.details");
-  const locale = useLocale();
-  const { bet, allocation } = view;
-  const address = (value?: string) =>
-    value ? { value: shortId(value), href: getExplorerAddressUrl(bet.chainId, value) } : null;
-  const indexed = new Intl.DateTimeFormat(locale, {
-    dateStyle: "medium",
-    timeStyle: "medium",
-    timeZone: "UTC"
-  }).format(new Date(view.indexedAt));
-  const rows = [
-    { key: "player", label: t("player"), ...address(view.player) },
-    { key: "referrerL1", label: t("referrerL1"), ...address(view.referrerL1) },
-    { key: "referrerL2", label: t("referrerL2"), ...address(view.referrerL2) },
-    {
-      key: "asset",
-      label: t("asset", { symbol: bet.symbol }),
-      ...address(view.asset)
-    },
-    { key: "gameHub", label: t("gameHub"), ...address(bet.gameHub) },
-    {
-      key: "block",
-      label: t("block"),
-      value: view.placedBlock == null ? "—" : view.placedBlock.toLocaleString("en-US")
-    },
-    { key: "event", label: t("event"), value: view.lastEventName },
-    {
-      key: "indexed",
-      label: t("indexed"),
-      value: t(`source.${view.source}`, { time: indexed })
-    }
-  ];
-  const percent = allocation
-    ? new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 2 }).format(
-        allocation.rateBps / 10_000
-      )
-    : "";
-
-  return (
-    <section aria-labelledby="receipt-details-title" className="bg-paper py-section text-carbon">
-      <div className={SECTION_GRID}>
-        <div className="mb-head lg:col-span-7">
-          <h2
-            id="receipt-details-title"
-            className="text-heading font-extrabold text-balance break-keep"
-          >
-            {t("title")}
-          </h2>
-          <p className="mt-4 max-w-[34em] text-lede text-faded">{t("lede")}</p>
-        </div>
-        <dl className="lg:col-span-7">
-          {rows.map((row) => (
-            <div
-              key={row.key}
-              className="grid grid-cols-1 gap-x-columns gap-y-1 border-t border-thermal py-3 sm:grid-cols-[14em_minmax(0,1fr)]"
-            >
-              <dt className="text-faded">{row.label}</dt>
-              <dd className="font-semibold tabular-nums [overflow-wrap:anywhere]">
-                {"href" in row && row.href ? (
-                  <a href={row.href} target="_blank" rel="noreferrer noopener" className={LINK}>
-                    {row.value}
-                  </a>
-                ) : (
-                  (row.value ?? "—")
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        {allocation ? (
-          <div className="mt-section lg:col-span-7">
-            <h3 className="text-lede font-extrabold">{t("allocation.title")}</h3>
-            <p className="mt-2 max-w-[34em] text-faded">{t("allocation.lede")}</p>
-            <dl className="mt-6">
-              {[
-                {
-                  key: "edge",
-                  label: t("allocation.edge", { rate: percent, turnover: allocation.turnover }),
-                  value: allocation.edge
-                },
-                { key: "liquidity", label: t("allocation.liquidity"), value: allocation.liquidity },
-                ...(allocation.rakeback
-                  ? [
-                      {
-                        key: "rakeback",
-                        label: t("allocation.rakeback"),
-                        value: allocation.rakeback
-                      }
-                    ]
-                  : []),
-                ...(allocation.referrers
-                  ? [
-                      {
-                        key: "referrers",
-                        label: t("allocation.referrers"),
-                        value: allocation.referrers
-                      }
-                    ]
-                  : []),
-                { key: "protocol", label: t("allocation.protocol"), value: allocation.protocol }
-              ].map((row) => (
-                <div
-                  key={row.key}
-                  className="grid grid-cols-1 gap-x-columns gap-y-1 border-t border-thermal py-3 sm:grid-cols-[minmax(0,1fr)_auto]"
-                >
-                  <dt className="text-faded">{row.label}</dt>
-                  <dd className="font-semibold tabular-nums sm:text-right">
-                    {row.value} {bet.symbol}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ) : null}
-      </div>
-    </section>
-  );
-}
-
-const LINK = RECEIPT_LINK;
 
 /** A bet still on its way: ask the server again until the receipt prints. */
 function RefreshWhileWaiting() {

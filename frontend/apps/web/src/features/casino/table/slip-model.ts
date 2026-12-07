@@ -69,7 +69,7 @@ export type SlipAction =
   | { kind: "checkTransaction" }
   | { kind: "place"; approval: boolean };
 
-export type SlipQuote = { action: SlipAction; notice?: SlipNotice };
+type SlipQuote = { action: SlipAction; notice?: SlipNotice };
 
 export type SlipQuoteInput = {
   access: CasinoAccess;

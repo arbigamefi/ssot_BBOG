@@ -140,4 +140,4 @@ Neutral:
 - [GameHub terminal storage](../../../src/core/GameHub.sol)
 - [SDK terminal proof and receipt enrichment](../../../frontend/packages/ssot/src/sdk/create.ts)
 - [Shared payment evidence parser](../../../frontend/packages/bet-index/src/player-payment.ts)
-- [Casino receipt model](../../../frontend/apps/web/src/features/casino/receipt/view-model.ts)
+- [Casino receipt model](../../../frontend/apps/web/src/features/receipt/receipt.ts)

@@ -69,7 +69,7 @@ export default [
     rules: { "react-hooks/rules-of-hooks": "error", "react-hooks/exhaustive-deps": "error" }
   },
 
-  // The web app's layers, top to bottom (docs/design/11-component-library.md §2). The last block
+  // The web app's layers, top to bottom (docs/design/11-component-library.md §1). The last block
   // that matches a file replaces the ones before it, so each lists everything it forbids.
   limit(["**/*.{ts,tsx}"], { packages: [VIEM, ...WALLET] }),
   limit(["app-shell/**/*.{ts,tsx}"], { packages: [VIEM] }),

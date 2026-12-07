@@ -6,7 +6,7 @@ import type { SignedAmount } from "../../lib/amount";
 import { GAME_SLUGS, gameKey, type GameSlug } from "./games";
 import { topMultiplier } from "./lobby-odds";
 import { TicketStub } from "../../components/ticket-stub";
-import { useDisabledGameIds } from "./useDisabledGames";
+import { useDisabledGameIds } from "./use-disabled-games";
 
 export type GameStub = {
   slug: GameSlug;

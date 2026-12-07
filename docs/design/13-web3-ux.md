@@ -1,11 +1,5 @@
 # 13 · Web3 UX
 
-| Owner | Frontend Lead |
-| Status | Active |
-| Last Updated | 2026-05-18 |
-| Depends on | `02-voice-and-copy.md`, `11-component-library.md`, `15-forms.md` |
-| Supersedes | Draft v1 wallet platform spec |
-
 Web3 UX has one job: make wallet, approval, signing, and settlement behavior
 predictable. It should feel like a product flow, not a blockchain debugger.
 
@@ -25,8 +19,8 @@ Shared visual components must not call RPC directly.
 
 ## 2. Wallet Connection
 
-The primary wallet entry lives in the app shell. Feature surfaces use
-`WalletGate` when a connected wallet is required.
+The primary wallet entry lives in the app shell. A page that needs a wallet asks for it in
+its own main button.
 
 Connected state shows:
 

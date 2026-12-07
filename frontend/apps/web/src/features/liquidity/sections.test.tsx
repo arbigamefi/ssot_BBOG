@@ -6,7 +6,7 @@ import * as React from "react";
 import { getMessages } from "../../i18n/messages";
 
 const series = vi.hoisted(() => ({ value: {} as Record<string, unknown>, calls: [] as unknown[] }));
-vi.mock("../casino/useCasinoStats", () => ({
+vi.mock("../casino/use-casino-stats", () => ({
   useCasinoTimeseries: (input: unknown) => {
     series.calls.push(input);
     return series.value;

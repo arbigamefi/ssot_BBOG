@@ -3,7 +3,7 @@ import type { KeeperHealthSnapshot } from "../../server/ops/keeper-health";
 import type { OpsGovernanceResponse } from "../governance/types";
 
 /** One thing an operator has to look at: a message of `ops.attention` and its values. */
-export type Attention = { key: string; values?: Record<string, string | number> };
+type Attention = { key: string; values?: Record<string, string | number> };
 
 /** What was read; `null` is a read that failed, `undefined` one that has not answered yet. */
 export type OpsReads = {

@@ -23,7 +23,7 @@ export type ReceiptPageBet = {
 };
 
 /** HouseEdgeAllocated: the allocation of the turnover, exact, in the bet's asset. */
-export type ReceiptAllocation = {
+type ReceiptAllocation = {
   rateBps: number;
   turnover: string;
   edge: string;

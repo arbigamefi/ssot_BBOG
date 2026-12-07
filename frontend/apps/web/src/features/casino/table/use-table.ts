@@ -29,7 +29,7 @@ export type TableProps<Outcome> = {
 };
 
 /** A game's motion, with no DOM: ball-motion.ts, wheel-motion.ts and the rest. */
-export type TableMotion = {
+type TableMotion = {
   /** The waiting motion runs: the ball rolls, the reels spin, the dome is shaken. */
   readonly waiting: boolean;
   /** Needs frames. A motion without frames leaves it and `tick` out. */
@@ -44,7 +44,7 @@ export type TableMotion = {
 };
 
 /** A game, as the table needs it. Read afresh on every render, but for `create`. */
-export type TableGame<Outcome, Motion extends TableMotion> = {
+type TableGame<Outcome, Motion extends TableMotion> = {
   rounds: (outcome: Outcome) => number;
   /** Makes the motion, once. Its events read the bet through `current`. */
   create: (table: {

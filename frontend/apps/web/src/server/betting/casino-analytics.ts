@@ -3,13 +3,13 @@ import { loadEmbeddedRelease } from "@ssot/ssot/release";
 import {
   getCasinoPoolAssetContexts,
   getDefaultCasinoPoolAssetContext
-} from "../../features/assets/pool-asset";
+} from "../../ssot/release/pool-asset";
 import { getServerBetIndexStore } from "../bet-index-store";
 
 const DEFAULT_TIMESERIES_DAYS = 7;
 const MAX_TIMESERIES_DAYS = 90;
 /** Allowed analytics time windows, in days. 24h = 1. */
-export const CASINO_WINDOW_DAYS = [1, 7, 30] as const;
+const CASINO_WINDOW_DAYS = [1, 7, 30] as const;
 
 type PrimaryAsset = {
   address: Address;
@@ -160,7 +160,7 @@ function emptyStatsResponse({
  * Validate a requested analytics window (in days) against the allowed set.
  * Anything outside {1,7,30} collapses to null = all-time.
  */
-export function clampCasinoWindowDays(days: number | undefined): number | null {
+function clampCasinoWindowDays(days: number | undefined): number | null {
   if (!Number.isFinite(days) || !days) return null;
   const floored = Math.floor(days);
   return (CASINO_WINDOW_DAYS as readonly number[]).includes(floored) ? floored : null;

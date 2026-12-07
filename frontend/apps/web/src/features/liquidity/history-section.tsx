@@ -7,7 +7,7 @@ import type { VaultProviderLedgerEntry } from "@ssot/ssot/sdk";
 import { getExplorerTxUrl } from "../../config/chain-registry";
 import { FOCUS_ON_PAPER, HEADING, LINK, SECTION_GRID } from "../../components/styles";
 import { formatTokenAmount, shortHex } from "../../lib/format";
-import type { LiquidityPool } from "./useLiquidityPool";
+import type { LiquidityPool } from "./use-liquidity-pool";
 
 /** The connected wallet's deposits, withdrawals and NFT transfers in this pool. */
 export function HistorySection({ pool }: { pool: LiquidityPool }) {

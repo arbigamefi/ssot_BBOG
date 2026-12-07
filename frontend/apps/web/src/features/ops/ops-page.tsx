@@ -16,14 +16,14 @@ import {
 } from "../../components/styles";
 import { formatAgo } from "../../i18n/format";
 import type { KeeperHealthSnapshot } from "../../server/ops/keeper-health";
-import { useRelease } from "../../ssot/release/ReleaseProvider";
+import { useRelease } from "../../ssot/release/release-provider";
 import { SiteStrip } from "../../components/site-strip";
-import { useOpsGovernance } from "../governance/useGovernance";
-import { useSystemStatus } from "../status/useSystemStatus";
+import { useOpsGovernance } from "../governance/use-governance";
+import { useSystemStatus } from "../status/use-system-status";
 import { needsAttention } from "./attention";
 import { GovernanceRecord } from "./governance-record";
 import { KeeperSection, PoolsSection, ScansSection } from "./keeper-sections";
-import { useKeeperHealth } from "./useKeeperHealth";
+import { useKeeperHealth } from "./use-keeper-health";
 
 /**
  * The operator's page in Carbon copy (docs/design/04-page-blueprints.md §11): what needs a person

@@ -2,6 +2,7 @@
 
 The current product uses one wallet-native casino interface.
 
+- [Charter](00-charter.md)
 - [Product architecture](../strategy/fullstack-product-architecture.md)
 - [Casino transaction UX](casino-placebet-ux.md)
 - [Durable index and source ownership](durable-bet-index.md)

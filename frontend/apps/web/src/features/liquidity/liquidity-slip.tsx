@@ -13,7 +13,7 @@ import { PrintedFigure } from "../../components/printed-figure";
 import { splitAmount } from "../../lib/amount";
 import { formatTokenAmount } from "../../lib/format";
 import type { DepositBlock } from "./slip-model";
-import type { LiquidityPool, SlipMode } from "./useLiquidityPool";
+import type { LiquidityPool, SlipMode } from "./use-liquidity-pool";
 
 const MODES: readonly SlipMode[] = ["deposit", "withdraw"];
 const FOCUS_INSIDE =

@@ -3,13 +3,13 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { useCasinoTimeseries } from "../casino/useCasinoStats";
+import { useCasinoTimeseries } from "../casino/use-casino-stats";
 import { FOCUS_ON_PAPER, HEADING, SECTION_GRID } from "../../components/styles";
 import { PrintedFigure } from "../../components/printed-figure";
 import { splitAmount } from "../../lib/amount";
 import { formatTokenAmount } from "../../lib/format";
 import { ResultsChart, type ResultsDay } from "./results-chart";
-import type { LiquidityPool } from "./useLiquidityPool";
+import type { LiquidityPool } from "./use-liquidity-pool";
 
 function formatHoldPercent(grossRevenue: bigint, turnover: bigint): string | null {
   if (turnover === 0n) return null;

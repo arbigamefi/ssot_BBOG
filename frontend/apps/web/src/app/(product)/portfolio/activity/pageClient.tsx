@@ -13,7 +13,7 @@ import {
 } from "../../../../features/portfolio/bet-line";
 import { BetList } from "../../../../features/portfolio/bet-list";
 import { PortfolioHead, useChainName } from "../../../../features/portfolio/portfolio-head";
-import { usePlayerBetLines } from "../../../../features/portfolio/usePlayerBetLines";
+import { usePlayerBetLines } from "../../../../features/portfolio/use-player-bet-lines";
 import { useSSOTSDK } from "../../../../ssot/sdk";
 
 /** The most bets the index returns for one player. */

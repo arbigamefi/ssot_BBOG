@@ -19,7 +19,7 @@ import { GameStubList, type GameStub } from "../casino/game-stubs";
 import { PrintedFigure } from "../../components/printed-figure";
 import type { SignedAmount } from "../../lib/amount";
 
-export const FOLLOW_ID = "home-follow";
+const FOLLOW_ID = "home-follow";
 
 function SectionHead({ id, title, lede }: { id: string; title: string; lede?: string }) {
   return (
@@ -161,7 +161,7 @@ export function BettingClosed({ access }: { access: "preview" | "lp" }) {
   );
 }
 
-export type VerifyLinks = {
+type VerifyLinks = {
   // Explorer links; null when the chain has no explorer.
   results?: string | null;
   rules?: string | null;

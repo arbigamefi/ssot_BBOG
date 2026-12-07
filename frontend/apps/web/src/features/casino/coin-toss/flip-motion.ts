@@ -52,7 +52,7 @@ export const deadlineMs = (count: number) => {
 };
 
 /** The angle a side rests at: heads up at 0°, tails up at 180°. */
-export const restAngle = (tails: boolean) => (tails ? 180 : 0);
+const restAngle = (tails: boolean) => (tails ? 180 : 0);
 
 /** The first angle at least `minTurn` past `from` that has the chosen side up. */
 export function landingAngle(from: number, tails: boolean, minTurn: number) {
@@ -71,7 +71,7 @@ const easeOut = (s: number) => 1 - (1 - s) * (1 - s);
 
 type Timer = ReturnType<typeof setTimeout>;
 
-export type FlipEvents = {
+type FlipEvents = {
   /** The coin leaves the felt: the toss for a bet, or again for a later flip. */
   onToss?: () => void;
   /** Flip `i` is on the felt, on its side. */

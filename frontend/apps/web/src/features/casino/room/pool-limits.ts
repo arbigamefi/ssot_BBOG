@@ -3,7 +3,7 @@ import { MAX_TREE_CAPITAL } from "@ssot/ssot/domain";
 import type { Ratio } from "../payout";
 
 /** A pool's money: all of it, what open bets already hold, and the share it never risks. */
-export type PoolMoney = { G: bigint; R: bigint; riskReserveBps: number };
+type PoolMoney = { G: bigint; R: bigint; riskReserveBps: number };
 
 /** Whether the Bank would take the bet: the stake comes in, and the most it can pay is set aside. */
 export function canHoldBet(pool: PoolMoney, stake: bigint, payout: bigint) {

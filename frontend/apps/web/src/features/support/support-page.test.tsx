@@ -19,7 +19,7 @@ vi.mock("../../config/casino-access", () => ({
 vi.mock("../compliance", () => ({
   useCompliance: () => ({ openRgDialog: state.openRgDialog })
 }));
-vi.mock("../../ssot/release/ReleaseProvider", () => ({
+vi.mock("../../ssot/release/release-provider", () => ({
   useRelease: () => ({ chainId: 84532, release: { pools: [{ symbol: "USDC" }] } })
 }));
 

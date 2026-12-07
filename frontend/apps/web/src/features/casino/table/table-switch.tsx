@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { useRelease } from "../../../ssot/release/ReleaseProvider";
+import { useRelease } from "../../../ssot/release/release-provider";
 import { useGameStubs } from "../game-stubs";
 import { TableVignette, TableVignetteDefs } from "../table-vignettes";
 import { FOCUS_ON_CARBON } from "../../../components/styles";

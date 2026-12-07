@@ -35,7 +35,7 @@ vi.mock("../../../ssot/sdk", () => {
   };
   return { useSSOTSDK: () => ({ sdk }) };
 });
-vi.mock("../../betting/useRecentBets", () => ({ useRecentBets: () => chain.recentBets }));
+vi.mock("../../betting/use-recent-bets", () => ({ useRecentBets: () => chain.recentBets }));
 vi.mock("./outcome", () => ({ readCasinoOutcome: chain.outcome }));
 
 import { dice } from "../dice/dice-game";

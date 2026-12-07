@@ -17,7 +17,7 @@ import { CUPS, ROWS } from "./plinko-rules";
 
 /** Pin spacing across and row spacing down. */
 export const SPACE = 40;
-export const ROW_GAP = 30;
+const ROW_GAP = 30;
 export const CX = 180;
 export const PIN_R = 4.6;
 export const BALL_R = 10;
@@ -29,7 +29,7 @@ export const CUP_FLOOR = 328;
 export const REST_Y = CUP_FLOOR - BALL_R - 0.5;
 export const cupX = (k: number) => CX + (k - ROWS / 2) * SPACE;
 /** The cradle: the ball's centre runs on a shallow parabola. */
-export const CRADLE_Y = 26;
+const CRADLE_Y = 26;
 export const CRADLE_HALF = 44;
 export const cradleY = (dx: number) => CRADLE_Y - 9 * (dx / CRADLE_HALF) ** 2;
 /** Half the gap in the trough that the ball drops through. */
@@ -50,7 +50,7 @@ export const PINS: ReadonlyArray<{ r: number; j: number; x: number; y: number }>
 export type Point = { x: number; y: number };
 
 /** The cup a path ends in: its number of rights. */
-export const cupOf = (bits: readonly boolean[]) => bits.filter(Boolean).length;
+const cupOf = (bits: readonly boolean[]) => bits.filter(Boolean).length;
 
 /** Where the ball touches each row's pin, then where it rests in its cup. */
 export function route(bits: readonly boolean[]): Point[] {
@@ -126,7 +126,7 @@ export type Ball = {
 
 type Timer = ReturnType<typeof setTimeout>;
 
-export type DropEvents = {
+type DropEvents = {
   /** Ball `i` hit pin `j` of row `r`. */
   onPin?: (i: number, r: number, j: number) => void;
   /** Ball `i` is in cup `cup`; one ball rests there and `count` have landed in it. */

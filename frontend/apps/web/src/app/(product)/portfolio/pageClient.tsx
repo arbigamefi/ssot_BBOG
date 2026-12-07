@@ -17,13 +17,13 @@ import { isOpenBet, type BetLine } from "../../../features/portfolio/bet-line";
 import { BetStubs } from "../../../features/portfolio/bet-list";
 import { ClaimSummary } from "../../../features/portfolio/claim-slip";
 import { PortfolioHead, useChainName } from "../../../features/portfolio/portfolio-head";
-import { useClaims } from "../../../features/portfolio/useClaims";
-import { useHoldings, type Holding } from "../../../features/portfolio/useHoldings";
-import { usePlayerBetLines } from "../../../features/portfolio/usePlayerBetLines";
+import { useClaims } from "../../../features/portfolio/use-claims";
+import { useHoldings, type Holding } from "../../../features/portfolio/use-holdings";
+import { usePlayerBetLines } from "../../../features/portfolio/use-player-bet-lines";
 import { PrintedFigure } from "../../../components/printed-figure";
 import { splitAmount } from "../../../lib/amount";
 import { shortId } from "../../../lib/format";
-import { useRelease } from "../../../ssot/release/ReleaseProvider";
+import { useRelease } from "../../../ssot/release/release-provider";
 import { useSSOTSDK } from "../../../ssot/sdk";
 
 /** Bets read for the stakes still open, and the newest of them printed as stubs. */

@@ -2,7 +2,7 @@ import { getAddress, type Address } from "viem";
 import { createSSOTSDK } from "@ssot/ssot/sdk";
 import { loadEmbeddedRelease } from "@ssot/ssot/release";
 
-import { getPoolAssetContext } from "../../features/assets/pool-asset";
+import { getPoolAssetContext } from "../../ssot/release/pool-asset";
 import { createServerPublicClient } from "../rpc-client";
 
 export type LandingAssetOverviewResponse = {
@@ -21,7 +21,6 @@ export type LandingAssetOverviewResponse = {
     /** Lifetime turnover (Bank.getPerformance) — chain-read, verifiable. */
     turnover: string;
     /** Lifetime protocol fee accrued (Bank.getPerformance) — chain-read, verifiable. */
-    protocolFee: string;
   }>;
 };
 
@@ -73,8 +72,7 @@ export async function queryLandingAssetOverview(
           decimals: poolAsset.asset.decimals,
           lpCapital: snapshot.L.toString(),
           lockedCapital: snapshot.K.toString(),
-          turnover: snapshot.totalTurnover.toString(),
-          protocolFee: snapshot.totalProtocolFeeAccrued.toString()
+          turnover: snapshot.totalTurnover.toString()
         };
       })
     );

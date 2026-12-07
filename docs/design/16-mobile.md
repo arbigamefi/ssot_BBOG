@@ -1,11 +1,5 @@
 # 16 · Mobile & Responsive
 
-| Owner | Frontend Lead |
-| Status | Active |
-| Last Updated | 2026-05-18 |
-| Depends on | `10-design-tokens.md`, `11-component-library.md` |
-| Supersedes | Draft v1 mobile platform spec |
-
 ArbiGameFi is a responsive web product. Mobile must work cleanly, but v1 does
 not need native apps, custom offline behavior, or mobile-only routes.
 

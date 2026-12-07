@@ -34,14 +34,14 @@ export const PACE = {
 export const SWEEP = 200;
 export const DEAL = 90;
 /** The four face-down cards of a bet come out of the shoe this far apart. */
-export const DEAL_STAGGER = 170;
+const DEAL_STAGGER = 170;
 /** Slack for the deadline after the last planned step. */
 const SLACK = 800;
 
 type Pace = (typeof PACE)[keyof typeof PACE];
 
 /** One card on the felt. `rank` is null while it is a blank back; `gone` while it is swept. */
-export type CardView = {
+type CardView = {
   key: string;
   rank: number | null;
   up: boolean;
@@ -201,7 +201,7 @@ function apply(
 }
 
 /** A hand laid out face up and marked, as a hidden tab, a deadline or reduced motion shows it. */
-export function laidOut(hand: BaccaratHand, i: number, bet: number): DealView {
+function laidOut(hand: BaccaratHand, i: number, bet: number): DealView {
   const cards: DealView["cards"] = { player: [], banker: [] };
   for (const side of ["player", "banker"] as const)
     cards[side] = ranksOf(hand, side).map((rank, k) => ({
@@ -216,7 +216,7 @@ export function laidOut(hand: BaccaratHand, i: number, bet: number): DealView {
 
 type Timer = ReturnType<typeof setTimeout>;
 
-export type DealEvents = {
+type DealEvents = {
   /** The felt changed: draw it. */
   onChange: (view: DealView) => void;
   /** A card leaves the shoe. */

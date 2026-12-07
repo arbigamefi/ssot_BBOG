@@ -22,7 +22,7 @@ export const PAYING_MS = 900;
  * plays to it, "still" for a beat once it lies there, "paying" while a net win's chips go down, then
  * "revealed" and the receipt prints.
  */
-export type RevealStage = "revealing" | "still" | "paying" | "revealed";
+type RevealStage = "revealing" | "still" | "paying" | "revealed";
 
 type Reveal = { betId: bigint; outcome: CasinoOutcome | null; stage: RevealStage };
 

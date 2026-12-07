@@ -17,7 +17,7 @@ export const SYMBOLS = [
 export const SEVEN = 7;
 
 export type SlotsLine = "jackpot" | "three" | "pair";
-export type Multiple = 0 | 2 | 16 | 64;
+type Multiple = 0 | 2 | 16 | 64;
 
 /** The pay table, top line first: what each line pays, and in how many of 512 spins. */
 export const PAY_LINES: ReadonlyArray<{

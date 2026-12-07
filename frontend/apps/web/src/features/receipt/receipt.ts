@@ -12,7 +12,7 @@ import { buildReceiptPath } from "./receipt-path";
 // printer, the dice slip and the receipt page all print it. Receipts are exact: every amount keeps
 // the token's full decimals and nothing is rounded (02-voice-and-copy.md §6).
 
-export type ReceiptLine = {
+type ReceiptLine = {
   key:
     | "stake"
     | "won"

@@ -82,5 +82,4 @@ Negative:
 
 ## 9. References
 
-- Frontend audit `docs/design/north-star.md §1 Current Findings`.
-- Charter `docs/design/00-charter.md §3, §7-N2`.
+- [Charter](../00-charter.md) §4.

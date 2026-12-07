@@ -30,14 +30,14 @@ vi.mock("next/link", () => ({
   )
 }));
 
-vi.mock("../../../../ssot/release/ReleaseProvider", () => ({
+vi.mock("../../../../ssot/release/release-provider", () => ({
   useRelease: () => ({
     release: state.release,
     chainId: state.chainId
   })
 }));
 
-vi.mock("../../../../features/betting/useRecentBets", () => ({
+vi.mock("../../../../features/betting/use-recent-bets", () => ({
   useRecentBets: () => ({
     data: state.bets,
     isLoading: state.betsLoading,

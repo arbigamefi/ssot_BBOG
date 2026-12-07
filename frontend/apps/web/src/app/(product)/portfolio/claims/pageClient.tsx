@@ -6,8 +6,8 @@ import { useTranslations } from "next-intl";
 import { HEADING, SECTION_GRID } from "../../../../components/styles";
 import { ClaimSlip } from "../../../../features/portfolio/claim-slip";
 import { PortfolioHead } from "../../../../features/portfolio/portfolio-head";
-import { useClaims } from "../../../../features/portfolio/useClaims";
-import { useRelease } from "../../../../ssot/release/ReleaseProvider";
+import { useClaims } from "../../../../features/portfolio/use-claims";
+import { useRelease } from "../../../../ssot/release/release-provider";
 
 const KINDS = ["payable", "rewards", "fee", "vesting", "locked"] as const;
 

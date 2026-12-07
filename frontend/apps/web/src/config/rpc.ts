@@ -50,7 +50,7 @@ const DEFAULT_PUBLIC_RPC_ENV: PublicRpcEnv = {
 };
 
 /** Public, keyless mainnet RPC used as a last-resort ENS resolver. */
-export const FALLBACK_MAINNET_RPC_URL = "https://cloudflare-eth.com";
+const FALLBACK_MAINNET_RPC_URL = "https://cloudflare-eth.com";
 
 /** Mainnet RPC for ENS resolution: env → Alchemy → keyless public fallback. */
 export function resolveMainnetEnsRpcUrl(env: PublicRpcEnv = DEFAULT_PUBLIC_RPC_ENV) {
@@ -62,7 +62,7 @@ function cleanEnvValue(value: string | undefined) {
   return trimmed ? trimmed : undefined;
 }
 
-export type ResolveRpcOptions = {
+type ResolveRpcOptions = {
   /**
    * Allow the generic `NEXT_PUBLIC_RPC_URL` to back this chain. A single shared
    * URL physically points to ONE network, so it is only safe when the

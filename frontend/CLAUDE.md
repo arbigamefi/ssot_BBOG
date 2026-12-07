@@ -57,8 +57,11 @@ The brand is Carbon copy (`../docs/design/01-brand.md`): every bet prints a
 receipt, and the receipt is the visual language.
 
 - A page uses only Carbon copy utilities, declared in
-  `apps/web/src/styles/carbon-copy.css` and `globals.css` (`bg-carbon`, `bg-paper`, `text-ink`,
-  `text-faded`, `text-display`, `font-print`, `rounded-sheet`, …).
+  `apps/web/src/styles` (`bg-carbon`, `bg-paper`, `text-ink`, `text-faded`,
+  `text-display`, `font-print`, `rounded-sheet`, …).
+- `app` → `app-shell` → `features` → `components` → `config`, `lib`, `i18n`:
+  imports go down only, and ESLint holds it
+  (`../docs/design/11-component-library.md` §1).
 - Ink never sits on carbon. Input edges on paper use `faded`, never `thermal`.
 - `font-print` (Doto) prints figures only. No page uses a monospace face.
 - On pages and paper, only printed objects are boxed (receipt, slip, ticket

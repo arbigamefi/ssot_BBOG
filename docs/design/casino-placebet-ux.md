@@ -1,11 +1,5 @@
 # Casino Place Bet UX & Keeper Settlement
 
-| Owner | Frontend Lead + Protocol Lead |
-| Status | Active |
-| Last Updated | 2026-05-18 |
-| Depends-on | `13-web3-ux.md`, `14-data-and-state.md`, `../frontend/25-observability.md`, `../constitution/SSOT.v1.6.md` |
-| Supersedes | two-click casino `plan -> execute` UX and any user-default `finalize` flow |
-
 This document defines the production casino round flow. The user-facing promise
 is simple:
 
@@ -40,38 +34,37 @@ Manual settlement is only a fallback after a visible delay.
 
 ```mermaid
 stateDiagram-v2
-  [*] --> loading_quote
-  loading_quote --> ready
-  ready --> approving: allowance < stake
-  ready --> placing: allowance >= stake
-  approving --> placing: approval mined
-  placing --> waiting_vrf: BetPlaced mined
-  waiting_vrf --> settling: bet.state == RandomReady
-  waiting_vrf --> timeout_soft: soft VRF threshold reached
-  timeout_soft --> settling: bet.state == RandomReady
-  timeout_soft --> refundable: refund timeout reached
-  settling --> settled: bet.state == Settled
-  settling --> manual_settle_offered: keeper delay threshold
-  manual_settle_offered --> settling: user explicitly clicks Settle result
-  settled --> receipt_printed
-  refundable --> [*]
-  receipt_printed --> ready: Place another bet tears it off
+  [*] --> idle
+  idle --> placing: Place bet (approval first when the allowance is short)
+  placing --> waiting: BetPlaced
+  waiting --> slow: 60 s without a number
+  waiting --> revealing: RandomReady
+  slow --> revealing: RandomReady
+  slow --> refundable: refund deadline passed, no number received
+  revealing --> settling: the table has shown the number
+  settling --> settleOffered: 30 s without a settlement
+  settling --> done: BetFinalized
+  settleOffered --> done: BetFinalized
+  refundable --> done: BetRefunded
+  waiting --> unbooked: the number came but GameHub could not book it
+  settling --> unbooked: the settlement reverts
+  done --> idle: Bet again or Change bet
 ```
 
-## 3. Timing Contract
+The phases are `RoundPhase` in `features/casino/room/round-phase.ts`, their copy
+`casino.table.print.<phase>`. A bet that settles while the table is still showing its number goes from
+`revealing` to `done`. An `unbooked` bet leaves the room with a notice and its own page
+(`/portfolio/activity/<bet>`), since it can take days; a bet that cannot be read is `failed`.
 
-| Elapsed state                  | UI copy                                 | User action              |
-| ------------------------------ | --------------------------------------- | ------------------------ |
-| page load                      | `Estimating VRF fee`                    | none                     |
-| `placeBet` signed/mined        | `Rolling with verifiable randomness`    | none                     |
-| `PendingVRF` 8-30s             | `Waiting for Chainlink VRF`             | none                     |
-| `RandomReady` < 30s            | `Result ready. Settling automatically`  | none                     |
-| `RandomReady` >= 30s           | `Keeper delay. You can manually settle` | optional `Settle result` |
-| `PendingVRF` >= 60s            | `VRF is taking longer than usual`       | none                     |
-| `PendingVRF` >= refund timeout | `VRF did not fulfill in time`           | `Refund stake`           |
+## 3. Timing
 
-The thresholds are product defaults. They may be tuned per chain by config, but
-they must remain centralized.
+| Phase                            | Player can                              |
+| -------------------------------- | --------------------------------------- |
+| `waiting`, usually a few seconds | nothing                                 |
+| `slow`, from 60 s                | nothing; the slip names the refund time |
+| `settling`, the first 30 s       | nothing                                 |
+| `settleOffered`                  | settle the bet                          |
+| `refundable`                     | refund the stake                        |
 
 ## 4. Signing Rules
 
@@ -116,33 +109,17 @@ state. Keepers must still avoid waste by reading `getBet` before broadcasting.
 
 ## 6. Frontend Implementation Contract
 
-The casino room owns one hook: `useCasinoRound`.
+`useGameRoom` runs every room:
 
-Responsibilities:
+- reads the game's terms, the fee quote, the pool and the balance;
+- plans and simulates the bet, then sends the approval and `placeBet` from one click;
+- takes the bet's number from the receipt; if it cannot, offers to check the transaction and never
+  to place the bet again;
+- follows the bet with `GameHub.getBet` and the round's events, not the index, which lags;
+- holds the receipt, the balance and the bet list back until the table has shown the number.
 
-- quote `sdk.gameHub.quoteVRFFee(betCount)` on page load and bet-count change
-- build and preflight a `PlaceBetInput`
-- execute approval and `placeBet` from a single user click
-- parse/reconcile `betId`
-- poll `sdk.gameHub.getBet(betId)` every 1.5-2s while active
-- transition `PendingVRF -> soft timeout -> RandomReady -> Settled/Refunded`
-- show manual `Settle result` only after the keeper delay threshold
-- show `Refund stake` only after the protocol refund timeout
-
-The indexer remains the ledger source for history and event proof. Direct chain
-polling is the live round source because indexer latency is visible to players.
-
-### 6.1 Timeout and refund ownership
-
-`timeout_soft` is a user-facing status only. It must not stop polling, stop the
-stage animation, or imply funds are lost. It simply changes the copy from
-`Waiting for Chainlink VRF` to `VRF is taking longer than usual`.
-
-`refundable` is a signing state. It appears only when the latest direct
-`getBet` read is still `PendingVRF`/`placed` and
-`now >= refundDeadline` from that bet (seconds, never the current release timeout). The button copy is `Refund stake`.
-`Refund stake` sends `GameHub.refund(betId)` only after the user explicitly
-clicks it. The frontend must never auto-refund a player round.
+The refund is offered only while the bet is still `placed`, past its own `refundDeadline`, with no
+number received. It is sent only when the player presses it.
 
 ## 7. Result Receipt Contract
 
@@ -160,35 +137,13 @@ The receipt must show only chain-derived facts (rows in `04-page-blueprints.md` 
 - payout or refund amount from terminal chain state
 - explorer links
 
-If the chain is already terminal but the frontend still lacks the payout/refund
-amount, keep the user in the round status panel (`Reading result`) and continue
-polling. Do not print a receipt that only says `Indexing`.
+If the bet has ended but its amounts are not read yet, the slip keeps printing and the room keeps
+asking. Nothing prints without its amounts.
 
 ## 8. Don'ts
 
 - Do not settle inside `onRandomWords`.
 - Do not make `finalize` part of the normal player signing path.
 - Do not block the stage animation on the indexer.
-- Do not fabricate win/loss or payout before `BetFinalized` is indexed.
+- Do not show a payout the chain has not settled.
 - Do not surface VRF/provider terminology without a short user-facing label.
-
-## 9. How To Enforce
-
-- Unit tests must cover `ready -> approving -> placing`, `waiting_vrf`,
-  `timeout_soft`, `settling`, manual settlement after delay, and refund
-  fallback.
-- Frontend checks:
-
-```bash
-rg -n "APPROVE TICKET|CONFIRM TICKET|WAITING FOR VRF" frontend/apps/web/src/features/casino
-rg -n "finalize\\(" frontend/apps/web/src/features/casino
-```
-
-- Keeper checks:
-
-```bash
-rg -n "BetRandomReady|Fulfilled|finalize\\(" apps keeper script frontend script
-```
-
-Manual `finalize` calls in frontend are allowed only behind an explicit delayed
-fallback control.

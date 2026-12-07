@@ -1,6 +1,6 @@
 import { embeddedChainIds } from "@ssot/ssot/release";
 
-export type AppChainEnvironment = "mainnet" | "testnet";
+type AppChainEnvironment = "mainnet" | "testnet";
 
 export type AppChain = {
   id: number;

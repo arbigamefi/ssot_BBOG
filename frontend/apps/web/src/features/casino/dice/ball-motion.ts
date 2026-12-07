@@ -11,7 +11,7 @@
 const LO = 0.005;
 const HI = 0.995;
 /** Scale widths a second while the random number is awaited. */
-export const WAIT_SPEED = 0.85;
+const WAIT_SPEED = 0.85;
 /**
  * The ball starts slowing with this much of the scale to go or more. From the wall farther from any
  * number there is always as much, so it waits for one traverse and a half at most.
@@ -20,8 +20,8 @@ export const SLOW_FROM = 0.45;
 /** The ball is on the first number this long after it arrives, frames or not. */
 export const FIRST_ROLL_DEADLINE_MS = 5_400;
 /** Each later round is launched from rest: the ones between the first and the last go quickly. */
-export const BETWEEN_ROLL_DEADLINE_MS = 1_300;
-export const LAST_ROLL_DEADLINE_MS = 2_200;
+const BETWEEN_ROLL_DEADLINE_MS = 1_300;
+const LAST_ROLL_DEADLINE_MS = 2_200;
 /** The pause between a landing and the next round, and before the last one. */
 export const ROUND_GAP_MS = 200;
 export const LAST_ROUND_GAP_MS = 420;
@@ -36,7 +36,7 @@ export const numberAt = (x: number) => Math.min(100, Math.max(1, Math.ceil(x * 1
 
 type Timer = ReturnType<typeof setTimeout>;
 
-export type BallEvents = {
+type BallEvents = {
   /** The ball meets an end of the lane while it waits. */
   onBounce?: () => void;
   /** The ball leaves the last number for the next round's. */
@@ -53,7 +53,7 @@ type Roll = { t0: number | null; x0: number; v0: number; x1: number; T: number }
 type Settle = { t0: number | null; x1: number; dir: number };
 
 /** The cubic Hermite from (x0, v0) to (x1, 0) over T seconds, at s in [0, 1]. */
-export function hermite(s: number, x0: number, v0: number, x1: number, T: number) {
+function hermite(s: number, x0: number, v0: number, x1: number, T: number) {
   const s2 = s * s;
   const s3 = s2 * s;
   return (2 * s3 - 3 * s2 + 1) * x0 + (s3 - 2 * s2 + s) * T * v0 + (-2 * s3 + 3 * s2) * x1;
@@ -63,12 +63,12 @@ export function hermite(s: number, x0: number, v0: number, x1: number, T: number
  * How long the ball takes to slow from speed v over distance d. Monotone while v·T ≤ 3d, so it
  * never reverses; close to 3 it creeps the last stretch, as a ball on felt does.
  */
-export function slowSeconds(d: number, v: number) {
+function slowSeconds(d: number, v: number) {
   return Math.min(MAX_ROLL_S, (2.6 * d) / v);
 }
 
 /** How long a roll launched from rest over distance d takes: the last of a bet's rounds is slower. */
-export function launchSeconds(d: number, last: boolean) {
+function launchSeconds(d: number, last: boolean) {
   return last ? Math.min(1.6, 0.8 + d * 1.2) : Math.min(0.65, 0.4 + d * 0.3);
 }
 

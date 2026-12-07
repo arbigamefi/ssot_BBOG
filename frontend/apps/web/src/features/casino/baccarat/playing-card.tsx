@@ -13,7 +13,7 @@ const SUIT_PATHS = [
   "M50 8a18 18 0 0 1 15 28 18 18 0 1 1-8 29c1 11 5 19 13 25H30c8-6 12-14 13-25a18 18 0 1 1-8-29A18 18 0 0 1 50 8z"
 ] as const;
 
-export function SuitGlyph({ suit, className }: { suit: Suit; className?: string }) {
+function SuitGlyph({ suit, className }: { suit: Suit; className?: string }) {
   return (
     <svg viewBox="0 0 100 100" aria-hidden="true" className={className}>
       <path d={SUIT_PATHS[suit]} fill="currentColor" />

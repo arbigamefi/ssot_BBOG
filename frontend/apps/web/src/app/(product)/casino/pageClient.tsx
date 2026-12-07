@@ -7,15 +7,15 @@ import { getCasinoAccess, isBettingClosed } from "../../../config/casino-access"
 import { getAppChain } from "../../../config/chain-registry";
 import { FOCUS_ON_CARBON, SECTION_GRID } from "../../../components/styles";
 import { TESTNET_USDC_FAUCET } from "../../../config/site";
-import { getDefaultCasinoPoolAssetContext } from "../../../features/assets/pool-asset";
+import { getDefaultCasinoPoolAssetContext } from "../../../ssot/release/pool-asset";
 import { useGameStubs } from "../../../features/casino/game-stubs";
 import { formatWinChance, winChanceRange } from "../../../features/casino/lobby-odds";
 import { LobbyTables, type LobbyTable } from "../../../features/casino/lobby-tables";
-import { useCasinoStats } from "../../../features/casino/useCasinoStats";
+import { useCasinoStats } from "../../../features/casino/use-casino-stats";
 import { BettingClosed, ClosedDock } from "../../../features/home/home-sections";
 import { PrintedFigure } from "../../../components/printed-figure";
 import { splitAmount, type SignedAmount } from "../../../lib/amount";
-import { useRelease } from "../../../ssot/release/ReleaseProvider";
+import { useRelease } from "../../../ssot/release/release-provider";
 
 /**
  * The casino lobby in Carbon copy, all on carbon. The tables are the page: one small felt table per

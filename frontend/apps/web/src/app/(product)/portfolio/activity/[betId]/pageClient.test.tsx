@@ -62,7 +62,7 @@ vi.mock("../../../../../ssot/sdk", () => ({
     switchNetwork: calls.switchNetwork
   })
 }));
-vi.mock("../../../../../ssot/release/ReleaseProvider", () => ({
+vi.mock("../../../../../ssot/release/release-provider", () => ({
   useRelease: () => ({
     chainId: 84532,
     readOnly: state.readOnly,

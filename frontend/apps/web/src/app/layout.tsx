@@ -3,9 +3,9 @@ import { NextIntlClientProvider } from "next-intl";
 import { Inter } from "next/font/google";
 import "../styles/globals.css";
 
-import { AppShell } from "../app-shell/AppShell";
+import { AppShell } from "../app-shell/app-shell";
 import { Toaster } from "../components/toaster";
-import { ProductProviders } from "../app-shell/ProductProviders";
+import { ProductProviders } from "../app-shell/product-providers";
 import { getRequestI18n } from "../i18n/request";
 import { IS_INDEXABLE, SITE_URL } from "../config/site";
 import { carbonCopyFontVariables } from "../features/home/fonts";

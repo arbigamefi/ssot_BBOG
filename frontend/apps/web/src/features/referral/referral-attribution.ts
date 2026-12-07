@@ -7,7 +7,7 @@ export const REFERRAL_ATTRIBUTION_STORAGE_KEY = "arbigamefi.referral-attribution
 const ATTRIBUTION_VERSION = 1;
 const ATTRIBUTION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
-export type StoredReferralAttribution = {
+type StoredReferralAttribution = {
   version: typeof ATTRIBUTION_VERSION;
   referrer: Address;
   capturedAt: number;

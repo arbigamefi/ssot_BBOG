@@ -141,7 +141,7 @@ export const deadlineMs = (pace: Pace) =>
   600;
 
 type Timer = ReturnType<typeof setTimeout>;
-export type ReelEvents = {
+type ReelEvents = {
   /** Reel `i` catches on its stop. */
   onStop?: (i: number) => void;
   /** Round `index` is at rest on `symbols`. */
@@ -149,7 +149,7 @@ export type ReelEvents = {
   /** Every round is at rest. */
   onDone?: () => void;
 };
-export type ReelMode = "rest" | "spin" | "stop" | "bounce";
+type ReelMode = "rest" | "spin" | "stop" | "bounce";
 
 type Reel = {
   c: number;

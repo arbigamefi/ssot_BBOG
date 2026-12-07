@@ -12,7 +12,7 @@ import { LiquiditySlip } from "../../../features/liquidity/liquidity-slip";
 import { PoolSection } from "../../../features/liquidity/pool-section";
 import { ResultsSection } from "../../../features/liquidity/results-section";
 import { RulesSection } from "../../../features/liquidity/rules-section";
-import { useLiquidityPool } from "../../../features/liquidity/useLiquidityPool";
+import { useLiquidityPool } from "../../../features/liquidity/use-liquidity-pool";
 
 /**
  * The liquidity page in Carbon copy: what a deposit earns, loses and how it leaves, beside the slip

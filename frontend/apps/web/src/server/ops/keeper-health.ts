@@ -11,7 +11,7 @@ import { loadEmbeddedRelease } from "@ssot/ssot/release";
 const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
 
 /** How far a scan that follows the finalized head has read. */
-export type FinalizedScan = { scannedThrough?: string; finalizedBlock?: string };
+type FinalizedScan = { scannedThrough?: string; finalizedBlock?: string };
 
 export type KeeperHealthSnapshot = {
   schemaVersion: 1;

@@ -6,14 +6,14 @@ import { useTranslations } from "next-intl";
 import type { Address } from "@ssot/ssot/sdk";
 
 import { FOCUS_ON_PAPER, HEADING, LINE_BUTTON, LINK, SECTION_GRID } from "../../components/styles";
-import { useRelease } from "../../ssot/release/ReleaseProvider";
+import { useRelease } from "../../ssot/release/release-provider";
 import { useSSOTSDK } from "../../ssot/sdk";
 import { useChainName } from "../portfolio/portfolio-head";
-import { useClaims, type PoolClaims } from "../portfolio/useClaims";
+import { useClaims, type PoolClaims } from "../portfolio/use-claims";
 import { PrintedFigure } from "../../components/printed-figure";
 import { exactAmount, splitAmount } from "../../lib/amount";
 import { shortId } from "../../lib/format";
-import { useLockedRewards, useRewardTerms } from "./useRewards";
+import { useLockedRewards, useRewardTerms } from "./use-rewards";
 
 /** What the wallet's rewards come to: claimable now, vesting and locked, for each pool. */
 export function EarnedSection({ players }: { players: readonly Address[] }) {

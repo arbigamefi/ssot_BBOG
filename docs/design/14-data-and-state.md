@@ -1,11 +1,5 @@
 # 14 · Data & State Architecture
 
-| Owner | Frontend Lead |
-| Status | Active |
-| Last Updated | 2026-12-07 |
-| Depends on | `13-web3-ux.md`, `durable-bet-index.md` |
-| Supersedes | Draft v1 data platform spec |
-
 Data architecture should keep truth simple: contracts are truth, release
 metadata is configuration truth, indexes are acceleration.
 

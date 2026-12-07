@@ -16,7 +16,7 @@ import { WHEEL_ORDER } from "./roulette-rules";
 /** One pocket's arc. */
 export const SEG = 360 / 37;
 /** The ball's radius on the track and in a pocket, in the wheel drawing's units. */
-export const R_TRACK = 139;
+const R_TRACK = 139;
 export const R_POCKET = 91;
 
 /** The ball's speed against the wheel while it circles, degrees a second. */
@@ -29,7 +29,7 @@ const IDLE = 9;
 /** The last stretch the ball travels off the track, degrees. */
 const DROP = 20;
 /** Height (track units) and length (seconds) of each bounce in the pocket. */
-export const BOUNCES: ReadonlyArray<readonly [number, number]> = [
+const BOUNCES: ReadonlyArray<readonly [number, number]> = [
   [10, 0.28],
   [5, 0.19],
   [2, 0.12]
@@ -63,7 +63,7 @@ export function planDrop(psi: number, u0: number, target: number, tmin: number) 
 }
 
 type Timer = ReturnType<typeof setTimeout>;
-export type WheelEvents = {
+type WheelEvents = {
   /** The ball clips a deflector while slowing. */
   onDeflect?: () => void;
   /** The ball leaves the track. */
@@ -77,7 +77,7 @@ export type WheelEvents = {
   /** Every round is at rest. */
   onDone?: () => void;
 };
-export type WheelMode = "rest" | "spin" | "drop" | "settle" | "ride";
+type WheelMode = "rest" | "spin" | "drop" | "settle" | "ride";
 
 type Drop = ReturnType<typeof planDrop> & {
   t0: number;

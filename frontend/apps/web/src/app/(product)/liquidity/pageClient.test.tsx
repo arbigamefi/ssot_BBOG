@@ -20,7 +20,7 @@ vi.mock("next-intl", () => ({
   useTranslations: (namespace?: string) => (key: string) =>
     namespace ? `${namespace}.${key}` : key
 }));
-vi.mock("../../../ssot/release/ReleaseProvider", () => ({
+vi.mock("../../../ssot/release/release-provider", () => ({
   useRelease: () => ({
     chainId: 84532,
     readOnly: state.readOnly,
@@ -54,10 +54,10 @@ vi.mock("../../../config/casino-access", () => ({
   getCasinoAccess: () => "testnet"
 }));
 vi.mock("../../../features/governance/governance-queue", () => ({ GovernanceQueue: () => null }));
-vi.mock("../../../features/liquidity/useProviderLedger", () => ({
+vi.mock("../../../features/liquidity/use-provider-ledger", () => ({
   useProviderLedger: () => ({ entries: [], coverageComplete: true })
 }));
-vi.mock("../../../features/tx/useTxConfirming", () => ({ useTxConfirming: () => false }));
+vi.mock("../../../features/tx/use-tx-confirming", () => ({ useTxConfirming: () => false }));
 vi.mock("../../../components/toaster", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 import { LiquidityPageClient } from "./pageClient";
 

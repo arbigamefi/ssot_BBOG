@@ -7,7 +7,7 @@ import en from "../../../i18n/locales/en/common.json";
 
 const state = vi.hoisted(() => ({ disabled: undefined as ReadonlySet<string> | undefined }));
 
-vi.mock("../../../ssot/release/ReleaseProvider", () => ({
+vi.mock("../../../ssot/release/release-provider", () => ({
   useRelease: () => ({
     release: {
       defaultHouseEdgeBps: 200,
@@ -19,8 +19,8 @@ vi.mock("../../../ssot/release/ReleaseProvider", () => ({
     }
   })
 }));
-vi.mock("../useDisabledGames", async (original) => ({
-  ...(await original<typeof import("../useDisabledGames")>()),
+vi.mock("../use-disabled-games", async (original) => ({
+  ...(await original<typeof import("../use-disabled-games")>()),
   useDisabledGameIds: () => state.disabled
 }));
 vi.mock("../../../ssot/sdk", () => ({ useSSOTSDK: () => ({ sdk: null }) }));

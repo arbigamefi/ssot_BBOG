@@ -1,11 +1,5 @@
 # 02 · Voice & Copy
 
-| Owner | Product + Frontend |
-| Status | Active |
-| Last Updated | 2026-11-09 |
-| Depends on | `01-brand.md`, `../strategy/fullstack-product-architecture.md`, `../frontend/21-i18n.md` |
-| Supersedes | Draft v1 copy manual |
-
 Copy should make the product playable and verifiable. It should not expose
 implementation noise. Live UI copy is a document: it must agree with the Terms,
 the privacy policy and what the contracts do.

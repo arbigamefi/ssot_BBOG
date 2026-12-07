@@ -1,16 +1,15 @@
 # 10 · Design Tokens
 
-| Owner | Frontend Lead + Design Lead |
-| Status | Active |
-| Last Updated | 2026-12-07 |
-| Depends on | `01-brand.md`, `11-component-library.md` |
-| Supersedes | Draft v1 duplicated token spec |
-
 Design tokens are a code contract. The source files are in `frontend/apps/web/src/styles`:
 
 - `carbon-copy.css`: the brand's values (`01-brand.md`) as CSS variables, the source of truth;
 - `globals.css`: the Tailwind v4 `@theme inline` block that maps the variables onto utilities such as
-  `bg-paper`, `text-display` and `rounded-sheet`, and the `@utility` materials.
+  `bg-paper`, `text-display` and `rounded-sheet`;
+- `print.css`: the printed objects (`print-*`).
+
+A game table's materials are `@utility` rules beside its code: `features/casino/table/table.css` for
+what every table shares, `features/casino/<game>/<game>.css` for one game's pieces and
+`features/casino/lobby.css` for the lobby.
 
 There is no `tailwind.config.ts` and no preset. Do not create another token system in app routes,
 feature folders or TypeScript class-string exports.
@@ -75,7 +74,7 @@ each pocket colour is 4.5:1 or more. The pocket colours are the game's own (red,
 not win or lose colours, and appear only on the roulette, slots, keno, plinko and coin toss tables
 and in their results.
 
-The materials are `@utility` rules in `globals.css`: `table-felt` (felt, rail, its sizes),
+The materials: `table-felt` (felt, rail, its sizes),
 `table-lamp`, `table-groove`, `table-zone`, `table-ball`, `table-ball-mark`, `table-readout`,
 `table-puck`, `table-ticks`, `table-chip`, `table-pay-glow`, `table-led`, `table-sheet` (the
 phone's docked slip), and for roulette `table-wheel` (the SVG wheel, styled through `data-w`,

@@ -23,7 +23,7 @@ import {
   TESTNET_ETH_FAUCET,
   TESTNET_USDC_FAUCET
 } from "../../config/site";
-import { useRelease } from "../../ssot/release/ReleaseProvider";
+import { useRelease } from "../../ssot/release/release-provider";
 import { SiteStrip } from "../../components/site-strip";
 
 /** Questions by the moment a player asks them (`support.groups` in every locale). */

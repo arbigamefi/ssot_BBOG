@@ -83,8 +83,7 @@ Neutral:
 
 ## 9. References
 
-- Frontend audit `docs/design/north-star.md §1`.
-- Charter `docs/design/00-charter.md §7-N1, N5`.
+- [Charter](../00-charter.md) §4.
 - `docs/design/10-design-tokens.md` (canonical spec).
 - [Tokens](../../../frontend/apps/web/src/styles/carbon-copy.css)
 - [Stylesheet entry](../../../frontend/apps/web/src/styles/globals.css)

@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { BetRow } from "@ssot/ssot/bets";
 
 import { FOCUS_ON_PAPER, HEADING, SECTION_GRID } from "../../components/styles";
-import { useRelease } from "../../ssot/release/ReleaseProvider";
+import { useRelease } from "../../ssot/release/release-provider";
 import type { AffiliateBetsResponse } from "../betting/responses";
 import { useGameName } from "../casino/use-game-name";
 import { betLine, isOpenBet, type BetStatus } from "../portfolio/bet-line";

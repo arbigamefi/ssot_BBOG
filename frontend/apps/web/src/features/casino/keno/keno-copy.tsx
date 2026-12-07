@@ -23,7 +23,7 @@ export const drawsOf = (outcome: OutcomeOf<"keno">, houseEdgeBps: number): Draw[
  * The drawn numbers as small balls, the player's in red. Screen readers hear the numbers when
  * `words` is given; leave it out when the balls are part of a sentence read elsewhere.
  */
-export function KenoBalls({
+function KenoBalls({
   numbers,
   picks,
   on = "felt",

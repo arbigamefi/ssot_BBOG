@@ -21,8 +21,3 @@ export function betAmountInputToRaw(input: string, decimals: number): bigint {
     decimals
   );
 }
-
-export function betAmountInputToNumber(input: string): number {
-  const value = Number(input);
-  return Number.isFinite(value) ? value : 0;
-}

@@ -31,7 +31,7 @@ vi.mock("next-intl", async () => {
         translate(namespace ? `${namespace}.${key}` : key, values)
   };
 });
-vi.mock("../../ssot/release/ReleaseProvider", () => ({
+vi.mock("../../ssot/release/release-provider", () => ({
   useRelease: () => ({
     chainId: 84532,
     release: {
@@ -50,8 +50,8 @@ vi.mock("../../ssot/release/ReleaseProvider", () => ({
     }
   })
 }));
-vi.mock("./useGovernance", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("./useGovernance")>()),
+vi.mock("./use-governance", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./use-governance")>()),
   useGovernanceQueue: () => queue.value
 }));
 

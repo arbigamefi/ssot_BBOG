@@ -8,7 +8,7 @@ import { FOCUS_ON_PAPER, HEADING, LINK, SECTION_GRID } from "../../components/st
 import { PrintedFigure } from "../../components/printed-figure";
 import { splitAmount } from "../../lib/amount";
 import { formatTokenAmount, shortHex } from "../../lib/format";
-import type { LiquidityPool } from "./useLiquidityPool";
+import type { LiquidityPool } from "./use-liquidity-pool";
 
 /** Where the pool's money is, read at one block: three figures, then every balance behind them. */
 export function PoolSection({ pool }: { pool: LiquidityPool }) {

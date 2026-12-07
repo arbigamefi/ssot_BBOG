@@ -1,11 +1,5 @@
 # 04 · Page Blueprints
 
-| Owner | Product + Frontend |
-| Status | Active |
-| Last Updated | 2026-12-07 |
-| Depends on | `01-brand.md`, `03-information-architecture.md`, `casino-placebet-ux.md` |
-| Supersedes | Draft v1 pre-implementation wireframes |
-
 This file records what each page is for and what it must show. It is not a gate before code
 changes. Pages are rebuilt in Carbon copy in the order of `01-brand.md` §11; every figure on a
 rebuilt page comes from the release manifest, a chain read or the bet index, never from copy.
@@ -87,7 +81,7 @@ table shows "Game not found".
 
 - **Changing tables.** Across the top, under the site state, a row of every open game as a small
   felt table with its name, in the lobby's order, yours lit, and "All games" at the end
-  (`features/casino/table-room/table-switch.tsx`). Where it does not fit it scrolls sideways and
+  (`features/casino/table/table-switch.tsx`). Where it does not fit it scrolls sideways and
   starts on your own table. A bet left open still settles and prints in the portfolio.
 - **Desktop.** The game's head above the table on the left; the table takes the rest of the
   width. On the right a paper column of 360–400px: a thin paper slot level with the top of the

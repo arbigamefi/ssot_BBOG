@@ -3,13 +3,13 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import { useRelease } from "../../ssot/release/ReleaseProvider";
+import { useRelease } from "../../ssot/release/release-provider";
 import { useSSOTSDK } from "../../ssot/sdk";
 import { DIVIDER, LINE_BUTTON, MAIN_BUTTON } from "../../components/styles";
 import { exactAmount } from "../../lib/amount";
 import { useChainName } from "./portfolio-head";
-import { useClaimActions, type ClaimAmount, type Claims, type PoolClaims } from "./useClaims";
-import { useClaimPlayerPayable } from "./usePlayerPayable";
+import { useClaimActions, type ClaimAmount, type Claims, type PoolClaims } from "./use-claims";
+import { useClaimPlayerPayable } from "./use-player-payable";
 
 function Sheet({ children }: { children: React.ReactNode }) {
   const t = useTranslations("portfolio.claims.slip");

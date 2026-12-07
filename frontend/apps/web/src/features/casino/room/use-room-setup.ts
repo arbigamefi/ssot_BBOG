@@ -3,8 +3,11 @@
 import * as React from "react";
 import type { Hex } from "@ssot/ssot/sdk";
 
-import { useRelease } from "../../../ssot/release/ReleaseProvider";
-import { getDefaultCasinoPoolAssetContext, type PoolAssetContext } from "../../assets/pool-asset";
+import { useRelease } from "../../../ssot/release/release-provider";
+import {
+  getDefaultCasinoPoolAssetContext,
+  type PoolAssetContext
+} from "../../../ssot/release/pool-asset";
 import type { GameSlug } from "../games";
 
 type Release = NonNullable<ReturnType<typeof useRelease>["release"]>;

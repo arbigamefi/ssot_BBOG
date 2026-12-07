@@ -2,16 +2,8 @@
 
 import * as React from "react";
 
-import {
-  BALL,
-  DRAWN,
-  GLOBE,
-  POOL,
-  RACK_X,
-  slotY,
-  TUBE_PATH,
-  type BlowerMotion
-} from "./blower-motion";
+import { BALL, GLOBE, RACK_X, slotY, TUBE_PATH, type BlowerMotion } from "./blower-motion";
+import { DRAWN, POOL } from "./keno-rules";
 
 const C = GLOBE;
 

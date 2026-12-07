@@ -15,11 +15,11 @@ import {
 } from "../../components/styles";
 import { formatAgo } from "../../i18n/format";
 import type { HealthzSnapshot } from "../../server/healthz";
-import { useRelease } from "../../ssot/release/ReleaseProvider";
+import { useRelease } from "../../ssot/release/release-provider";
 import { SiteStrip } from "../../components/site-strip";
 import { GovernanceQueue } from "../governance/governance-queue";
 import { ContractsSection } from "./contracts-section";
-import { CHECKS, useSystemStatus } from "./useSystemStatus";
+import { CHECKS, useSystemStatus } from "./use-system-status";
 
 /**
  * The status page in Carbon copy: whether things work, in one sentence and on a printed slip; what

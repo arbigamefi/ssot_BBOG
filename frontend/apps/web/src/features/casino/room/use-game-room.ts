@@ -7,8 +7,8 @@ import type { BetRow } from "@ssot/ssot/bets";
 
 import { isCasinoRiskInEnabledForChain } from "../../../config/casino-access";
 import { useSSOTSDK } from "../../../ssot/sdk";
-import { useRecentBets } from "../../betting/useRecentBets";
-import { useReferralAffiliate } from "../../referral/useReferralAffiliate";
+import { useRecentBets } from "../../betting/use-recent-bets";
+import { useReferralAffiliate } from "../../referral/use-referral-affiliate";
 import { betAmountInputToRaw } from "./bet-amount";
 import type { Game } from "./game";
 import { placeBetInput } from "./place-bet-input";
