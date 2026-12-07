@@ -107,7 +107,8 @@
       "resultReceived": "The draw result already arrived, so this bet settles or is voided instead of refunded. Its details page shows what happens next.",
       "readFailed": "This could not be read from the chain just now. It is not assumed to be zero; check again shortly.",
       "unknown": "The transaction could not be completed. Check your wallet activity before trying again."
-    }
+    },
+    "asset": "Asset"
   },
   "metadata": {
     "siteTitle": "ArbiGameFi",
@@ -150,9 +151,9 @@
         "title": "Affiliates",
         "description": "Share casino rooms with your referral link and track rewards from referred play."
       },
-      "earn": {
-        "title": "Pools",
-        "description": "Deposit, withdraw, and inspect the bank that backs the casino."
+      "liquidity": {
+        "title": "Liquidity",
+        "description": "Deposit into the house pool that pays the winners: what it earns, what it can lose and how you withdraw."
       },
       "ops": {
         "title": "Ops",
@@ -1810,251 +1811,194 @@
       "loading": "Loading referrals…"
     }
   },
-  "earn": {
-    "state": {
-      "noRelease": {
-        "title": "Pools",
-        "description": "Not available on this chain."
+  "liquidity": {
+    "title": "Fund the house pool",
+    "lede": "The house pool is the other side of every bet. It keeps the stakes players lose and pays the bets they win.",
+    "noRelease": "Not available on this chain.",
+    "loading": "Reading the house pool",
+    "loadMore": "Load more",
+    "loadingMore": "Loading more…",
+    "bettingNotStarted": "Betting has not started in this pool. It starts only after a separate change that waits 72 hours. You can deposit now.",
+    "bettingStopped": "New bets are stopped in this pool. Restarting them needs a governance change that waits 72 hours. Deposits and withdrawals follow the usual rules.",
+    "slip": {
+      "label": "Liquidity slip",
+      "mode": "Deposit or withdraw",
+      "deposit": "Deposit",
+      "withdraw": "Withdraw",
+      "refresh": "Check again",
+      "pool": "House pool",
+      "poolOption": "{symbol}, pool {id}",
+      "depositTitle": "Deposit into the {symbol} house pool",
+      "worst": "Your deposit pays the winners. It can shrink, in the worst case to nothing.",
+      "amount": "Amount",
+      "max": "Max",
+      "lines": {
+        "receive": "You receive",
+        "oneNft": "1 deposit NFT",
+        "locked": "Locked for",
+        "hours": "24 hours",
+        "balance": "Wallet balance",
+        "pays": "Pays your wallet about",
+        "stays": "Stays, locked 24 more hours"
       },
-      "loading": "Loading bank…"
+      "depositTerms": "Each deposit is its own NFT with its own 24-hour lock, and takes part in game results from the start. Transferring the NFT keeps its deadline.",
+      "ordering": "Once its lock expires, available capital may be withdrawn before a bet's result is recorded on-chain. Capital that remains or arrives later may share gains or absorb losses from earlier bets. The 24-hour lock does not remove this transaction-ordering risk.",
+      "withdrawTitle": "Withdraw from the {symbol} house pool",
+      "withdrawTerms": "Choose a deposit and how much of it to take out. The money goes straight to your wallet.",
+      "connectHint": "Connect a wallet to deposit or withdraw.",
+      "deposits": "Your deposit NFTs",
+      "empty": "This wallet has no deposits in this pool.",
+      "percent": "Share to withdraw",
+      "partial": "A partial withdrawal locks the remaining deposit for another 24 hours. A full withdrawal closes the NFT. The amount is an estimate; your transaction signs a percentage and is checked again against current chain state.",
+      "shared": "All deposits share the pool's free capital. Bets and other withdrawals can change the amount, and no date for a full payout is guaranteed.",
+      "stubLabel": "Deposit NFT {id}, worth {amount}",
+      "nft": "Deposit NFT {id}",
+      "available": "Up to {amount} now",
+      "unlocks": "Unlocks {time}"
+    },
+    "action": {
+      "wallet": "Check your wallet",
+      "confirming": "Confirming on chain",
+      "deposit": "Deposit",
+      "withdraw": "Withdraw",
+      "close": "Close empty NFT"
+    },
+    "notice": {
+      "closed": "New deposits are closed. Withdrawals stay open under the pool's rules.",
+      "readOnly": "This page is read-only right now, so nothing can be signed.",
+      "unsupported": "This chain has no house pool to deposit into.",
+      "network": "Your wallet is on another network. This pool is on {chain}.",
+      "unavailable": "The pool could not be read. Check again before you sign.",
+      "paused": "The pool is paused, so it takes no new deposits. Withdrawals stay open under the usual rules.",
+      "amount": "Enter the amount as a number with a dot for decimals, for example 12.5, and at most {decimals} decimal places.",
+      "balance": "Amount exceeds the connected wallet balance."
+    },
+    "status": {
+      "busy": "A bet is settling. Check again in a moment.",
+      "unbookedResult": "A game result is waiting to be booked, so deposits and withdrawals are stopped for now.",
+      "invalidAccounting": "The pool's accounts don't check out, so deposits and withdrawals are stopped.",
+      "unavailable": "The pool could not be read. Check again before you sign.",
+      "coolingDown": "This deposit is still in its 24-hour lock.",
+      "noLiquidity": "Nothing can be withdrawn right now.",
+      "invalidPercent": "Enter a percentage greater than 0 and no more than 100.",
+      "zeroWithdrawal": "That share rounds to nothing. Raise it, or use 100% to close an empty NFT.",
+      "insufficientFreeCapital": "That is more than the pool has free. Use Max, or check again."
     },
     "errors": {
-      "sdkUnavailable": "SDK unavailable",
-      "poolUnavailable": "Pool unavailable",
-      "unsupportedWriteAsset": "Write flows require an active casino pool for the selected asset.",
       "positiveAmount": "Amount must be positive.",
       "insufficientWalletBalance": "Amount exceeds the connected wallet balance.",
-      "exceedsWithdrawable": "Amount exceeds the currently withdrawable balance."
-    },
-    "format": {
-      "assetFallback": "Asset"
-    },
-    "hero": {
-      "eyebrow": "Bankroll provider",
-      "title": "Provide payout capital to the {symbol} pool.",
-      "description": "LPs back casino payouts and carry the variance of game results. Under the v1.6 rules, LPs keep half of every settled bet's house edge; the other half funds referral rewards and protocol fees.",
-      "disclosure": "Capital and liabilities come from Vault and Bank chain snapshots. Gaming statistics are not individual NFT returns. Daily charts use indexed data and may lag.",
-      "bankAddress": "Vault address"
-    },
-    "summary": {
-      "capitalPosture": {
-        "title": "Verifiable reserve ledger",
-        "readModel": "on-chain read",
-        "loading": "Reading the latest bank snapshot…"
-      }
-    },
-    "actions": {
-      "eyebrow": "Position actions",
-      "title": "Deposit or exit",
-      "asset": "Asset",
-      "amount": "Amount",
-      "connectWallet": "Connect a wallet to deposit or withdraw.",
-      "readOnly": "Read-only mode — switch chains to take actions.",
-      "tabs": {
-        "deposit": {
-          "label": "Deposit",
-          "description": "Add capital to underwrite casino payouts."
-        },
-        "withdraw": {
-          "label": "Withdraw",
-          "description": "Select a deposit NFT and a withdrawal percentage."
-        }
-      },
-      "max": {
-        "walletBalance": "Wallet balance",
-        "pending": "Max pending",
-        "value": "Max {amount}"
-      },
-      "balance": {
-        "wallet": "Wallet balance",
-        "withdrawable": "Available to withdraw",
-        "pending": "Pending",
-        "useMax": "Max"
-      },
-      "submit": {
-        "executing": "Executing",
-        "deposit": "Deposit assets",
-        "withdraw": "Withdraw assets"
-      },
-      "trace": {
-        "deposit": "Deposit trace",
-        "withdraw": "Withdraw trace",
-        "view": "View transaction status",
-        "close": "Close",
-        "statusDialog": "Bank transaction status"
-      },
-      "depositsClosed": {
-        "title": "New deposits are closed",
-        "body": "This pool accepts no new deposits. Existing NFT withdrawals follow the contract rules."
-      }
-    },
-    "flows": {
-      "preflight": {
-        "title": "Preflight"
-      },
-      "deposit": {
-        "preflight": "Validate inputs and simulate flow.",
-        "approveTitle": "Approve Vault",
-        "approveDescription": "Set ERC20 allowance.",
-        "depositTitle": "Deposit Assets",
-        "depositDescription": "Create an independent NFT deposit."
-      },
-      "direct": {
-        "submit": "Submit",
-        "confirm": "Confirm",
-        "validate": "Validate constraints.",
-        "receipt": "Wait for receipt."
-      }
-    },
-    "trace": {
-      "waiting": "Waiting for transaction intent.",
-      "error": "Transaction error",
-      "subtitle": "Wallet signature, broadcast, and receipt state.",
-      "status": "Status",
-      "viewExplorer": "View explorer",
-      "block": "Block {blockNumber}",
-      "reset": "Reset trace"
-    },
-    "risk": {
-      "title": "Risk checks",
-      "readModel": "mixed source",
-      "release": {
-        "label": "Release digest",
-        "detail": "Asset identity, bank address, and UI reads are anchored to the active release manifest."
-      }
+      "ownerChanged": "This wallet no longer owns that deposit NFT. Check again."
     },
     "toast": {
-      "processing": "Processing bank transaction...",
-      "deposited": "Deposited {amount} {symbol}",
-      "withdrew": "Withdrew {amount} {symbol}",
-      "viewTransaction": "View transaction",
+      "deposited": "Deposit confirmed. Its NFT is locked for 24 hours.",
+      "withdrawn": "Withdrawal confirmed.",
       "failed": "Transaction failed"
     },
-    "performance": {
-      "title": "Vault performance",
-      "bestEffort": "Indexed · best-effort",
-      "onChain": "On-chain verified",
-      "lifetimeOnChain": "Lifetime · on-chain verified",
-      "housePnl": "Gross gaming revenue",
-      "hold": "Realized hold",
-      "velocity": "Capital velocity",
-      "grossAnnualized": "Gross annualized estimate",
-      "wagered": "Total wagered",
-      "payout": "Total payout",
-      "bets": "Bets",
-      "players": "Players",
-      "activityTrend": "Daily vault activity",
-      "pnlTrend": "Daily gross gaming revenue",
-      "volumeTrend": "Daily volume",
-      "empty": "No vault activity yet on this chain.",
-      "pending": "On-chain performance is not available yet.",
-      "windowLabel": "Time range",
-      "windows": {
-        "d90": "90d",
-        "d1": "24h",
-        "d7": "7d",
-        "d30": "30d"
+    "pool": {
+      "title": "The {symbol} house pool",
+      "lede": "Read from the chain at block {block}.",
+      "capital": {
+        "title": "In the pool",
+        "detail": "What every deposit is worth today, added together."
       },
-      "note": "Gross gaming revenue is Bank turnover minus gross payouts, not the return of an individual NFT. Deposits receive results according to the recorded liquidity range. Daily indexed data may lag; no yield is promised.",
-      "equityTitle": "Cumulative gross gaming revenue",
-      "peak": "Peak",
-      "trough": "Trough",
-      "maxDrawdown": "Max drawdown"
+      "reserved": {
+        "title": "Reserved for open bets",
+        "detail": "What the pool could still lose on bets that have not settled."
+      },
+      "free": {
+        "title": "Free to withdraw",
+        "detail": "Shared by every deposit, first come, first served. New bets can reserve it."
+      },
+      "details": "Every balance and contract",
+      "balances": {
+        "stakes": "Stakes of open bets",
+        "payouts": "Most that open bets can be paid",
+        "betting": "Capital that limits new bets",
+        "vaultCash": "Tokens held for deposits",
+        "bankCash": "Tokens held for bets",
+        "players": "Owed to players",
+        "protocol": "Protocol fees owed",
+        "rewards": "Rewards owed",
+        "vaultSurplus": "Stray tokens with the deposits",
+        "bankSurplus": "Stray tokens with the bets"
+      },
+      "contracts": {
+        "vault": "LiquidityVault contract",
+        "bank": "Bank contract",
+        "asset": "{symbol} contract",
+        "release": "Release digest"
+      },
+      "surplusDetail": "Unexpected token transfers are not NFT capital and are not withdrawable here."
     },
-    "ledger": {
-      "loadingMore": "Loading more…",
-      "loadMore": "Load more"
+    "results": {
+      "title": "What the games have made",
+      "lede": "Every settled bet since launch, for the whole pool.",
+      "empty": "No bets have settled in this pool yet.",
+      "gross": "Stakes minus winnings",
+      "staked": "Staked",
+      "paid": "Won by players",
+      "hold": "Share of stakes kept",
+      "bets": "Bets placed",
+      "chart": "Running result",
+      "window": "Period",
+      "days": "{count} days",
+      "loading": "Reading the daily results",
+      "noChart": "The daily results cannot be read right now.",
+      "note": "Stakes minus winnings, before fees and rewards. It is not what any one deposit earned: results are shared by the rules below. Daily figures can lag. No return is promised.",
+      "day": "Day",
+      "dayTotal": "Running result",
+      "dayResult": "That day",
+      "dayStaked": "Staked that day",
+      "shared": "The daily results cannot be split between pools that hold the same token."
     },
-    "pools": {
-      "label": "Pool",
-      "option": "{symbol} · Pool #{poolId} · {bank}",
-      "historyUnavailable": "The historical chart cannot isolate this pool. Cumulative figures above come from the selected pool’s on-chain records."
-    },
-    "nft": {
-      "poolCapital": "LP capital",
-      "poolCapitalDetail": "Current total value of deposit NFTs in the Vault.",
-      "freeCapital": "Available for withdrawal",
-      "freeCapitalDetail": "Shared by all deposits; individual withdrawal limits cannot be added together.",
-      "lockedCapital": "Capital backing open bets",
-      "lockedCapitalDetail": "Net LP capital reserved until existing bets settle.",
-      "pendingPrincipal": "Pending player principal",
-      "pendingPrincipalDetail": "Unsettled stakes held separately in the Bank.",
-      "grossReserve": "Maximum pending payouts",
-      "grossReserveDetail": "Gross reserve for all open positions.",
-      "bettingCapital": "Betting capital",
-      "bettingCapitalDetail": "LP capital plus pending player principal; used by the betting risk limit.",
-      "gameHoldDetail": "Gaming revenue is not the return earned by an individual NFT.",
-      "vaultCash": "Vault token balance",
-      "bankCash": "Bank token balance",
-      "playerDebt": "Player payment due",
-      "protocolDebt": "Protocol fees due",
-      "referralDebt": "Referral rewards due",
-      "vaultSurplus": "Unallocated Vault surplus",
-      "bankSurplus": "Unallocated Bank surplus",
-      "surplusDetail": "Unexpected token transfers are not NFT capital and are not withdrawable here.",
-      "riskTerms": "At settlement, an earlier deposit range keeps both profit and loss only if its current capital covers that bet’s original maximum LP loss. Otherwise both are shared by the current pool, including later deposits. Zero-risk bets retain the empty-range fallback. Expected returns and risks follow this allocation; settlement order can change it. Withdrawn capital no longer participates. Issuer restrictions may prevent payment. If no LP capital remains, later profit goes to protocol capital.",
-      "poolRules": {
-        "title": "Pool rules",
-        "items": {
-          "0": "Changes to this pool wait at least 72 hours in the governance timelock, and the operator's Safe or the pool's guardian can cancel them while they wait. You can withdraw in that window if your deposit is unlocked and free capital allows.",
-          "1": "A pause stops new bets and new deposits only; withdrawals and claims continue. In an incident, withdrawals are first come, first served while free capital lasts.",
-          "2": "A result that cannot be booked stops deposits and withdrawals until it is settled or voided; anyone can void it 7 days after its request.",
-          "3": "The guardian, an independent multisig, can pause the pool and cancel any queued change, including its own replacement; it cannot move funds.",
-          "4": "If the operator's Safe is lost, the pool can only wind down: settlement, refunds, voids and withdrawals continue."
+    "rules": {
+      "title": "What you agree to",
+      "lede": "The contracts apply these rules to every deposit.",
+      "more": "Full risk disclaimer",
+      "items": {
+        "sharing": {
+          "title": "How a result is shared",
+          "detail": "At settlement, an earlier deposit range keeps both profit and loss only if its current capital covers that bet’s original maximum LP loss. Otherwise both are shared by the current pool, including later deposits. Zero-risk bets retain the empty-range fallback. Expected returns and risks follow this allocation; settlement order can change it. Withdrawn capital no longer participates. Issuer restrictions may prevent payment. If no LP capital remains, later profit goes to protocol capital."
         },
-        "more": "Full risk disclaimer"
-      },
-      "orderingRisk": "Once its lock expires, available capital may be withdrawn before a bet's result is recorded on-chain. Capital that remains or arrives later may share gains or absorb losses from earlier bets. The 24-hour lock does not remove this transaction-ordering risk.",
-      "depositTerms": "Every deposit creates a separate NFT and starts its own 24-hour withdrawal lock. Capital participates in game results during this period. Transferring an NFT keeps its existing deadline.",
-      "depositsPaused": "Pool paused: new LP deposits are unavailable. Withdrawals stay open under the usual rules.",
-      "withdrawTerms": "Select a deposit NFT and a percentage of its current value. A successful withdrawal pays its current owner immediately. No withdrawal request or later claim is required.",
-      "partialRelock": "A partial withdrawal locks the remaining deposit for another 24 hours. A full withdrawal closes the NFT. The amount is an estimate; your transaction signs a percentage and is checked again against current chain state.",
-      "sharedLimit": "All NFTs share the pool’s available capital. Quotes may change as bets or other withdrawals execute; no full-payment deadline is guaranteed.",
-      "loading": "Reading current on-chain state…",
-      "unavailable": "Current pool or deposit state is unavailable. Refresh before signing.",
-      "empty": "No deposit NFTs are owned by this wallet at this snapshot.",
-      "deposits": "Your deposit NFTs",
-      "owner": "Current owner",
-      "initialOwner": "Initial owner",
-      "payer": "Asset payer",
-      "receiver": "Cash receiver",
-      "withdrawAfter": "Withdraw after",
-      "maxNow": "Executable now",
-      "percent": "Percentage of this NFT (%)",
-      "estimated": "Estimated payment",
-      "close": "Close empty NFT",
-      "withdraw": "Withdraw now",
-      "sign": "Sign transaction",
-      "confirm": "Confirm receipt",
-      "refresh": "Refresh on-chain state",
-      "approveVault": "Approve the bound LiquidityVault to transfer these assets. No NFT or keeper approval is requested.",
-      "ownerChanged": "This wallet no longer owns the selected NFT. Refresh the deposit list.",
-      "deposited": "Deposit confirmed. A new NFT has its own 24-hour lock.",
-      "withdrawn": "Withdrawal confirmed. Refreshing the remaining capital.",
-      "history": "Deposits, withdrawals and NFT transfers",
-      "historyDetail": "NFT transfers change ownership without transferring the underlying tokens. An NFT recipient’s return cannot be calculated without its acquisition cost. Payer, initial owner and withdrawal recipient are shown separately.",
-      "historyEmpty": "No deposit activity found in the loaded range.",
-      "historyIncomplete": "History is incomplete. Loaded entries do not establish a complete wallet return.",
-      "noCashFlow": "NFT transfer · no asset cash flow",
+        "pause": {
+          "title": "A pause never stops withdrawals",
+          "detail": "A pause stops new bets and new deposits only; withdrawals and claims continue. In an incident, withdrawals are first come, first served while free capital lasts."
+        },
+        "stuck": {
+          "title": "A stuck result stops both",
+          "detail": "A result that cannot be booked stops deposits and withdrawals until it is settled or voided; anyone can void it 7 days after its request."
+        },
+        "changes": {
+          "title": "Changes wait 72 hours",
+          "detail": "Changes to this pool wait at least 72 hours in the governance timelock, and the operator's Safe or the pool's guardian can cancel them while they wait. You can withdraw in that window if your deposit is unlocked and free capital allows."
+        },
+        "guardian": {
+          "title": "The guardian cannot move funds",
+          "detail": "The guardian, an independent multisig, can pause the pool and cancel any queued change, including its own replacement; it cannot move funds."
+        },
+        "windDown": {
+          "title": "Without the operator, the pool winds down",
+          "detail": "If the operator's Safe is lost, the pool can only wind down: settlement, refunds, voids and withdrawals continue."
+        }
+      }
+    },
+    "history": {
+      "title": "Your deposits and withdrawals",
+      "lede": "Transferring an NFT moves the deposit without paying anyone, so its new owner's return cannot be worked out here.",
+      "empty": "Nothing yet.",
+      "incomplete": "This list is not complete yet, so don't use it to work out a return.",
+      "noCash": "No payment",
+      "view": "View transaction",
       "action": {
-        "deposit": "Deposit",
-        "withdraw": "Withdrawal",
-        "transfer": "NFT transfer"
+        "deposit": "Deposit, NFT {id}",
+        "withdraw": "Withdrawal, NFT {id}",
+        "transfer": "NFT {id} transferred"
       },
-      "status": {
-        "ready": "Ready",
-        "busy": "Settlement is in progress. Refresh shortly.",
-        "unbookedResult": "A received game result is awaiting accounting. LP deposits and withdrawals are temporarily unavailable.",
-        "invalidAccounting": "Accounting checks are unavailable or inconsistent. LP operations are blocked.",
-        "unavailable": "Authoritative state could not be read. Refresh before signing.",
-        "coolingDown": "The 24-hour withdrawal lock has not ended.",
-        "noLiquidity": "No executable amount is currently available.",
-        "invalidPercent": "Enter a percentage greater than 0 and no more than 100.",
-        "zeroWithdrawal": "This percentage rounds to zero assets. Increase it or close a mature empty NFT at 100%.",
-        "insufficientFreeCapital": "This percentage exceeds the available capital. Use the current maximum or refresh."
-      },
-      "bettingNotStarted": "Betting has not started in this pool. It starts only after a separate activation, which waits 72 hours in the governance timelock. You can deposit now.",
-      "bettingStopped": "New bets are stopped in this pool. Restarting them needs a governance change that waits 72 hours. Deposits and withdrawals follow the usual rules."
+      "who": {
+        "deposit": "Paid by {payer} for {owner}",
+        "withdraw": "Paid to {receiver}",
+        "transfer": "From {from} to {to}"
+      }
     }
   },
   "ops": {
@@ -2821,7 +2765,6 @@
   },
   "governance": {
     "queue": {
-      "eyebrow": "Governance timelock",
       "title": "Scheduled governance changes",
       "explainer": "Changes wait 72 hours before anyone can execute them. If you disagree with one, you can withdraw a mature deposit before it executes.",
       "loading": "Checking scheduled changes…",

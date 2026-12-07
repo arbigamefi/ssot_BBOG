@@ -107,7 +107,8 @@
       "resultReceived": "开奖结果已经到达，这笔投注会结算或作废，而不是退款。详情页会显示接下来的处理。",
       "readFailed": "暂时无法从链上读取，不会默认为零，请稍后再查看。",
       "unknown": "交易未能完成，请先查看钱包记录再重试。"
-    }
+    },
+    "asset": "资产"
   },
   "metadata": {
     "siteTitle": "ArbiGameFi",
@@ -150,9 +151,9 @@
         "title": "推广计划",
         "description": "分享赌场房间推广链接，并追踪推荐玩家带来的奖励。"
       },
-      "earn": {
-        "title": "资金池",
-        "description": "存入、取出、查看支撑赌场的金库。"
+      "liquidity": {
+        "title": "流动性",
+        "description": "向支付赢家的庄池存入资金：能赚什么、可能亏多少、怎么取出。"
       },
       "ops": {
         "title": "运维",
@@ -1810,251 +1811,194 @@
       "loading": "正在加载推荐…"
     }
   },
-  "earn": {
-    "state": {
-      "noRelease": {
-        "title": "资金池",
-        "description": "当前链上不可用。"
+  "liquidity": {
+    "title": "为庄池出资",
+    "lede": "庄池是每一注的对手方：玩家输的下注额归庄池，玩家赢的由庄池支付。",
+    "noRelease": "当前链上暂不可用。",
+    "loading": "正在读取庄池",
+    "loadMore": "加载更多",
+    "loadingMore": "正在加载更多…",
+    "bettingNotStarted": "这个庄池还没有开始接受投注。需要另一项变更等满 72 小时后才会开始。现在就可以存入。",
+    "bettingStopped": "这个庄池已停止接受新投注。恢复需要一项等满 72 小时的变更。存入和取出照常按规则进行。",
+    "slip": {
+      "label": "流动性单",
+      "mode": "存入或取出",
+      "deposit": "存入",
+      "withdraw": "取出",
+      "refresh": "再检查一次",
+      "pool": "庄池",
+      "poolOption": "{symbol}，池 {id}",
+      "depositTitle": "存入 {symbol} 庄池",
+      "worst": "你的存款用来支付赢家，可能减少，最坏情况下归零。",
+      "amount": "金额",
+      "max": "最大",
+      "lines": {
+        "receive": "你会得到",
+        "oneNft": "1 个存款 NFT",
+        "locked": "锁定",
+        "hours": "24 小时",
+        "balance": "钱包余额",
+        "pays": "预计到账",
+        "stays": "剩余，再锁 24 小时"
       },
-      "loading": "正在加载金库…"
+      "depositTerms": "每笔存款是一个独立的 NFT，各自锁定 24 小时，存入后立即参与游戏盈亏。转让 NFT 不改变解锁时间。",
+      "ordering": "到期的可用资金可能在投注结果上链记录前提走。留存或后入资金可能分得或承担旧投注盈亏。24 小时锁定不能消除交易先后顺序带来的风险。",
+      "withdrawTitle": "从 {symbol} 庄池取出",
+      "withdrawTerms": "选一笔存款，再选取出多少。款项直接到你的钱包。",
+      "connectHint": "连接钱包后即可存入或取出。",
+      "deposits": "我的存款 NFT",
+      "empty": "这个钱包在此庄池没有存款。",
+      "percent": "取出比例",
+      "partial": "部分取出后，剩下的存款重新锁定 24 小时；全部取出会关闭 NFT。金额是估算：你签署的是比例，执行时会重新核对链上状态。",
+      "shared": "所有存款共用庄池的可取资金。投注和其他人的取出会改变金额，不保证全部取完的时间。",
+      "stubLabel": "存款 NFT {id}，价值 {amount}",
+      "nft": "存款 NFT {id}",
+      "available": "现在最多可取 {amount}",
+      "unlocks": "{time} 解锁"
+    },
+    "action": {
+      "wallet": "请在钱包里确认",
+      "confirming": "等待链上确认",
+      "deposit": "存入",
+      "withdraw": "取出",
+      "close": "关闭空 NFT"
+    },
+    "notice": {
+      "closed": "暂停接受新的存入。取出照常按庄池规则进行。",
+      "readOnly": "页面目前只读，不能签名。",
+      "unsupported": "当前链上没有可存入的庄池。",
+      "network": "钱包连的是别的网络。这个庄池在 {chain} 上。",
+      "unavailable": "暂时读不到庄池状态，请再检查一次，然后再签名。",
+      "paused": "庄池已暂停，不接受新的存入。取出照常按规则进行。",
+      "amount": "请输入数字金额，小数点用“.”，例如 12.5，小数位不超过 {decimals} 位。",
+      "balance": "金额超过当前钱包余额。"
+    },
+    "status": {
+      "busy": "有投注正在结算，请稍后再检查。",
+      "unbookedResult": "有一个游戏结果等待入账，存入和取出暂时停止。",
+      "invalidAccounting": "庄池账目核对不上，存入和取出已停止。",
+      "unavailable": "暂时读不到庄池状态，请再检查一次，然后再签名。",
+      "coolingDown": "这笔存款还在 24 小时锁定期内。",
+      "noLiquidity": "现在没有可取出的金额。",
+      "invalidPercent": "请输入大于 0 且不超过 100 的比例。",
+      "zeroWithdrawal": "这个比例取整后为零。请提高比例，或用 100% 关闭空的 NFT。",
+      "insufficientFreeCapital": "超过了庄池的可取资金。请用最大值，或再检查一次。"
     },
     "errors": {
-      "sdkUnavailable": "SDK 不可用",
-      "poolUnavailable": "资金池不可用",
-      "unsupportedWriteAsset": "写入流程需要所选资产存在 active casino pool。",
       "positiveAmount": "金额必须大于 0。",
       "insufficientWalletBalance": "金额超过当前钱包余额。",
-      "exceedsWithdrawable": "金额超过当前可取金额。"
-    },
-    "format": {
-      "assetFallback": "资产"
-    },
-    "hero": {
-      "eyebrow": "金库出资人",
-      "title": "为 {symbol} 池提供赔付资本",
-      "description": "LP 为赌场赔付提供资本，承担游戏结果的波动。按 v1.6 规则，每笔已结算投注的庄家优势有一半留给 LP，另一半用于推荐奖励和协议费。",
-      "disclosure": "资本和负债来自 Vault 与 Bank 的链上快照；游戏统计不是个人 NFT 收益。日线图来自索引数据，可能延迟。",
-      "bankAddress": "Vault 地址"
-    },
-    "summary": {
-      "capitalPosture": {
-        "title": "可验证储备账本",
-        "readModel": "链上读取",
-        "loading": "正在拉取最新金库快照…"
-      }
-    },
-    "actions": {
-      "eyebrow": "仓位操作",
-      "title": "存入或退出",
-      "asset": "资产",
-      "amount": "金额",
-      "connectWallet": "连接钱包后即可存款或提款。",
-      "readOnly": "只读模式 —— 切换网络才能操作。",
-      "tabs": {
-        "deposit": {
-          "label": "存入",
-          "description": "增加用于承保赌场赔付的资本。"
-        },
-        "withdraw": {
-          "label": "取出",
-          "description": "选择存款 NFT 和提款比例。"
-        }
-      },
-      "max": {
-        "walletBalance": "钱包余额",
-        "pending": "最大值读取中",
-        "value": "最大 {amount}"
-      },
-      "balance": {
-        "wallet": "钱包余额",
-        "withdrawable": "可取金额",
-        "pending": "读取中",
-        "useMax": "最大"
-      },
-      "submit": {
-        "executing": "执行中",
-        "deposit": "存入资产",
-        "withdraw": "取出资产"
-      },
-      "trace": {
-        "deposit": "存入追踪",
-        "withdraw": "取出追踪",
-        "view": "查看交易状态",
-        "close": "关闭",
-        "statusDialog": "Bank 交易状态"
-      },
-      "depositsClosed": {
-        "title": "暂不开放新存入",
-        "body": "此池不接受新入金，现有 NFT 的提款仍按合约规则执行。"
-      }
-    },
-    "flows": {
-      "preflight": {
-        "title": "预检查"
-      },
-      "deposit": {
-        "preflight": "校验输入并模拟流程。",
-        "approveTitle": "授权 Vault",
-        "approveDescription": "设置 ERC20 allowance。",
-        "depositTitle": "存入资产",
-        "depositDescription": "创建一笔独立的 NFT 存款。"
-      },
-      "direct": {
-        "submit": "提交",
-        "confirm": "确认",
-        "validate": "校验约束。",
-        "receipt": "等待交易回执。"
-      }
-    },
-    "trace": {
-      "waiting": "等待交易意图。",
-      "error": "交易错误",
-      "subtitle": "钱包签名、广播和回执状态。",
-      "status": "状态",
-      "viewExplorer": "查看浏览器",
-      "block": "区块 {blockNumber}",
-      "reset": "重置追踪"
-    },
-    "risk": {
-      "title": "风险检查",
-      "readModel": "混合数据源",
-      "release": {
-        "label": "Release 摘要",
-        "detail": "资产身份、Bank 地址和 UI 读取都锚定到当前 active release manifest。"
-      }
+      "ownerChanged": "这个钱包已不是该存款 NFT 的所有者，请再检查一次。"
     },
     "toast": {
-      "processing": "正在处理 Bank 交易...",
-      "deposited": "已存入 {amount} {symbol}",
-      "withdrew": "已取出 {amount} {symbol}",
-      "viewTransaction": "查看交易",
+      "deposited": "存入已确认，NFT 锁定 24 小时。",
+      "withdrawn": "取出已确认。",
       "failed": "交易失败"
     },
-    "performance": {
-      "title": "金库表现",
-      "bestEffort": "已索引 · 尽力而为",
-      "onChain": "链上可验证",
-      "lifetimeOnChain": "Lifetime · 链上可验证",
-      "housePnl": "毛博彩收入",
-      "hold": "实际抽水",
-      "velocity": "资金周转率",
-      "grossAnnualized": "毛年化估算",
-      "wagered": "总投注额",
-      "payout": "总派彩",
-      "bets": "笔数",
-      "players": "玩家数",
-      "activityTrend": "每日金库活动",
-      "pnlTrend": "每日毛博彩收入",
-      "volumeTrend": "每日成交量",
-      "empty": "当前链上还没有金库活动。",
-      "pending": "链上表现数据尚未读取到。",
-      "windowLabel": "时间范围",
-      "windows": {
-        "d90": "90天",
-        "d1": "24小时",
-        "d7": "7天",
-        "d30": "30天"
+    "pool": {
+      "title": "{symbol} 庄池",
+      "lede": "读自链上区块 {block}。",
+      "capital": {
+        "title": "庄池内资金",
+        "detail": "所有存款当前价值之和。"
       },
-      "note": "游戏毛收入来自 Bank 的累计投注减毛赔付，并非单个 NFT 的收益。NFT 按存款范围分配结算盈亏。日线图来自索引数据，可能延迟，不构成收益承诺。",
-      "equityTitle": "累计毛博彩收入",
-      "peak": "峰值",
-      "trough": "谷值",
-      "maxDrawdown": "最大回撤"
+      "reserved": {
+        "title": "未结投注占用",
+        "detail": "未结算的投注还可能让庄池亏掉的金额。"
+      },
+      "free": {
+        "title": "可取出",
+        "detail": "所有存款共用，先到先得；新投注也会占用它。"
+      },
+      "details": "全部余额和合约",
+      "balances": {
+        "stakes": "未结投注的下注额",
+        "payouts": "未结投注最多可赔付",
+        "betting": "决定下注上限的资金",
+        "vaultCash": "为存款保管的代币",
+        "bankCash": "为投注保管的代币",
+        "players": "应付玩家",
+        "protocol": "应付协议费用",
+        "rewards": "应付奖励",
+        "vaultSurplus": "存款侧误转入的代币",
+        "bankSurplus": "投注侧误转入的代币"
+      },
+      "contracts": {
+        "vault": "LiquidityVault 合约",
+        "bank": "Bank 合约",
+        "asset": "{symbol} 合约",
+        "release": "发布摘要"
+      },
+      "surplusDetail": "意外转入的代币不属于 NFT 资本，本页不提供提取入口。"
     },
-    "ledger": {
-      "loadingMore": "正在加载更多…",
-      "loadMore": "加载更多"
+    "results": {
+      "title": "游戏至今的结果",
+      "lede": "上线以来整个庄池的全部已结投注。",
+      "empty": "这个庄池还没有已结算的投注。",
+      "gross": "下注额减去赢取额",
+      "staked": "下注总额",
+      "paid": "玩家赢取",
+      "hold": "留存比例",
+      "bets": "投注笔数",
+      "chart": "累计结果",
+      "window": "时间范围",
+      "days": "{count} 天",
+      "loading": "正在读取每日结果",
+      "noChart": "暂时读不到每日结果。",
+      "note": "下注额减去赢取额，未扣费用和奖励。这不是任何一笔存款的收益：结果按下面的规则分配。每日数据可能滞后。不承诺任何回报。",
+      "day": "日期",
+      "dayTotal": "累计结果",
+      "dayResult": "当日结果",
+      "dayStaked": "当日下注",
+      "shared": "同一种代币有多个庄池时，每日结果无法分开。"
     },
-    "pools": {
-      "label": "资金池",
-      "option": "{symbol} · 池 #{poolId} · {bank}",
-      "historyUnavailable": "当前历史图表无法单独区分这个资金池。上方累计数据来自所选池的链上记录。"
-    },
-    "nft": {
-      "poolCapital": "LP 资本",
-      "poolCapitalDetail": "Vault 中全部存款 NFT 的当前权益总额。",
-      "freeCapital": "当前可提款资本",
-      "freeCapitalDetail": "所有 NFT 共享的资金上限，不能把每笔可提金额相加。",
-      "lockedCapital": "未结投注占用资本",
-      "lockedCapitalDetail": "现有投注结算前占用的 LP 净资本。",
-      "pendingPrincipal": "未结玩家本金",
-      "pendingPrincipalDetail": "由 Bank 单独托管的未结投注本金。",
-      "grossReserve": "未结最大赔付",
-      "grossReserveDetail": "全部未结仓位的总赔付准备金。",
-      "bettingCapital": "下注风险基数",
-      "bettingCapitalDetail": "LP 资本与未结玩家本金之和，用于校验下注风险限额。",
-      "gameHoldDetail": "游戏毛收入不是单个 NFT 的投资收益。",
-      "vaultCash": "Vault 代币余额",
-      "bankCash": "Bank 代币余额",
-      "playerDebt": "待付玩家款项",
-      "protocolDebt": "待付协议费用",
-      "referralDebt": "待付推荐奖励",
-      "vaultSurplus": "Vault 未分配余额",
-      "bankSurplus": "Bank 未分配余额",
-      "surplusDetail": "意外转入的代币不属于 NFT 资本，本页不提供提取入口。",
-      "riskTerms": "结算时，旧存款范围的当前资本足以覆盖该笔投注原始最大 LP 亏损，利润和亏损才都分给旧范围；否则两侧结果都分给当前全池，包括后入存款。零风险投注保留空范围回退规则。预期收益和风险都会随分配变化，结算顺序可能影响分配。已提款资本不再参与后续盈亏。发行方限制可能阻止付款。全池 LP 资本已取空时，后续利润归协议资本。",
-      "poolRules": {
-        "title": "资金池规则",
-        "items": {
-          "0": "此资金池的变更须在治理时间锁中等待至少 72 小时，运营方的 Safe 或资金池的守护者（guardian）可在等待期间取消。只要你的存款已解锁且可用资本允许，你可以在此期间提款。",
-          "1": "暂停只阻止新投注和新存入；提款和领取照常进行。发生事故时，在可用资本耗尽前提款先到先得。",
-          "2": "无法入账的结果会暂停存入和提款，直到它结算或作废；请求满 7 天后任何人都可以将其作废。",
-          "3": "守护者（guardian）是独立多签，可以暂停资金池，并取消任何排队中的变更，包括撤换它自己；它不能动用资金。",
-          "4": "如果运营方的 Safe 丢失，资金池只能清退：结算、退款、作废和提款照常进行。"
+    "rules": {
+      "title": "存入即接受这些规则",
+      "lede": "合约对每一笔存款都执行这些规则。",
+      "more": "完整风险免责声明",
+      "items": {
+        "sharing": {
+          "title": "结果怎么分配",
+          "detail": "结算时，旧存款范围的当前资本足以覆盖该笔投注原始最大 LP 亏损，利润和亏损才都分给旧范围；否则两侧结果都分给当前全池，包括后入存款。零风险投注保留空范围回退规则。预期收益和风险都会随分配变化，结算顺序可能影响分配。已提款资本不再参与后续盈亏。发行方限制可能阻止付款。全池 LP 资本已取空时，后续利润归协议资本。"
         },
-        "more": "完整风险免责声明"
-      },
-      "orderingRisk": "到期的可用资金可能在投注结果上链记录前提走。留存或后入资金可能分得或承担旧投注盈亏。24 小时锁定不能消除交易先后顺序带来的风险。",
-      "depositTerms": "每次入金新建一个 NFT，并独立锁定 24 小时，期间资金仍参与游戏盈亏。转让 NFT 不改变原有到期时间。",
-      "depositsPaused": "资金池已暂停：暂不接受新的 LP 入金，提款照常按规则进行。",
-      "withdrawTerms": "选择存款 NFT 和当前余额的提款比例。提款成功后立即付给当前所有者，无需先申请或之后再领取。",
-      "partialRelock": "部分提款后，剩余存款重新锁定 24 小时；全部提款会关闭 NFT。展示金额为估算，签署的是比例，交易执行时会重新检查链上状态。",
-      "sharedLimit": "所有 NFT 共用池子的可用资本。投注或其他提款可能改变报价，不保证全部资金的到账期限。",
-      "loading": "正在读取链上状态…",
-      "unavailable": "暂时无法读取资金池或存款状态，请刷新后再签名。",
-      "empty": "当前快照中，此钱包没有存款 NFT。",
-      "deposits": "我的存款 NFT",
-      "owner": "当前所有者",
-      "initialOwner": "初始所有者",
-      "payer": "入金付款人",
-      "receiver": "提款收款人",
-      "withdrawAfter": "可提款时间",
-      "maxNow": "当前可执行",
-      "percent": "该 NFT 的提款比例（%）",
-      "estimated": "预计到账",
-      "close": "关闭空 NFT",
-      "withdraw": "立即提款",
-      "sign": "签署交易",
-      "confirm": "确认回执",
-      "refresh": "刷新链上状态",
-      "approveVault": "授权对应 LiquidityVault 转移本次入金资产，不申请 NFT 或 keeper 授权。",
-      "ownerChanged": "此钱包已不是该 NFT 的所有者，请刷新存款列表。",
-      "deposited": "入金已确认，新 NFT 开始独立的 24 小时锁定期。",
-      "withdrawn": "提款已确认，正在刷新剩余资本。",
-      "history": "入金、提款与 NFT 转让",
-      "historyDetail": "NFT 转让改变所有权，不代表 USDC 现金流。不知道受让人的取得成本时，不能计算其收益。付款人、初始所有者和提款收款人分别展示。",
-      "historyEmpty": "已加载范围内没有存款活动。",
-      "historyIncomplete": "历史记录尚不完整，已加载记录不能用来计算完整的钱包收益。",
-      "noCashFlow": "NFT 转让 · 无资产现金流",
+        "pause": {
+          "title": "暂停不影响取出",
+          "detail": "暂停只阻止新投注和新存入；提款和领取照常进行。发生事故时，在可用资本耗尽前提款先到先得。"
+        },
+        "stuck": {
+          "title": "结果卡住时，存取都会停",
+          "detail": "无法入账的结果会暂停存入和提款，直到它结算或作废；请求满 7 天后任何人都可以将其作废。"
+        },
+        "changes": {
+          "title": "变更要等 72 小时",
+          "detail": "此资金池的变更须在治理时间锁中等待至少 72 小时，运营方的 Safe 或资金池的守护者（guardian）可在等待期间取消。只要你的存款已解锁且可用资本允许，你可以在此期间提款。"
+        },
+        "guardian": {
+          "title": "守护者动不了资金",
+          "detail": "守护者（guardian）是独立多签，可以暂停资金池，并取消任何排队中的变更，包括撤换它自己；它不能动用资金。"
+        },
+        "windDown": {
+          "title": "运营方失联，庄池只能清退",
+          "detail": "如果运营方的 Safe 丢失，资金池只能清退：结算、退款、作废和提款照常进行。"
+        }
+      }
+    },
+    "history": {
+      "title": "你的存入和取出",
+      "lede": "转让 NFT 只转移存款，没有付款，所以这里算不出新所有者的收益。",
+      "empty": "还没有记录。",
+      "incomplete": "记录还不完整，不要据此计算收益。",
+      "noCash": "无款项",
+      "view": "查看交易",
       "action": {
-        "deposit": "入金",
-        "withdraw": "提款",
-        "transfer": "NFT 转让"
+        "deposit": "存入，NFT {id}",
+        "withdraw": "取出，NFT {id}",
+        "transfer": "NFT {id} 转让"
       },
-      "status": {
-        "ready": "当前可执行",
-        "busy": "正在处理结算，请稍后刷新。",
-        "unbookedResult": "已收到游戏结果，尚未完成记账，LP 入金和提款暂不可用。",
-        "invalidAccounting": "会计状态无法核对或不一致，LP 操作已阻止。",
-        "unavailable": "权威状态读取失败，请刷新后再签名。",
-        "coolingDown": "24 小时锁定期尚未结束。",
-        "noLiquidity": "当前没有可执行的提款金额。",
-        "invalidPercent": "请输入大于 0 且不超过 100 的比例。",
-        "zeroWithdrawal": "该比例取整后为零，请提高比例，或以 100% 关闭已到期的空 NFT。",
-        "insufficientFreeCapital": "此比例超过当前可用资本，请使用当前最大值或刷新。"
-      },
-      "bettingNotStarted": "此资金池尚未开始接受投注。投注需等另一项激活操作在治理时间锁中等待 72 小时并执行后才会开始。现在即可存入。",
-      "bettingStopped": "此资金池已停止接受新投注。恢复投注需要一项在治理中等待 72 小时的变更。存入和提款照常按规则进行。"
+      "who": {
+        "deposit": "{payer} 付款，归 {owner}",
+        "withdraw": "付给 {receiver}",
+        "transfer": "从 {from} 到 {to}"
+      }
     }
   },
   "ops": {
@@ -2821,7 +2765,6 @@
   },
   "governance": {
     "queue": {
-      "eyebrow": "治理时间锁",
       "title": "已排队的治理变更",
       "explainer": "所有变更都要等待 72 小时，之后任何人才能执行。如果你不同意某项变更，可以在它执行前提取已到期的存款。",
       "loading": "正在检查已排队的变更…",

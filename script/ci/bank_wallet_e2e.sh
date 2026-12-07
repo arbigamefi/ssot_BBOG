@@ -54,7 +54,7 @@ cp -R frontend/apps/web/.next/static "$STANDALONE/.next/static"
 WEB_PID=$!
 for attempt in {1..180}; do
   kill -0 "$WEB_PID" || { cat "$RUN_DIR/web.log"; exit 1; }
-  if curl --silent --max-time 3 --fail "$PLAYWRIGHT_BASE_URL/earn" >/dev/null; then break; fi
+  if curl --silent --max-time 3 --fail "$PLAYWRIGHT_BASE_URL/liquidity" >/dev/null; then break; fi
   sleep 1
 done
 kill -0 "$WEB_PID"

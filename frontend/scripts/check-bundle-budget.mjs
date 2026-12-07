@@ -22,11 +22,9 @@ const budgets = [
   // stages, not only the currently selected room's initial stage. Keep this
   // budget tight, but allow the accepted 8-game mobile stage set.
   { route: "/(product)/casino/[slug]/page", publicPath: "/casino/[slug]", maxKb: 205 },
-  // 2026-10-09: the NFT liquidity redesign (ADR-0034) replaced the async-redemption panels with per-deposit
-  // positions, exact percentage quotes and partial-withdrawal relock; measured 181.9 kB after removing the SDK barrel import.
-  // 2026-10-12: the launch candidate's inactive-pool and void reads (D) and the required pool-rule disclosure (C4)
-  // measured 189.6 kB locally and 190.1 kB on the CI builder, which compresses about 0.5 kB larger.
-  { route: "/(product)/earn/page", publicPath: "/earn", maxKb: 192 },
+  // 2026-12-07: the liquidity page in Carbon copy measured 187.1 kB locally; the CI builder compresses
+  // about 0.5 kB larger.
+  { route: "/(product)/liquidity/page", publicPath: "/liquidity", maxKb: 192 },
   // 2026-11-04: the receipt page in Carbon copy reads the bet's draw and randomness fee from the chain
   // and carries the claim; measured 178.2 kB locally.
   {

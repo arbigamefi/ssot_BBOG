@@ -1,17 +1,8 @@
 /**
- * CSS custom property published by `StickyActionBar` with its live height, so
- * bottom-anchored banners (cookie consent, PWA install) can stack *above* the
- * sticky bet/connect CTA instead of covering it. Falls back to the safe-area
- * inset when no sticky bar is mounted.
- */
-export const stickyActionHeightVar = "--agf-sticky-action-height";
-
-/**
  * Single source of truth for overlay stacking. One scale for every layered
  * surface so they stack predictably and never collide:
  *
- *   stickyAction  bottom bet/connect CTA (behind banners)
- *   bottomBanner  cookie consent, PWA install (above the sticky CTA)
+ *   bottomBanner  cookie consent, PWA install
  *   popover       desktop anchored menus
  *   drawer        mobile nav drawer
  *   sheet         mobile bottom sheets
@@ -22,7 +13,6 @@ export const stickyActionHeightVar = "--agf-sticky-action-height";
  *                 above everything, including toasts
  */
 export const overlayZ = {
-  stickyAction: "z-[40]",
   bottomBanner: "z-[50]",
   popover: "z-[60]",
   drawer: "z-[70]",

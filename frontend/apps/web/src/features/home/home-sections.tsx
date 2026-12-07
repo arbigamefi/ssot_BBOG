@@ -357,7 +357,7 @@ export function LiquiditySection({ figures }: { figures: readonly PoolFigures[] 
           </dl>
         ))}
         <Link
-          href="/earn"
+          href="/liquidity"
           className={`mt-12 justify-self-start lg:col-span-12 ${LINK} ${FOCUS_ON_CARBON}`}
         >
           {t("more")}

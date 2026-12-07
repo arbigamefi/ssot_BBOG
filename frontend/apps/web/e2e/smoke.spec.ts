@@ -20,7 +20,7 @@ test.describe("current route smoke", () => {
 
     await expect(page.getByRole("link", { name: "ArbiGameFi" }).first()).toBeVisible();
     await expect(page.locator('a[href="/casino"]').first()).toBeVisible();
-    await expect(page.locator('a[href="/earn"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/liquidity"]').first()).toBeVisible();
     await expect(page.locator("h1").first()).toBeVisible();
   });
 
@@ -58,7 +58,7 @@ test.describe("current route smoke", () => {
     const nav = page.getByRole("banner").getByRole("navigation", { name: "Main" });
     const links = nav.getByRole("link");
     await expect(links).toHaveText(["Casino", "Liquidity", "Rewards", "Help"]);
-    for (const [index, href] of ["/casino", "/earn", "/affiliate", "/support"].entries()) {
+    for (const [index, href] of ["/casino", "/liquidity", "/affiliate", "/support"].entries()) {
       await expect(links.nth(index)).toHaveAttribute("href", href);
     }
     // Ops is linked from the footer only.

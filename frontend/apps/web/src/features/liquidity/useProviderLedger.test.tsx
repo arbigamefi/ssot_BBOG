@@ -3,7 +3,7 @@ import { cleanup, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { SSOTSDK } from "@ssot/ssot/sdk";
 import { afterEach, expect, it, vi } from "vitest";
-import { useBankProviderLedger } from "./useBankProviderLedger";
+import { useProviderLedger } from "./useProviderLedger";
 
 afterEach(() => {
   cleanup();
@@ -57,7 +57,7 @@ it("excludes cash received after the valuation snapshot and preserves NFT owner 
   const wrapper = ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={client}>{children}</QueryClientProvider>
   );
-  const { result } = renderHook(() => useBankProviderLedger({ sdk, poolId: 1, endBlock: 100n }), {
+  const { result } = renderHook(() => useProviderLedger({ sdk, poolId: 1, endBlock: 100n }), {
     wrapper
   });
   await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -97,7 +97,7 @@ it.each([
   const wrapper = ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={client}>{children}</QueryClientProvider>
   );
-  const { result } = renderHook(() => useBankProviderLedger({ sdk, poolId: 1, endBlock: 100n }), {
+  const { result } = renderHook(() => useProviderLedger({ sdk, poolId: 1, endBlock: 100n }), {
     wrapper
   });
   await waitFor(() => expect(result.current.isSuccess).toBe(true));

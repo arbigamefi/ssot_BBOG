@@ -7,7 +7,7 @@ import { cn } from "@ssot/ui";
 
 import { useWalletEntry } from "../wallet-entry-context";
 import { useCompliance } from "../compliance";
-import { overlayZ, stickyActionHeightVar } from "../../components/overlay/z";
+import { overlayZ } from "../../components/overlay/z";
 
 const DISMISS_KEY = "arbigamefi.pwaInstall.dismissedV1";
 
@@ -74,9 +74,8 @@ export function InstallPrompt() {
         "fixed right-4 w-[20rem] max-w-[calc(100vw-2rem)] rounded-xl border border-border-soft bg-surface-1 p-4 shadow-e3",
         overlayZ.bottomBanner
       )}
-      // Sit above the mobile sticky bet/connect CTA when one is mounted.
       style={{
-        bottom: `calc(1rem + var(${stickyActionHeightVar}, env(safe-area-inset-bottom, 0px)))`
+        bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))"
       }}
     >
       <div className="flex items-start justify-between gap-3">

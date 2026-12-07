@@ -2,7 +2,7 @@
 
 | Owner | Product + Frontend |
 | Status | Active |
-| Last Updated | 2026-11-03 |
+| Last Updated | 2026-12-07 |
 | Depends on | `02-voice-and-copy.md`, `../strategy/fullstack-product-architecture.md`, `../architecture/overview.md` |
 | Supersedes | Draft v1 IA matrix |
 
@@ -42,13 +42,9 @@ portfolio, liquidity, and ops surfaces accessible. Names follow the terms in
 /legal/disclaimer
 ```
 
-Two routes are renamed when their pages move to Carbon copy, with no redirect from the old
-path (the site is pre-launch):
-
-| Today                               | Becomes      | Page                        |
-| ----------------------------------- | ------------ | --------------------------- |
-| `/earn`                             | `/liquidity` | The liquidity page          |
-| `/affiliate`, `/portfolio/referral` | `/rewards`   | Referral and rebate rewards |
+`/affiliate` and `/portfolio/referral` become `/rewards`, the referral and rebate rewards page, when
+they move to Carbon copy, with no redirect from the old paths. `/liquidity` replaced `/earn` the same
+way.
 
 ## 3. Primary Journeys
 
@@ -95,7 +91,7 @@ Every product page should account for:
 - loading data;
 - empty history;
 - degraded index/API fallback;
-- the site state: preview, testnet or live (`02-voice-and-copy.md` §8);
+- the site state: preview, LP, testnet or live (`02-voice-and-copy.md` §8);
 - disabled or unavailable chain feature;
 - final success or failure.
 

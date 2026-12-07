@@ -58,7 +58,7 @@ export function PortfolioPositionsPanel({
                   {t("portfolio.overview.positions.nftCount", { count: row.nftCount.toString() })}
                 </div>
                 {!row.complete ? (
-                  <Link href="/earn" className="mt-1 block text-xs text-brand">
+                  <Link href="/liquidity" className="mt-1 block text-xs text-brand">
                     {t("portfolio.overview.positions.incomplete")}
                   </Link>
                 ) : null}

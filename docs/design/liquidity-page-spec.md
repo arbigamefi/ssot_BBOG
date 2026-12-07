@@ -1,4 +1,4 @@
-# Earn provider console
+# Liquidity page
 
 **Status: Implemented and locally verified; release qualification pending (2026-10-04).** This is a
 separate ERC-721 LiquidityVault with LiquidityTree accounting and a fixed 24-hour withdrawal lock.
@@ -31,7 +31,7 @@ withdrawal. A mature zero-value NFT instead offers a 100% close action. See the
 Individual maxima share the same free capital and cannot be summed as concurrently payable cash.
 The combined owner limit caps eligible values once by F and remains an upper bound subject to
 percentage granularity and intervening transactions. Display unallocated token surplus separately for diagnosis;
-a donation does not change the tree, and Earn provides no surplus withdrawal action.
+a donation does not change the tree, and the page provides no surplus withdrawal action.
 
 ## Deposit and withdrawal
 

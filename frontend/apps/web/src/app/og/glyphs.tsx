@@ -20,7 +20,7 @@ export type OgGlyphKind =
   | "slots"
   | "baccarat"
   | "sic-bo"
-  | "earn"
+  | "liquidity"
   | "affiliate"
   | "status"
   | "support"
@@ -40,7 +40,7 @@ export function OgGlyph({
   if (kind === "slots") return <SlotsGlyph size={size} />;
   if (kind === "baccarat") return <BaccaratGlyph size={size} />;
   if (kind === "sic-bo") return <SicBoGlyph size={size} />;
-  if (kind === "earn") return <EarnGlyph size={size} />;
+  if (kind === "liquidity") return <LiquidityGlyph size={size} />;
   if (kind === "affiliate") return <AffiliateGlyph size={size} />;
   if (kind === "status") return <StatusGlyph size={size} />;
   if (kind === "support") return <SupportGlyph size={size} />;
@@ -641,7 +641,7 @@ function SicBoGlyph({ size }: OgGlyphProps) {
   );
 }
 
-function EarnGlyph({ size }: OgGlyphProps) {
+function LiquidityGlyph({ size }: OgGlyphProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 360 360" fill="none">
       <rect

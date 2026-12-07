@@ -98,7 +98,8 @@
       "resultReceived": "Çekiliş sonucu zaten geldi; bu bahis iade edilmek yerine ödenecek ya da geçersiz kılınacak. Ayrıntı sayfası sonraki adımı gösterir.",
       "readFailed": "Bu bilgi şu anda zincirden okunamadı. Sıfır kabul edilmez; birazdan tekrar kontrol edin.",
       "unknown": "İşlem tamamlanamadı. Tekrar denemeden önce cüzdan geçmişinizi kontrol edin."
-    }
+    },
+    "asset": "Varlık"
   },
   "locale": {
     "label": "Dil"
@@ -261,8 +262,9 @@
         "title": "Ortaklar",
         "description": "Casino odalarını referans bağlantınızla paylaşın ve yönlendirdiğiniz oyunculardan gelen ödülleri takip edin."
       },
-      "earn": {
-        "description": "Casino'yu karşılayan bankaya yatırın, çekin ve inceleyin."
+      "liquidity": {
+        "title": "Likidite",
+        "description": "Kazananlara ödeme yapan casino havuzuna yatırın: ne kazandırır, ne kaybettirebilir, nasıl çekilir."
       },
       "ops": {
         "title": "Operasyon",
@@ -656,240 +658,194 @@
       }
     }
   },
-  "earn": {
-    "state": {
-      "noRelease": {
-        "description": "Bu ağda kullanılamıyor."
+  "liquidity": {
+    "title": "Casino havuzunu finanse edin",
+    "lede": "Casino havuzu her bahsin karşı tarafıdır. Oyuncuların kaybettiği bahisleri alır, kazandıklarını öder.",
+    "noRelease": "Bu ağda kullanılamıyor.",
+    "loading": "Casino havuzu okunuyor",
+    "loadMore": "Daha fazla yükle",
+    "loadingMore": "Daha fazlası yükleniyor…",
+    "bettingNotStarted": "Bu havuzda bahisler henüz başlamadı. Bahisler, yönetişim zaman kilidinde 72 saat bekleyen ayrı bir etkinleştirmeden sonra başlar. Şimdiden para yatırabilirsiniz.",
+    "bettingStopped": "Bu havuzda yeni bahisler durduruldu. Yeniden başlatmak için 72 saat bekleyen bir yönetişim değişikliği gerekir. Para yatırma ve çekme olağan kurallara tabidir.",
+    "slip": {
+      "label": "Likidite fişi",
+      "mode": "Yatır veya çek",
+      "deposit": "Yatır",
+      "withdraw": "Çek",
+      "refresh": "Yeniden kontrol et",
+      "pool": "Casino havuzu",
+      "poolOption": "{symbol}, havuz {id}",
+      "depositTitle": "{symbol} casino havuzuna yatır",
+      "worst": "Yatırdığınız tutar kazananlara ödenir. Azalabilir, en kötü durumda sıfıra inebilir.",
+      "amount": "Tutar",
+      "max": "Maks.",
+      "lines": {
+        "receive": "Alacağınız",
+        "oneNft": "1 yatırım NFT'si",
+        "locked": "Kilit süresi",
+        "hours": "24 saat",
+        "balance": "Cüzdan bakiyesi",
+        "pays": "Cüzdanınıza yaklaşık",
+        "stays": "Kalan, 24 saat daha kilitli"
       },
-      "loading": "Banka yükleniyor…"
+      "depositTerms": "Her para yatırma işlemi ayrı bir NFT oluşturur ve kendi 24 saatlik çekim kilidini başlatır. Sermaye bu süre boyunca oyun sonuçlarına katılır. NFT transferi mevcut kilit bitiş zamanını değiştirmez.",
+      "ordering": "Kilidi dolmuş ve kullanılabilir sermaye, bir bahsin sonucu zincire kaydedilmeden önce çekilebilir. Havuzda kalan veya sonradan yatırılan sermaye, önceki bahislerin kazanç ya da kayıplarına katılabilir. 24 saatlik kilit, işlem sırasından doğan riski ortadan kaldırmaz.",
+      "withdrawTitle": "{symbol} casino havuzundan çek",
+      "withdrawTerms": "Bir likidite NFT’si ve güncel değerinin çekmek istediğiniz yüzdesini seçin. Başarılı bir çekim, ödemeyi NFT’nin mevcut sahibine anında yapar. Önceden çekim talebi göndermeniz veya sonradan ayrıca ödeme talep etmeniz gerekmez.",
+      "connectHint": "Banka işlemleri için bir cüzdan bağlayın.",
+      "deposits": "Likidite NFT’leriniz",
+      "empty": "Bu cüzdanın bu havuzda yatırımı yok.",
+      "percent": "Çekilecek pay",
+      "partial": "Kısmi çekim, kalan tutarı yeniden 24 saat kilitler. Tam çekim NFT’yi kapatır. Gösterilen tutar tahminidir; imzaladığınız işlem bir yüzde belirtir ve güncel zincir durumuna göre yeniden kontrol edilir.",
+      "shared": "Tüm NFT’ler havuzun kullanılabilir sermayesini paylaşır. Bahisler veya başka çekimler gerçekleştikçe hesaplanan tutarlar değişebilir; ödemenin tamamının yapılacağı bir tarih garanti edilmez.",
+      "stubLabel": "Yatırım NFT'si {id}, değeri {amount}",
+      "nft": "Yatırım NFT'si {id}",
+      "available": "Şimdi en çok {amount}",
+      "unlocks": "Kilit bitişi: {time}"
+    },
+    "action": {
+      "wallet": "Cüzdanınızı kontrol edin",
+      "confirming": "Ağda onaylanıyor",
+      "deposit": "Yatır",
+      "withdraw": "Çek",
+      "close": "Boş NFT’yi kapat"
+    },
+    "notice": {
+      "closed": "Yeni yatırımlar kapalı. Çekimler havuz kurallarına göre sürüyor.",
+      "readOnly": "Bu sayfa şu anda salt okunur; hiçbir şey imzalanamaz.",
+      "unsupported": "Bu ağda yatırım yapılacak bir casino havuzu yok.",
+      "network": "Cüzdanınız başka bir ağda. Bu havuz {chain} üzerinde.",
+      "unavailable": "Havuzun veya yatırılan tutarın güncel durumu alınamıyor. İmzalamadan önce yenileyin.",
+      "paused": "Havuz duraklatıldı: yeni LP yatırımları kabul edilmiyor. Çekimler olağan kurallarla açık kalır.",
+      "amount": "Tutarı ondalık ayırıcı olarak nokta kullanarak sayı şeklinde girin, örneğin 12.5; en fazla {decimals} ondalık basamak.",
+      "balance": "Tutar bağlı cüzdan bakiyesini aşıyor."
+    },
+    "status": {
+      "busy": "Sonuçlandırma işlemi sürüyor. Birazdan yenileyin.",
+      "unbookedResult": "Alınan bir oyun sonucu henüz muhasebeleştirilmedi. LP para yatırma ve çekme işlemleri geçici olarak kullanılamıyor.",
+      "invalidAccounting": "Muhasebe kontrolleri kullanılamıyor veya tutarsız. LP işlemleri engellendi.",
+      "unavailable": "Yetkili kaynaktaki durum okunamadı. İmzalamadan önce yenileyin.",
+      "coolingDown": "24 saatlik çekim kilidi henüz sona ermedi.",
+      "noLiquidity": "Şu anda çekilebilecek bir tutar yok.",
+      "invalidPercent": "0’dan büyük ve en fazla 100 olan bir yüzde girin.",
+      "zeroWithdrawal": "Bu yüzde, yuvarlama sonucunda sıfır tutara karşılık geliyor. Yüzdeyi artırın veya kilit süresi dolmuş boş bir NFT’yi %100 ile kapatın.",
+      "insufficientFreeCapital": "Bu yüzde kullanılabilir sermayeyi aşıyor. Güncel azami tutarı kullanın veya yenileyin."
     },
     "errors": {
-      "sdkUnavailable": "SDK kullanılamıyor",
-      "poolUnavailable": "Havuz kullanılamıyor",
-      "unsupportedWriteAsset": "Yazma akışları seçili varlık için aktif bir casino havuzu gerektirir.",
       "positiveAmount": "Tutar pozitif olmalı.",
       "insufficientWalletBalance": "Tutar bağlı cüzdan bakiyesini aşıyor.",
-      "exceedsWithdrawable": "Tutar şu anda çekilebilir bakiyeyi aşıyor."
+      "ownerChanged": "Bu cüzdan artık seçilen NFT’nin sahibi değil. Likidite NFT’leri listesini yenileyin."
     },
     "toast": {
-      "processing": "Bank işlemi işleniyor...",
-      "deposited": "{amount} {symbol} yatırıldı",
-      "withdrew": "{amount} {symbol} çekildi",
-      "viewTransaction": "İşlemi görüntüle",
+      "deposited": "Yatırım onaylandı. NFT 24 saat kilitli.",
+      "withdrawn": "Çekim onaylandı.",
       "failed": "İşlem başarısız"
     },
-    "format": {
-      "assetFallback": "Varlık"
+    "pool": {
+      "title": "{symbol} casino havuzu",
+      "lede": "Zincirden {block} numaralı blokta okundu.",
+      "capital": {
+        "title": "Havuzda",
+        "detail": "Tüm yatırımların bugünkü toplam değeri."
+      },
+      "reserved": {
+        "title": "Açık bahisler için ayrılan",
+        "detail": "Havuzun sonuçlanmamış bahislerde hâlâ kaybedebileceği tutar."
+      },
+      "free": {
+        "title": "Çekilebilir",
+        "detail": "Tüm yatırımların ortak payı; ilk gelen ilk alır. Yeni bahisler bunu ayırabilir."
+      },
+      "details": "Tüm bakiyeler ve sözleşmeler",
+      "balances": {
+        "stakes": "Açık bahislerin tutarı",
+        "payouts": "Açık bahislere en çok ödenecek",
+        "betting": "Yeni bahisleri sınırlayan sermaye",
+        "vaultCash": "Yatırımlar için tutulan token",
+        "bankCash": "Bahisler için tutulan token",
+        "players": "Oyunculara borç",
+        "protocol": "Ödenecek protokol ücretleri",
+        "rewards": "Ödenecek ödüller",
+        "vaultSurplus": "Yatırımların yanındaki fazla token",
+        "bankSurplus": "Bahislerin yanındaki fazla token"
+      },
+      "contracts": {
+        "vault": "LiquidityVault sözleşmesi",
+        "bank": "Bank sözleşmesi",
+        "asset": "{symbol} sözleşmesi",
+        "release": "Sürüm özeti"
+      },
+      "surplusDetail": "Beklenmedik token transferleri NFT sermayesine dahil edilmez ve buradan çekilemez."
     },
-    "hero": {
-      "eyebrow": "Bankroll sağlayıcısı",
-      "bankAddress": "Vault adresi",
-      "disclosure": "Sermaye ve yükümlülükler, Vault ve Bank sözleşmelerinin zincir üzerindeki anlık verilerinden alınır. Oyun istatistikleri tek bir NFT’nin getirisini göstermez. Günlük grafikler indekslenmiş verilere dayanır ve gecikmeli olabilir."
+    "results": {
+      "title": "Oyunların getirdiği sonuç",
+      "lede": "Açılıştan beri sonuçlanan tüm bahisler, havuzun tamamı için.",
+      "empty": "Bu havuzda henüz sonuçlanan bahis yok.",
+      "gross": "Bahisler eksi kazançlar",
+      "staked": "Yatırılan bahis",
+      "paid": "Oyuncuların kazancı",
+      "hold": "Bahislerden kalan pay",
+      "bets": "Oynanan bahis",
+      "chart": "Birikimli sonuç",
+      "window": "Dönem",
+      "days": "{count} gün",
+      "loading": "Günlük sonuçlar okunuyor",
+      "noChart": "Günlük sonuçlar şu anda okunamıyor.",
+      "note": "Ücretler ve ödüllerden önce, bahisler eksi kazançlar. Tek bir yatırımın getirisi değildir: sonuçlar aşağıdaki kurallara göre bölüşülür. Günlük veriler gecikebilir. Hiçbir getiri vaat edilmez.",
+      "day": "Gün",
+      "dayTotal": "Birikimli sonuç",
+      "dayResult": "O gün",
+      "dayStaked": "O gün yatırılan",
+      "shared": "Aynı token'i tutan havuzların günlük sonuçları ayrılamaz."
     },
-    "summary": {
-      "capitalPosture": {
-        "title": "Doğrulanabilir rezerv defteri",
-        "readModel": "zincir üstü okuma",
-        "loading": "En son Bank anlık görüntüsü okunuyor…"
-      }
-    },
-    "actions": {
-      "eyebrow": "Pozisyon işlemleri",
-      "title": "Yatır veya çık",
-      "asset": "Varlık",
-      "amount": "Tutar",
-      "connectWallet": "Banka işlemleri için bir cüzdan bağlayın.",
-      "readOnly": "Salt okunur mod — işlem yapmak için ağ değiştirin.",
-      "tabs": {
-        "deposit": {
-          "label": "Yatır",
-          "description": "Casino ödemelerini üstlenmek için sermaye ekleyin."
+    "rules": {
+      "title": "Neyi kabul ediyorsunuz",
+      "lede": "Sözleşmeler bu kuralları her yatırıma uygular.",
+      "more": "Risk bildiriminin tamamı",
+      "items": {
+        "sharing": {
+          "title": "Bir sonuç nasıl bölüşülür",
+          "detail": "Hesaplaşma sırasında önceki mevduat aralığı, yalnızca mevcut sermayesi bahsin başlangıçtaki azami LP zararını karşılıyorsa hem kârı hem zararı alır. Aksi hâlde iki sonuç da sonraki mevduatlar dâhil mevcut havuza dağıtılır. Risksiz bahislerde boş aralık kuralı korunur. Beklenen getiri ve risk bu dağılıma bağlıdır; hesaplaşma sırası dağılımı değiştirebilir. Çekilen sermaye artık katılmaz. İhraççı kısıtlamaları ödemeyi engelleyebilir. LP sermayesi kalmadığında sonraki kâr protokol sermayesine gider."
         },
-        "withdraw": {
-          "label": "Çek",
-          "description": "Bir likidite NFT’si ve çekim yüzdesi seçin."
+        "pause": {
+          "title": "Duraklatma çekimi durdurmaz",
+          "detail": "Duraklatma yalnızca yeni bahisleri ve yeni yatırımları durdurur; çekimler ve talepler devam eder. Bir olay sırasında, serbest sermaye yettiği sürece çekimler ilk gelen ilk alır usulüyle yapılır."
+        },
+        "stuck": {
+          "title": "Takılan sonuç ikisini de durdurur",
+          "detail": "Kaydedilemeyen bir sonuç, sonuçlandırılana veya geçersiz kılınana kadar yatırımları ve çekimleri durdurur; talepten 7 gün sonra herkes onu geçersiz kılabilir."
+        },
+        "changes": {
+          "title": "Değişiklikler 72 saat bekler",
+          "detail": "Bu havuzdaki değişiklikler yönetişim zaman kilidinde en az 72 saat bekler ve operatörün Safe'i veya havuzun koruyucusu (guardian) beklerken bunları iptal edebilir. Yatırımınızın kilidi açıksa ve serbest sermaye yeterliyse bu süre içinde çekim yapabilirsiniz."
+        },
+        "guardian": {
+          "title": "Koruyucu fonları taşıyamaz",
+          "detail": "Koruyucu (guardian) bağımsız bir multisig'dir: havuzu duraklatabilir ve kendi değiştirilmesi dahil sıradaki her değişikliği iptal edebilir; fonları hareket ettiremez."
+        },
+        "windDown": {
+          "title": "Operatör yoksa havuz kapanır",
+          "detail": "Operatörün Safe'i kaybolursa havuz yalnızca tasfiye edilebilir: sonuçlandırma, iadeler, geçersiz kılmalar ve çekimler devam eder."
         }
-      },
-      "max": {
-        "walletBalance": "Cüzdan bakiyesi",
-        "pending": "Maksimum yükleniyor",
-        "value": "Maks. {amount}"
-      },
-      "submit": {
-        "executing": "Yürütülüyor",
-        "deposit": "Varlık yatır",
-        "withdraw": "Varlık çek"
-      },
-      "balance": {
-        "wallet": "Cüzdan bakiyesi",
-        "withdrawable": "Çekilebilir",
-        "pending": "Yükleniyor",
-        "useMax": "Maks."
-      },
-      "trace": {
-        "deposit": "Yatırma izi",
-        "withdraw": "Çekme izi",
-        "view": "İşlem durumunu görüntüle",
-        "close": "Kapat",
-        "statusDialog": "Bank işlem durumu"
-      },
-      "depositsClosed": {
-        "title": "Yeni mevduat kabul edilmiyor",
-        "body": "Bu havuz yeni para yatırma işlemlerini kabul etmiyor. Mevcut NFT’lerden para çekme işlemleri sözleşme kurallarına tabidir."
       }
     },
-    "flows": {
-      "preflight": {
-        "title": "Ön kontrol"
-      },
-      "deposit": {
-        "preflight": "Girdileri doğrula ve akışı simüle et.",
-        "approveTitle": "Vault’a izin ver",
-        "approveDescription": "ERC20 allowance ayarla.",
-        "depositTitle": "Varlık yatır",
-        "depositDescription": "Ayrı bir likidite NFT’si oluşturun."
-      },
-      "direct": {
-        "submit": "Gönder",
-        "confirm": "Onayla",
-        "validate": "Kısıtları doğrula.",
-        "receipt": "Makbuzu bekle."
-      }
-    },
-    "trace": {
-      "waiting": "İşlem niyeti bekleniyor.",
-      "error": "İşlem hatası",
-      "subtitle": "Cüzdan imzası, yayın ve makbuz durumu.",
-      "status": "Durum",
-      "viewExplorer": "Explorer'da görüntüle",
-      "block": "Blok {blockNumber}",
-      "reset": "Trace'i sıfırla"
-    },
-    "risk": {
-      "title": "Risk kontrolleri",
-      "readModel": "karma kaynak",
-      "release": {
-        "label": "Release özeti",
-        "detail": "Varlık kimliği, Bank adresi ve UI okumaları aktif release manifest'e bağlıdır."
-      }
-    },
-    "performance": {
-      "title": "Kasa performansı",
-      "bestEffort": "İndekslendi · en iyi çaba",
-      "onChain": "Zincir üstü doğrulandı",
-      "lifetimeOnChain": "Ömür boyu · zincir üstü doğrulandı",
-      "hold": "Gerçekleşen pay",
-      "velocity": "Sermaye hızı",
-      "grossAnnualized": "Brüt yıllık tahmin",
-      "wagered": "Toplam bahis",
-      "payout": "Toplam ödeme",
-      "bets": "Bahisler",
-      "players": "Oyuncular",
-      "activityTrend": "Günlük kasa etkinliği",
-      "volumeTrend": "Günlük hacim",
-      "empty": "Bu ağda henüz kasa etkinliği yok.",
-      "pending": "Zincir üstü performans verileri henüz mevcut değil.",
-      "windowLabel": "Zaman aralığı",
-      "windows": {
-        "d90": "90g",
-        "d1": "24s",
-        "d7": "7g",
-        "d30": "30g"
-      },
-      "peak": "Zirve",
-      "trough": "Dip",
-      "maxDrawdown": "Maksimum düşüş",
-      "note": "Brüt oyun geliri, Bank üzerinden geçen toplam bahis tutarından brüt ödemelerin çıkarılmasıyla hesaplanır; tek bir NFT’nin getirisi değildir. Yatırılan sermaye, kayıtlı likidite aralığına göre oyun sonuçlarından etkilenir. Günlük indekslenmiş veriler gecikmeli olabilir; getiri taahhüt edilmez."
-    },
-    "ledger": {
-      "loadingMore": "Daha fazlası yükleniyor…",
-      "loadMore": "Daha fazla yükle"
-    },
-    "nft": {
-      "poolCapital": "LP sermayesi",
-      "poolCapitalDetail": "Vault’taki likidite NFT’lerinin güncel toplam değeri.",
-      "freeCapital": "Çekilebilir sermaye",
-      "freeCapitalDetail": "Tüm yatırımların ortak kullanımındadır; ayrı NFT’lerin çekim limitleri toplanamaz.",
-      "lockedCapital": "Açık bahislerin teminatı olan sermaye",
-      "lockedCapitalDetail": "Mevcut bahisler sonuçlandırılana kadar ayrılan net LP sermayesi.",
-      "pendingPrincipal": "Bekleyen oyuncu anaparası",
-      "pendingPrincipalDetail": "Bank’ta ayrı tutulan, henüz sonuçlandırılmamış bahis tutarları.",
-      "grossReserve": "Bekleyen azami ödemeler",
-      "grossReserveDetail": "Tüm açık pozisyonlar için ayrılan brüt karşılık.",
-      "bettingCapital": "Bahis sermayesi",
-      "bettingCapitalDetail": "LP sermayesi ile bekleyen oyuncu anaparasının toplamıdır; bahis risk limiti bu tutarı esas alır.",
-      "gameHoldDetail": "Oyun geliri, tek bir NFT’nin elde ettiği getiri değildir.",
-      "vaultCash": "Vault token bakiyesi",
-      "bankCash": "Bank token bakiyesi",
-      "playerDebt": "Oyuncuya ödenecek tutar",
-      "protocolDebt": "Ödenecek protokol ücretleri",
-      "referralDebt": "Ödenecek referans ödülleri",
-      "vaultSurplus": "Dağıtılmamış Vault fazlası",
-      "bankSurplus": "Dağıtılmamış Bank fazlası",
-      "surplusDetail": "Beklenmedik token transferleri NFT sermayesine dahil edilmez ve buradan çekilemez.",
-      "riskTerms": "Hesaplaşma sırasında önceki mevduat aralığı, yalnızca mevcut sermayesi bahsin başlangıçtaki azami LP zararını karşılıyorsa hem kârı hem zararı alır. Aksi hâlde iki sonuç da sonraki mevduatlar dâhil mevcut havuza dağıtılır. Risksiz bahislerde boş aralık kuralı korunur. Beklenen getiri ve risk bu dağılıma bağlıdır; hesaplaşma sırası dağılımı değiştirebilir. Çekilen sermaye artık katılmaz. İhraççı kısıtlamaları ödemeyi engelleyebilir. LP sermayesi kalmadığında sonraki kâr protokol sermayesine gider.",
-      "poolRules": {
-        "title": "Havuz kuralları",
-        "items": {
-          "0": "Bu havuzdaki değişiklikler yönetişim zaman kilidinde en az 72 saat bekler ve operatörün Safe'i veya havuzun koruyucusu (guardian) beklerken bunları iptal edebilir. Yatırımınızın kilidi açıksa ve serbest sermaye yeterliyse bu süre içinde çekim yapabilirsiniz.",
-          "1": "Duraklatma yalnızca yeni bahisleri ve yeni yatırımları durdurur; çekimler ve talepler devam eder. Bir olay sırasında, serbest sermaye yettiği sürece çekimler ilk gelen ilk alır usulüyle yapılır.",
-          "2": "Kaydedilemeyen bir sonuç, sonuçlandırılana veya geçersiz kılınana kadar yatırımları ve çekimleri durdurur; talepten 7 gün sonra herkes onu geçersiz kılabilir.",
-          "3": "Koruyucu (guardian) bağımsız bir multisig'dir: havuzu duraklatabilir ve kendi değiştirilmesi dahil sıradaki her değişikliği iptal edebilir; fonları hareket ettiremez.",
-          "4": "Operatörün Safe'i kaybolursa havuz yalnızca tasfiye edilebilir: sonuçlandırma, iadeler, geçersiz kılmalar ve çekimler devam eder."
-        },
-        "more": "Risk bildiriminin tamamı"
-      },
-      "orderingRisk": "Kilidi dolmuş ve kullanılabilir sermaye, bir bahsin sonucu zincire kaydedilmeden önce çekilebilir. Havuzda kalan veya sonradan yatırılan sermaye, önceki bahislerin kazanç ya da kayıplarına katılabilir. 24 saatlik kilit, işlem sırasından doğan riski ortadan kaldırmaz.",
-      "depositTerms": "Her para yatırma işlemi ayrı bir NFT oluşturur ve kendi 24 saatlik çekim kilidini başlatır. Sermaye bu süre boyunca oyun sonuçlarına katılır. NFT transferi mevcut kilit bitiş zamanını değiştirmez.",
-      "depositsPaused": "Havuz duraklatıldı: yeni LP yatırımları kabul edilmiyor. Çekimler olağan kurallarla açık kalır.",
-      "withdrawTerms": "Bir likidite NFT’si ve güncel değerinin çekmek istediğiniz yüzdesini seçin. Başarılı bir çekim, ödemeyi NFT’nin mevcut sahibine anında yapar. Önceden çekim talebi göndermeniz veya sonradan ayrıca ödeme talep etmeniz gerekmez.",
-      "partialRelock": "Kısmi çekim, kalan tutarı yeniden 24 saat kilitler. Tam çekim NFT’yi kapatır. Gösterilen tutar tahminidir; imzaladığınız işlem bir yüzde belirtir ve güncel zincir durumuna göre yeniden kontrol edilir.",
-      "sharedLimit": "Tüm NFT’ler havuzun kullanılabilir sermayesini paylaşır. Bahisler veya başka çekimler gerçekleştikçe hesaplanan tutarlar değişebilir; ödemenin tamamının yapılacağı bir tarih garanti edilmez.",
-      "loading": "Zincirdeki güncel durum okunuyor…",
-      "unavailable": "Havuzun veya yatırılan tutarın güncel durumu alınamıyor. İmzalamadan önce yenileyin.",
-      "empty": "Mevcut verilere göre bu cüzdana ait likidite NFT’si yok.",
-      "deposits": "Likidite NFT’leriniz",
-      "owner": "Mevcut sahibi",
-      "initialOwner": "İlk sahibi",
-      "payer": "Ödeyen adres",
-      "receiver": "Ödemeyi alan adres",
-      "withdrawAfter": "Çekim kilidinin bitişi",
-      "maxNow": "Şu anda çekilebilir",
-      "percent": "Bu NFT’nin yüzdesi (%)",
-      "estimated": "Tahmini ödeme",
-      "close": "Boş NFT’yi kapat",
-      "withdraw": "Şimdi çek",
-      "sign": "İşlemi imzala",
-      "confirm": "İşlem onayını doğrula",
-      "refresh": "Zincirdeki durumu yenile",
-      "approveVault": "Bu varlıkları transfer etmesi için bağlı LiquidityVault sözleşmesine izin verin. NFT veya keeper yetkisi istenmez.",
-      "ownerChanged": "Bu cüzdan artık seçilen NFT’nin sahibi değil. Likidite NFT’leri listesini yenileyin.",
-      "deposited": "Para yatırma işlemi onaylandı. Yeni NFT için ayrı bir 24 saatlik kilit başladı.",
-      "withdrawn": "Çekim onaylandı. Kalan sermaye güncelleniyor.",
-      "history": "Para yatırma, çekme ve NFT transferleri",
-      "historyDetail": "NFT transferleri, NFT’nin temsil ettiği tokenlar hareket etmeden sahipliği değiştirir. NFT’yi alan kişinin getirisi, edinme maliyeti bilinmeden hesaplanamaz. Ödeyen kişi, ilk sahip ve çekim ödemesini alan kişi ayrı gösterilir.",
-      "historyEmpty": "Yüklenen aralıkta likidite NFT’leriyle ilgili bir işlem bulunamadı.",
-      "historyIncomplete": "Geçmiş eksik. Yüklenen kayıtlar cüzdanın toplam getirisini belirlemek için yeterli değildir.",
-      "noCashFlow": "NFT transferi · nakit akışı yok",
+    "history": {
+      "title": "Yatırdıklarınız ve çektikleriniz",
+      "lede": "NFT transferleri, NFT’nin temsil ettiği tokenlar hareket etmeden sahipliği değiştirir. NFT’yi alan kişinin getirisi, edinme maliyeti bilinmeden hesaplanamaz. Ödeyen kişi, ilk sahip ve çekim ödemesini alan kişi ayrı gösterilir.",
+      "empty": "Yüklenen aralıkta likidite NFT’leriyle ilgili bir işlem bulunamadı.",
+      "incomplete": "Geçmiş eksik. Yüklenen kayıtlar cüzdanın toplam getirisini belirlemek için yeterli değildir.",
+      "noCash": "Ödeme yok",
+      "view": "İşlemi görüntüle",
       "action": {
-        "deposit": "Para yatırma",
-        "withdraw": "Para çekme",
-        "transfer": "NFT transferi"
+        "deposit": "Yatırma, NFT {id}",
+        "withdraw": "Çekme, NFT {id}",
+        "transfer": "NFT {id} devredildi"
       },
-      "status": {
-        "ready": "Hazır",
-        "busy": "Sonuçlandırma işlemi sürüyor. Birazdan yenileyin.",
-        "unbookedResult": "Alınan bir oyun sonucu henüz muhasebeleştirilmedi. LP para yatırma ve çekme işlemleri geçici olarak kullanılamıyor.",
-        "invalidAccounting": "Muhasebe kontrolleri kullanılamıyor veya tutarsız. LP işlemleri engellendi.",
-        "unavailable": "Yetkili kaynaktaki durum okunamadı. İmzalamadan önce yenileyin.",
-        "coolingDown": "24 saatlik çekim kilidi henüz sona ermedi.",
-        "noLiquidity": "Şu anda çekilebilecek bir tutar yok.",
-        "invalidPercent": "0’dan büyük ve en fazla 100 olan bir yüzde girin.",
-        "zeroWithdrawal": "Bu yüzde, yuvarlama sonucunda sıfır tutara karşılık geliyor. Yüzdeyi artırın veya kilit süresi dolmuş boş bir NFT’yi %100 ile kapatın.",
-        "insufficientFreeCapital": "Bu yüzde kullanılabilir sermayeyi aşıyor. Güncel azami tutarı kullanın veya yenileyin."
-      },
-      "bettingNotStarted": "Bu havuzda bahisler henüz başlamadı. Bahisler, yönetişim zaman kilidinde 72 saat bekleyen ayrı bir etkinleştirmeden sonra başlar. Şimdiden para yatırabilirsiniz.",
-      "bettingStopped": "Bu havuzda yeni bahisler durduruldu. Yeniden başlatmak için 72 saat bekleyen bir yönetişim değişikliği gerekir. Para yatırma ve çekme olağan kurallara tabidir."
+      "who": {
+        "deposit": "{owner} için {payer} ödedi",
+        "withdraw": "{receiver} adresine ödendi",
+        "transfer": "{from} adresinden {to} adresine"
+      }
     }
   },
   "casino": {
@@ -2564,7 +2520,6 @@
   },
   "governance": {
     "queue": {
-      "eyebrow": "Yönetişim zaman kilidi",
       "title": "Planlanmış yönetişim değişiklikleri",
       "explainer": "Değişiklikler, herhangi biri tarafından yürütülebilmeden önce 72 saat bekler. Birine katılmıyorsanız, yürütülmeden önce kilidi açılmış bir yatırımınızı çekebilirsiniz.",
       "loading": "Planlanmış değişiklikler kontrol ediliyor…",

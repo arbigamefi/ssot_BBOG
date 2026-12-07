@@ -31,9 +31,6 @@ vi.mock("next-intl", async () => {
         translate(namespace ? `${namespace}.${key}` : key, values)
   };
 });
-vi.mock("@ssot/ui", () => ({
-  cn: (...values: Array<string | false | null | undefined>) => values.filter(Boolean).join(" ")
-}));
 vi.mock("../../ssot/release/ReleaseProvider", () => ({
   useRelease: () => ({
     chainId: 84532,
@@ -58,7 +55,7 @@ vi.mock("./useGovernance", async (importOriginal) => ({
   useGovernanceQueue: () => queue.value
 }));
 
-import { GovernanceQueuePanel } from "./governance-queue-panel";
+import { GovernanceQueue } from "./governance-queue";
 
 const nowSeconds = Math.floor(Date.now() / 1000);
 
@@ -103,10 +100,10 @@ const EXPLAINER =
 
 afterEach(() => cleanup());
 
-describe("scheduled governance changes for LPs", () => {
+describe("scheduled governance changes for liquidity providers", () => {
   it("states plainly that nothing is scheduled, with the exit explanation", () => {
     queue.value = { isPending: false, isError: false, data: response() };
-    render(<GovernanceQueuePanel />);
+    render(<GovernanceQueue />);
     expect(screen.getByRole("heading", { name: "Scheduled governance changes" })).toBeDefined();
     expect(screen.getByText(EXPLAINER)).toBeDefined();
     expect(screen.getByText("No governance change is scheduled.")).toBeDefined();
@@ -145,7 +142,7 @@ describe("scheduled governance changes for LPs", () => {
         ]
       })
     };
-    render(<GovernanceQueuePanel />);
+    render(<GovernanceQueue />);
     expect(screen.getByText("Unpause pool #1 (USDC)")).toBeDefined();
     const when = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" }).format(
       new Date((nowSeconds + 86_400) * 1000)
@@ -160,7 +157,7 @@ describe("scheduled governance changes for LPs", () => {
 
   it("never claims an empty queue when it could not be read", () => {
     queue.value = { isPending: false, isError: false, data: response({ source: "unavailable" }) };
-    render(<GovernanceQueuePanel />);
+    render(<GovernanceQueue />);
     expect(
       screen.getByText(
         "Scheduled governance changes could not be loaded. Check again before relying on this list."
@@ -169,7 +166,7 @@ describe("scheduled governance changes for LPs", () => {
     expect(screen.queryByText("No governance change is scheduled.")).toBeNull();
     cleanup();
     queue.value = { isPending: false, isError: true, data: undefined };
-    render(<GovernanceQueuePanel />);
+    render(<GovernanceQueue />);
     expect(screen.queryByText("No governance change is scheduled.")).toBeNull();
   });
 
@@ -185,7 +182,7 @@ describe("scheduled governance changes for LPs", () => {
         }
       })
     };
-    render(<GovernanceQueuePanel />);
+    render(<GovernanceQueue />);
     expect(screen.getByText(/This list may be incomplete/)).toBeDefined();
     expect(screen.queryByText("No governance change is scheduled.")).toBeNull();
   });

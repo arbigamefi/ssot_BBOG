@@ -98,7 +98,8 @@
       "resultReceived": "O resultado do sorteio já chegou, então esta aposta será liquidada ou anulada em vez de reembolsada. A página de detalhes mostra o que acontece a seguir.",
       "readFailed": "Não foi possível ler isto da blockchain agora. O valor não é considerado zero; verifique novamente em instantes.",
       "unknown": "Não foi possível concluir a transação. Confira a atividade da carteira antes de tentar de novo."
-    }
+    },
+    "asset": "Ativo"
   },
   "locale": {
     "label": "Idioma"
@@ -261,8 +262,9 @@
         "title": "Afiliados",
         "description": "Compartilhe salas de cassino com seu link de indicação e acompanhe recompensas de jogadores indicados."
       },
-      "earn": {
-        "description": "Deposite, saque e inspecione o banco que cobre o cassino."
+      "liquidity": {
+        "title": "Liquidez",
+        "description": "Deposite no pool da casa que paga os vencedores: o que rende, o que pode perder e como sacar."
       },
       "ops": {
         "title": "Operações",
@@ -656,240 +658,194 @@
       }
     }
   },
-  "earn": {
-    "state": {
-      "noRelease": {
-        "description": "Indisponível nesta rede."
+  "liquidity": {
+    "title": "Financie o pool da casa",
+    "lede": "O pool da casa é o outro lado de cada aposta. Ele fica com o que os jogadores perdem e paga o que eles ganham.",
+    "noRelease": "Indisponível nesta rede.",
+    "loading": "Lendo o pool da casa",
+    "loadMore": "Carregar mais",
+    "loadingMore": "Carregando mais…",
+    "bettingNotStarted": "As apostas ainda não começaram neste pool. Elas só começam após uma ativação separada, que espera 72 horas no timelock de governança. Você já pode depositar.",
+    "bettingStopped": "Novas apostas estão suspensas neste pool. Retomá-las exige uma mudança de governança que espera 72 horas. Depósitos e saques seguem as regras habituais.",
+    "slip": {
+      "label": "Comprovante de liquidez",
+      "mode": "Depositar ou sacar",
+      "deposit": "Depositar",
+      "withdraw": "Sacar",
+      "refresh": "Verificar de novo",
+      "pool": "Pool da casa",
+      "poolOption": "{symbol}, pool {id}",
+      "depositTitle": "Depositar no pool da casa em {symbol}",
+      "worst": "Seu depósito paga os vencedores. Ele pode diminuir, no pior caso a zero.",
+      "amount": "Valor",
+      "max": "Máx.",
+      "lines": {
+        "receive": "Você recebe",
+        "oneNft": "1 NFT de depósito",
+        "locked": "Bloqueado por",
+        "hours": "24 horas",
+        "balance": "Saldo da carteira",
+        "pays": "Pagamento estimado",
+        "stays": "Fica, bloqueado por mais 24 horas"
       },
-      "loading": "Carregando banco…"
+      "depositTerms": "Cada depósito cria um NFT separado e inicia seu próprio bloqueio de saque de 24 horas. Durante esse período, o capital participa dos resultados dos jogos. Transferir um NFT mantém seu prazo original.",
+      "ordering": "Após o fim do bloqueio, o capital disponível pode ser sacado antes de o resultado de uma aposta ser registrado na blockchain. O capital que permanece ou entra depois pode receber ganhos ou absorver perdas de apostas anteriores. O bloqueio de 24 horas não elimina o risco causado pela ordem das transações.",
+      "withdrawTitle": "Sacar do pool da casa em {symbol}",
+      "withdrawTerms": "Selecione um NFT de depósito e uma porcentagem do seu valor atual. Um saque bem-sucedido paga imediatamente ao proprietário atual. Não é necessário fazer uma solicitação de saque nem resgatar o valor depois.",
+      "connectHint": "Conecte uma carteira para executar ações do banco.",
+      "deposits": "Seus NFTs de depósito",
+      "empty": "Esta carteira não tem depósitos neste pool.",
+      "percent": "Parte a sacar",
+      "partial": "Um saque parcial bloqueia o depósito restante por mais 24 horas. Um saque total encerra o NFT. O valor é uma estimativa; sua transação assina uma porcentagem e passa por uma nova verificação do estado atual da rede.",
+      "shared": "Todos os NFTs compartilham o capital disponível do pool. As cotações podem mudar quando apostas ou outros saques são executados; não há prazo garantido para pagamento integral.",
+      "stubLabel": "NFT de depósito {id}, vale {amount}",
+      "nft": "NFT de depósito {id}",
+      "available": "Até {amount} agora",
+      "unlocks": "Desbloqueia em {time}"
+    },
+    "action": {
+      "wallet": "Confira sua carteira",
+      "confirming": "Confirmando na rede",
+      "deposit": "Depositar",
+      "withdraw": "Sacar",
+      "close": "Encerrar NFT sem saldo"
+    },
+    "notice": {
+      "closed": "Novos depósitos estão fechados. Os saques seguem as regras do pool.",
+      "readOnly": "Esta página está em modo somente leitura; nada pode ser assinado.",
+      "unsupported": "Esta rede não tem um pool da casa para depósito.",
+      "network": "Sua carteira está em outra rede. Este pool está na {chain}.",
+      "unavailable": "O estado atual do pool ou do depósito está indisponível. Atualize antes de assinar.",
+      "paused": "Pool pausado: novos depósitos de LP estão indisponíveis. Os saques continuam abertos pelas regras habituais.",
+      "amount": "Digite o valor como número, usando ponto para decimais (por exemplo 12.5), com no máximo {decimals} casas decimais.",
+      "balance": "O valor excede o saldo da carteira conectada."
+    },
+    "status": {
+      "busy": "A liquidação está em andamento. Atualize em instantes.",
+      "unbookedResult": "Um resultado de jogo já recebido aguarda contabilização. Depósitos e saques dos LPs estão temporariamente indisponíveis.",
+      "invalidAccounting": "As verificações contábeis estão indisponíveis ou apresentam inconsistências. As operações dos LPs estão bloqueadas.",
+      "unavailable": "Não foi possível consultar o estado oficial na rede. Atualize antes de assinar.",
+      "coolingDown": "O bloqueio de saque de 24 horas ainda não terminou.",
+      "noLiquidity": "Não há valor disponível para saque neste momento.",
+      "invalidPercent": "Informe uma porcentagem maior que 0 e menor ou igual a 100.",
+      "zeroWithdrawal": "Esta porcentagem resulta em zero ativos após o arredondamento. Aumente-a ou use 100% para encerrar um NFT sem saldo cujo bloqueio já tenha terminado.",
+      "insufficientFreeCapital": "Esta porcentagem excede o capital disponível. Use o máximo atual ou atualize."
     },
     "errors": {
-      "sdkUnavailable": "SDK indisponível",
-      "poolUnavailable": "Pool indisponível",
-      "unsupportedWriteAsset": "Fluxos de escrita exigem um pool de cassino ativo para o ativo selecionado.",
       "positiveAmount": "O valor deve ser positivo.",
       "insufficientWalletBalance": "O valor excede o saldo da carteira conectada.",
-      "exceedsWithdrawable": "O valor excede o saldo atualmente sacável."
+      "ownerChanged": "Esta carteira não é mais proprietária do NFT selecionado. Atualize a lista de depósitos."
     },
     "toast": {
-      "processing": "Processando transação do Bank...",
-      "deposited": "Depositou {amount} {symbol}",
-      "withdrew": "Sacou {amount} {symbol}",
-      "viewTransaction": "Ver transação",
+      "deposited": "Depósito confirmado. O NFT fica bloqueado por 24 horas.",
+      "withdrawn": "Saque confirmado.",
       "failed": "Falha na transação"
     },
-    "format": {
-      "assetFallback": "Ativo"
+    "pool": {
+      "title": "O pool da casa em {symbol}",
+      "lede": "Lido da rede no bloco {block}.",
+      "capital": {
+        "title": "No pool",
+        "detail": "Quanto todos os depósitos valem hoje, somados."
+      },
+      "reserved": {
+        "title": "Reservado para apostas abertas",
+        "detail": "O que o pool ainda pode perder em apostas não liquidadas."
+      },
+      "free": {
+        "title": "Livre para saque",
+        "detail": "Compartilhado por todos os depósitos, por ordem de chegada. Novas apostas podem reservá-lo."
+      },
+      "details": "Todos os saldos e contratos",
+      "balances": {
+        "stakes": "Valor das apostas abertas",
+        "payouts": "Máximo a pagar às apostas abertas",
+        "betting": "Capital que limita novas apostas",
+        "vaultCash": "Tokens guardados para depósitos",
+        "bankCash": "Tokens guardados para apostas",
+        "players": "Devido aos jogadores",
+        "protocol": "Taxas do protocolo devidas",
+        "rewards": "Recompensas devidas",
+        "vaultSurplus": "Tokens avulsos junto aos depósitos",
+        "bankSurplus": "Tokens avulsos junto às apostas"
+      },
+      "contracts": {
+        "vault": "Contrato LiquidityVault",
+        "bank": "Contrato Bank",
+        "asset": "Contrato {symbol}",
+        "release": "Digest da versão"
+      },
+      "surplusDetail": "Transferências de tokens não previstas não integram o capital dos NFTs e não podem ser sacadas aqui."
     },
-    "hero": {
-      "eyebrow": "Fornecedor de bankroll",
-      "bankAddress": "Endereço do Vault",
-      "disclosure": "O capital e as obrigações são obtidos de registros on-chain do Vault e do Bank. As estatísticas dos jogos não representam o retorno de cada NFT. Os gráficos diários usam dados indexados e podem apresentar atraso."
+    "results": {
+      "title": "O resultado dos jogos",
+      "lede": "Todas as apostas liquidadas desde o lançamento, para o pool inteiro.",
+      "empty": "Nenhuma aposta foi liquidada neste pool ainda.",
+      "gross": "Apostas menos ganhos",
+      "staked": "Apostado",
+      "paid": "Ganho pelos jogadores",
+      "hold": "Parte das apostas retida",
+      "bets": "Apostas feitas",
+      "chart": "Resultado acumulado",
+      "window": "Período",
+      "days": "{count} dias",
+      "loading": "Lendo os resultados diários",
+      "noChart": "Os resultados diários não podem ser lidos agora.",
+      "note": "Apostas menos ganhos, antes de taxas e recompensas. Não é o que um depósito rendeu: os resultados são divididos pelas regras abaixo. Os dados diários podem atrasar. Nenhum retorno é prometido.",
+      "day": "Dia",
+      "dayTotal": "Resultado acumulado",
+      "dayResult": "Nesse dia",
+      "dayStaked": "Apostado nesse dia",
+      "shared": "Os resultados diários não podem ser separados entre pools com o mesmo token."
     },
-    "summary": {
-      "capitalPosture": {
-        "title": "Livro de reservas verificável",
-        "readModel": "leitura on-chain",
-        "loading": "Lendo o snapshot mais recente do Bank…"
-      }
-    },
-    "actions": {
-      "eyebrow": "Ações da posição",
-      "title": "Depositar ou sair",
-      "asset": "Ativo",
-      "amount": "Valor",
-      "connectWallet": "Conecte uma carteira para executar ações do banco.",
-      "readOnly": "Modo somente leitura — troque de rede para executar ações.",
-      "tabs": {
-        "deposit": {
-          "label": "Depositar",
-          "description": "Adicione capital para subscrever pagamentos do cassino."
+    "rules": {
+      "title": "Com o que você concorda",
+      "lede": "Os contratos aplicam estas regras a todos os depósitos.",
+      "more": "Aviso de risco completo",
+      "items": {
+        "sharing": {
+          "title": "Como um resultado é dividido",
+          "detail": "Na liquidação, a faixa de depósitos anteriores recebe tanto lucros quanto perdas somente se seu capital atual cobrir a perda máxima original dos LPs nessa aposta. Caso contrário, ambos são distribuídos ao pool atual, incluindo depósitos posteriores. Apostas sem risco mantêm a regra para faixa vazia. Retorno esperado e risco acompanham essa distribuição, que pode variar com a ordem de liquidação. O capital sacado deixa de participar. Restrições do emissor podem impedir pagamentos. Sem capital de LPs, lucros posteriores vão para o capital do protocolo."
         },
-        "withdraw": {
-          "label": "Sacar",
-          "description": "Selecione um NFT de depósito e a porcentagem que deseja sacar."
+        "pause": {
+          "title": "Uma pausa nunca impede saques",
+          "detail": "Uma pausa só impede novas apostas e novos depósitos; saques e resgates continuam. Em um incidente, os saques seguem a ordem de chegada enquanto houver capital livre."
+        },
+        "stuck": {
+          "title": "Um resultado travado para os dois",
+          "detail": "Um resultado que não pode ser contabilizado paralisa depósitos e saques até ser liquidado ou anulado; qualquer pessoa pode anulá-lo 7 dias após o pedido."
+        },
+        "changes": {
+          "title": "Mudanças esperam 72 horas",
+          "detail": "Mudanças neste pool esperam pelo menos 72 horas no timelock de governança, e o Safe do operador ou o guardião do pool pode cancelá-las durante a espera. Você pode sacar nessa janela se o seu depósito estiver desbloqueado e o capital livre permitir."
+        },
+        "guardian": {
+          "title": "O guardião não move fundos",
+          "detail": "O guardião, um multisig independente, pode pausar o pool e cancelar qualquer mudança agendada, inclusive a sua própria substituição; ele não pode mover fundos."
+        },
+        "windDown": {
+          "title": "Sem o operador, o pool é encerrado",
+          "detail": "Se o Safe do operador for perdido, o pool só pode ser encerrado: liquidação, reembolsos, anulações e saques continuam."
         }
-      },
-      "max": {
-        "walletBalance": "Saldo da carteira",
-        "pending": "Máximo carregando",
-        "value": "Máx. {amount}"
-      },
-      "submit": {
-        "executing": "Executando",
-        "deposit": "Depositar ativos",
-        "withdraw": "Sacar ativos"
-      },
-      "balance": {
-        "wallet": "Saldo da carteira",
-        "withdrawable": "Disponível para sacar",
-        "pending": "Carregando",
-        "useMax": "Máx."
-      },
-      "trace": {
-        "deposit": "Rastreamento de depósito",
-        "withdraw": "Rastreamento de saque",
-        "view": "Ver status da transação",
-        "close": "Fechar",
-        "statusDialog": "Status da transação do Bank"
-      },
-      "depositsClosed": {
-        "title": "Novos depósitos estão fechados",
-        "body": "Este pool não aceita novos depósitos. Os saques dos NFTs existentes seguem as regras do contrato."
       }
     },
-    "flows": {
-      "preflight": {
-        "title": "Pré-verificação"
-      },
-      "deposit": {
-        "preflight": "Valide os dados e simule o fluxo.",
-        "approveTitle": "Aprovar Vault",
-        "approveDescription": "Define a allowance ERC20.",
-        "depositTitle": "Depositar ativos",
-        "depositDescription": "Cria um depósito com NFT próprio."
-      },
-      "direct": {
-        "submit": "Enviar",
-        "confirm": "Confirmar",
-        "validate": "Validar restrições.",
-        "receipt": "Aguardar recibo."
-      }
-    },
-    "trace": {
-      "waiting": "Aguardando intenção de transação.",
-      "error": "Erro de transação",
-      "subtitle": "Estado de assinatura, envio e recibo.",
-      "status": "Status",
-      "viewExplorer": "Ver explorer",
-      "block": "Bloco {blockNumber}",
-      "reset": "Redefinir trace"
-    },
-    "risk": {
-      "title": "Verificações de risco",
-      "readModel": "fonte mista",
-      "release": {
-        "label": "Digest do release",
-        "detail": "Identidade do ativo, endereço do Bank e leituras da UI são ancorados ao release manifest ativo."
-      }
-    },
-    "performance": {
-      "title": "Desempenho do cofre",
-      "bestEffort": "Indexado · melhor esforço",
-      "onChain": "Verificado on-chain",
-      "lifetimeOnChain": "Vitalício · verificado on-chain",
-      "hold": "Margem realizada",
-      "velocity": "Velocidade de capital",
-      "grossAnnualized": "Estimativa bruta anualizada",
-      "wagered": "Total apostado",
-      "payout": "Total pago",
-      "bets": "Apostas",
-      "players": "Jogadores",
-      "activityTrend": "Atividade diária do cofre",
-      "volumeTrend": "Volume diário",
-      "empty": "Nenhuma atividade do cofre nesta rede ainda.",
-      "pending": "Os dados de desempenho on-chain ainda não estão disponíveis.",
-      "windowLabel": "Período",
-      "windows": {
-        "d90": "90d",
-        "d1": "24h",
-        "d7": "7d",
-        "d30": "30d"
-      },
-      "peak": "Pico",
-      "trough": "Vale",
-      "maxDrawdown": "Drawdown máximo",
-      "note": "A receita bruta dos jogos é o volume de apostas do Bank menos os pagamentos brutos, e não o retorno de um NFT específico. Os resultados são atribuídos aos depósitos conforme a faixa de liquidez registrada. Os dados diários indexados podem apresentar atraso; não há promessa de rendimento."
-    },
-    "ledger": {
-      "loadingMore": "Carregando mais…",
-      "loadMore": "Carregar mais"
-    },
-    "nft": {
-      "poolCapital": "Capital dos LPs",
-      "poolCapitalDetail": "Valor total atual dos NFTs de depósito no Vault.",
-      "freeCapital": "Disponível para saque",
-      "freeCapitalDetail": "Compartilhado por todos os depósitos; os limites individuais de saque não podem ser somados.",
-      "lockedCapital": "Capital que cobre apostas abertas",
-      "lockedCapitalDetail": "Capital líquido dos LPs reservado até a liquidação das apostas existentes.",
-      "pendingPrincipal": "Principal dos jogadores pendente",
-      "pendingPrincipalDetail": "Valores de apostas ainda não liquidadas, mantidos separadamente no Bank.",
-      "grossReserve": "Pagamentos pendentes máximos",
-      "grossReserveDetail": "Reserva bruta de todas as posições abertas.",
-      "bettingCapital": "Capital para apostas",
-      "bettingCapitalDetail": "Capital dos LPs somado ao principal pendente dos jogadores; usado no limite de risco das apostas.",
-      "gameHoldDetail": "A receita dos jogos não representa o retorno de um NFT específico.",
-      "vaultCash": "Saldo de tokens do Vault",
-      "bankCash": "Saldo de tokens do Bank",
-      "playerDebt": "Pagamento devido ao jogador",
-      "protocolDebt": "Taxas devidas ao protocolo",
-      "referralDebt": "Recompensas de indicação devidas",
-      "vaultSurplus": "Excedente não alocado do Vault",
-      "bankSurplus": "Excedente não alocado do Bank",
-      "surplusDetail": "Transferências de tokens não previstas não integram o capital dos NFTs e não podem ser sacadas aqui.",
-      "riskTerms": "Na liquidação, a faixa de depósitos anteriores recebe tanto lucros quanto perdas somente se seu capital atual cobrir a perda máxima original dos LPs nessa aposta. Caso contrário, ambos são distribuídos ao pool atual, incluindo depósitos posteriores. Apostas sem risco mantêm a regra para faixa vazia. Retorno esperado e risco acompanham essa distribuição, que pode variar com a ordem de liquidação. O capital sacado deixa de participar. Restrições do emissor podem impedir pagamentos. Sem capital de LPs, lucros posteriores vão para o capital do protocolo.",
-      "poolRules": {
-        "title": "Regras do pool",
-        "items": {
-          "0": "Mudanças neste pool esperam pelo menos 72 horas no timelock de governança, e o Safe do operador ou o guardião do pool pode cancelá-las durante a espera. Você pode sacar nessa janela se o seu depósito estiver desbloqueado e o capital livre permitir.",
-          "1": "Uma pausa só impede novas apostas e novos depósitos; saques e resgates continuam. Em um incidente, os saques seguem a ordem de chegada enquanto houver capital livre.",
-          "2": "Um resultado que não pode ser contabilizado paralisa depósitos e saques até ser liquidado ou anulado; qualquer pessoa pode anulá-lo 7 dias após o pedido.",
-          "3": "O guardião, um multisig independente, pode pausar o pool e cancelar qualquer mudança agendada, inclusive a sua própria substituição; ele não pode mover fundos.",
-          "4": "Se o Safe do operador for perdido, o pool só pode ser encerrado: liquidação, reembolsos, anulações e saques continuam."
-        },
-        "more": "Aviso de risco completo"
-      },
-      "orderingRisk": "Após o fim do bloqueio, o capital disponível pode ser sacado antes de o resultado de uma aposta ser registrado na blockchain. O capital que permanece ou entra depois pode receber ganhos ou absorver perdas de apostas anteriores. O bloqueio de 24 horas não elimina o risco causado pela ordem das transações.",
-      "depositTerms": "Cada depósito cria um NFT separado e inicia seu próprio bloqueio de saque de 24 horas. Durante esse período, o capital participa dos resultados dos jogos. Transferir um NFT mantém seu prazo original.",
-      "depositsPaused": "Pool pausado: novos depósitos de LP estão indisponíveis. Os saques continuam abertos pelas regras habituais.",
-      "withdrawTerms": "Selecione um NFT de depósito e uma porcentagem do seu valor atual. Um saque bem-sucedido paga imediatamente ao proprietário atual. Não é necessário fazer uma solicitação de saque nem resgatar o valor depois.",
-      "partialRelock": "Um saque parcial bloqueia o depósito restante por mais 24 horas. Um saque total encerra o NFT. O valor é uma estimativa; sua transação assina uma porcentagem e passa por uma nova verificação do estado atual da rede.",
-      "sharedLimit": "Todos os NFTs compartilham o capital disponível do pool. As cotações podem mudar quando apostas ou outros saques são executados; não há prazo garantido para pagamento integral.",
-      "loading": "Lendo o estado atual on-chain…",
-      "unavailable": "O estado atual do pool ou do depósito está indisponível. Atualize antes de assinar.",
-      "empty": "Esta carteira não possui NFTs de depósito no registro consultado.",
-      "deposits": "Seus NFTs de depósito",
-      "owner": "Proprietário atual",
-      "initialOwner": "Proprietário inicial",
-      "payer": "Pagador dos ativos",
-      "receiver": "Destinatário do pagamento",
-      "withdrawAfter": "Saque a partir de",
-      "maxNow": "Disponível para saque agora",
-      "percent": "Porcentagem deste NFT (%)",
-      "estimated": "Pagamento estimado",
-      "close": "Encerrar NFT sem saldo",
-      "withdraw": "Sacar agora",
-      "sign": "Assinar transação",
-      "confirm": "Confirmar recebimento",
-      "refresh": "Atualizar estado on-chain",
-      "approveVault": "Autorize o LiquidityVault vinculado a transferir estes ativos. Não é solicitada autorização para NFTs nem para um keeper.",
-      "ownerChanged": "Esta carteira não é mais proprietária do NFT selecionado. Atualize a lista de depósitos.",
-      "deposited": "Depósito confirmado. O novo NFT tem seu próprio bloqueio de 24 horas.",
-      "withdrawn": "Saque confirmado. Atualizando o capital restante.",
-      "history": "Depósitos, saques e transferências de NFTs",
-      "historyDetail": "Transferências de NFTs mudam a titularidade sem transferir os tokens que os lastreiam. Não é possível calcular o retorno do destinatário de um NFT sem seu custo de aquisição. O pagador, o proprietário inicial e o destinatário do saque são mostrados separadamente.",
-      "historyEmpty": "Nenhuma movimentação de depósito foi encontrada no intervalo carregado.",
-      "historyIncomplete": "O histórico está incompleto. Os registros carregados não permitem determinar o retorno total da carteira.",
-      "noCashFlow": "Transferência de NFT · sem fluxo de ativos",
+    "history": {
+      "title": "Seus depósitos e saques",
+      "lede": "Transferências de NFTs mudam a titularidade sem transferir os tokens que os lastreiam. Não é possível calcular o retorno do destinatário de um NFT sem seu custo de aquisição. O pagador, o proprietário inicial e o destinatário do saque são mostrados separadamente.",
+      "empty": "Nenhuma movimentação de depósito foi encontrada no intervalo carregado.",
+      "incomplete": "O histórico está incompleto. Os registros carregados não permitem determinar o retorno total da carteira.",
+      "noCash": "Sem pagamento",
+      "view": "Ver transação",
       "action": {
-        "deposit": "Depósito",
-        "withdraw": "Saque",
-        "transfer": "Transferência de NFT"
+        "deposit": "Depósito, NFT {id}",
+        "withdraw": "Saque, NFT {id}",
+        "transfer": "NFT {id} transferido"
       },
-      "status": {
-        "ready": "Disponível",
-        "busy": "A liquidação está em andamento. Atualize em instantes.",
-        "unbookedResult": "Um resultado de jogo já recebido aguarda contabilização. Depósitos e saques dos LPs estão temporariamente indisponíveis.",
-        "invalidAccounting": "As verificações contábeis estão indisponíveis ou apresentam inconsistências. As operações dos LPs estão bloqueadas.",
-        "unavailable": "Não foi possível consultar o estado oficial na rede. Atualize antes de assinar.",
-        "coolingDown": "O bloqueio de saque de 24 horas ainda não terminou.",
-        "noLiquidity": "Não há valor disponível para saque neste momento.",
-        "invalidPercent": "Informe uma porcentagem maior que 0 e menor ou igual a 100.",
-        "zeroWithdrawal": "Esta porcentagem resulta em zero ativos após o arredondamento. Aumente-a ou use 100% para encerrar um NFT sem saldo cujo bloqueio já tenha terminado.",
-        "insufficientFreeCapital": "Esta porcentagem excede o capital disponível. Use o máximo atual ou atualize."
-      },
-      "bettingNotStarted": "As apostas ainda não começaram neste pool. Elas só começam após uma ativação separada, que espera 72 horas no timelock de governança. Você já pode depositar.",
-      "bettingStopped": "Novas apostas estão suspensas neste pool. Retomá-las exige uma mudança de governança que espera 72 horas. Depósitos e saques seguem as regras habituais."
+      "who": {
+        "deposit": "Pago por {payer} para {owner}",
+        "withdraw": "Pago a {receiver}",
+        "transfer": "De {from} para {to}"
+      }
     }
   },
   "casino": {
@@ -2564,7 +2520,6 @@
   },
   "governance": {
     "queue": {
-      "eyebrow": "Timelock de governança",
       "title": "Mudanças de governança agendadas",
       "explainer": "As mudanças esperam 72 horas antes que qualquer pessoa possa executá-las. Se você discordar de uma, pode sacar um depósito liberado antes que ela seja executada.",
       "loading": "Verificando mudanças agendadas…",
