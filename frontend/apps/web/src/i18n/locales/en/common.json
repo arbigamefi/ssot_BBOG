@@ -167,16 +167,6 @@
   },
   "casino": {
     "room": {
-      "shell": {
-        "liveModule": "Live game",
-        "houseEdge": "House edge",
-        "maxPayout": "Max payout",
-        "maxBet": "Max bet",
-        "selectBetFirst": "Select first",
-        "noCapacity": "No capacity",
-        "previewModule": "Preview",
-        "testnetModule": "Testnet"
-      },
       "empty": {
         "moduleNotFound": "Game not found",
         "gameNotFound": "Game not found."
@@ -192,117 +182,7 @@
         "sicBo": "Sic Bo"
       },
       "audit": {
-        "loading": "Loading audit stream",
-        "headers": {
-          "timestampAuth": "Timestamp / Auth",
-          "submodule": "Game",
-          "wagerParameters": "Wager Parameters",
-          "settlementState": "Settlement State",
-          "audit": "Audit"
-        },
-        "selection": "{game} Selection",
-        "amountAndId": "{amount} {asset} - ID: {id}",
-        "openAudit": "Open audit for bet {betId}",
-        "empty": {
-          "title": "Immutable Audit Stream",
-          "description": "Standby for on-chain transaction emit..."
-        },
-        "tabs": {
-          "live": "Live bets",
-          "mine": "My bets",
-          "top": "Top wins",
-          "info": "Game info",
-          "leaderboard": "Leaderboard",
-          "analytics": "Analytics"
-        },
-        "columns": {
-          "time": "Time",
-          "player": "Player",
-          "stake": "Stake",
-          "multiplier": "Multiplier",
-          "payout": "Payout",
-          "state": "State",
-          "bet": "Bet",
-          "coverage": "Win chance / condition",
-          "winChance": "Win chance",
-          "bets": "Bets",
-          "volume": "Volume"
-        },
-        "emptyStates": {
-          "live": "No bets yet — be the first to play.",
-          "mine": "You haven't played this game yet.",
-          "top": "No winning bets ranked yet on this chain.",
-          "connectWallet": "Connect your wallet to see your history."
-        },
-        "viewBet": "View bet {betId}",
-        "houseEdgeLabel": "House edge",
-        "maxMultiplier": "{multiplier} max",
-        "howToPlayLabel": "How it works",
-        "betTypesLabel": "Bet types",
-        "justNow": "just now",
-        "minutesAgo": "{n}m ago",
-        "hoursAgo": "{n}h ago",
-        "daysAgo": "{n}d ago",
-        "filters": {
-          "all": "All",
-          "pending": "Pending",
-          "won": "Won",
-          "lost": "Lost",
-          "refunded": "Refunded",
-          "voided": "Voided"
-        },
-        "stateLabel": {
-          "won": "Won",
-          "lost": "Lost",
-          "pending": "Pending",
-          "settled": "Settled",
-          "cancelled": "Refunded",
-          "voided": "Voided"
-        },
-        "openOnExplorer": "Open transaction on block explorer",
-        "openOnExplorerWithChain": "Open on {chain} block explorer",
-        "newActivityBadge": "{n} new",
-        "onChain": "On {chain}",
-        "leaderboard": {
-          "title": "Leaderboard",
-          "empty": "No ranked players yet on this chain.",
-          "scope": "Ranked by turnover",
-          "scopeTopWin": "Ranked by payout multiple",
-          "views": {
-            "turnover": "By volume",
-            "topWin": "Top wins"
-          },
-          "you": "You",
-          "yourPosition": "Your position"
-        },
-        "analytics": {
-          "empty": "No analytics yet on this chain.",
-          "volume": "Volume",
-          "bets": "Bets",
-          "players": "Players",
-          "settled": "Settled",
-          "rtp": "RTP",
-          "wagered": "Total wagered",
-          "payout": "Total payout",
-          "transactions": "Transactions",
-          "won": "Won",
-          "gainRatio": "Gain ratio",
-          "trend": "7-day volume",
-          "trendWindow": "Daily turnover by chain placement time",
-          "bestEffort": "Indexed · best-effort",
-          "views": {
-            "game": "This game",
-            "all": "All games"
-          },
-          "windowLabel": "Time range",
-          "windows": {
-            "all": "All",
-            "d1": "24h",
-            "d7": "7d",
-            "d30": "30d"
-          }
-        },
-        "infoFormulaNote": "Win chance is the event probability. Multipliers shown are player-facing payouts after the current house edge."
+        "loading": "Loading audit stream"
       },
       "errors": {
         "quoteFailed": "Unable to estimate VRF fee.",
@@ -320,385 +200,12 @@
         "kenoSelectionInvalid": "Select 1 to 5 Keno numbers between 1 and 15.",
         "mainnetRiskInDisabled": "Mainnet betting is not yet available",
         "invalidCasinoPool": "Selected asset pool is not available. Choose another asset.",
-        "noActiveCasinoPool": "No casino games are live on this chain right now.",
-        "unexpected": "An unexpected error occurred."
+        "noActiveCasinoPool": "No casino games are live on this chain right now."
       },
       "warnings": {
         "vrfTimeout": "Waiting for draw... randomness can take 30-120s on testnets."
       },
-      "roundStatus": {
-        "title": "Round status",
-        "phases": {
-          "loadingQuote": {
-            "label": "Estimating VRF fee",
-            "detail": "Reading the current randomness fee before you place a round.",
-            "status": "Estimating"
-          },
-          "waitingVrf": {
-            "label": "Waiting for draw",
-            "detail": "Your bet is on-chain. Waiting for verifiable randomness to open the result.",
-            "status": "Waiting for draw"
-          },
-          "timeoutSoft": {
-            "label": "Draw is taking longer than usual",
-            "detail": "The round is still safe. Keep this page open while Chainlink fulfills the request.",
-            "status": "Waiting"
-          },
-          "placing": {
-            "label": "Placing bet",
-            "detail": "Approve if needed, then sign PlaceBet. The round starts once the transaction is mined.",
-            "status": "Placing"
-          },
-          "settling": {
-            "label": "Result revealed",
-            "detail": "Numbers are open. Settling your win now.",
-            "status": "Settling"
-          },
-          "manualSettleOffered": {
-            "label": "Settlement slow",
-            "detail": "Settlement is delayed. You can manually settle this result as a fallback.",
-            "status": "Manual settle offered"
-          },
-          "settled": {
-            "label": "Round settled",
-            "detail": "Settlement is confirmed on-chain. Preparing the final result proof.",
-            "status": "Settled"
-          },
-          "refundable": {
-            "label": "Refund path available",
-            "detail": "VRF did not complete before the protocol timeout. You can refund the stake.",
-            "status": "Refundable"
-          },
-          "resultUnbooked": {
-            "status": "Settlement pending"
-          },
-          "failed": {
-            "label": "Round monitor failed",
-            "detail": "Unable to read the latest round state from the RPC provider.",
-            "status": "Failed"
-          },
-          "ready": {
-            "label": "Ready",
-            "detail": "One click will approve if needed, place the bet, and watch settlement.",
-            "status": "Ready"
-          },
-          "voided": {
-            "status": "Stake returned"
-          }
-        },
-        "metrics": {
-          "vrfEstimate": "Randomness fee, up to",
-          "betId": "Bet ID",
-          "vrfRequest": "VRF request"
-        },
-        "actions": {
-          "settleResult": "Settle result",
-          "refundStake": "Refund stake"
-        },
-        "steps": {
-          "place": "Place",
-          "random": "Random",
-          "settle": "Settle",
-          "result": "Result"
-        },
-        "pendingSettlement": {
-          "body": "The draw result arrived, but this bet has not settled yet. If settlement keeps failing, the bet can be voided on its page and your stake returned.",
-          "notice": "Bet #{betId} has its draw result but has not settled yet. You can keep playing; if its settlement keeps failing, it can be voided on its page and the stake returned to you.",
-          "link": "Open bet details"
-        }
-      },
-      "betPanel": {
-        "walletBalance": "Wallet Balance",
-        "asset": "Bet asset",
-        "limits": {
-          "maxBet": "Max bet",
-          "poolPayout": "Max payout"
-        },
-        "syncing": "Syncing...",
-        "notConnected": "Not connected",
-        "walletGate": {
-          "title": "Connect wallet to place a round",
-          "detail": "Pick the room settings now. The bet is signed only after your wallet is connected."
-        },
-        "amount": {
-          "label": "Bet Amount",
-          "aria": "Bet amount",
-          "min": "Min",
-          "max": "Max"
-        },
-        "rolls": {
-          "label": "Rolls",
-          "total": "Total: {amount} {symbol}",
-          "aria": "Roll count",
-          "limit": "Up to {count} rounds per position for this game",
-          "loadingLimit": "Reading this game’s round limit"
-        },
-        "advanced": {
-          "label": "Advanced",
-          "stopGain": "Stop Gain ({symbol})",
-          "stopLoss": "Stop Loss ({symbol})",
-          "offPlaceholder": "0 = off",
-          "help": "Optional auto-stop rules for multi-roll rounds. Set 0 to disable a rule.",
-          "stopGainHelp": "Stops after total profit reaches this amount.",
-          "stopLossHelp": "Stops after total loss reaches this amount.",
-          "gainStop": "Gain stop at +{amount} {symbol}",
-          "lossStop": "Loss stop at {amount} {symbol}"
-        },
-        "summary": {
-          "multiplier": "Multiplier",
-          "winChance": "Win Chance",
-          "expectedPayout": "Potential Payout"
-        },
-        "placeBet": {
-          "connectWallet": "CONNECT WALLET",
-          "failedRetry": "TRANSACTION FAILED - RETRY",
-          "roundInProgress": "ROUND IN PROGRESS",
-          "betMined": "BET MINED...",
-          "signing": "SIGNING / PLACING...",
-          "reduceAmount": "REDUCE AMOUNT",
-          "increaseAmount": "Increase bet amount",
-          "selectToBet": "SELECT A BET",
-          "approveThenPlace": "APPROVE, THEN PLACE BET",
-          "preparing": "PREPARING ROUND...",
-          "placeBet": "PLACE BET",
-          "revealing": "Revealing..."
-        },
-        "maxSummary": "{perRound} per round · {total} total"
-      },
-      "selection": {
-        "dice": {
-          "rollUnder": "At or below target",
-          "rollOver": "Roll Over",
-          "targetRange": "Target Range",
-          "targetAria": "Dice target",
-          "target": "Target",
-          "multiplier": "Mult",
-          "winChance": "Win",
-          "roll": "Roll"
-        },
-        "roulette": {
-          "bets": "Bets",
-          "clearAll": "Clear All",
-          "empty": "No bets placed. Click the felt to bet.",
-          "labels": {
-            "firstDozen": "1st 12",
-            "secondDozen": "2nd 12",
-            "thirdDozen": "3rd 12",
-            "even": "Even",
-            "red": "Red",
-            "black": "Black",
-            "odd": "Odd",
-            "firstColumn": "Column 1 (2:1)",
-            "secondColumn": "Column 2 (2:1)",
-            "thirdColumn": "Column 3 (2:1)",
-            "column": "2:1"
-          }
-        },
-        "coin": {
-          "selectFace": "Select Face",
-          "heads": "Heads",
-          "tails": "Tails"
-        },
-        "keno": {
-          "spotsLabel": "/ 5 Spots",
-          "hits": "{hits} Hits",
-          "autoPick": "Auto Pick",
-          "clear": "Clear",
-          "empty": "No spots selected. Click the grid to pick numbers."
-        },
-        "plinko": {
-          "riskProfile": "Risk Profile",
-          "low": "Low",
-          "medium": "Medium",
-          "high": "High",
-          "lowDetail": "Smoother board",
-          "mediumDetail": "Balanced edge",
-          "highDetail": "Extreme buckets"
-        },
-        "baccarat": {
-          "betOn": "Bet on",
-          "player": "Player",
-          "banker": "Banker",
-          "tie": "Tie"
-        },
-        "sicBo": {
-          "betType": "Bet type",
-          "face": "Face",
-          "total": "Total",
-          "kinds": {
-            "small": "Small",
-            "big": "Big",
-            "anyTriple": "Any triple",
-            "specificTriple": "Specific triple",
-            "total": "Exact total",
-            "specificDouble": "Specific double",
-            "singleFace": "Single face"
-          }
-        },
-        "slots": {
-          "profiles": {
-            "classic": "Classic 3 reels"
-          },
-          "symbols": {
-            "0": "Cherry",
-            "1": "Lemon",
-            "2": "Bell",
-            "3": "Diamond",
-            "4": "Crown",
-            "5": "Star",
-            "6": "Bar",
-            "7": "Seven"
-          },
-          "yes": "Yes",
-          "no": "No"
-        }
-      },
-      "stage": {
-        "loading": "Loading stage",
-        "coin": {
-          "awaitingSelection": "Awaiting toss selection",
-          "selected": "{side} selected",
-          "waitingVrf": "Waiting for draw..."
-        },
-        "plinko": {
-          "board": "Plinko board",
-          "dropZone": "Set risk and drop",
-          "waitingVrf": "Waiting for draw...",
-          "revealing": "Dropping through the board...",
-          "slot": "Slot {slot}",
-          "risk": "Risk: {risk}"
-        },
-        "slots": {
-          "ready": "Match 3 symbols to win",
-          "spinning": "Waiting for draw...",
-          "result": "{symbols}",
-          "classic": "Classic profile"
-        },
-        "baccarat": {
-          "ready": "Bet player, banker, or tie",
-          "dealing": "Waiting for draw...",
-          "result": "{side} wins",
-          "selected": "Selected: {side}"
-        },
-        "sicBo": {
-          "ready": "Choose a Sic Bo table bet",
-          "rolling": "Waiting for draw...",
-          "opened": "Dice opened: {dice}",
-          "total": "Total",
-          "triple": "Triple",
-          "result": "Result"
-        }
-      },
-      "history": {
-        "recent": {
-          "rolls": "RECENT ROLLS",
-          "numbers": "RECENT NUMBERS",
-          "draws": "RECENT DRAWS",
-          "buckets": "RECENT BUCKETS",
-          "slots": "RECENT SLOTS",
-          "hands": "RECENT HANDS",
-          "dice": "RECENT DICE",
-          "flips": "RECENT FLIPS"
-        },
-        "states": {
-          "settled": "SETTLED",
-          "refunded": "REFUNDED",
-          "vrfReady": "VRF READY",
-          "placed": "PLACED",
-          "voided": "VOIDED"
-        },
-        "empty": "Waiting for first play..."
-      },
       "result": {
-        "title": "Bet details",
-        "outcomes": {
-          "refunded": {
-            "label": "Refund settled",
-            "detail": "The refund path settled after the VRF timeout window. See the transfer status below."
-          },
-          "win": {
-            "label": "Won bet",
-            "detail": "The round settled on-chain. See the transfer status below."
-          },
-          "winPending": {
-            "label": "Won bet",
-            "detail": "The VRF result is revealed. Payout settlement is still pending."
-          },
-          "returned": {
-            "label": "Settlement equals stake",
-            "detail": "The settled payout equals the stake."
-          },
-          "returnedPending": {
-            "label": "Expected settlement equals stake",
-            "detail": "The VRF result is revealed. Settlement confirmation is still pending."
-          },
-          "loss": {
-            "label": "Lost bet",
-            "detail": "The round settled on-chain with no net payout."
-          },
-          "lossPending": {
-            "label": "Lost bet",
-            "detail": "The VRF result is revealed. Final settlement is still pending."
-          },
-          "revealed": {
-            "label": "Result revealed",
-            "detail": "Opened numbers are available from VRF. Settlement is still pending."
-          },
-          "voided": {
-            "label": "Stake returned",
-            "detail": "The result was received but could not be settled, so your stake was returned to you as a claimable balance. The VRF fee is not refunded."
-          }
-        },
-        "sections": {
-          "gameResult": "Game result",
-          "fairnessData": "Fairness data"
-        },
-        "facts": {
-          "status": "Status",
-          "player": "Player",
-          "multiplier": "Multiplier",
-          "betAmount": "Bet amount",
-          "payout": "Settlement amount",
-          "expectedPayout": "Potential payout",
-          "pending": "Pending",
-          "betId": "Bet ID",
-          "refund": "Refund",
-          "requestId": "Request ID",
-          "netResult": "Net result",
-          "randomHash": "Random hash",
-          "settlementTx": "Settlement tx",
-          "resolvedTime": "Resolved time",
-          "vrfFee": "Random-number fee",
-          "diceTarget": "Dice target",
-          "diceNumber": "Number drawn",
-          "coinChoice": "Chosen side",
-          "coinDrawn": "Side drawn",
-          "rouletteBet": "Roulette bet",
-          "rouletteWinningNumber": "Winning number",
-          "kenoPicked": "Numbers picked",
-          "kenoDrawn": "Numbers drawn",
-          "kenoHits": "Hits",
-          "plinkoRisk": "Risk profile",
-          "plinkoSlot": "Slot",
-          "plinkoPath": "Path",
-          "plinkoMultiplier": "Slot multiplier",
-          "slotsProfile": "Profile",
-          "slotsSymbols": "Symbols drawn",
-          "slotsMultiplier": "Reel multiplier",
-          "slotsJackpot": "Jackpot",
-          "baccaratChoice": "Chosen side",
-          "baccaratWinner": "Winning side",
-          "baccaratPlayerTotal": "Player total",
-          "baccaratBankerTotal": "Banker total",
-          "baccaratPlayerCards": "Player cards",
-          "baccaratBankerCards": "Banker cards",
-          "sicBoBet": "Sic Bo bet",
-          "sicBoDice": "Dice opened",
-          "sicBoTotal": "Total",
-          "sicBoTriple": "Triple",
-          "sicBoMultiplier": "Roll multiplier",
-          "returnedStake": "Returned stake"
-        },
         "actions": {
           "close": "Close",
           "playAgain": "Play again",
@@ -779,217 +286,6 @@
           "houseEdgeValue": "{amount} · {rate} of the win",
           "refund": "Unused stake",
           "total": "Settlement total"
-        }
-      },
-      "gameInfo": {
-        "roulette": {
-          "tagline": "European roulette — 37 pockets, every spin signed on-chain by Chainlink VRF.",
-          "bets": [
-            {
-              "key": "straight",
-              "label": "Straight up",
-              "coverage": "1 number",
-              "multiplier": "36×"
-            },
-            {
-              "key": "redBlack",
-              "label": "Red / Black",
-              "coverage": "18 numbers",
-              "multiplier": "2×"
-            },
-            {
-              "key": "evenOdd",
-              "label": "Even / Odd",
-              "coverage": "18 numbers",
-              "multiplier": "2×"
-            },
-            {
-              "key": "lowHigh",
-              "label": "1–18 / 19–36",
-              "coverage": "18 numbers",
-              "multiplier": "2×"
-            },
-            {
-              "key": "dozen",
-              "label": "Dozen (1st/2nd/3rd 12)",
-              "coverage": "12 numbers",
-              "multiplier": "3×"
-            },
-            {
-              "key": "column",
-              "label": "Column (2:1)",
-              "coverage": "12 numbers",
-              "multiplier": "3×"
-            }
-          ]
-        },
-        "dice": {
-          "tagline": "Roll 1–100. Choose a target from 2 to 98 with the slider. Under wins on the target or lower. Over wins above it.",
-          "payoutNote": "Gross multipliers are shown before the fee. Each winning roll rounds down. The house fee is calculated once on the total gross payout.",
-          "bets": [
-            {
-              "key": "under",
-              "label": "At or below target",
-              "coverage": "1 … target",
-              "multiplier": "100 / target"
-            },
-            {
-              "key": "over",
-              "label": "Over target",
-              "coverage": "target + 1 … 100",
-              "multiplier": "100 / (100 − target)"
-            }
-          ]
-        },
-        "coin-toss": {
-          "tagline": "True 50/50. Pick a side; one Chainlink VRF draw decides it.",
-          "bets": [
-            {
-              "key": "heads",
-              "label": "Heads",
-              "coverage": "1 of 2 outcomes",
-              "multiplier": "1.96×"
-            },
-            {
-              "key": "tails",
-              "label": "Tails",
-              "coverage": "1 of 2 outcomes",
-              "multiplier": "1.96×"
-            }
-          ]
-        },
-        "keno": {
-          "tagline": "Pick 1–5 spots from a 15-number board. The contract draws 5 winners; match more, win more.",
-          "bets": [
-            {
-              "key": "p1",
-              "label": "Pick 1 spot",
-              "coverage": "Match 1 of 5",
-              "multiplier": "2.97×"
-            },
-            {
-              "key": "p2",
-              "label": "Pick 2 spots",
-              "coverage": "Match both",
-              "multiplier": "8.91× max"
-            },
-            {
-              "key": "p3",
-              "label": "Pick 3 spots",
-              "coverage": "Match all 3",
-              "multiplier": "26.7× max"
-            },
-            {
-              "key": "p4",
-              "label": "Pick 4 spots",
-              "coverage": "Match all 4",
-              "multiplier": "91× max"
-            },
-            {
-              "key": "p5",
-              "label": "Pick 5 spots",
-              "coverage": "Match all 5",
-              "multiplier": "500.5× max"
-            }
-          ]
-        },
-        "plinko": {
-          "tagline": "Drop a ball through a 9-row peg field. Outer buckets pay more; risk profile shapes the curve.",
-          "bets": [
-            {
-              "key": "low",
-              "label": "Low risk",
-              "coverage": "Flatter curve",
-              "multiplier": "1.53× max"
-            },
-            {
-              "key": "medium",
-              "label": "Medium risk",
-              "coverage": "Balanced curve",
-              "multiplier": "8.27× max"
-            },
-            {
-              "key": "high",
-              "label": "High risk",
-              "coverage": "Tail-heavy",
-              "multiplier": "24.6× max"
-            }
-          ]
-        },
-        "slots": {
-          "tagline": "3-reel classic. Triple-match the top symbol for 64×.",
-          "bets": [
-            {
-              "key": "classic",
-              "label": "Classic profile",
-              "coverage": "5×5×5 reel weights",
-              "multiplier": "64× max"
-            }
-          ]
-        },
-        "baccarat": {
-          "tagline": "Bet on Player, Banker, or Tie. A tie pays only a Tie bet. When replaying a hand, the fifth random draw is reserved for Player and the sixth for Banker, even when Player stands.",
-          "bets": [
-            {
-              "key": "player",
-              "label": "Player",
-              "coverage": "≈ 44.6%",
-              "multiplier": "2.24×"
-            },
-            {
-              "key": "banker",
-              "label": "Banker",
-              "coverage": "≈ 45.8%",
-              "multiplier": "2.18×"
-            },
-            {
-              "key": "tie",
-              "label": "Tie",
-              "coverage": "≈ 9.5%",
-              "multiplier": "10.48×"
-            }
-          ]
-        },
-        "sic-bo": {
-          "tagline": "Three dice. Pick small/big, a triple, a double, a single face, or a total.",
-          "bets": [
-            {
-              "key": "smallBig",
-              "label": "Small (4–10) / Big (11–17)",
-              "coverage": "48.6%",
-              "multiplier": "2.06×"
-            },
-            {
-              "key": "anyTriple",
-              "label": "Any triple",
-              "coverage": "2.78%",
-              "multiplier": "36×"
-            },
-            {
-              "key": "specificTriple",
-              "label": "Specific triple",
-              "coverage": "0.46%",
-              "multiplier": "216×"
-            },
-            {
-              "key": "specificDouble",
-              "label": "Specific double",
-              "coverage": "7.41%",
-              "multiplier": "13.5×"
-            },
-            {
-              "key": "singleFace",
-              "label": "Single face (1–6)",
-              "coverage": "≈ 42%",
-              "multiplier": "up to 6×"
-            },
-            {
-              "key": "total",
-              "label": "Sum total (4–17)",
-              "coverage": "varies",
-              "multiplier": "varies"
-            }
-          ]
         }
       },
       "feedback": {
@@ -1177,6 +473,759 @@
       },
       "lpDescription": "Pool 1 accepts USDC liquidity deposits on Base. Mainnet betting is closed. You can play with test USDC on Base Sepolia.",
       "playOnSepolia": "Play on Base Sepolia"
+    },
+    "table": {
+      "strip": {
+        "preview": "Preview. Betting opens on Base after the audit report is published.",
+        "testnet": "{chain} test network. Test {symbol} has no value."
+      },
+      "slip": {
+        "label": "Bet slip",
+        "title": "Bet slip",
+        "ifWin": "If you win",
+        "eachWin": "Each win pays",
+        "total": "Total stake",
+        "fee": "Randomness fee",
+        "feeUpTo": "up to {fee}",
+        "rounds": "Rounds",
+        "fewer": "One round fewer",
+        "more": "One more round",
+        "stake": "Stake",
+        "stakePer": "Stake per round",
+        "half": "Half",
+        "double": "Double",
+        "max": "Max {amount}",
+        "maxUnknown": "Max",
+        "balance": "Balance {amount} {symbol}.",
+        "connectHint": "Connect a wallet to see your balance here.",
+        "gameRounds": "{game}, {rounds} rounds"
+      },
+      "action": {
+        "telegram": "Join on Telegram",
+        "connect": "Connect wallet",
+        "switchNetwork": "Switch to {chain}",
+        "signing": {
+          "prepare": {
+            "label": "Checking the bet",
+            "sub": "Before your wallet opens"
+          },
+          "one": {
+            "label": "Confirm in wallet",
+            "sub": "Then the bet is placed"
+          },
+          "allow": {
+            "label": "Approve {symbol} in wallet",
+            "sub": "Step 1 of 2"
+          },
+          "bet": {
+            "label": "Confirm bet in wallet",
+            "sub": "Step 2 of 2"
+          }
+        },
+        "poolLoading": "Reading the house pool",
+        "checkAgain": "Check again",
+        "raise": "Raise to {amount}",
+        "lower": "Lower to {amount}",
+        "setStakeSub": {
+          "min": "The minimum",
+          "overMax": "The most at these odds",
+          "balance": "All of your balance"
+        },
+        "faucetUsdc": "Get test {symbol}",
+        "faucetEth": "Get test ETH",
+        "blocked": {
+          "noCapacity": "No room at these odds",
+          "balance": "Not enough {symbol}",
+          "unconfirmed": "Waiting for the network",
+          "selection": "Pick your numbers"
+        },
+        "checkTransaction": "Check the transaction",
+        "checking": "Checking the transaction",
+        "place": "Place bet",
+        "placeSub": "{amount} {symbol} + fee",
+        "approve": "Approve {symbol} and place bet",
+        "approveSub": "Two steps in your wallet"
+      },
+      "notice": {
+        "preview": {
+          "lead": "Betting isn't open yet.",
+          "body": "It opens after the audit report is published."
+        },
+        "network": {
+          "lead": "Your wallet is on another network.",
+          "body": "This game runs on {chain}."
+        },
+        "min": {
+          "lead": "Too small.",
+          "body": "Bets start at {amount} {symbol} a round."
+        },
+        "overMax": {
+          "lead": "Too high for the house pool.",
+          "body": "At a {chance}% chance the most you can stake is {amount} {symbol}.",
+          "bodyPerRound": "At a {chance}% chance the most you can stake is {amount} {symbol} a round."
+        },
+        "noCapacity": {
+          "lead": "The house pool can't take this bet.",
+          "body": "It has no room for a bet at these odds. Pick a higher win chance or check again later."
+        },
+        "balance": {
+          "lead": "Not enough {symbol}.",
+          "body": "You have {amount} {symbol} on {chain}."
+        },
+        "pool": {
+          "unavailable": {
+            "lead": "The house pool couldn't be read.",
+            "body": "Betting opens again once it can be checked."
+          },
+          "paused": {
+            "lead": "The house pool has paused new bets.",
+            "body": "Bets already placed still settle."
+          },
+          "inactive": {
+            "lead": "The house pool isn't taking bets right now.",
+            "body": "Bets already placed still settle."
+          },
+          "full": {
+            "lead": "The house pool is full for now.",
+            "body": "Try again after an open bet settles."
+          },
+          "playerLimit": {
+            "lead": "You have the most open bets allowed.",
+            "body": "Place the next one after one of them settles."
+          },
+          "noLiquidity": {
+            "lead": "The house pool is empty.",
+            "body": "Betting opens once liquidity providers deposit."
+          },
+          "invalidAccounting": {
+            "lead": "The house pool's figures don't add up.",
+            "body": "Betting stays closed until they are checked."
+          },
+          "gameUnavailable": {
+            "lead": "This game's settings couldn't be read.",
+            "body": "Check again in a moment."
+          },
+          "invalidCount": {
+            "lead": "Too many rounds.",
+            "body": "One bet can play up to {rounds} rounds."
+          }
+        },
+        "error": {
+          "paused": {
+            "lead": "The house pool has paused new bets.",
+            "body": "Nothing was placed. Bets already placed still settle."
+          },
+          "inactive": {
+            "lead": "The house pool isn't taking bets right now.",
+            "body": "Nothing was placed."
+          },
+          "canceled": {
+            "lead": "You cancelled in your wallet.",
+            "body": "Nothing was placed."
+          },
+          "approvalPending": {
+            "lead": "Approved, but the bet wasn't placed.",
+            "body": "The network hasn't confirmed the approval yet. Place the bet again in a moment; the approval is kept."
+          },
+          "allowance": {
+            "lead": "The {symbol} approval is too low.",
+            "body": "Place the bet again to approve the amount it needs."
+          },
+          "balance": {
+            "lead": "Not enough {symbol}.",
+            "body": "Lower the stake or the rounds, or add funds."
+          },
+          "gas": {
+            "lead": "You need a little ETH.",
+            "body": "The randomness fee and the network gas are paid in ETH on {chain}."
+          },
+          "quoteChanged": {
+            "lead": "The randomness fee changed.",
+            "body": "Place the bet again to sign the new fee."
+          },
+          "capacity": {
+            "lead": "The house pool is full for now.",
+            "body": "Try again after an open bet settles."
+          },
+          "playerLimit": {
+            "lead": "You have the most open bets allowed.",
+            "body": "Place the next one after one of them settles."
+          },
+          "gameClosed": {
+            "lead": "This game is closed.",
+            "body": "It takes no new bets. Bets already placed still settle."
+          },
+          "minimumStake": {
+            "lead": "Too small.",
+            "body": "The stake per round is below the minimum. Raise it and place the bet again."
+          },
+          "liquidity": {
+            "lead": "The house pool can't cover this payout.",
+            "body": "Lower the stake or the rounds."
+          },
+          "network": {
+            "lead": "Your wallet is on another network.",
+            "body": "This game runs on {chain}."
+          },
+          "wallet": {
+            "lead": "Your wallet isn't ready.",
+            "body": "Connect or unlock it, then place the bet again."
+          },
+          "connection": {
+            "lead": "The network couldn't be read.",
+            "body": "Check your connection. If your wallet sent a transaction, check it before betting again."
+          },
+          "unconfirmed": {
+            "lead": "The bet isn't confirmed yet.",
+            "body": "Check the transaction before you place it again."
+          },
+          "reverted": {
+            "lead": "The transaction failed on-chain.",
+            "body": "Nothing was placed, but the gas was spent. Check your activity before trying again."
+          },
+          "contextChanged": {
+            "lead": "Your wallet, network or bet changed.",
+            "body": "Nothing was placed. Check the slip and place the bet again."
+          },
+          "input": {
+            "lead": "The bet didn't pass the check.",
+            "body": "Check the stake, rounds and fee, then place it again."
+          },
+          "houseEdgeChanged": {
+            "lead": "The house edge changed.",
+            "body": "Check the new payout before you place the bet."
+          },
+          "notSubmitted": {
+            "lead": "The bet wasn't placed.",
+            "body": "The check before sending failed. Try again in a moment; any approval is kept."
+          },
+          "unknown": {
+            "lead": "The bet couldn't be placed.",
+            "body": "Check your wallet activity. If nothing was sent, place it again."
+          }
+        }
+      },
+      "print": {
+        "placing": {
+          "title": "Placing your bet",
+          "note": "Waiting for the network to confirm it."
+        },
+        "waiting": {
+          "title": "Waiting for randomness",
+          "note": "Usually a few seconds. {seconds} s so far."
+        },
+        "slow": {
+          "title": "Still waiting for randomness",
+          "note": "Chainlink is slower than usual. Your stake is held by the game contract, not by us. If no number arrives by {time} UTC, you can refund it."
+        },
+        "settling": {
+          "title": "Settling result",
+          "note": "The number is in. The contract is settling the bet."
+        },
+        "settleOffered": {
+          "title": "Settlement is late",
+          "note": "The number is in, but the bet hasn't been settled yet. As a fallback you can settle it yourself; your wallet pays the gas.",
+          "button": "Settle the bet"
+        },
+        "refundable": {
+          "title": "No random number arrived",
+          "note": "The wait is over, so you can refund your {amount} {symbol} stake. The randomness fee is not refunded.",
+          "button": "Refund {amount} {symbol}"
+        },
+        "unbooked": {
+          "title": "The result can't be booked yet",
+          "note": "The number arrived, but the contract couldn't settle it. It settles later, or your stake becomes a claimable balance."
+        },
+        "failed": {
+          "title": "This bet stopped updating here",
+          "note": "It is still on-chain. Open it to see where it stands."
+        },
+        "open": "Open this bet",
+        "seconds": "{seconds} s"
+      },
+      "printer": {
+        "ready": "Ready",
+        "waiting": "Waiting for the random number, {seconds} s",
+        "received": "Number received",
+        "printing": "Printing receipt",
+        "printed": "Receipt printed"
+      },
+      "sheet": {
+        "open": "Show the full slip",
+        "close": "Show less"
+      },
+      "announce": {
+        "signing": "Confirm in your wallet.",
+        "placed": "Bet placed. Waiting for randomness.",
+        "refundable": "No random number arrived. You can refund your stake."
+      },
+      "receipt": {
+        "label": "Receipt for bet {id}",
+        "bet": "Bet {id}",
+        "net": "Net result",
+        "lines": {
+          "stake": "Stake",
+          "won": "Won",
+          "houseEdge": "House edge, {rate}",
+          "paid": "Paid to wallet",
+          "owed": "Owed to you",
+          "unused": "Unused stake returned",
+          "returned": "Refunded to wallet",
+          "claimable": "Claimable balance"
+        },
+        "stamp": {
+          "paid": "Paid to wallet",
+          "settled": "Settled",
+          "refunded": "Refunded",
+          "voided": "Voided"
+        },
+        "owedNote": "The payout is held for you. Claim it from your claims page.",
+        "proof": {
+          "request": "VRF request",
+          "hash": "Random hash",
+          "settled": "Settled in"
+        },
+        "open": "Open this receipt",
+        "again": "Bet again",
+        "change": "Change bet",
+        "announce": "{rolled} Net result {net} {symbol}."
+      },
+      "sound": {
+        "on": "Sound on",
+        "off": "Sound off"
+      },
+      "round": "Round {k} of {n}"
+    },
+    "dice": {
+      "head": {
+        "crumb": "All games",
+        "title": "Dice",
+        "lede": "Chainlink VRF rolls a number from 1 to 100 and the ball stops on it. On your side of the line, you win."
+      },
+      "table": {
+        "title": "The table",
+        "chance": "Win chance",
+        "pays": "Pays",
+        "line": "Line",
+        "valueText": "Win on {from} to {to}. {chance}% chance, pays {pays} times the stake.",
+        "side": "Side",
+        "under": "Roll under",
+        "over": "Roll over",
+        "range": "{from} to {to}",
+        "rule": "Pays 100 ÷ the winning numbers, less a {rate} house edge. The ball stops on the number Chainlink VRF rolls.",
+        "status": {
+          "ready": "Drag the line, then pick a side.",
+          "waiting": "Waiting for the random number. The ball rolls until it arrives."
+        }
+      },
+      "receipts": {
+        "title": "Latest dice receipts",
+        "lede": "Real bets, wins and losses alike. Each one opens its public receipt.",
+        "ledeTestnet": "Real bets on the {chain} test network, wins and losses alike. Each one opens its public receipt.",
+        "bet": "Bet {id}",
+        "desc": "Win on {from}–{to}{count, plural, =1 {} other {, # rounds}}. Rolled {rolls}. {date}",
+        "net": "net",
+        "loading": "Reading the latest receipts…",
+        "error": "The latest receipts couldn't be read. Every receipt stays on-chain; try again in a minute.",
+        "empty": "No dice bet has settled yet. The first one is listed here."
+      },
+      "rules": {
+        "title": "How dice pays",
+        "lede": "The whole game is one public contract. Here is what it does, line by line.",
+        "roll": {
+          "title": "The roll",
+          "body": "Chainlink VRF sends one random number for each bet. The contract turns it into a roll from 1 to 100 for every round, so nobody can pick or redraw it."
+        },
+        "line": {
+          "title": "Your line",
+          "body": "Roll under wins on your line or any number under it. Roll over wins on any number above it. Your win chance runs from 2% to 97%; any higher and a win would pay back no more than your stake."
+        },
+        "payout": {
+          "title": "The payout",
+          "body": "A win pays your stake times 100, divided by your win chance, less a {rate} house edge taken from that payout. At a 50% chance that is {pays} times your stake."
+        },
+        "limits": {
+          "title": "Limits",
+          "body": "Bets start at {min} {symbol} a round, and one bet can play up to {rounds} rounds. The most you can stake depends on your odds and on what the house pool can pay out. The slip shows it before you sign."
+        },
+        "fees": {
+          "title": "Fees",
+          "body": "Each bet pays one randomness fee in ETH, plus network gas, and all its rounds share it. Your wallet attaches up to {fee} for it today. Chainlink charges at the gas price when the bet goes through, and the rest comes back in the same transaction."
+        },
+        "refund": {
+          "title": "If no number comes",
+          "body": "If the random number hasn't arrived after {wait}, you can refund your stake. The randomness fee is not refunded."
+        },
+        "contract": "Read the contract",
+        "hours": "{count, plural, one {an hour} other {# hours}}",
+        "minutes": "{count, plural, one {# minute} other {# minutes}}"
+      },
+      "slip": {
+        "game": "Dice, win on {from}–{to}"
+      },
+      "receipt": {
+        "rolled": "Rolled {rolls}.",
+        "rolledRounds": "Rolled {rolls}. {won} of {count} won."
+      }
+    },
+    "roulette": {
+      "head": {
+        "crumb": "All games",
+        "title": "Roulette",
+        "lede": "Chainlink VRF picks a number from 0 to 36 and the ball drops into its pocket. Any number under your chips wins."
+      },
+      "table": {
+        "title": "The table",
+        "covered": "Numbers",
+        "chance": "Win chance",
+        "pays": "Pays",
+        "history": "Last results",
+        "noHistory": "No spins yet",
+        "clear": "Clear chips",
+        "board": "Betting layout",
+        "call": "No more bets",
+        "column": "Column",
+        "columnShort": "Col",
+        "rule": "One bet covers every number your chips are on. Any of them pays 37 ÷ the numbers covered, less a {rate} house edge.",
+        "status": {
+          "ready": "Put chips on the layout, then place your bet.",
+          "all": "Your chips cover every number. Take one off to bet.",
+          "waiting": "Waiting for the random number. The ball spins until it arrives."
+        },
+        "zeroLabel": "Zero",
+        "numberLabel": "{n}, {colour}",
+        "spotLabel": "{name}, {count} numbers"
+      },
+      "colour": {
+        "red": "red",
+        "black": "black",
+        "zero": "green"
+      },
+      "spot": {
+        "number": "number {n}",
+        "low": "1–18",
+        "high": "19–36",
+        "even": "even",
+        "odd": "odd",
+        "red": "red",
+        "black": "black",
+        "dozen": "{from}–{to}",
+        "column": "column {c}"
+      },
+      "short": {
+        "number": "{n}",
+        "low": "1–18",
+        "high": "19–36",
+        "even": "Even",
+        "odd": "Odd",
+        "red": "Red",
+        "black": "Black",
+        "dozen": "{from}–{to}",
+        "column": "Column {c}"
+      },
+      "slip": {
+        "game": "Roulette, {bet}",
+        "none": "Roulette",
+        "more": "{count} more",
+        "numbers": "{count} numbers",
+        "covers": "Covers {numbers}"
+      },
+      "selection": {
+        "empty": {
+          "lead": "Put a chip on the layout.",
+          "body": "Tap a number or a bet on the felt. Every chip adds its numbers to one bet."
+        },
+        "all": {
+          "lead": "Your chips cover every number.",
+          "body": "A bet on all 37 numbers can't win more than it stakes. Take a chip off."
+        }
+      },
+      "receipt": {
+        "one": "{n} {colour}",
+        "zero": "0",
+        "rolled": "Came up {rolls}.",
+        "rolledRounds": "Came up {rolls}. {won} of {count} won."
+      }
+    },
+    "slots": {
+      "head": {
+        "crumb": "All games",
+        "title": "Slots",
+        "lede": "Chainlink VRF picks a symbol for each of the three reels and they stop on it, left to right. Three alike pays; three sevens pays most."
+      },
+      "table": {
+        "title": "The machine",
+        "top": "Top prize",
+        "chance": "Win chance",
+        "history": "Last results",
+        "noHistory": "No spins yet",
+        "paytable": "What each line pays",
+        "any": "A",
+        "odds": "{count} in {total}",
+        "rule": "Each reel stops on a symbol Chainlink VRF picks, every symbol equally likely. Pays include your stake, less a {rate} house edge: on average {back} of stakes come back.",
+        "lines": {
+          "jackpot": "Three sevens",
+          "three": "Any other three alike",
+          "pair": "Any two alike"
+        },
+        "status": {
+          "ready": "Set your stake on the slip, then place the bet.",
+          "waiting": "Waiting for the random number. The reels spin until it arrives.",
+          "rounds": "Came up <spin></spin>. {paid} of {count} paid."
+        }
+      },
+      "symbol": {
+        "cherry": "cherry",
+        "lemon": "lemon",
+        "bell": "bell",
+        "diamond": "diamond",
+        "crown": "crown",
+        "star": "star",
+        "bar": "bar",
+        "seven": "seven"
+      },
+      "slip": {
+        "game": "Slots, three reels",
+        "pays": {
+          "jackpot": "Three sevens pays",
+          "three": "Three alike pays",
+          "pair": "Two alike pays"
+        }
+      },
+      "receipt": {
+        "trio": "{a}, {b}, {c}",
+        "rolled": "Came up {rolls}.",
+        "rolledRounds": "Came up {rolls}. {paid} of {count} paid.",
+        "between": "; "
+      }
+    },
+    "keno": {
+      "head": {
+        "crumb": "All games",
+        "title": "Keno",
+        "lede": "Pick 1 to 5 numbers. Chainlink VRF draws 5 of the 15 balls; the more of yours it draws, the more you get back."
+      },
+      "table": {
+        "title": "The table",
+        "picked": "Picked",
+        "chance": "Win chance",
+        "top": "All hit pays",
+        "board": "Your numbers, up to 5",
+        "spotPicked": "{n}, picked",
+        "clear": "Clear picks",
+        "history": "Last results",
+        "noHistory": "No draws yet",
+        "paystrip": "What each number of hits pays",
+        "rows": {
+          "hits": "Hits",
+          "pays": "Pays",
+          "odds": "Odds"
+        },
+        "percent": "{value}%",
+        "oneIn": "1 in {n}",
+        "rule": "5 of the 15 balls are drawn. Every number of hits pays something; a faint pay returns less than the stake. Pays include your stake and are per round, less a {rate} house edge.",
+        "status": {
+          "ready": "Pick 1 to 5 numbers, then place your bet on the slip.",
+          "waiting": "Waiting for the random number. The balls tumble until it arrives.",
+          "full": "Up to 5 numbers. Take one off to change."
+        },
+        "tile": "{hits}/{picked}",
+        "tileLabel": "{hits} of {picked} hit"
+      },
+      "slip": {
+        "game": "Keno, {numbers}",
+        "none": "Keno, no numbers yet",
+        "allHit": "{count, plural, =1 {Your number drawn} other {All # drawn}}"
+      },
+      "selection": {
+        "empty": {
+          "lead": "Pick a number on the table first.",
+          "body": "Tap 1 to 5 numbers on the board. Each round draws 5 of the 15."
+        }
+      },
+      "receipt": {
+        "between": ", ",
+        "drew": "Drew {balls}. {hits} of {picked} hit.",
+        "drewRounds": "The last round drew {balls}. Hits by round: {list}."
+      }
+    },
+    "plinko": {
+      "head": {
+        "crumb": "All games",
+        "title": "Plinko",
+        "lede": "Chainlink VRF decides every bounce: eight fair lefts or rights. The ball pays what its cup says; the further out, the more."
+      },
+      "table": {
+        "title": "The table",
+        "chance": "Win chance",
+        "outer": "Outer cups",
+        "middle": "Middle cup",
+        "risk": "Risk",
+        "riskName": {
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High"
+        },
+        "riskLabel": "{name} risk",
+        "cups": "What each cup pays, and how often a ball lands there",
+        "percent": "{value}%",
+        "history": "Last results",
+        "noHistory": "No drops yet",
+        "rule": "Every bounce is a fair left or right from Chainlink VRF. Risk changes what the cups pay, never where the ball goes: at every level the outer six cups win. Pays include your stake and are per ball, less a {rate} house edge.",
+        "status": {
+          "ready": "Choose a risk, then place your bet on the slip.",
+          "waiting": "Waiting for the random number. The ball rocks in its cradle until it arrives.",
+          "falling": "The random number is in. The ball falls along the path it chose."
+        },
+        "ball": "Ball {k} of {n}",
+        "tile": "{m}×",
+        "tileLabel": "{m}× cup"
+      },
+      "slip": {
+        "game": "Plinko, {risk, select, low {low} medium {medium} other {high}} risk",
+        "outer": "Outer cups pay"
+      },
+      "receipt": {
+        "between": ", ",
+        "step": ", ",
+        "left": "left",
+        "right": "right",
+        "fell": "Bounced {path} into the {m}× cup.",
+        "fellMany": "The last ball bounced {path} into the {m}× cup. Cups by ball: {list}."
+      }
+    },
+    "coin": {
+      "head": {
+        "crumb": "All games",
+        "title": "Coin toss",
+        "lede": "Call heads or tails. Chainlink VRF flips the coin; if it lands on your call, you get 1.96 times your stake."
+      },
+      "table": {
+        "title": "The table",
+        "chance": "Win chance",
+        "pays": "A match pays",
+        "call": "Your call",
+        "face": {
+          "heads": "Heads",
+          "tails": "Tails"
+        },
+        "spot": "Pays {m}×",
+        "spotLabel": "{face}, pays {m} times the stake",
+        "history": "Last results",
+        "noHistory": "No flips yet",
+        "tile": "{face}",
+        "tileMatch": "{face}, matched your call",
+        "rule": "The coin is fair: Chainlink VRF picks each side half the time. A match pays twice the stake, less a {rate} house edge.",
+        "status": {
+          "ready": "Put your chip on heads or tails, then place the bet on the slip.",
+          "waiting": "Waiting for the random number. The coin spins until it arrives.",
+          "falling": "The random number is in. The coin comes down on the side it chose."
+        },
+        "flip": "Flip {k} of {n}"
+      },
+      "slip": {
+        "game": "Coin toss, {face, select, heads {heads} other {tails}}",
+        "match": "A match pays"
+      },
+      "receipt": {
+        "landed": "Landed {face}. You called {call}.",
+        "landedMany": "Last flip landed {face}. {hits} of {n} flips matched your call."
+      }
+    },
+    "baccarat": {
+      "head": {
+        "crumb": "All games",
+        "title": "Baccarat",
+        "lede": "Back the Player, the Banker or a tie. Chainlink VRF draws every card; the hand closer to nine wins."
+      },
+      "table": {
+        "title": "The table",
+        "chance": "Win chance",
+        "pays": "A win pays",
+        "bets": "Your bet",
+        "side": {
+          "player": "Player",
+          "banker": "Banker",
+          "tie": "Tie"
+        },
+        "hand": {
+          "player": "Player",
+          "banker": "Banker"
+        },
+        "bead": {
+          "player": "P",
+          "banker": "B",
+          "tie": "T"
+        },
+        "spot": "Pays {m}×",
+        "spotLabel": "{side}, pays {m} times the stake, wins {chance}% of hands",
+        "history": "Last results",
+        "rule": "Every card is a fresh draw from Chainlink VRF; suits are for show. Ace counts 1, tens and pictures 0, and only the last digit of a total counts. A tie loses Player and Banker bets. Pays include a {rate} house edge.",
+        "status": {
+          "ready": "Put your chip on Player, Banker or Tie, then place the bet on the slip.",
+          "waiting": "The cards are dealt face down. They turn over when the random number arrives.",
+          "turning": "The random number is in. The cards turn over.",
+          "natural": "{side} has a natural {total}.",
+          "naturals": "Both have a natural: Player {player}, Banker {banker}.",
+          "draws": "{side} draws a third card.",
+          "hand": "Hand {k} of {n}"
+        },
+        "result": "{winner, select, tie {Tie, {player} to {banker}.} player {Player wins, {player} to {banker}.} other {Banker wins, {banker} to {player}.}}"
+      },
+      "slip": {
+        "game": "Baccarat, {side, select, player {Player} banker {Banker} other {Tie}}"
+      },
+      "receipt": {
+        "came": "{result} You backed {side}.",
+        "cameMany": "Last hand: {result} {hits} of {n} hands won.",
+        "last": "Last hand"
+      }
+    },
+    "sicBo": {
+      "head": {
+        "crumb": "All games",
+        "title": "Sic bo",
+        "lede": "Three dice under a glass dome. Pick one area of the layout; Chainlink VRF throws the dice, and every area they make true lights up."
+      },
+      "table": {
+        "title": "The table",
+        "yourBet": "Your bet",
+        "chance": "Win chance",
+        "pays": "A win pays",
+        "eachDie": "{m}× a die",
+        "layout": "The layout: pick one area",
+        "area": "{kind, select, small {Small} big {Big} anyTriple {Any triple} specificTriple {Triple {value}s} specificDouble {Double {value}s} total {Total {value}} singleFace {Single {value}} other {}}",
+        "range": {
+          "small": "4 to 10",
+          "big": "11 to 17",
+          "anyTriple": "Any three alike"
+        },
+        "areaLabel": "{area}, pays {m} times the stake, wins {chance}% of rolls",
+        "singleLabel": "{area}, pays {m} times the stake for each die that shows it, wins {chance}% of rolls",
+        "dice": "{a}, {b}, {c}",
+        "total": "Total {total}",
+        "roll": "Roll {k} of {n}",
+        "history": "Last results",
+        "noHistory": "No rolls yet",
+        "tile": "Rolled {dice}",
+        "tilePaid": "Rolled {dice}, paid",
+        "status": {
+          "ready": "Put your chip on one area of the layout, then place the bet on the slip.",
+          "waiting": "The dome is shaking. The dice settle when the random number arrives.",
+          "falling": "The random number is in. The dice settle and the dome lifts."
+        },
+        "rule": "Three fair dice from Chainlink VRF. Small and Big lose on any triple. A single face pays for every die that shows it: {one}× for one, {two}× for two, {three}× for three. Pays include a {rate} house edge."
+      },
+      "slip": {
+        "game": "Sic bo, {area}",
+        "dice": "{count, plural, =1 {One die} =2 {Two dice} other {Three dice}}"
+      },
+      "receipt": {
+        "rolled": "Rolled {dice}, total {total}. You bet {bet}.",
+        "rolledMany": "Last roll {dice}, total {total}. {hits} of {n} rolls paid.",
+        "came": "Total {total}. You bet {bet}.",
+        "cameMany": "Last roll, total {total}. {hits} of {n} rolls paid."
+      }
     }
   },
   "portfolio": {
@@ -2273,314 +2322,172 @@
       }
     }
   },
-  "marketing": {
-    "errors": {
-      "recentBetsFailed": "Recent activity failed to load"
-    },
-    "format": {
-      "syncing": "Syncing",
-      "awaitingReserveSync": "Awaiting reserve sync",
-      "pending": "Pending",
-      "walletPending": "Wallet pending",
-      "assetFallback": "Asset",
-      "roomFallback": "Room",
-      "placedFallback": "Placed"
-    },
-    "timeAgo": {
-      "now": "just now",
-      "seconds": "{count}s ago",
-      "minutes": "{count}m ago",
-      "hours": "{count}h ago",
-      "days": "{count}d ago"
-    },
+  "home": {
     "hero": {
-      "channel": "On-chain casino",
-      "title": "On-chain games. Verifiable results.",
-      "description": "Casino rooms with Chainlink VRF randomness, public receipts, and payouts that settle straight to your wallet.",
-      "enterCasino": "Enter Casino",
-      "viewBank": "See Bankroll",
-      "scrollHint": "Scroll to live proof",
-      "visual": {
-        "status": "Paid",
-        "wallet": "to wallet",
-        "receipt": "Public receipt",
-        "proof": "Proof"
+      "title": "Every bet prints a receipt.",
+      "lede": "Casino games on Base. Chainlink VRF picks every result, a win pays straight to your wallet, and the receipt stays on-chain where anyone can check it.",
+      "browse": "Look around the games",
+      "preview": {
+        "note": "Betting opens on Base after the audit report is published.",
+        "channel": "Telegram",
+        "join": "Join the channel",
+        "fine": "Also on X: <x>@arbi_game_fi</x>. Not offered in restricted regions.",
+        "dock": "Join on Telegram"
       },
-      "consoleLabel": "Live status",
-      "live": "Live",
-      "metrics": {
-        "freeReserve": "Free reserve",
-        "bankAssets": "Bankroll",
-        "rooms": "Rooms"
+      "testnet": {
+        "note": "Bets on {chain} use test USDC, which has no value. Betting with real USDC opens on Base after the audit report is published.",
+        "play": "Play on testnet",
+        "faucet": "Get test USDC"
       },
-      "proofRows": {
-        "vrf": {
-          "title": "Every result has a receipt",
-          "detail": "Bet ID, VRF request, random hash, and settlement transaction stay public."
-        },
-        "bytecode": {
-          "title": "The house bankroll is visible",
-          "detail": "Payout capacity and protocol fees are read from the live contracts."
-        }
-      },
-      "exploreGames": "Browse the games"
-    },
-    "stats": {
-      "vault": {
-        "label": "Network bankroll",
-        "detail": "Total capital for the selected asset across active Banks — read from the chain."
-      },
-      "turnover": {
-        "label": "Network turnover",
-        "detail": "Lifetime selected-asset stake flow across active Banks — read from the chain."
-      },
-      "protocolFee": {
-        "label": "Network fees",
-        "detail": "Accrued selected-asset protocol fees across active Banks — read from the chain."
-      },
-      "verifiable": "On-chain",
-      "indexed": "Indexed · may lag",
-      "assetContext": "Asset context"
-    },
-    "rooms": {
-      "eyebrow": "All games",
-      "title": "Game rooms. One wallet.",
-      "detail": "Each game settles on its own contract. Pick one and jump in — no signup.",
-      "actionLabel": "See all"
-    },
-    "roomCards": {
-      "dice": {
-        "title": "Dice",
-        "badge": "Precision room",
-        "summary": "Set the target, choose the stake, and step into a fast dice room.",
-        "facts": {
-          "0": "Fast bet",
-          "1": "Public receipt",
-          "2": "Single asset"
-        }
-      },
-      "coinToss": {
-        "title": "Coin Toss",
-        "badge": "Binary room",
-        "summary": "Choose heads or tails and follow the on-chain result.",
-        "facts": {
-          "0": "Quick entry",
-          "1": "Binary play",
-          "2": "Single outcome"
-        }
-      },
-      "roulette": {
-        "title": "Roulette",
-        "badge": "European table",
-        "summary": "Step into a standard European roulette table with a real board, clear bet slip, and readable receipt review.",
-        "facts": {
-          "0": "0-36 table",
-          "1": "Clear slip",
-          "2": "Standard bets"
-        }
-      },
-      "keno": {
-        "title": "Keno",
-        "badge": "Matrix room",
-        "summary": "Pick the board, choose the stake, and keep the draw centered on the room.",
-        "facts": {
-          "0": "Board-first",
-          "1": "Live draw",
-          "2": "Repeat plays"
-        }
-      },
-      "plinko": {
-        "title": "Plinko",
-        "badge": "Arcade board",
-        "summary": "Drop through a compact risk board and reveal the bucket from on-chain randomness.",
-        "facts": {
-          "0": "Risk profiles",
-          "1": "Bucket reveal",
-          "2": "Fast replay"
-        }
-      },
-      "slots": {
-        "title": "Slots",
-        "badge": "Reel room",
-        "summary": "Spin a simple three-symbol room with readable multipliers and a final receipt.",
-        "facts": {
-          "0": "3 reels",
-          "1": "Visible symbols",
-          "2": "Proof receipt"
-        }
-      },
-      "baccarat": {
-        "title": "Baccarat",
-        "badge": "Table room",
-        "summary": "Pick player, banker, or tie and inspect the opened cards after VRF returns.",
-        "facts": {
-          "0": "Card reveal",
-          "1": "Player banker tie",
-          "2": "Final receipt"
-        }
-      },
-      "sic-bo": {
-        "title": "Sic Bo",
-        "badge": "Triple dice",
-        "summary": "Choose a table bet, roll three dice, and review total, triple, and payout.",
-        "facts": {
-          "0": "3 dice",
-          "1": "Total bets",
-          "2": "Opened roll"
-        }
+      "live": {
+        "play": "Play now"
       }
     },
-    "bank": {
-      "eyebrow": "Bankroll reserve",
-      "title": "Reserve ledger before marketing yield.",
-      "description": "Bank balances and reserved liabilities are displayed from protocol reads. The page does not invent APY or hide pending obligations behind a promotional number.",
-      "freeReserve": "Free reserve",
-      "totalBankAssets": "Total bankroll",
-      "releaseDigest": "Build",
-      "inspectBank": "Inspect bankroll"
-    },
-    "activity": {
-      "eyebrow": "Live",
-      "title": "Last few bets",
-      "viewAll": "All activity",
-      "headers": {
-        "player": "Player",
-        "room": "Game",
-        "state": "Status",
-        "age": "When",
-        "payout": "Payout"
+    "receipt": {
+      "label": "Receipt for bet {id}",
+      "bet": "Bet {id}",
+      "where": "{chain}, block {block}",
+      "stampPaid": "Paid to wallet",
+      "stampSettled": "Settled",
+      "net": "Net result",
+      "lines": {
+        "stake": "Stake",
+        "won": "Won",
+        "houseEdge": "House edge, {rate}",
+        "paid": "Paid to wallet",
+        "unused": "Unused stake returned"
       },
-      "empty": "Be the first.",
-      "live": "Live"
-    },
-    "proof": {
-      "traceLabel": "On-chain trace",
-      "proofSurface": "live on-chain",
-      "eyebrow": "How it stays fair",
-      "title": "Every bet leaves a trail you can follow.",
-      "description": "Your wallet, the game, and the randomness are separate contracts. Anyone can replay the same bet from the chain and get the same answer.",
-      "actionLabel": "See receipts"
+      "proof": {
+        "request": "VRF request",
+        "hash": "Random hash",
+        "settled": "Settled in"
+      },
+      "open": "Open this receipt",
+      "reprint": "Print another receipt",
+      "announce": "Bet {id}, {game}. Net result {net} {symbol}.",
+      "caption": "The latest settled bets, wins and losses alike.",
+      "captionTestnet": "The latest settled bets on the testnet, wins and losses alike. Testnet funds have no value.",
+      "loading": "Reading the latest receipts…",
+      "error": "The latest receipts could not be read. Every receipt stays on-chain; try again in a minute.",
+      "empty": "No bet has settled yet. The first one prints here."
     },
     "verify": {
-      "eyebrow": "Open source",
-      "title": "Don't trust us. Verify.",
-      "description": "Every game's rules are a public on-chain function. No hidden knobs: any parameter change is queued publicly for at least 72 hours before it can take effect. Read the exact bytecode and run it yourself.",
-      "sourceNote": "Representative excerpt. The deployed contract is the source of truth — verify the full source on-chain.",
-      "verifyCta": "Verify on explorer"
-    },
-    "footerCta": {
-      "eyebrow": "Ready when you are",
-      "title": "Connect a wallet. Pick a game. Spin.",
-      "description": "Your money stays in your wallet until you place a bet. Wins come back the same way.",
-      "primary": "Start Playing",
-      "secondary": "Browse Games"
-    },
-    "home": {
-      "stats": {
-        "vault": {
-          "label": "Selected-asset bankroll",
-          "detail": "Capital backing payouts for the selected asset — read from the chain."
-        },
-        "turnover": {
-          "label": "Selected-asset turnover",
-          "detail": "Lifetime stake flow for the selected asset — read from the chain."
-        },
-        "protocolFee": {
-          "label": "Selected-asset fees",
-          "detail": "Accrued protocol fees for the selected asset — read from the chain."
-        },
-        "assetContext": "Selected asset"
+      "title": "Check it before you bet",
+      "lede": "None of this asks you to take our word for it. Each line opens the public record.",
+      "results": {
+        "title": "Results",
+        "detail": "Chainlink VRF picks every outcome. Nobody, including us, can choose or redraw it.",
+        "action": "See the randomness contract"
       },
-      "roomCards": {
-        "dice": {
-          "summary": "Set the target and stake, then step into a fast dice room."
-        },
+      "rules": {
+        "title": "Game rules",
+        "detail": "Each game is a verified contract. The payout math is in its source.",
+        "action": "Read a game contract"
+      },
+      "houseEdge": {
+        "title": "House edge",
+        "detail": "Every game keeps {rate} of a win. It is already counted in the multipliers below.",
+        "action": "See where it is set"
+      },
+      "changes": {
+        "title": "Rule changes",
+        "detail": "Every change waits at least 72 hours in a public timelock before it takes effect.",
+        "action": "See the timelock"
+      },
+      "status": {
+        "title": "System status",
+        "detail": "Whether settlement, randomness and the bet index are working right now.",
+        "action": "Open the status page"
+      },
+      "audit": {
+        "title": "Audit",
+        "detail": "The external audit report is published here before betting opens.",
+        "pending": "Not yet published"
+      }
+    },
+    "games": {
+      "title": "Games and what they pay",
+      "lede": "The right side of each stub is the most one bet can return, with the {rate} house edge already counted. The live maximum also depends on the house pool's free capital and is shown before you sign.",
+      "pays": "pays",
+      "upTo": "up to",
+      "note": "One transaction can play up to {rounds} rounds. The quote you sign shows the stake, the multiplier, your win chance and the fees.",
+      "items": {
         "coinToss": {
-          "summary": "Pick heads or tails and resolve a round in seconds."
+          "name": "Coin Toss",
+          "desc": "Heads or tails."
+        },
+        "dice": {
+          "name": "Dice",
+          "desc": "Set a line and pick a side. Win chance from 2% to 97%."
         },
         "roulette": {
-          "summary": "Step into a standard European roulette table with a real board, a clear slip, and readable review."
+          "name": "European Roulette",
+          "desc": "A single-zero wheel."
+        },
+        "baccarat": {
+          "name": "Baccarat",
+          "desc": "Back the player, the banker or a tie."
+        },
+        "sicBo": {
+          "name": "Sic Bo",
+          "desc": "Bet on the roll of three dice."
+        },
+        "slots": {
+          "name": "Slots",
+          "desc": "Three reels. Pairs, triples and triple sevens pay."
+        },
+        "plinko": {
+          "name": "Plinko",
+          "desc": "Choose a risk level and drop the ball through eight rows."
         },
         "keno": {
-          "summary": "Pick numbers, set the stake, and keep the draw centered in the room."
+          "name": "Keno",
+          "desc": "Pick up to five numbers and match the draw."
         }
       }
     },
-    "landing": {
-      "scrollHint": "Explore the games",
-      "bankHint": "Inspect bank balances and reserved funds for the selected network.",
-      "visual": {
-        "status": "Illustration",
-        "wallet": "Your wallet · your transaction history",
-        "receipt": "Receipt preview",
-        "proof": "Settlement",
-        "title": "Every result, traceable.",
-        "request": "Randomness request",
-        "transaction": "Transaction receipt"
-      },
-      "mechanisms": {
-        "rules": {
-          "label": "Game rules",
-          "value": "Open source",
-          "detail": "Review each game’s rules and current fees before placing a bet."
+    "steps": {
+      "title": "How one bet works",
+      "items": [
+        {
+          "title": "Pick a game and an amount",
+          "detail": "You see the multiplier, your win chance and the fees before anything is signed."
         },
-        "randomness": {
-          "label": "Randomness",
-          "value": "Chainlink VRF",
-          "detail": "Follow the randomness request and proof recorded for each bet."
+        {
+          "title": "Sign one transaction",
+          "detail": "Your stake moves into the public house pool contract, and Chainlink is asked for a random number."
         },
-        "receipts": {
-          "label": "Transaction history",
-          "value": "Public receipts",
-          "detail": "Track a bet from placement to its on-chain settlement."
+        {
+          "title": "Get paid, keep the receipt",
+          "detail": "The bet settles when the number arrives. A win pays straight to your wallet in that same transaction."
         }
-      },
-      "steps": {
-        "eyebrow": "How it works",
-        "title": "From your first choice to the final receipt.",
-        "items": {
-          "0": {
-            "title": "Choose a game",
-            "detail": "Explore the games, read the rules, and check the selected network and supported asset."
-          },
-          "1": {
-            "title": "Review, then sign",
-            "detail": "Connect your wallet. Check your stake, payout quote and fees before confirming the transaction."
-          },
-          "2": {
-            "title": "Follow the result",
-            "detail": "Wait for randomness and settlement confirmations, then open the receipt to check the result and payout."
-          }
-        }
-      },
-      "verifyDescription": "Read the game logic and inspect the deployed contract. Payouts also depend on the bet parameters and the protocol’s configured fees.",
-      "activityEyebrow": "Recent activity",
-      "receiptCta": "View receipts",
-      "bank": {
-        "title": "Check the bankroll before you play.",
-        "description": "Balances are read from contracts on the selected network and shown separately for each asset. Unreserved funds are NAV minus amounts reserved for open bets; they are not a payout guarantee.",
-        "freeLabel": "Unreserved funds",
-        "freeDetail": "Selected-asset NAV less reserved obligations, floored at zero.",
-        "loading": "Reading bank balances…",
-        "error": "Bank balances could not be read. Try again or inspect the bankroll directly.",
-        "empty": "No bank balances are available in this release.",
-        "unavailable": "No deployment is available for the selected network.",
-        "retry": "Retry bank balances"
-      }
+      ],
+      "late": "<lead>If the random number never arrives,</lead> you can take your stake back after {wait}. The randomness fee for that request is not returned.",
+      "hours": "{count, plural, one {an hour} other {# hours}}",
+      "minutes": "{count, plural, one {a minute} other {# minutes}}"
     },
-    "preview": {
-      "note": "Betting is closed on this site.",
-      "follow": "Get launch news on Telegram",
-      "footerTitle": "Explore the games while betting is closed.",
-      "footerDescription": "Follow the official channel for updates on betting availability.",
-      "join": "Join on Telegram"
-    },
-    "testnet": {
-      "note": "This is the {chain} testnet. Play with test USDC, which has no monetary value.",
-      "faucet": "Get test USDC",
-      "play": "Play on testnet",
-      "footerTitle": "Try every game with test USDC.",
-      "footerDescription": "Test funds have no value. Tell us on Telegram what breaks or confuses you."
+    "liquidity": {
+      "title": "Or take the other side of every bet",
+      "lede": "Liquidity providers fund the house pool that pays the winners. Before you deposit, here are the three answers that matter.",
+      "earn": {
+        "title": "What you earn",
+        "detail": "A share of the house edge on every settled bet, split across the pool. No return is promised."
+      },
+      "lose": {
+        "title": "What you can lose",
+        "detail": "Your deposit pays the winners, so a run of player wins can cut it, in the worst case to nothing."
+      },
+      "leave": {
+        "title": "How fast you can leave",
+        "detail": "Each deposit unlocks after 24 hours. Then you can withdraw up to the pool's free capital, first come, first served."
+      },
+      "figures": {
+        "label": "House pool in {symbol}",
+        "pool": "In the house pool",
+        "free": "Free to pay winners",
+        "turnover": "Staked since launch"
+      },
+      "more": "How liquidity works"
     }
   },
   "legal": {
@@ -2975,40 +2882,6 @@
         "a": "Open Responsible Gambling from the footer to set a session reminder or to self-exclude for a fixed period. Both are saved in this browser only: self-exclusion does not apply to other browsers, devices or apps. You must be of legal age in your jurisdiction to play."
       }
     ]
-  },
-  "onboarding": {
-    "aria": "Getting started tour",
-    "stepLabel": "Step {current} of {total}",
-    "skip": "Skip",
-    "back": "Back",
-    "next": "Next",
-    "done": "Got it",
-    "steps": {
-      "welcome": {
-        "title": "Welcome to ArbiGameFi",
-        "body": "A quick 30-second tour of how a round works. You can skip anytime."
-      },
-      "wallet": {
-        "title": "Connect your wallet",
-        "body": "Start here. Connect a wallet and pick your network — no signup, no custody."
-      },
-      "stage": {
-        "title": "Pick your bet",
-        "body": "This is the game. Choose your numbers, side, or risk right on the board."
-      },
-      "amount": {
-        "title": "Set your amount",
-        "body": "Enter how much to wager. Your win chance and potential payout update live."
-      },
-      "place": {
-        "title": "Place the bet",
-        "body": "Confirm in your wallet. The round settles automatically once Chainlink VRF returns."
-      },
-      "fairness": {
-        "title": "Verify every result",
-        "body": "After each round you can copy a proof-of-fairness receipt and check it on-chain. That's the whole point."
-      }
-    }
   },
   "statusPage": {
     "metadata": {

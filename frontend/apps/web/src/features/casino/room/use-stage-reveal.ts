@@ -2,17 +2,34 @@
 
 import * as React from "react";
 
-/** How long each game's stage animates a result before the reveal counts as done without its callback. */
-const REVEAL_DURATION_MS: Record<string, number> = {
-  dice: 2_000,
-  "coin-toss": 1_600,
-  roulette: 3_000,
-  plinko: 6_000,
-  slots: 3_400,
-  keno: 4_000,
-  baccarat: 4_200,
-  "sic-bo": 2_100
-};
+/**
+ * How long each game's table shows a result before the reveal counts as done without its callback.
+ * The dice ball is on the first roll 4 s after the number arrives and on each later one 2.42 s
+ * after the last (dice-room/ball-motion.ts); the roulette ball is in its first pocket 4.83 s after
+ * the number and in each later one 4.38 s after the last (roulette-room/wheel-motion.ts); the slot
+ * reels are on their symbols 4.99 s after the number at the latest, and each later round 3.11 s
+ * after the last (slots-room/reel-motion.ts); keno's fifth ball is in the rack 4.5 s after the
+ * number, and each later round's 0.65 s + 2.7 s after the last (keno-room/blower-motion.ts); the
+ * first plinko ball is in its cup 3.58 s after the number and each later one 0.54 s after the last
+ * (plinko-room/drop-motion.ts); the coin lies flat on its first flip 2.4 s after the number and on
+ * each later one 1.45 s after the last (coin-room/flip-motion.ts); baccarat's first hand is marked
+ * 5.13 s after the number at the latest, and each later one 3.82 s after the last
+ * (baccarat-room/deal-motion.ts); sic bo's first roll counts 2.25 s after the number at the latest,
+ * and each later one 2.5 s after the last (sicbo-room/roll-motion.ts). All hold frames or not; the
+ * fallback leaves each some room.
+ */
+function revealDurationMs(gameSlug: string, rounds: number) {
+  const later = Math.max(1, rounds) - 1;
+  if (gameSlug === "dice") return 4_500 + later * 2_500;
+  if (gameSlug === "roulette") return 5_400 + later * 4_400;
+  if (gameSlug === "slots") return 5_500 + later * 3_400;
+  if (gameSlug === "keno") return 5_000 + later * 3_800;
+  if (gameSlug === "plinko") return 4_200 + later * 600;
+  if (gameSlug === "coin-toss") return 2_900 + later * 1_500;
+  if (gameSlug === "baccarat") return 5_500 + later * 3_900;
+  if (gameSlug === "sic-bo") return 2_900 + later * 2_600;
+  return 0;
+}
 
 export type StageReveal = { betId: bigint; phase: "revealing" | "revealed" };
 
@@ -32,9 +49,9 @@ export function useStageReveal() {
   }, []);
 
   const startStageReveal = React.useCallback(
-    (betId: bigint, gameSlug: string) => {
+    (betId: bigint, gameSlug: string, rounds = 1) => {
       clearTimer();
-      const durationMs = REVEAL_DURATION_MS[gameSlug] ?? 0;
+      const durationMs = revealDurationMs(gameSlug, rounds);
       if (durationMs === 0) {
         setStageReveal({ betId, phase: "revealed" });
         return;

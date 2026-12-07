@@ -178,40 +178,6 @@
       "message": "Yaklaşık {minutes} dakikadır oynuyorsunuz. İhtiyaç duyarsanız ara verin."
     }
   },
-  "onboarding": {
-    "aria": "Başlangıç turu",
-    "stepLabel": "Adım {current} / {total}",
-    "skip": "Atla",
-    "back": "Geri",
-    "next": "İleri",
-    "done": "Anladım",
-    "steps": {
-      "welcome": {
-        "title": "ArbiGameFi'ye hoş geldiniz",
-        "body": "Bir turun nasıl işlediğine dair 30 saniyelik hızlı bir tur. İstediğiniz an atlayabilirsiniz."
-      },
-      "wallet": {
-        "title": "Cüzdanınızı bağlayın",
-        "body": "Buradan başlayın. Bir cüzdan bağlayın ve ağınızı seçin — kayıt yok, saklama yok."
-      },
-      "stage": {
-        "title": "Bahsinizi seçin",
-        "body": "Bu oyun. Sayılarınızı, tarafınızı veya riski doğrudan tahtada seçin."
-      },
-      "amount": {
-        "title": "Tutarı belirleyin",
-        "body": "Ne kadar bahis yapacağınızı girin. Kazanma şansınız ve olası ödeme anlık güncellenir."
-      },
-      "place": {
-        "title": "Bahsi yap",
-        "body": "Cüzdanınızda onaylayın. Chainlink VRF yanıt verir vermez tur otomatik olarak sonuçlanır."
-      },
-      "fairness": {
-        "title": "Her sonucu doğrulayın",
-        "body": "Her turdan sonra bir adalet kanıtı kopyalayıp zincir üstünde kontrol edebilirsiniz. Bütün mesele bu."
-      }
-    }
-  },
   "support": {
     "faq": {
       "eyebrow": "Yardım merkezi",
@@ -324,283 +290,172 @@
       }
     }
   },
-  "marketing": {
-    "errors": {
-      "recentBetsFailed": "Son etkinlik yüklenemedi"
-    },
-    "format": {
-      "syncing": "Eşitleniyor",
-      "awaitingReserveSync": "Rezerv eşitlemesi bekleniyor",
-      "pending": "Beklemede",
-      "walletPending": "Cüzdan beklemede",
-      "assetFallback": "Varlık",
-      "roomFallback": "Oda",
-      "placedFallback": "Yapıldı"
-    },
-    "timeAgo": {
-      "now": "az önce",
-      "seconds": "{count}sn önce",
-      "minutes": "{count}dk önce",
-      "hours": "{count}sa önce",
-      "days": "{count}g önce"
-    },
+  "home": {
     "hero": {
-      "channel": "Zincir üstü casino",
-      "title": "Zincir üstü oyunlar. Doğrulanabilir sonuçlar.",
-      "description": "Chainlink VRF rastgeleliği, herkese açık makbuzlar ve doğrudan cüzdanınıza yerleşen ödemelerle casino odaları.",
-      "enterCasino": "Casinoya gir",
-      "viewBank": "Bankroll'u gör",
-      "scrollHint": "Canlı kanıta ilerle",
-      "visual": {
-        "status": "Ödendi",
-        "wallet": "cüzdana",
-        "receipt": "Herkese açık makbuz",
-        "proof": "Kanıt"
+      "title": "Her bahis bir fiş basar.",
+      "lede": "Base üzerinde casino oyunları. Her sonucu Chainlink VRF seçer, kazanç doğrudan cüzdanınıza ödenir ve fiş, herkesin kontrol edebileceği zincirde kalır.",
+      "browse": "Oyunlara göz atın",
+      "preview": {
+        "note": "Bahisler, denetim raporu yayımlandıktan sonra Base üzerinde açılır.",
+        "channel": "Telegram",
+        "join": "Kanala katıl",
+        "fine": "X'te de varız: <x>@arbi_game_fi</x>. Kısıtlı bölgelerde sunulmaz.",
+        "dock": "Telegram'a katıl"
       },
-      "consoleLabel": "Canlı durum",
-      "live": "Canlı",
-      "metrics": {
-        "freeReserve": "Serbest rezerv",
-        "bankAssets": "Bankroll",
-        "rooms": "Odalar"
+      "testnet": {
+        "note": "{chain} üzerindeki bahisler değeri olmayan test USDC ile yapılır. Gerçek USDC ile bahis, denetim raporu yayımlandıktan sonra Base üzerinde açılır.",
+        "play": "Testnet'te oyna",
+        "faucet": "Test USDC al"
       },
-      "proofRows": {
-        "vrf": {
-          "title": "Her sonucun makbuzu var",
-          "detail": "Bahis ID'si, VRF isteği, rastgele hash ve ödeme işlemi herkese açık kalır."
-        },
-        "bytecode": {
-          "title": "House bankroll görünür",
-          "detail": "Ödeme kapasitesi ve protokol ücretleri canlı sözleşmelerden okunur."
-        }
-      },
-      "exploreGames": "Oyunları keşfet"
-    },
-    "stats": {
-      "vault": {
-        "label": "Ağ bankroll'u",
-        "detail": "Seçili varlığın aktif Bank'lerdeki toplam sermayesi — doğrudan zincirden."
-      },
-      "turnover": {
-        "label": "Ağ devri",
-        "detail": "Seçili varlığın aktif Bank'lerdeki ömür boyu bahis akışı — zincirden okunur."
-      },
-      "protocolFee": {
-        "label": "Ağ ücretleri",
-        "detail": "Seçili varlığın aktif Bank'lerde birikmiş protokol ücretleri — zincirden okunur."
-      },
-      "verifiable": "Zincir üstü",
-      "indexed": "İndeksli · gecikebilir",
-      "assetContext": "Varlık bağlamı"
-    },
-    "rooms": {
-      "eyebrow": "Tüm oyunlar",
-      "title": "Oyun odaları. Tek cüzdan.",
-      "detail": "Her oyun kendi sözleşmesinde sonuçlanır. Birini seçin ve girin — kayıt yok.",
-      "actionLabel": "Tümünü gör"
-    },
-    "roomCards": {
-      "dice": {
-        "title": "Zar",
-        "badge": "Hassasiyet odası",
-        "summary": "Hedefi belirleyin, bahsi seçin ve hızlı bir zar odasına girin.",
-        "facts": {
-          "0": "Hızlı bahis",
-          "1": "Herkese açık makbuz",
-          "2": "Tek varlık"
-        }
-      },
-      "coinToss": {
-        "title": "Yazı Tura",
-        "badge": "İkili oda",
-        "summary": "Yazı veya tura seçin ve zincir üstü sonucu takip edin.",
-        "facts": {
-          "0": "Hızlı giriş",
-          "1": "İkili oyun",
-          "2": "Tek sonuç"
-        }
-      },
-      "roulette": {
-        "title": "Rulet",
-        "badge": "Avrupa masası",
-        "summary": "Gerçek bir tahta, net bahis fişi ve okunaklı makbuz incelemesiyle standart bir Avrupa rulet masasına girin.",
-        "facts": {
-          "0": "0-36 masa",
-          "1": "Net fiş",
-          "2": "Standart bahisler"
-        }
-      },
-      "keno": {
-        "title": "Keno",
-        "badge": "Matris odası",
-        "summary": "Tahtayı seçin, bahsi belirleyin ve çekilişi odanın merkezinde tutun.",
-        "facts": {
-          "0": "Önce tahta",
-          "1": "Canlı çekiliş",
-          "2": "Tekrar oyunlar"
-        }
-      },
-      "plinko": {
-        "title": "Plinko",
-        "badge": "Arcade tahtası",
-        "summary": "Kompakt bir risk tahtasından bırakın ve kovayı zincir üstü rastgelelikten açığa çıkarın.",
-        "facts": {
-          "0": "Risk profilleri",
-          "1": "Kova açılışı",
-          "2": "Hızlı tekrar"
-        }
-      },
-      "slots": {
-        "title": "Slot",
-        "badge": "Makara odası",
-        "summary": "Okunaklı çarpanlar ve kesin kanıtla üç sembollü basit bir oda çevirin.",
-        "facts": {
-          "0": "3 makara",
-          "1": "Görünür semboller",
-          "2": "Kanıt makbuzu"
-        }
-      },
-      "baccarat": {
-        "title": "Bakara",
-        "badge": "Masa odası",
-        "summary": "Oyuncu, banko veya berabere seçin ve VRF yanıt verdikten sonra açılan kartları inceleyin.",
-        "facts": {
-          "0": "Kart açılışı",
-          "1": "Oyuncu banko berabere",
-          "2": "Kesin makbuz"
-        }
-      },
-      "sic-bo": {
-        "title": "Sic Bo",
-        "badge": "Üç zar",
-        "summary": "Bir masa bahsi seçin, üç zar atın ve toplamı, üçlüyü ve ödemeyi inceleyin.",
-        "facts": {
-          "0": "3 zar",
-          "1": "Toplam bahisleri",
-          "2": "Açık atış"
-        }
+      "live": {
+        "play": "Hemen oyna"
       }
     },
-    "bank": {
-      "eyebrow": "Bankroll rezervi",
-      "title": "Pazarlama getirisinden önce rezerv defteri.",
-      "description": "Banka bakiyeleri ve rezerve edilmiş yükümlülükler protokol okumalarından gelir. Sayfa APY uydurmaz ve bekleyen yükümlülükleri tanıtım amaçlı bir rakamın arkasına saklamaz.",
-      "freeReserve": "Serbest rezerv",
-      "totalBankAssets": "Toplam bankroll",
-      "releaseDigest": "Build",
-      "inspectBank": "Bankroll'u incele"
-    },
-    "activity": {
-      "eyebrow": "Canlı",
-      "title": "Son bahisler",
-      "viewAll": "Tüm etkinlik",
-      "headers": {
-        "player": "Oyuncu",
-        "room": "Oyun",
-        "state": "Durum",
-        "age": "Ne zaman",
-        "payout": "Ödeme"
+    "receipt": {
+      "label": "{id} numaralı bahsin fişi",
+      "bet": "Bahis {id}",
+      "where": "{chain}, blok {block}",
+      "stampPaid": "Cüzdana ödendi",
+      "stampSettled": "Sonuçlandı",
+      "net": "Net sonuç",
+      "lines": {
+        "stake": "Bahis",
+        "won": "Kazanç",
+        "houseEdge": "Casino avantajı, {rate}",
+        "paid": "Cüzdana ödenen",
+        "unused": "İade edilen kullanılmamış bahis"
       },
-      "empty": "İlk siz olun.",
-      "live": "Canlı"
-    },
-    "proof": {
-      "traceLabel": "Zincir üstü iz",
-      "proofSurface": "zincir üstünde canlı",
-      "eyebrow": "Nasıl adil kalıyor",
-      "title": "Her bahis takip edebileceğiniz bir iz bırakır.",
-      "description": "Cüzdanınız, oyun ve rastgelelik ayrı sözleşmelerdir. Herkes aynı bahsi zincirden yeniden oynatıp aynı yanıtı alabilir.",
-      "actionLabel": "Makbuzları gör"
+      "proof": {
+        "request": "VRF isteği",
+        "hash": "Rastgele hash",
+        "settled": "Sonuçlandığı işlem"
+      },
+      "open": "Bu fişi aç",
+      "reprint": "Başka bir fiş bas",
+      "announce": "Bahis {id}, {game}. Net sonuç {net} {symbol}.",
+      "caption": "Kazanan ve kaybeden, son sonuçlanan bahisler.",
+      "captionTestnet": "Testnet'te kazanan ve kaybeden, son sonuçlanan bahisler. Test fonlarının değeri yoktur.",
+      "loading": "Son fişler okunuyor…",
+      "error": "Son fişler okunamadı. Her fiş zincirde kalır; bir dakika sonra tekrar deneyin.",
+      "empty": "Henüz sonuçlanan bahis yok. İlk fiş burada basılacak."
     },
     "verify": {
-      "eyebrow": "Açık kaynak",
-      "title": "Bize güvenmeyin. Doğrulayın.",
-      "description": "Her oyunun kuralları herkese açık bir zincir üstü fonksiyondur. Gizli düğme yok: her parametre değişikliği yürürlüğe girmeden önce en az 72 saat herkesin görebileceği bir kuyrukta bekler. Tam bytecode'u okuyun ve kendiniz çalıştırın.",
-      "sourceNote": "Temsili bir alıntı. Doğruluğun kaynağı dağıtılmış sözleşmedir — tam kaynağı zincir üstünde doğrulayın.",
-      "verifyCta": "Explorer'da doğrula"
-    },
-    "footerCta": {
-      "eyebrow": "Hazır olduğunuzda",
-      "title": "Cüzdan bağlayın. Oyun seçin. Çevirin.",
-      "description": "Paranız siz bahis yapana kadar cüzdanınızda kalır. Kazançlar aynı yoldan geri gelir.",
-      "primary": "Oynamaya başla",
-      "secondary": "Oyunlara göz at"
-    },
-    "landing": {
-      "scrollHint": "Oyunları keşfet",
-      "bankHint": "Seçili ağdaki banka bakiyelerini ve ayrılmış fonları inceleyin.",
-      "visual": {
-        "status": "Temsili",
-        "wallet": "Cüzdanınız · işlem geçmişiniz",
-        "receipt": "Makbuz önizlemesi",
-        "proof": "Uzlaşma",
-        "title": "Her sonuç izlenebilir.",
-        "request": "Rastgelelik isteği",
-        "transaction": "İşlem makbuzu"
+      "title": "Bahis yapmadan önce kontrol edin",
+      "lede": "Burada hiçbir şey sözümüze güvenmenizi istemez. Her satır kamuya açık kaydı açar.",
+      "results": {
+        "title": "Sonuçlar",
+        "detail": "Her sonucu Chainlink VRF seçer. Biz dahil kimse onu seçemez ya da yeniden çekemez.",
+        "action": "Rastgelelik sözleşmesini gör"
       },
-      "mechanisms": {
-        "rules": {
-          "label": "Oyun kuralları",
-          "value": "Açık kaynak",
-          "detail": "Bahis yapmadan önce her oyunun kurallarını ve güncel ücretlerini inceleyin."
-        },
-        "randomness": {
-          "label": "Rastgelelik",
-          "value": "Chainlink VRF",
-          "detail": "Her bahsin rastgelelik isteğini ve kayıtlı kanıtını takip edin."
-        },
-        "receipts": {
-          "label": "İşlem geçmişi",
-          "value": "Herkese açık makbuzlar",
-          "detail": "Bahsi gönderimden zincir üstü uzlaşmaya kadar takip edin."
-        }
+      "rules": {
+        "title": "Oyun kuralları",
+        "detail": "Her oyun doğrulanmış bir sözleşmedir. Ödeme hesabı kaynak kodundadır.",
+        "action": "Bir oyun sözleşmesini oku"
       },
-      "steps": {
-        "eyebrow": "Nasıl çalışır",
-        "title": "İlk seçimden son makbuza.",
-        "items": {
-          "0": {
-            "title": "Bir oyun seçin",
-            "detail": "Oyunları keşfedin, kuralları okuyun, ağı ve desteklenen varlığı kontrol edin."
-          },
-          "1": {
-            "title": "İnceleyin ve imzalayın",
-            "detail": "Cüzdanı bağlayın. İşlemi onaylamadan önce bahis tutarını, ödeme teklifini ve ücretleri kontrol edin."
-          },
-          "2": {
-            "title": "Sonucu takip edin",
-            "detail": "Rastgelelik ve uzlaşma onaylarını bekleyin. Sonucu ve ödemeyi kontrol etmek için makbuzu açın."
-          }
-        }
+      "houseEdge": {
+        "title": "Casino avantajı",
+        "detail": "Her oyun bir kazancın {rate} kadarını tutar. Aşağıdaki çarpanlara zaten dahildir.",
+        "action": "Nerede ayarlandığını gör"
       },
-      "verifyDescription": "Oyun mantığını okuyun ve dağıtılmış sözleşmeyi inceleyin. Ödemeler ayrıca bahis parametrelerine ve protokolde yapılandırılmış ücretlere bağlıdır.",
-      "activityEyebrow": "Son etkinlik",
-      "receiptCta": "Makbuzları gör",
-      "bank": {
-        "title": "Oynamadan önce bankayı inceleyin.",
-        "description": "Bakiyeler seçili ağın sözleşmelerinden okunur ve her varlık ayrı gösterilir. Ayrılmamış fonlar, net varlıklardan açık bahis rezervlerinin çıkarılmasıyla hesaplanır; ödeme garantisi değildir.",
-        "freeLabel": "Ayrılmamış fonlar",
-        "freeDetail": "Seçili varlığın net değerinden ayrılmış yükümlülükler çıkarılır; en az sıfır gösterilir.",
-        "loading": "Banka bakiyeleri okunuyor…",
-        "error": "Bakiyeler okunamadı. Tekrar deneyin veya bankayı inceleyin.",
-        "empty": "Bu sürümde gösterilecek banka bakiyesi yok.",
-        "unavailable": "Seçili ağda kullanılabilir bir dağıtım yok.",
-        "retry": "Yeniden dene"
+      "changes": {
+        "title": "Kural değişiklikleri",
+        "detail": "Her değişiklik yürürlüğe girmeden önce herkese açık bir zaman kilidinde en az 72 saat bekler.",
+        "action": "Zaman kilidini gör"
+      },
+      "status": {
+        "title": "Sistem durumu",
+        "detail": "Sonuçlandırma, rastgelelik ve bahis dizini şu anda çalışıyor mu.",
+        "action": "Durum sayfasını aç"
+      },
+      "audit": {
+        "title": "Denetim",
+        "detail": "Dış denetim raporu bahisler açılmadan önce burada yayımlanır.",
+        "pending": "Henüz yayımlanmadı"
       }
     },
-    "preview": {
-      "note": "Bu sitede bahisler kapalı.",
-      "follow": "Lansman haberleri Telegram'da",
-      "footerTitle": "Bahisler kapalıyken oyunları inceleyin.",
-      "footerDescription": "Bahislerin açılmasıyla ilgili haberler için resmî kanalı takip edin.",
-      "join": "Telegram'a katıl"
+    "games": {
+      "title": "Oyunlar ve ödedikleri",
+      "lede": "Her koçanın sağ tarafı, {rate} casino avantajı düşülmüş olarak tek bir bahsin döndürebileceği en yüksek tutardır. Anlık üst sınır casino havuzunun serbest sermayesine de bağlıdır ve imzalamadan önce gösterilir.",
+      "pays": "öder",
+      "upTo": "en çok",
+      "note": "Bir işlem en fazla {rounds} tur oynayabilir. İmzaladığınız teklif bahsi, çarpanı, kazanma şansınızı ve ücretleri gösterir.",
+      "items": {
+        "coinToss": {
+          "name": "Yazı Tura",
+          "desc": "Yazı ya da tura."
+        },
+        "dice": {
+          "name": "Zar",
+          "desc": "Bir çizgi belirleyin ve bir taraf seçin. Kazanma şansı %2 ile %97 arası."
+        },
+        "roulette": {
+          "name": "Avrupa Ruleti",
+          "desc": "Tek sıfırlı bir çark."
+        },
+        "baccarat": {
+          "name": "Bakara",
+          "desc": "Oyuncuya, bankaya ya da beraberliğe oynayın."
+        },
+        "sicBo": {
+          "name": "Sic Bo",
+          "desc": "Üç zarın atışına bahis yapın."
+        },
+        "slots": {
+          "name": "Slot",
+          "desc": "Üç makara. İkililer, üçlüler ve üç yedi öder."
+        },
+        "plinko": {
+          "name": "Plinko",
+          "desc": "Bir risk seviyesi seçin ve topu sekiz sıradan bırakın."
+        },
+        "keno": {
+          "name": "Keno",
+          "desc": "En fazla beş sayı seçin ve çekilişi tutturun."
+        }
+      }
     },
-    "testnet": {
-      "note": "Burası {chain} test ağıdır. Parasal değeri olmayan test USDC ile oynayabilirsiniz.",
-      "faucet": "Test USDC al",
-      "play": "Testnet'te oyna",
-      "footerTitle": "Tüm oyunları test USDC ile deneyin.",
-      "footerDescription": "Test fonlarının değeri yoktur. Neyin bozulduğunu ya da kafa karıştırdığını Telegram'da bize bildirin."
+    "steps": {
+      "title": "Bir bahis nasıl işler",
+      "items": [
+        {
+          "title": "Bir oyun ve tutar seçin",
+          "detail": "Herhangi bir şey imzalamadan önce çarpanı, kazanma şansınızı ve ücretleri görürsünüz."
+        },
+        {
+          "title": "Tek bir işlem imzalayın",
+          "detail": "Bahsiniz herkese açık casino havuzu sözleşmesine geçer ve Chainlink'ten rastgele bir sayı istenir."
+        },
+        {
+          "title": "Ödemenizi alın, fişi saklayın",
+          "detail": "Sayı geldiğinde bahis sonuçlanır. Kazanç aynı işlemde doğrudan cüzdanınıza ödenir."
+        }
+      ],
+      "late": "<lead>Rastgele sayı hiç gelmezse,</lead> {wait} sonra bahsinizi geri alabilirsiniz. O isteğin rastgelelik ücreti iade edilmez.",
+      "hours": "{count, plural, one {bir saat} other {# saat}}",
+      "minutes": "{count, plural, one {bir dakika} other {# dakika}}"
+    },
+    "liquidity": {
+      "title": "Ya da her bahsin karşı tarafında olun",
+      "lede": "Likidite sağlayıcıları, kazananlara ödeme yapan casino havuzunu finanse eder. Yatırmadan önce önemli olan üç yanıt burada.",
+      "earn": {
+        "title": "Ne kazanırsınız",
+        "detail": "Sonuçlanan her bahisteki casino avantajından bir pay, havuz genelinde bölüştürülür. Hiçbir getiri vaat edilmez."
+      },
+      "lose": {
+        "title": "Ne kaybedebilirsiniz",
+        "detail": "Yatırdığınız tutar kazananlara ödeme yapar; oyuncuların art arda kazanması onu azaltabilir, en kötü durumda sıfıra indirebilir."
+      },
+      "leave": {
+        "title": "Ne kadar hızlı çıkabilirsiniz",
+        "detail": "Her yatırım 24 saat sonra kilitten çıkar. Sonra havuzun serbest sermayesine kadar, ilk gelen ilk alır usulüyle çekebilirsiniz."
+      },
+      "figures": {
+        "label": "{symbol} casino havuzu",
+        "pool": "Casino havuzunda",
+        "free": "Kazananlara ödemeye hazır",
+        "turnover": "Açılıştan beri yatırılan bahis"
+      },
+      "more": "Likidite nasıl işler"
     }
   },
   "legal": {
@@ -1194,16 +1049,6 @@
         "baccarat": "Bakara",
         "sicBo": "Sic Bo"
       },
-      "shell": {
-        "liveModule": "Canlı oyun",
-        "houseEdge": "Casino avantajı",
-        "maxPayout": "Maks. ödeme",
-        "maxBet": "Maks. bahis",
-        "selectBetFirst": "Önce seçim",
-        "noCapacity": "Kapasite yok",
-        "testnetModule": "Testnet",
-        "previewModule": "Önizleme"
-      },
       "empty": {
         "moduleNotFound": "Oyun bulunamadı",
         "gameNotFound": "Oyun bulunamadı."
@@ -1211,379 +1056,7 @@
       "warnings": {
         "vrfTimeout": "Çekiliş bekleniyor... rastgelelik test ağlarında 30-120s sürebilir."
       },
-      "stage": {
-        "loading": "Masa yükleniyor",
-        "coin": {
-          "awaitingSelection": "Taraf seçimi bekleniyor",
-          "selected": "{side} seçildi",
-          "waitingVrf": "Çekiliş bekleniyor..."
-        },
-        "plinko": {
-          "board": "Plinko tahtası",
-          "dropZone": "Riski ayarla ve bırak",
-          "waitingVrf": "Çekiliş bekleniyor...",
-          "revealing": "Tahtadan düşüyor...",
-          "slot": "Kova {slot}",
-          "risk": "Risk: {risk}"
-        },
-        "slots": {
-          "ready": "Kazanmak için 3 sembol eşle",
-          "spinning": "Çekiliş bekleniyor...",
-          "result": "{symbols}",
-          "classic": "Klasik profil"
-        },
-        "baccarat": {
-          "ready": "Oyuncu, banko veya beraberliğe bahis yap",
-          "dealing": "Çekiliş bekleniyor...",
-          "result": "{side} kazanır",
-          "selected": "Seçilen: {side}"
-        },
-        "sicBo": {
-          "ready": "Bir Sic Bo masa bahsi seç",
-          "rolling": "Çekiliş bekleniyor...",
-          "opened": "Zarlar açıldı: {dice}",
-          "total": "Toplam",
-          "triple": "Üçlü",
-          "result": "Sonuç"
-        }
-      },
-      "history": {
-        "recent": {
-          "rolls": "SON ATIŞLAR",
-          "numbers": "SON SAYILAR",
-          "draws": "SON ÇEKİLİŞLER",
-          "buckets": "SON KOVALAR",
-          "slots": "SON DÖNÜŞLER",
-          "hands": "SON ELLER",
-          "dice": "SON ZARLAR",
-          "flips": "SON ATIŞLAR"
-        },
-        "states": {
-          "settled": "ÖDENDİ",
-          "refunded": "İADE",
-          "vrfReady": "VRF HAZIR",
-          "placed": "BAHİS",
-          "voided": "GEÇERSİZ"
-        },
-        "empty": "İlk oyun bekleniyor..."
-      },
-      "betPanel": {
-        "walletBalance": "Cüzdan bakiyesi",
-        "asset": "Bahis varlığı",
-        "limits": {
-          "maxBet": "Maks. bahis",
-          "poolPayout": "Havuz öder"
-        },
-        "syncing": "Eşitleniyor...",
-        "notConnected": "Bağlı değil",
-        "walletGate": {
-          "title": "Bahis yapmak için cüzdanı bağlayın",
-          "detail": "Oda ayarlarını şimdi belirleyin. Bahis yalnızca cüzdanınız bağlandıktan sonra imzalanır."
-        },
-        "amount": {
-          "label": "Bahis tutarı",
-          "aria": "Bahis tutarı",
-          "min": "Min",
-          "max": "Maks"
-        },
-        "rolls": {
-          "label": "Atışlar",
-          "total": "Toplam: {amount} {symbol}",
-          "aria": "Atış sayısı",
-          "limit": "Bu oyunda pozisyon başına en fazla {count} tur",
-          "loadingLimit": "Bu oyunun tur sınırı okunuyor"
-        },
-        "advanced": {
-          "label": "Gelişmiş",
-          "stopGain": "Kâr durdur ({symbol})",
-          "stopLoss": "Zarar durdur ({symbol})",
-          "offPlaceholder": "0 = kapalı",
-          "help": "Çoklu atış turları için isteğe bağlı otomatik durdurma kuralları. Devre dışı bırakmak için 0.",
-          "stopGainHelp": "Toplam kâr bu tutara ulaşınca durur.",
-          "stopLossHelp": "Toplam zarar bu tutara ulaşınca durur.",
-          "gainStop": "+{amount} {symbol} kârda durdur",
-          "lossStop": "{amount} {symbol} zararda durdur"
-        },
-        "summary": {
-          "multiplier": "Çarpan",
-          "winChance": "Kazanma şansı",
-          "expectedPayout": "Olası ödeme"
-        },
-        "placeBet": {
-          "connectWallet": "CÜZDAN BAĞLA",
-          "failedRetry": "İŞLEM BAŞARISIZ - TEKRAR DENE",
-          "roundInProgress": "TUR DEVAM EDİYOR",
-          "betMined": "BAHİS BLOKTA...",
-          "signing": "İMZALANIYOR / BAHİS...",
-          "reduceAmount": "TUTARI AZALT",
-          "increaseAmount": "Increase bet amount",
-          "selectToBet": "BAHİS SEÇİN",
-          "approveThenPlace": "ONAYLA, SONRA BAHİS YAP",
-          "preparing": "TUR HAZIRLANIYOR...",
-          "placeBet": "BAHİS YAP",
-          "revealing": "Açılıyor..."
-        },
-        "maxSummary": "Tur başına {perRound} · toplam {total}"
-      },
-      "roundStatus": {
-        "title": "Tur durumu",
-        "phases": {
-          "loadingQuote": {
-            "label": "VRF ücreti tahmin ediliyor",
-            "detail": "Bahis yapmadan önce güncel rastgelelik ücreti okunuyor.",
-            "status": "Tahmin ediliyor"
-          },
-          "waitingVrf": {
-            "label": "Çekiliş bekleniyor",
-            "detail": "Bahis zincire yazıldı. Sonucu açmak için doğrulanabilir rastgelelik bekleniyor.",
-            "status": "Çekiliş bekleniyor"
-          },
-          "timeoutSoft": {
-            "label": "Çekiliş normalden uzun sürüyor",
-            "detail": "Tur hâlâ güvende. Chainlink isteği yerine getirirken bu sayfayı açık tutun.",
-            "status": "Bekleniyor"
-          },
-          "placing": {
-            "label": "Bahis yapılıyor",
-            "detail": "Gerekirse onaylayın, sonra bahsi imzalayın. İşlem bloğa girince tur başlar.",
-            "status": "Yapılıyor"
-          },
-          "settling": {
-            "label": "Sonuç açıklandı",
-            "detail": "Sayılar açık. Kazancınız ödeniyor.",
-            "status": "Ödeniyor"
-          },
-          "manualSettleOffered": {
-            "label": "Ödeme yavaş",
-            "detail": "Ödeme gecikti. Yedek olarak bu sonucu manuel ödeyebilirsiniz.",
-            "status": "Manuel ödeme sunuldu"
-          },
-          "settled": {
-            "label": "Tur ödendi",
-            "detail": "Ödeme zincir üstünde onaylandı. Nihai sonuç kanıtı hazırlanıyor.",
-            "status": "Ödendi"
-          },
-          "refundable": {
-            "label": "İade mümkün",
-            "detail": "VRF, protokol zaman aşımından önce tamamlanmadı. Bahsi iade edebilirsiniz.",
-            "status": "İade edilebilir"
-          },
-          "resultUnbooked": {
-            "status": "Ödeme bekliyor"
-          },
-          "failed": {
-            "label": "Tur izleyici başarısız",
-            "detail": "RPC sağlayıcısından en son tur durumu okunamadı.",
-            "status": "Başarısız"
-          },
-          "ready": {
-            "label": "Hazır",
-            "detail": "Tek tık gerekirse onaylar, bahsi yapar ve ödemeyi izler.",
-            "status": "Hazır"
-          },
-          "voided": {
-            "status": "Bahis tutarı iade edildi"
-          }
-        },
-        "metrics": {
-          "vrfEstimate": "VRF tahmini",
-          "betId": "Bahis kimliği",
-          "vrfRequest": "VRF isteği"
-        },
-        "actions": {
-          "settleResult": "Sonucu öde",
-          "refundStake": "Bahsi iade et"
-        },
-        "steps": {
-          "place": "Bahis",
-          "random": "Rastgele",
-          "settle": "Ödeme",
-          "result": "Sonuç"
-        },
-        "pendingSettlement": {
-          "body": "Çekiliş sonucu geldi ama bu bahis henüz ödenmedi. Ödeme başarısız olmaya devam ederse bahis kendi sayfasında geçersiz kılınabilir ve bahis tutarınız iade edilir.",
-          "notice": "#{betId} numaralı bahsin çekiliş sonucu geldi ama henüz ödenmedi. Oynamaya devam edebilirsiniz; ödemesi başarısız olmaya devam ederse bahis kendi sayfasında geçersiz kılınabilir ve bahis tutarınız iade edilir.",
-          "link": "Bahis ayrıntılarını aç"
-        }
-      },
-      "selection": {
-        "dice": {
-          "rollUnder": "Hedef veya altı",
-          "rollOver": "Üstünde",
-          "targetRange": "Hedef aralığı",
-          "targetAria": "Zar hedefi",
-          "target": "Hedef",
-          "multiplier": "Çrpn",
-          "winChance": "Kazanç",
-          "roll": "At"
-        },
-        "roulette": {
-          "bets": "Bahisler",
-          "clearAll": "Tümünü temizle",
-          "empty": "Bahis yok. Bahis yapmak için çuhaya tıklayın.",
-          "labels": {
-            "firstDozen": "1. düzine",
-            "secondDozen": "2. düzine",
-            "thirdDozen": "3. düzine",
-            "even": "Çift",
-            "red": "Kırmızı",
-            "black": "Siyah",
-            "odd": "Tek",
-            "firstColumn": "Sütun 1 (2:1)",
-            "secondColumn": "Sütun 2 (2:1)",
-            "thirdColumn": "Sütun 3 (2:1)",
-            "column": "2:1"
-          }
-        },
-        "coin": {
-          "selectFace": "Taraf seç",
-          "heads": "Yazı",
-          "tails": "Tura"
-        },
-        "keno": {
-          "spotsLabel": "/ 5 sayı",
-          "hits": "{hits} isabet",
-          "autoPick": "Otomatik seç",
-          "clear": "Temizle",
-          "empty": "Sayı seçilmedi. Seçmek için ızgaraya tıklayın."
-        },
-        "plinko": {
-          "riskProfile": "Risk profili",
-          "low": "Düşük",
-          "medium": "Orta",
-          "high": "Yüksek",
-          "lowDetail": "Daha düz tahta",
-          "mediumDetail": "Dengeli risk",
-          "highDetail": "Uç kovalar"
-        },
-        "baccarat": {
-          "betOn": "Bahis",
-          "player": "Oyuncu",
-          "banker": "Banko",
-          "tie": "Beraberlik"
-        },
-        "sicBo": {
-          "betType": "Bahis türü",
-          "face": "Yüz",
-          "total": "Toplam",
-          "kinds": {
-            "small": "Küçük",
-            "big": "Büyük",
-            "anyTriple": "Herhangi üçlü",
-            "specificTriple": "Belirli üçlü",
-            "total": "Tam toplam",
-            "specificDouble": "Belirli çift",
-            "singleFace": "Tek yüz"
-          }
-        },
-        "slots": {
-          "profiles": {
-            "classic": "Klasik 3 makara"
-          },
-          "symbols": {
-            "0": "Kiraz",
-            "1": "Limon",
-            "2": "Çan",
-            "3": "Elmas",
-            "4": "Taç",
-            "5": "Yıldız",
-            "6": "Bar",
-            "7": "Yedi"
-          },
-          "yes": "Evet",
-          "no": "Hayır"
-        }
-      },
       "result": {
-        "title": "Bahis detayları",
-        "outcomes": {
-          "refunded": {
-            "label": "Bahis iade edildi",
-            "detail": "VRF zaman aşımından sonra iade yolu bahsi geri verdi."
-          },
-          "win": {
-            "label": "Bahis kazanıldı",
-            "detail": "Tur zincir üstünde ödendi ve ödeme onaylandı."
-          },
-          "winPending": {
-            "label": "Bahis kazanıldı",
-            "detail": "VRF sonucu açıklandı. Ödeme hâlâ beklemede."
-          },
-          "returned": {
-            "label": "Bahis iade edildi",
-            "detail": "Ödenen tutar bahse eşit."
-          },
-          "returnedPending": {
-            "label": "Bahis iade edildi",
-            "detail": "VRF sonucu açıklandı. Ödeme onayı hâlâ beklemede."
-          },
-          "loss": {
-            "label": "Bahis kaybedildi",
-            "detail": "Tur zincir üstünde net ödeme olmadan ödendi."
-          },
-          "lossPending": {
-            "label": "Bahis kaybedildi",
-            "detail": "VRF sonucu açıklandı. Nihai ödeme hâlâ beklemede."
-          },
-          "revealed": {
-            "label": "Sonuç açıklandı",
-            "detail": "Açılan sayılar VRF'ten geldi. Ödeme hâlâ beklemede."
-          },
-          "voided": {
-            "label": "Bahis tutarı iade edildi",
-            "detail": "Sonuç alındı ancak bahis sonuçlandırılamadı; bu yüzden bahis tutarınız size talep edilebilir bakiye olarak iade edildi. VRF ücreti iade edilmez."
-          }
-        },
-        "sections": {
-          "gameResult": "Oyun sonucu",
-          "fairnessData": "Adalet verisi"
-        },
-        "facts": {
-          "status": "Durum",
-          "player": "Oyuncu",
-          "multiplier": "Çarpan",
-          "betAmount": "Bahis tutarı",
-          "payout": "Toplam iade edilen",
-          "expectedPayout": "Olası ödeme",
-          "pending": "Beklemede",
-          "betId": "Bahis kimliği",
-          "refund": "İade",
-          "requestId": "İstek kimliği",
-          "netResult": "Net sonuç",
-          "randomHash": "Rastgele hash",
-          "settlementTx": "Ödeme işlemi",
-          "resolvedTime": "Çözülme zamanı",
-          "vrfFee": "Rastgele sayı ücreti",
-          "diceTarget": "Zar hedefi",
-          "diceNumber": "Çıkan sayı",
-          "coinChoice": "Seçilen taraf",
-          "coinDrawn": "Çıkan taraf",
-          "rouletteBet": "Rulet bahsi",
-          "rouletteWinningNumber": "Kazanan sayı",
-          "kenoPicked": "Seçilen sayılar",
-          "kenoDrawn": "Çekilen sayılar",
-          "kenoHits": "İsabetler",
-          "plinkoRisk": "Risk profili",
-          "plinkoSlot": "Kova",
-          "plinkoPath": "Yol",
-          "plinkoMultiplier": "Kova çarpanı",
-          "slotsProfile": "Profil",
-          "slotsSymbols": "Çıkan semboller",
-          "slotsMultiplier": "Makara çarpanı",
-          "slotsJackpot": "Jackpot",
-          "baccaratChoice": "Seçilen taraf",
-          "baccaratWinner": "Kazanan taraf",
-          "baccaratPlayerTotal": "Oyuncu toplamı",
-          "baccaratBankerTotal": "Banko toplamı",
-          "baccaratPlayerCards": "Oyuncu kartları",
-          "baccaratBankerCards": "Banko kartları",
-          "sicBoBet": "Sic Bo bahsi",
-          "sicBoDice": "Açılan zarlar",
-          "sicBoTotal": "Toplam",
-          "sicBoTriple": "Üçlü",
-          "sicBoMultiplier": "Atış çarpanı",
-          "returnedStake": "İade edilen bahis tutarı"
-        },
         "actions": {
           "close": "Kapat",
           "playAgain": "Tekrar oyna",
@@ -1649,117 +1122,7 @@
         }
       },
       "audit": {
-        "loading": "Denetim akışı yükleniyor",
-        "headers": {
-          "timestampAuth": "Zaman / Auth",
-          "submodule": "Oyun",
-          "wagerParameters": "Bahis parametreleri",
-          "settlementState": "Ödeme durumu",
-          "audit": "Denetim"
-        },
-        "selection": "{game} seçimi",
-        "amountAndId": "{amount} {asset} - ID: {id}",
-        "openAudit": "{betId} bahsinin denetimini aç",
-        "empty": {
-          "title": "Değiştirilemez denetim akışı",
-          "description": "Zincir üstü işlem yayını bekleniyor..."
-        },
-        "tabs": {
-          "live": "Canlı bahisler",
-          "mine": "Bahislerim",
-          "top": "En çok kazananlar",
-          "info": "Oyun bilgisi",
-          "leaderboard": "Sıralama",
-          "analytics": "Analitik"
-        },
-        "columns": {
-          "time": "Zaman",
-          "player": "Oyuncu",
-          "stake": "Bahis",
-          "multiplier": "Çarpan",
-          "payout": "Ödeme",
-          "state": "Durum",
-          "bet": "Bahis",
-          "coverage": "Şans / koşul",
-          "winChance": "Kazanma şansı",
-          "bets": "Bahisler",
-          "volume": "Hacim"
-        },
-        "emptyStates": {
-          "live": "Henüz bahis yok — ilk oynayan siz olun.",
-          "mine": "Bu oyunu henüz oynamadınız.",
-          "top": "Bu ağda henüz sıralanan kazanç yok.",
-          "connectWallet": "Geçmişinizi görmek için cüzdanı bağlayın."
-        },
-        "viewBet": "{betId} bahsini gör",
-        "houseEdgeLabel": "Casino avantajı",
-        "maxMultiplier": "en fazla {multiplier}",
-        "howToPlayLabel": "Nasıl çalışır",
-        "betTypesLabel": "Bahis türleri",
-        "justNow": "az önce",
-        "minutesAgo": "{n}dk önce",
-        "hoursAgo": "{n}sa önce",
-        "daysAgo": "{n}g önce",
-        "filters": {
-          "all": "Tümü",
-          "pending": "Bekleyen",
-          "won": "Kazanan",
-          "lost": "Kaybeden",
-          "refunded": "İade edilen",
-          "voided": "Geçersiz kılınan"
-        },
-        "stateLabel": {
-          "won": "Kazanıldı",
-          "lost": "Kaybedildi",
-          "pending": "Beklemede",
-          "settled": "Ödendi",
-          "cancelled": "İade edildi",
-          "voided": "Geçersiz kılındı"
-        },
-        "openOnExplorer": "İşlemi blok gezgininde aç",
-        "openOnExplorerWithChain": "{chain} gezgininde aç",
-        "newActivityBadge": "{n} yeni",
-        "onChain": "{chain} ağında",
-        "leaderboard": {
-          "title": "Sıralama",
-          "empty": "Bu ağda henüz sıralanan oyuncu yok.",
-          "scope": "Hacme göre sıralandı",
-          "scopeTopWin": "Ödeme çarpanına göre sıralandı",
-          "views": {
-            "turnover": "Hacme göre",
-            "topWin": "En çok kazananlar"
-          },
-          "you": "Sen",
-          "yourPosition": "Senin sıran"
-        },
-        "analytics": {
-          "empty": "Bu ağda henüz analitik yok.",
-          "volume": "Hacim",
-          "bets": "Bahisler",
-          "players": "Oyuncular",
-          "settled": "Ödendi",
-          "rtp": "RTP",
-          "wagered": "Toplam bahis",
-          "payout": "Toplam ödeme",
-          "transactions": "İşlemler",
-          "won": "Kazanan",
-          "gainRatio": "Kazanma oranı",
-          "trend": "7 günlük hacim",
-          "trendWindow": "Zincir üzerindeki bahis zamanına göre günlük ciro",
-          "bestEffort": "İndekslenmiş · yaklaşık",
-          "views": {
-            "game": "Bu oyun",
-            "all": "Tüm oyunlar"
-          },
-          "windowLabel": "Zaman aralığı",
-          "windows": {
-            "all": "Tümü",
-            "d1": "24s",
-            "d7": "7g",
-            "d30": "30g"
-          }
-        },
-        "infoFormulaNote": "Kazanma şansı olay olasılığıdır. Gösterilen çarpanlar mevcut kasa avantajı düşüldükten sonraki oyuncu ödemeleridir."
+        "loading": "Denetim akışı yükleniyor"
       },
       "errors": {
         "quoteFailed": "VRF ücreti tahmin edilemedi.",
@@ -1777,219 +1140,7 @@
         "kenoSelectionInvalid": "1 ile 15 arasında 1 ila 5 Keno sayısı seçin.",
         "mainnetRiskInDisabled": "Casino ana ağ bahisleri, frontend erişim onayı tamamlanana kadar devre dışı.",
         "invalidCasinoPool": "Seçili varlık havuzu kullanılamıyor. Başka bir varlık seçin.",
-        "noActiveCasinoPool": "Şu anda bu ağda aktif casino oyunu yok.",
-        "unexpected": "Beklenmeyen bir hata oluştu."
-      },
-      "gameInfo": {
-        "roulette": {
-          "tagline": "Avrupa ruleti — 37 cep, her dönüş Chainlink VRF ile zincir üstünde imzalanır.",
-          "bets": [
-            {
-              "key": "straight",
-              "label": "Düz bahis (tek sayı)",
-              "coverage": "1 sayı",
-              "multiplier": "36×"
-            },
-            {
-              "key": "redBlack",
-              "label": "Kırmızı / Siyah",
-              "coverage": "18 sayı",
-              "multiplier": "2×"
-            },
-            {
-              "key": "evenOdd",
-              "label": "Çift / Tek",
-              "coverage": "18 sayı",
-              "multiplier": "2×"
-            },
-            {
-              "key": "lowHigh",
-              "label": "1–18 / 19–36",
-              "coverage": "18 sayı",
-              "multiplier": "2×"
-            },
-            {
-              "key": "dozen",
-              "label": "Düzine (1./2./3.)",
-              "coverage": "12 sayı",
-              "multiplier": "3×"
-            },
-            {
-              "key": "column",
-              "label": "Sütun (2:1)",
-              "coverage": "12 sayı",
-              "multiplier": "3×"
-            }
-          ]
-        },
-        "dice": {
-          "tagline": "1 ile 100 arasında bir sayı gelir. Kaydırıcıyla 2 ile 98 arasında bir hedef seçin. Alt bahsi hedefe eşit veya daha küçük sayıda, üst bahsi yalnızca hedeften büyük sayıda kazanır.",
-          "payoutNote": "Çarpanlar kesintiden önceki brüt değerlerdir. Kazanılan her turun ödemesi aşağı yuvarlanır. Kasa kesintisi toplam brüt ödeme üzerinden bir kez hesaplanır.",
-          "bets": [
-            {
-              "key": "under",
-              "label": "Hedef veya altı",
-              "coverage": "1 … hedef",
-              "multiplier": "100 / hedef"
-            },
-            {
-              "key": "over",
-              "label": "Hedefin üstünde",
-              "coverage": "hedef + 1 … 100",
-              "multiplier": "100 / (100 − hedef)"
-            }
-          ]
-        },
-        "coin-toss": {
-          "tagline": "Saf 50/50. Bir taraf seçin; tek bir Chainlink VRF çekilişi karar verir.",
-          "bets": [
-            {
-              "key": "heads",
-              "label": "Yazı",
-              "coverage": "2 sonuçtan 1'i",
-              "multiplier": "1,96×"
-            },
-            {
-              "key": "tails",
-              "label": "Tura",
-              "coverage": "2 sonuçtan 1'i",
-              "multiplier": "1,96×"
-            }
-          ]
-        },
-        "keno": {
-          "tagline": "15'lik bir panodan 1-5 sayı seçin. Sözleşme 5 çeker; daha çok eşleşin, daha çok kazanın.",
-          "bets": [
-            {
-              "key": "p1",
-              "label": "1 sayı seç",
-              "coverage": "5'ten 1 eşleşme",
-              "multiplier": "2,97×"
-            },
-            {
-              "key": "p2",
-              "label": "2 sayı seç",
-              "coverage": "İkisi de eşleşti",
-              "multiplier": "maks. 8,91×"
-            },
-            {
-              "key": "p3",
-              "label": "3 sayı seç",
-              "coverage": "3'ü de eşleşti",
-              "multiplier": "maks. 26,7×"
-            },
-            {
-              "key": "p4",
-              "label": "4 sayı seç",
-              "coverage": "4'ü de eşleşti",
-              "multiplier": "maks. 91×"
-            },
-            {
-              "key": "p5",
-              "label": "5 sayı seç",
-              "coverage": "5'i de eşleşti",
-              "multiplier": "maks. 500,5×"
-            }
-          ]
-        },
-        "plinko": {
-          "tagline": "Topu 9 sıralı çivi alanından bırakın. Dış kovalar daha çok öder; risk profili eğriyi belirler.",
-          "bets": [
-            {
-              "key": "low",
-              "label": "Düşük risk",
-              "coverage": "Daha düz eğri",
-              "multiplier": "maks. 1,53×"
-            },
-            {
-              "key": "medium",
-              "label": "Orta risk",
-              "coverage": "Dengeli eğri",
-              "multiplier": "maks. 8,27×"
-            },
-            {
-              "key": "high",
-              "label": "Yüksek risk",
-              "coverage": "Ağır kuyruk",
-              "multiplier": "maks. 24,6×"
-            }
-          ]
-        },
-        "slots": {
-          "tagline": "3 makaralı klasik. 64x için üst sembolü üçlü eşleyin.",
-          "bets": [
-            {
-              "key": "classic",
-              "label": "Klasik profil",
-              "coverage": "5×5×5 makara ağırlıkları",
-              "multiplier": "maks. 64×"
-            }
-          ]
-        },
-        "baccarat": {
-          "tagline": "Oyuncu, Banko veya Beraberlik üzerine bahis yapın. Beraberlikte yalnızca Beraberlik bahsi kazanır. Eli yeniden hesaplarken beşinci rastgele sayı Oyuncuya, altıncı sayı Bankoya ayrılır. Oyuncu kart çekmese de Banko altıncı sayıyı kullanır.",
-          "bets": [
-            {
-              "key": "player",
-              "label": "Oyuncu",
-              "coverage": "≈ %44,6",
-              "multiplier": "2,24×"
-            },
-            {
-              "key": "banker",
-              "label": "Banko",
-              "coverage": "≈ %45,8",
-              "multiplier": "2,18×"
-            },
-            {
-              "key": "tie",
-              "label": "Beraberlik",
-              "coverage": "≈ %9,5",
-              "multiplier": "10,48×"
-            }
-          ]
-        },
-        "sic-bo": {
-          "tagline": "Üç zar. Küçük/büyük, üçlü, çift, tek yüz veya toplam seçin.",
-          "bets": [
-            {
-              "key": "smallBig",
-              "label": "Küçük (4–10) / Büyük (11–17)",
-              "coverage": "48.6%",
-              "multiplier": "2,06×"
-            },
-            {
-              "key": "anyTriple",
-              "label": "Herhangi üçlü",
-              "coverage": "2.78%",
-              "multiplier": "36×"
-            },
-            {
-              "key": "specificTriple",
-              "label": "Belirli üçlü",
-              "coverage": "0.46%",
-              "multiplier": "216×"
-            },
-            {
-              "key": "specificDouble",
-              "label": "Belirli çift",
-              "coverage": "7.41%",
-              "multiplier": "13.5×"
-            },
-            {
-              "key": "singleFace",
-              "label": "Tek yüz (1–6)",
-              "coverage": "≈ 42%",
-              "multiplier": "6×'e kadar"
-            },
-            {
-              "key": "total",
-              "label": "Toplam (4–17)",
-              "coverage": "değişir",
-              "multiplier": "değişir"
-            }
-          ]
-        }
+        "noActiveCasinoPool": "Şu anda bu ağda aktif casino oyunu yok."
       },
       "poolStatus": {
         "full": "Havuz açık pozisyon sınırına ulaştı. Mevcut bir bahis sonuçlandırıldıktan sonra yenileyin.",
@@ -2036,6 +1187,759 @@
       },
       "lpDescription": "Base ana ağındaki 1 numaralı havuz USDC likidite yatırımlarını kabul ediyor. Ana ağda bahisler kapalı. Base Sepolia’da test USDC ile oynayabilirsiniz.",
       "playOnSepolia": "Base Sepolia’da oyna"
+    },
+    "table": {
+      "strip": {
+        "preview": "Önizleme. Bahisler, denetim raporu yayımlandıktan sonra Base üzerinde açılır.",
+        "testnet": "{chain} test ağı. Test {symbol} tokenlarının değeri yoktur."
+      },
+      "slip": {
+        "label": "Bahis kuponu",
+        "title": "Kupon",
+        "ifWin": "Kazanırsanız",
+        "eachWin": "Her kazanç öder",
+        "total": "Toplam bahis",
+        "fee": "Rastgelelik ücreti",
+        "feeUpTo": "en fazla {fee}",
+        "rounds": "Tur",
+        "fewer": "Bir tur az",
+        "more": "Bir tur fazla",
+        "stake": "Bahis",
+        "stakePer": "Tur başına bahis",
+        "half": "Yarı",
+        "double": "İki katı",
+        "max": "Maks. {amount}",
+        "maxUnknown": "Maks.",
+        "balance": "Bakiye {amount} {symbol}.",
+        "connectHint": "Bakiyenizi burada görmek için bir cüzdan bağlayın.",
+        "gameRounds": "{game}, {rounds} tur"
+      },
+      "action": {
+        "telegram": "Telegram'a katıl",
+        "connect": "Cüzdan bağla",
+        "switchNetwork": "{chain} ağına geç",
+        "signing": {
+          "prepare": {
+            "label": "Bahis kontrol ediliyor",
+            "sub": "Cüzdan açılmadan önce"
+          },
+          "one": {
+            "label": "Cüzdanda onaylayın",
+            "sub": "Ardından bahis yapılır"
+          },
+          "allow": {
+            "label": "Cüzdanda {symbol} izni verin",
+            "sub": "Adım 1 / 2"
+          },
+          "bet": {
+            "label": "Cüzdanda bahsi onaylayın",
+            "sub": "Adım 2 / 2"
+          }
+        },
+        "poolLoading": "Casino havuzu okunuyor",
+        "checkAgain": "Tekrar kontrol et",
+        "raise": "{amount} yap",
+        "lower": "{amount} değerine düşür",
+        "setStakeSub": {
+          "min": "En düşük tutar",
+          "overMax": "Bu şansta en yüksek tutar",
+          "balance": "Bakiyenizin tamamı"
+        },
+        "faucetUsdc": "Test {symbol} al",
+        "faucetEth": "Test ETH al",
+        "blocked": {
+          "noCapacity": "Bu şansta yer yok",
+          "balance": "Yetersiz {symbol}",
+          "unconfirmed": "Ağ bekleniyor",
+          "selection": "Sayılarınızı seçin"
+        },
+        "checkTransaction": "İşlemi kontrol et",
+        "checking": "İşlem kontrol ediliyor",
+        "place": "Bahis yap",
+        "placeSub": "{amount} {symbol} + ücret",
+        "approve": "{symbol} izni ver ve bahis yap",
+        "approveSub": "Cüzdanda iki adım"
+      },
+      "notice": {
+        "preview": {
+          "lead": "Bahisler henüz açılmadı.",
+          "body": "Denetim raporu yayımlandıktan sonra açılır."
+        },
+        "network": {
+          "lead": "Cüzdanınız başka bir ağda.",
+          "body": "Bu oyun {chain} üzerinde çalışır."
+        },
+        "min": {
+          "lead": "Çok düşük.",
+          "body": "Bahisler tur başına {amount} {symbol} ile başlar."
+        },
+        "overMax": {
+          "lead": "Casino havuzu için çok yüksek.",
+          "body": "%{chance} şansla en fazla {amount} {symbol} yatırabilirsiniz.",
+          "bodyPerRound": "%{chance} şansla tur başına en fazla {amount} {symbol} yatırabilirsiniz."
+        },
+        "noCapacity": {
+          "lead": "Casino havuzu bu bahsi alamıyor.",
+          "body": "Bu şansta bir bahis için yer yok. Daha yüksek bir kazanma şansı seçin ya da daha sonra tekrar bakın."
+        },
+        "balance": {
+          "lead": "Yetersiz {symbol}.",
+          "body": "{chain} üzerinde {amount} {symbol} bakiyeniz var."
+        },
+        "pool": {
+          "unavailable": {
+            "lead": "Casino havuzu okunamadı.",
+            "body": "Kontrol edilebildiğinde bahisler yeniden açılır."
+          },
+          "paused": {
+            "lead": "Casino havuzu yeni bahisleri durdurdu.",
+            "body": "Yapılmış bahisler sonuçlanmaya devam eder."
+          },
+          "inactive": {
+            "lead": "Casino havuzu şu anda bahis almıyor.",
+            "body": "Yapılmış bahisler sonuçlanmaya devam eder."
+          },
+          "full": {
+            "lead": "Casino havuzu şimdilik dolu.",
+            "body": "Açık bir bahis sonuçlandıktan sonra tekrar deneyin."
+          },
+          "playerLimit": {
+            "lead": "İzin verilen en fazla açık bahse ulaştınız.",
+            "body": "Birisi sonuçlandıktan sonra yenisini yapın."
+          },
+          "noLiquidity": {
+            "lead": "Casino havuzu boş.",
+            "body": "Likidite sağlayıcıları yatırdığında bahisler açılır."
+          },
+          "invalidAccounting": {
+            "lead": "Casino havuzunun rakamları tutmuyor.",
+            "body": "Kontrol edilene kadar bahisler kapalı kalır."
+          },
+          "gameUnavailable": {
+            "lead": "Bu oyunun ayarları okunamadı.",
+            "body": "Biraz sonra tekrar kontrol edin."
+          },
+          "invalidCount": {
+            "lead": "Çok fazla tur.",
+            "body": "Bir bahis en fazla {rounds} tur oynayabilir."
+          }
+        },
+        "error": {
+          "paused": {
+            "lead": "Casino havuzu yeni bahisleri durdurdu.",
+            "body": "Bahis yapılmadı. Yapılmış bahisler sonuçlanmaya devam eder."
+          },
+          "inactive": {
+            "lead": "Casino havuzu şu anda bahis almıyor.",
+            "body": "Bahis yapılmadı."
+          },
+          "canceled": {
+            "lead": "Cüzdanda iptal ettiniz.",
+            "body": "Bahis yapılmadı."
+          },
+          "approvalPending": {
+            "lead": "İzin verildi ama bahis yapılmadı.",
+            "body": "Ağ izni henüz onaylamadı. Biraz sonra bahsi tekrar yapın; izin korunur."
+          },
+          "allowance": {
+            "lead": "{symbol} izni çok düşük.",
+            "body": "Gereken tutara izin vermek için bahsi tekrar yapın."
+          },
+          "balance": {
+            "lead": "Yetersiz {symbol}.",
+            "body": "Bahsi ya da tur sayısını düşürün veya bakiye ekleyin."
+          },
+          "gas": {
+            "lead": "Biraz ETH gerekiyor.",
+            "body": "Rastgelelik ücreti ve ağ ücreti {chain} üzerinde ETH ile ödenir."
+          },
+          "quoteChanged": {
+            "lead": "Rastgelelik ücreti değişti.",
+            "body": "Yeni ücreti imzalamak için bahsi tekrar yapın."
+          },
+          "capacity": {
+            "lead": "Casino havuzu şimdilik dolu.",
+            "body": "Açık bir bahis sonuçlandıktan sonra tekrar deneyin."
+          },
+          "playerLimit": {
+            "lead": "İzin verilen en fazla açık bahse ulaştınız.",
+            "body": "Birisi sonuçlandıktan sonra yenisini yapın."
+          },
+          "gameClosed": {
+            "lead": "Bu oyun kapalı.",
+            "body": "Yeni bahis almıyor. Yapılmış bahisler sonuçlanmaya devam eder."
+          },
+          "minimumStake": {
+            "lead": "Çok düşük.",
+            "body": "Tur başına bahis en düşük tutarın altında. Artırıp bahsi tekrar yapın."
+          },
+          "liquidity": {
+            "lead": "Casino havuzu bu ödemeyi karşılayamaz.",
+            "body": "Bahsi ya da tur sayısını düşürün."
+          },
+          "network": {
+            "lead": "Cüzdanınız başka bir ağda.",
+            "body": "Bu oyun {chain} üzerinde çalışır."
+          },
+          "wallet": {
+            "lead": "Cüzdanınız hazır değil.",
+            "body": "Bağlayın veya kilidini açın, sonra bahsi tekrar yapın."
+          },
+          "connection": {
+            "lead": "Ağ okunamadı.",
+            "body": "Bağlantınızı kontrol edin. Cüzdanınız bir işlem gönderdiyse, tekrar bahis yapmadan önce onu kontrol edin."
+          },
+          "unconfirmed": {
+            "lead": "Bahis henüz onaylanmadı.",
+            "body": "Tekrar yapmadan önce işlemi kontrol edin."
+          },
+          "reverted": {
+            "lead": "İşlem zincirde başarısız oldu.",
+            "body": "Bahis yapılmadı ama ağ ücreti harcandı. Tekrar denemeden önce geçmişinize bakın."
+          },
+          "contextChanged": {
+            "lead": "Cüzdanınız, ağınız veya bahsiniz değişti.",
+            "body": "Bahis yapılmadı. Kuponu kontrol edip bahsi tekrar yapın."
+          },
+          "input": {
+            "lead": "Bahis kontrolden geçmedi.",
+            "body": "Bahsi, tur sayısını ve ücreti kontrol edip tekrar yapın."
+          },
+          "houseEdgeChanged": {
+            "lead": "Casino avantajı değişti.",
+            "body": "Bahis yapmadan önce yeni ödemeyi kontrol edin."
+          },
+          "notSubmitted": {
+            "lead": "Bahis yapılmadı.",
+            "body": "Gönderimden önceki kontrol başarısız oldu. Biraz sonra tekrar deneyin; verilen izin korunur."
+          },
+          "unknown": {
+            "lead": "Bahis yapılamadı.",
+            "body": "Cüzdan geçmişinizi kontrol edin. Hiçbir şey gönderilmediyse bahsi tekrar yapın."
+          }
+        }
+      },
+      "print": {
+        "placing": {
+          "title": "Bahsiniz yapılıyor",
+          "note": "Ağın onaylaması bekleniyor."
+        },
+        "waiting": {
+          "title": "Rastgele sayı bekleniyor",
+          "note": "Genellikle birkaç saniye sürer. Şu ana kadar {seconds} sn."
+        },
+        "slow": {
+          "title": "Rastgele sayı hâlâ bekleniyor",
+          "note": "Chainlink her zamankinden yavaş. Bahsiniz bizde değil, oyun sözleşmesinde duruyor. {time} UTC'ye kadar sayı gelmezse iade alabilirsiniz."
+        },
+        "settling": {
+          "title": "Sonuç işleniyor",
+          "note": "Sayı geldi. Sözleşme bahsi sonuçlandırıyor."
+        },
+        "settleOffered": {
+          "title": "Sonuçlandırma gecikti",
+          "note": "Sayı geldi ama bahis henüz sonuçlanmadı. Yedek yol olarak bahsi kendiniz sonuçlandırabilirsiniz; ağ ücretini cüzdanınız öder.",
+          "button": "Bahsi sonuçlandır"
+        },
+        "refundable": {
+          "title": "Rastgele sayı gelmedi",
+          "note": "Bekleme süresi doldu, {amount} {symbol} bahsinizi iade alabilirsiniz. Rastgelelik ücreti iade edilmez.",
+          "button": "{amount} {symbol} iade al"
+        },
+        "unbooked": {
+          "title": "Sonuç henüz kaydedilemiyor",
+          "note": "Sayı geldi ama sözleşme bahsi sonuçlandıramadı. Daha sonra sonuçlanır ya da bahsiniz talep edilebilir bakiyeye dönüşür."
+        },
+        "failed": {
+          "title": "Bu bahis burada güncellenmeyi bıraktı",
+          "note": "Bahis hâlâ zincirde. Durumunu görmek için açın."
+        },
+        "open": "Bu bahsi aç",
+        "seconds": "{seconds} sn"
+      },
+      "printer": {
+        "ready": "Hazır",
+        "waiting": "Rastgele sayı bekleniyor, {seconds} sn",
+        "received": "Sayı geldi",
+        "printing": "Makbuz yazdırılıyor",
+        "printed": "Makbuz yazdırıldı"
+      },
+      "sheet": {
+        "open": "Kuponun tamamını göster",
+        "close": "Daha az göster"
+      },
+      "announce": {
+        "signing": "Cüzdanınızda onaylayın.",
+        "placed": "Bahis yapıldı. Rastgele sayı bekleniyor.",
+        "refundable": "Rastgele sayı gelmedi. Bahsinizi iade alabilirsiniz."
+      },
+      "receipt": {
+        "label": "{id} numaralı bahsin fişi",
+        "bet": "Bahis {id}",
+        "net": "Net sonuç",
+        "lines": {
+          "stake": "Bahis",
+          "won": "Kazanç",
+          "houseEdge": "Casino avantajı, {rate}",
+          "paid": "Cüzdana ödenen",
+          "owed": "Size borçlu",
+          "unused": "İade edilen kullanılmamış bahis",
+          "returned": "Cüzdana iade edilen",
+          "claimable": "Talep edilebilir bakiye"
+        },
+        "stamp": {
+          "paid": "Cüzdana ödendi",
+          "settled": "Sonuçlandı",
+          "refunded": "İade edildi",
+          "voided": "Geçersiz"
+        },
+        "owedNote": "Ödeme sizin için tutuluyor. Talepler sayfasından alın.",
+        "proof": {
+          "request": "VRF isteği",
+          "hash": "Rastgele hash",
+          "settled": "Sonuçlandığı işlem"
+        },
+        "open": "Bu fişi aç",
+        "again": "Tekrar bahis yap",
+        "change": "Bahsi değiştir",
+        "announce": "{rolled} Net sonuç {net} {symbol}."
+      },
+      "sound": {
+        "on": "Ses açık",
+        "off": "Ses kapalı"
+      },
+      "round": "Tur {k} / {n}"
+    },
+    "dice": {
+      "head": {
+        "crumb": "Tüm oyunlar",
+        "title": "Zar",
+        "lede": "Chainlink VRF 1 ile 100 arasında bir sayı atar ve top o sayıda durur. Sayı çizginin sizin tarafınıza düşerse kazanırsınız."
+      },
+      "table": {
+        "title": "Masa",
+        "chance": "Kazanma şansı",
+        "pays": "Öder",
+        "line": "Çizgi",
+        "valueText": "{from} ile {to} arası kazanır. Şans %{chance}, bahsin {pays} katını öder.",
+        "side": "Taraf",
+        "under": "Alt",
+        "over": "Üst",
+        "range": "{from} ile {to} arası",
+        "rule": "100 ÷ kazanan sayı adedi kadar öder, {rate} kasa payı düşülür. Top, Chainlink VRF'nin attığı sayıda durur.",
+        "status": {
+          "ready": "Çizgiyi sürükleyin, sonra bir taraf seçin.",
+          "waiting": "Rastgele sayı bekleniyor. Sayı gelene kadar top yuvarlanır."
+        }
+      },
+      "receipts": {
+        "title": "Son zar fişleri",
+        "lede": "Kazanan ve kaybeden, gerçek bahisler. Her biri kendi açık fişini açar.",
+        "ledeTestnet": "{chain} test ağında kazanan ve kaybeden, gerçek bahisler. Her biri kendi açık fişini açar.",
+        "bet": "Bahis {id}",
+        "desc": "{from}–{to} kazanır{count, plural, =1 {} other {, # tur}}. Gelen: {rolls}. {date}",
+        "net": "net",
+        "loading": "Son fişler okunuyor…",
+        "error": "Son fişler okunamadı. Her fiş zincirde kalır; bir dakika sonra tekrar deneyin.",
+        "empty": "Henüz sonuçlanan zar bahsi yok. İlki burada listelenir."
+      },
+      "rules": {
+        "title": "Zar nasıl öder",
+        "lede": "Oyunun tamamı tek bir açık sözleşmedir. Ne yaptığını satır satır burada görebilirsiniz.",
+        "roll": {
+          "title": "Atış",
+          "body": "Chainlink VRF her bahis için bir rastgele sayı gönderir. Sözleşme bunu her tur için 1 ile 100 arasında bir sayıya çevirir; kimse sayıyı seçemez ya da yeniden atamaz."
+        },
+        "line": {
+          "title": "Çizginiz",
+          "body": "Alt, çizginizde veya altındaki her sayıda kazanır. Üst, çizginin üstündeki her sayıda kazanır. Kazanma şansınız %2 ile %97 arasındadır; daha yükseğinde kazanç bahsinizden fazlasını geri ödemezdi."
+        },
+        "payout": {
+          "title": "Ödeme",
+          "body": "Kazanç, bahsinizin 100 katının kazanma şansınıza bölümünü öder; bu ödemeden {rate} casino avantajı düşülür. %50 şansta bu, bahsinizin {pays} katıdır."
+        },
+        "limits": {
+          "title": "Limitler",
+          "body": "Bahisler tur başına {min} {symbol} ile başlar ve bir bahis en fazla {rounds} tur oynayabilir. Yatırabileceğiniz en yüksek tutar şansınıza ve casino havuzunun ödeyebileceğine bağlıdır. Kupon bunu imzalamadan önce gösterir."
+        },
+        "fees": {
+          "title": "Ücretler",
+          "body": "Her bahis ETH ile bir rastgelelik ücreti ve ağ ücreti öder; bahsin tüm turları bu ücreti paylaşır. Cüzdanınız bugün bunun için en fazla {fee} ekler. Chainlink, bahis işlendiğindeki gas fiyatıyla ücret alır, kalanı aynı işlemde geri döner."
+        },
+        "refund": {
+          "title": "Sayı gelmezse",
+          "body": "Rastgele sayı {wait} sonra hâlâ gelmediyse bahsinizi iade alabilirsiniz. Rastgelelik ücreti iade edilmez."
+        },
+        "contract": "Sözleşmeyi oku",
+        "hours": "{count, plural, one {bir saat} other {# saat}}",
+        "minutes": "{count, plural, one {# dakika} other {# dakika}}"
+      },
+      "slip": {
+        "game": "Zar, {from}–{to} kazanır"
+      },
+      "receipt": {
+        "rolled": "Gelen: {rolls}.",
+        "rolledRounds": "Gelen: {rolls}. {count} turun {won} tanesi kazandı."
+      }
+    },
+    "roulette": {
+      "head": {
+        "crumb": "Tüm oyunlar",
+        "title": "Rulet",
+        "lede": "Chainlink VRF 0 ile 36 arasında bir sayı seçer ve top o sayının cebine düşer. Fişlerinizin altındaki her sayı kazanır."
+      },
+      "table": {
+        "title": "Masa",
+        "covered": "Sayı",
+        "chance": "Kazanma şansı",
+        "pays": "Öder",
+        "history": "Son sonuçlar",
+        "noHistory": "Henüz çevrilmedi",
+        "clear": "Fişleri kaldır",
+        "board": "Bahis alanı",
+        "call": "Bahisler kapandı",
+        "column": "Sütun",
+        "columnShort": "Süt",
+        "rule": "Tek bahis, fişlerinizin altındaki tüm sayıları kapsar. Herhangi biri 37 ÷ kapsanan sayı adedi kadar öder, {rate} kasa payı düşülür.",
+        "status": {
+          "ready": "Bahis alanına fiş koyun, sonra bahsinizi yapın.",
+          "all": "Fişleriniz tüm sayıları kapsıyor. Bahis için birini kaldırın.",
+          "waiting": "Rastgele sayı bekleniyor. Sayı gelene kadar top döner."
+        },
+        "zeroLabel": "Sıfır",
+        "numberLabel": "{n}, {colour}",
+        "spotLabel": "{name}, {count} sayı"
+      },
+      "colour": {
+        "red": "kırmızı",
+        "black": "siyah",
+        "zero": "yeşil"
+      },
+      "spot": {
+        "number": "{n} numara",
+        "low": "1–18",
+        "high": "19–36",
+        "even": "çift",
+        "odd": "tek",
+        "red": "kırmızı",
+        "black": "siyah",
+        "dozen": "{from}–{to}",
+        "column": "{c}. sütun"
+      },
+      "short": {
+        "number": "{n}",
+        "low": "1–18",
+        "high": "19–36",
+        "even": "Çift",
+        "odd": "Tek",
+        "red": "Kırmızı",
+        "black": "Siyah",
+        "dozen": "{from}–{to}",
+        "column": "{c}. sütun"
+      },
+      "slip": {
+        "game": "Rulet, {bet}",
+        "none": "Rulet",
+        "more": "{count} tane daha",
+        "numbers": "{count} sayı",
+        "covers": "Kapsar: {numbers}"
+      },
+      "selection": {
+        "empty": {
+          "lead": "Bahis alanına bir fiş koyun.",
+          "body": "Masadaki bir sayıya ya da bahse dokunun. Her fiş kendi sayılarını tek bir bahse ekler."
+        },
+        "all": {
+          "lead": "Fişleriniz tüm sayıları kapsıyor.",
+          "body": "37 sayının hepsine yapılan bahis, yatırılandan fazlasını kazanamaz. Bir fişi kaldırın."
+        }
+      },
+      "receipt": {
+        "one": "{n} {colour}",
+        "zero": "0",
+        "rolled": "Gelen: {rolls}.",
+        "rolledRounds": "Gelen: {rolls}. {count} turun {won} tanesi kazandı."
+      }
+    },
+    "slots": {
+      "head": {
+        "crumb": "Tüm oyunlar",
+        "title": "Slot",
+        "lede": "Chainlink VRF üç makaranın her biri için bir sembol seçer ve makaralar soldan sağa o sembolde durur. Üç aynı sembol kazandırır; üç yedi en çok kazandırır."
+      },
+      "table": {
+        "title": "Makine",
+        "top": "En büyük ödül",
+        "chance": "Kazanma şansı",
+        "history": "Son sonuçlar",
+        "noHistory": "Henüz çevrilmedi",
+        "paytable": "Her satır ne öder",
+        "any": "A",
+        "odds": "{total} çevirmede {count}",
+        "rule": "Her makara Chainlink VRF'in seçtiği bir sembolde durur; her sembolün şansı eşittir. Ödemeler bahsinizi içerir, {rate} kasa avantajı düşülür: ortalamada bahislerin {back} kadarı geri döner.",
+        "lines": {
+          "jackpot": "Üç yedi",
+          "three": "Diğer üç aynı",
+          "pair": "Herhangi iki aynı"
+        },
+        "status": {
+          "ready": "Bahis fişinde tutarı girin, sonra bahsi yapın.",
+          "waiting": "Rastgele sayı bekleniyor. Gelene kadar makaralar döner.",
+          "rounds": "Gelen: <spin></spin>. {count} turun {paid} tanesi ödedi."
+        }
+      },
+      "symbol": {
+        "cherry": "kiraz",
+        "lemon": "limon",
+        "bell": "çan",
+        "diamond": "elmas",
+        "crown": "taç",
+        "star": "yıldız",
+        "bar": "bar",
+        "seven": "yedi"
+      },
+      "slip": {
+        "game": "Slot, üç makara",
+        "pays": {
+          "jackpot": "Üç yedi öder",
+          "three": "Üç aynı öder",
+          "pair": "İki aynı öder"
+        }
+      },
+      "receipt": {
+        "trio": "{a}, {b}, {c}",
+        "rolled": "Gelen: {rolls}.",
+        "rolledRounds": "Gelen: {rolls}. {count} turun {paid} tanesi ödedi.",
+        "between": "; "
+      }
+    },
+    "keno": {
+      "head": {
+        "crumb": "Tüm oyunlar",
+        "title": "Keno",
+        "lede": "1 ile 5 arasında sayı seçin. Chainlink VRF 15 toptan 5'ini çeker; sizinkilerden ne kadar çok çıkarsa o kadar çok geri alırsınız."
+      },
+      "table": {
+        "title": "Masa",
+        "picked": "Seçilen",
+        "chance": "Kazanma şansı",
+        "top": "Hepsi tutarsa",
+        "board": "Sayılarınız, en fazla 5",
+        "spotPicked": "{n}, seçildi",
+        "clear": "Seçimi temizle",
+        "history": "Son sonuçlar",
+        "noHistory": "Henüz çekiliş yok",
+        "paystrip": "Kaç isabet ne öder",
+        "rows": {
+          "hits": "İsabet",
+          "pays": "Öder",
+          "odds": "Şans"
+        },
+        "percent": "{value}%",
+        "oneIn": "{n} çekilişte 1",
+        "rule": "15 toptan 5'i çekilir. Her isabet sayısı bir şey öder; soluk yazılan ödeme bahisten azını geri verir. Ödemeler bahsinizi içerir ve tur başınadır, {rate} kasa avantajı düşülür.",
+        "status": {
+          "ready": "1 ile 5 arasında sayı seçin, sonra bahis fişinden bahsinizi yapın.",
+          "waiting": "Rastgele sayı bekleniyor. Sayı gelene kadar toplar döner.",
+          "full": "En fazla 5 sayı. Değiştirmek için birini kaldırın."
+        },
+        "tile": "{hits}/{picked}",
+        "tileLabel": "{picked} sayıdan {hits} isabet"
+      },
+      "slip": {
+        "game": "Keno, {numbers}",
+        "none": "Keno, henüz sayı yok",
+        "allHit": "{count, plural, =1 {Sayınız çıkarsa} other {# sayının hepsi çıkarsa}}"
+      },
+      "selection": {
+        "empty": {
+          "lead": "Önce masada bir sayı seçin.",
+          "body": "Tahtada 1 ile 5 arasında sayıya dokunun. Her tur 15 sayıdan 5'ini çeker."
+        }
+      },
+      "receipt": {
+        "between": ", ",
+        "drew": "Çekilen: {balls}. {picked} sayıdan {hits} isabet.",
+        "drewRounds": "Son turda çekilen: {balls}. Turlara göre isabet: {list}."
+      }
+    },
+    "plinko": {
+      "head": {
+        "crumb": "Tüm oyunlar",
+        "title": "Plinko",
+        "lede": "Her sekmeye Chainlink VRF karar verir: sekiz adil sol ya da sağ. Top, düştüğü haznenin yazdığını öder; kenara yaklaştıkça daha çok."
+      },
+      "table": {
+        "title": "Masa",
+        "chance": "Kazanma şansı",
+        "outer": "Dış hazneler",
+        "middle": "Orta hazne",
+        "risk": "Risk",
+        "riskName": {
+          "low": "Düşük",
+          "medium": "Orta",
+          "high": "Yüksek"
+        },
+        "riskLabel": "{name} risk",
+        "cups": "Her haznenin ne ödediği ve topun oraya ne sıklıkla düştüğü",
+        "percent": "{value}%",
+        "history": "Son sonuçlar",
+        "noHistory": "Henüz atış yok",
+        "rule": "Her sekme Chainlink VRF'den gelen adil bir sol ya da sağdır. Risk haznelerin ne ödediğini değiştirir, topun nereye gittiğini asla: her seviyede dıştaki altı hazne kazanır. Ödemeler bahsinizi içerir ve top başınadır, {rate} kasa avantajı düşülür.",
+        "status": {
+          "ready": "Bir risk seçin, sonra bahis fişinden bahsinizi yapın.",
+          "waiting": "Rastgele sayı bekleniyor. Sayı gelene kadar top beşiğinde sallanır.",
+          "falling": "Rastgele sayı geldi. Top, sayının seçtiği yoldan düşüyor."
+        },
+        "ball": "Top {k} / {n}",
+        "tile": "{m}×",
+        "tileLabel": "{m}× hazne"
+      },
+      "slip": {
+        "game": "Plinko, {risk, select, low {düşük} medium {orta} other {yüksek}} risk",
+        "outer": "Dış hazneler öder"
+      },
+      "receipt": {
+        "between": ", ",
+        "step": ", ",
+        "left": "sol",
+        "right": "sağ",
+        "fell": "Sekmeler: {path}; {m}× haznesine düştü.",
+        "fellMany": "Son top: {path}; {m}× haznesine düştü. Toplara göre hazneler: {list}."
+      }
+    },
+    "coin": {
+      "head": {
+        "crumb": "Tüm oyunlar",
+        "title": "Yazı Tura",
+        "lede": "Yazı ya da tura seçin. Parayı Chainlink VRF atar; seçtiğiniz yüze düşerse bahsinizin 1,96 katını alırsınız."
+      },
+      "table": {
+        "title": "Masa",
+        "chance": "Kazanma şansı",
+        "pays": "Tutarsa ödeme",
+        "call": "Seçiminiz",
+        "face": {
+          "heads": "Tura",
+          "tails": "Yazı"
+        },
+        "spot": "{m}× öder",
+        "spotLabel": "{face}, bahsin {m} katını öder",
+        "history": "Son sonuçlar",
+        "noHistory": "Henüz atış yok",
+        "tile": "{face}",
+        "tileMatch": "{face}, tuttu",
+        "rule": "Para adildir: Chainlink VRF her yüzü zamanın yarısında seçer. Tutan atış bahsin iki katını, {rate} kasa avantajı düşülerek öder.",
+        "status": {
+          "ready": "Fişinizi yazı ya da turaya koyun, sonra bahis fişinden bahsinizi yapın.",
+          "waiting": "Rastgele sayı bekleniyor. Sayı gelene kadar para döner.",
+          "falling": "Rastgele sayı geldi. Para seçtiği yüze düşüyor."
+        },
+        "flip": "Atış {k} / {n}"
+      },
+      "slip": {
+        "game": "Yazı Tura, {face, select, heads {tura} other {yazı}}",
+        "match": "Tutarsa ödeme"
+      },
+      "receipt": {
+        "landed": "{face} geldi. Seçiminiz: {call}.",
+        "landedMany": "Son atış: {face}. {n} atışın {hits} tanesi tuttu."
+      }
+    },
+    "baccarat": {
+      "head": {
+        "crumb": "Tüm oyunlar",
+        "title": "Bakara",
+        "lede": "Oyuncuya, Bankoya ya da beraberliğe oynayın. Her kartı Chainlink VRF çeker; dokuza en yakın el kazanır."
+      },
+      "table": {
+        "title": "Masa",
+        "chance": "Kazanma şansı",
+        "pays": "Kazanç öder",
+        "bets": "Bahsiniz",
+        "side": {
+          "player": "Oyuncu",
+          "banker": "Banko",
+          "tie": "Beraberlik"
+        },
+        "hand": {
+          "player": "Oyuncu",
+          "banker": "Banko"
+        },
+        "bead": {
+          "player": "O",
+          "banker": "B",
+          "tie": "="
+        },
+        "spot": "{m}× öder",
+        "spotLabel": "{side}, bahsin {m} katını öder, ellerin %{chance} kadarını kazanır",
+        "history": "Son sonuçlar",
+        "rule": "Her kart Chainlink VRF'nin ayrı bir çekilişidir; kart renkleri yalnızca görünüş içindir. As 1, onlu ve resimli kartlar 0 sayılır ve toplamın yalnızca son hanesi geçer. Beraberlikte Oyuncu ve Banko bahisleri kaybeder. Ödemelere {rate} kasa avantajı dahildir.",
+        "status": {
+          "ready": "Fişinizi Oyuncu, Banko ya da Beraberlik üzerine koyun, sonra bahis fişinden bahsinizi yapın.",
+          "waiting": "Kartlar kapalı dağıtıldı. Rastgele sayı gelince açılacaklar.",
+          "turning": "Rastgele sayı geldi. Kartlar açılıyor.",
+          "natural": "{side}: doğal {total}.",
+          "naturals": "İkisi de doğal: Oyuncu {player}, Banko {banker}.",
+          "draws": "{side} üçüncü kartı çekiyor.",
+          "hand": "El {k} / {n}"
+        },
+        "result": "{winner, select, tie {Beraberlik, {player}-{banker}.} player {Oyuncu kazandı, {player}-{banker}.} other {Banko kazandı, {banker}-{player}.}}"
+      },
+      "slip": {
+        "game": "Bakara, {side, select, player {Oyuncu} banker {Banko} other {Beraberlik}}"
+      },
+      "receipt": {
+        "came": "{result} Seçiminiz: {side}.",
+        "cameMany": "Son el: {result} {n} elin {hits} tanesi kazandı.",
+        "last": "Son el"
+      }
+    },
+    "sicBo": {
+      "head": {
+        "crumb": "Tüm oyunlar",
+        "title": "Sic Bo",
+        "lede": "Cam bir kubbenin altında üç zar. Masada bir alan seçin; zarları Chainlink VRF atar ve zarların tuttuğu her alan yanar."
+      },
+      "table": {
+        "title": "Masa",
+        "yourBet": "Bahsiniz",
+        "chance": "Kazanma şansı",
+        "pays": "Kazanç öder",
+        "eachDie": "Zar başına {m}×",
+        "layout": "Masa: bir alan seçin",
+        "area": "{kind, select, small {Küçük} big {Büyük} anyTriple {Herhangi üçlü} specificTriple {Üçlü {value}} specificDouble {Çift {value}} total {Toplam {value}} singleFace {Tek {value}} other {}}",
+        "range": {
+          "small": "4 ile 10 arası",
+          "big": "11 ile 17 arası",
+          "anyTriple": "Üçü aynı"
+        },
+        "areaLabel": "{area}, bahsin {m} katını öder, atışların %{chance} kadarını kazanır",
+        "singleLabel": "{area}, bu yüzü gösteren her zar için bahsin {m} katını öder, atışların %{chance} kadarını kazanır",
+        "dice": "{a}, {b}, {c}",
+        "total": "Toplam {total}",
+        "roll": "Atış {k} / {n}",
+        "history": "Son sonuçlar",
+        "noHistory": "Henüz atış yok",
+        "tile": "Gelen {dice}",
+        "tilePaid": "Gelen {dice}, kazandı",
+        "status": {
+          "ready": "Fişinizi masadaki bir alana koyun, sonra bahis fişinden bahsinizi yapın.",
+          "waiting": "Kubbe sallanıyor. Rastgele sayı gelince zarlar durur.",
+          "falling": "Rastgele sayı geldi. Zarlar duruyor ve kubbe kalkıyor."
+        },
+        "rule": "Chainlink VRF'den üç adil zar. Küçük ve Büyük herhangi bir üçlüde kaybeder. Tek yüz, onu gösteren her zar için öder: biri için {one}×, ikisi için {two}×, üçü için {three}×. Ödemelere {rate} kasa avantajı dahildir."
+      },
+      "slip": {
+        "game": "Sic Bo, {area}",
+        "dice": "{count, plural, =1 {Bir zar} =2 {İki zar} other {Üç zar}}"
+      },
+      "receipt": {
+        "rolled": "Gelen {dice}, toplam {total}. Bahsiniz: {bet}.",
+        "rolledMany": "Son atış {dice}, toplam {total}. {n} atışın {hits} tanesi ödedi.",
+        "came": "Toplam {total}. Bahsiniz: {bet}.",
+        "cameMany": "Son atış, toplam {total}. {n} atışın {hits} tanesi ödedi."
+      }
     }
   },
   "portfolio": {

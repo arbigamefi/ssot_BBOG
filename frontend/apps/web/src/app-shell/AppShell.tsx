@@ -9,7 +9,7 @@ import { useTranslations } from "next-intl";
 import { useRelease } from "../ssot/release/ReleaseProvider";
 import { AppHeader, type AppRoute } from "../components/AppHeader";
 import { SiteFooter } from "../components/SiteFooter";
-import { DISABLE_AGE_GATE_IN_DEV, DISABLE_ONBOARDING_IN_DEV } from "../config/dev-flags";
+import { DISABLE_AGE_GATE_IN_DEV } from "../config/dev-flags";
 import { isCasinoModuleSlug } from "../features/casino/modules";
 import {
   AgeTermsGate,
@@ -18,7 +18,6 @@ import {
   ResponsibleGamblingDialog,
   SelfExclusionGate
 } from "./compliance";
-import { OnboardingTour } from "./onboarding/OnboardingTour";
 import { MobileWalletEntryProvider } from "./MobileWalletEntryProvider";
 import { CasinoAvailabilityNotice } from "./CasinoAvailabilityNotice";
 import { InstallPrompt } from "./pwa/InstallPrompt";
@@ -51,6 +50,11 @@ function isCasinoGameRoom(pathname: string) {
   return match ? isCasinoModuleSlug(match[1] ?? "") : false;
 }
 
+/** Pages rebuilt in Carbon copy run edge to edge and print their own site state (01-brand §11). */
+export function isCarbonCopyPage(pathname: string) {
+  return pathname === "/" || pathname === "/casino/dice";
+}
+
 function getShellVariant(pathname: string) {
   if (pathname === "/" || pathname === "/affiliate") return "marketing";
   if (
@@ -76,7 +80,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <MobileWalletEntryProvider>
       <AppShellFrame
         skipLinkLabel={t("app.skipToContent")}
-        fullBleed={pathname === "/"}
+        fullBleed={isCarbonCopyPage(pathname)}
         footer={<SiteFooter />}
         header={<AppHeader activeRoute={getActiveRoute(pathname)} variant={headerVariant} />}
         readOnlyBanner={
@@ -99,7 +103,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <CookieConsentBanner />
       <ResponsibleGamblingDialog />
       <RealityCheckTimer />
-      {DISABLE_ONBOARDING_IN_DEV ? null : <OnboardingTour />}
       <InstallPrompt />
     </MobileWalletEntryProvider>
   );

@@ -167,16 +167,6 @@
   },
   "casino": {
     "room": {
-      "shell": {
-        "liveModule": "在线游戏",
-        "houseEdge": "庄家优势",
-        "maxPayout": "最高赔付",
-        "maxBet": "最大下注",
-        "selectBetFirst": "选择后计算",
-        "noCapacity": "暂无额度",
-        "previewModule": "预览",
-        "testnetModule": "测试网"
-      },
       "empty": {
         "moduleNotFound": "没找到这个游戏",
         "gameNotFound": "未找到该游戏。"
@@ -192,117 +182,7 @@
         "sicBo": "骰宝"
       },
       "audit": {
-        "loading": "正在加载审计流",
-        "headers": {
-          "timestampAuth": "时间 / 身份",
-          "submodule": "游戏",
-          "wagerParameters": "投注参数",
-          "settlementState": "结算状态",
-          "audit": "审计"
-        },
-        "selection": "{game} 选择",
-        "amountAndId": "{amount} {asset} - ID: {id}",
-        "openAudit": "打开投注 {betId} 的审计记录",
-        "empty": {
-          "title": "不可篡改审计流",
-          "description": "等待链上交易事件写入..."
-        },
-        "tabs": {
-          "live": "实时下注",
-          "mine": "我的记录",
-          "top": "高倍中奖",
-          "info": "玩法说明",
-          "leaderboard": "排行榜",
-          "analytics": "数据分析"
-        },
-        "columns": {
-          "time": "时间",
-          "player": "玩家",
-          "stake": "本金",
-          "multiplier": "倍率",
-          "payout": "派彩",
-          "state": "状态",
-          "bet": "下注",
-          "coverage": "胜率 / 条件",
-          "winChance": "胜率",
-          "bets": "下注数",
-          "volume": "投注额"
-        },
-        "emptyStates": {
-          "live": "暂无下注 —— 来当第一个玩家。",
-          "mine": "你还没玩过这个游戏。",
-          "top": "当前链上还没有进入排名的中奖记录。",
-          "connectWallet": "连接钱包后即可查看你的下注记录。"
-        },
-        "viewBet": "查看下注 {betId}",
-        "houseEdgeLabel": "庄家优势",
-        "maxMultiplier": "最高 {multiplier}",
-        "howToPlayLabel": "玩法",
-        "betTypesLabel": "下注类型",
-        "justNow": "刚刚",
-        "minutesAgo": "{n} 分钟前",
-        "hoursAgo": "{n} 小时前",
-        "daysAgo": "{n} 天前",
-        "filters": {
-          "all": "全部",
-          "pending": "未结",
-          "won": "已赢",
-          "lost": "已输",
-          "refunded": "已退款",
-          "voided": "已作废"
-        },
-        "stateLabel": {
-          "won": "已赢",
-          "lost": "已输",
-          "pending": "未结",
-          "settled": "已结算",
-          "cancelled": "已退款",
-          "voided": "已作废"
-        },
-        "openOnExplorer": "在区块浏览器中打开交易",
-        "openOnExplorerWithChain": "在 {chain} 区块浏览器中打开",
-        "newActivityBadge": "{n} 条新",
-        "onChain": "在 {chain}",
-        "leaderboard": {
-          "title": "排行榜",
-          "empty": "当前链上还没有排名玩家。",
-          "scope": "按投注额排名",
-          "scopeTopWin": "按派彩倍数排名",
-          "views": {
-            "turnover": "按投注额",
-            "topWin": "高倍中奖"
-          },
-          "you": "你",
-          "yourPosition": "你的排名"
-        },
-        "analytics": {
-          "empty": "当前链上还没有分析数据。",
-          "volume": "投注额",
-          "bets": "下注数",
-          "players": "玩家数",
-          "settled": "已结算",
-          "rtp": "返还率 (RTP)",
-          "wagered": "总投注额",
-          "payout": "总派彩",
-          "transactions": "交易数",
-          "won": "中奖数",
-          "gainRatio": "中奖率",
-          "trend": "7 日投注额",
-          "trendWindow": "按链上下注时间统计的每日流水",
-          "bestEffort": "索引数据 · 仅供参考",
-          "views": {
-            "game": "本游戏",
-            "all": "全部游戏"
-          },
-          "windowLabel": "时间范围",
-          "windows": {
-            "all": "全部",
-            "d1": "24小时",
-            "d7": "7天",
-            "d30": "30天"
-          }
-        },
-        "infoFormulaNote": "胜率是事件发生概率；赔率为扣除当前庄家优势后的玩家赔付倍率。"
+        "loading": "正在加载审计流"
       },
       "errors": {
         "quoteFailed": "无法估算 VRF 费用。",
@@ -320,385 +200,12 @@
         "kenoSelectionInvalid": "Keno 只能选择 1 到 5 个号码，号码范围为 1 到 15。",
         "mainnetRiskInDisabled": "主网投注暂未开放",
         "invalidCasinoPool": "所选资产资金池不可用，请切换资产。",
-        "noActiveCasinoPool": "当前链上没有可玩的游戏。",
-        "unexpected": "发生了非预期错误。"
+        "noActiveCasinoPool": "当前链上没有可玩的游戏。"
       },
       "warnings": {
         "vrfTimeout": "正在等待开奖。测试网随机数可能需要 30-120 秒完成。"
       },
-      "roundStatus": {
-        "title": "回合状态",
-        "phases": {
-          "loadingQuote": {
-            "label": "估算 VRF 费用",
-            "detail": "下注前正在读取当前随机数费用。",
-            "status": "估算中"
-          },
-          "waitingVrf": {
-            "label": "等待开奖",
-            "detail": "下注已上链，正在等待可验证随机数开出结果。",
-            "status": "等待开奖"
-          },
-          "timeoutSoft": {
-            "label": "开奖等待时间较长",
-            "detail": "本回合仍然安全。请保持页面打开，等待 Chainlink 完成请求。",
-            "status": "等待中"
-          },
-          "placing": {
-            "label": "正在下注",
-            "detail": "如有需要先授权，然后签名 PlaceBet。交易上链后回合开始。",
-            "status": "下注中"
-          },
-          "settling": {
-            "label": "结果已揭晓",
-            "detail": "开奖号已出,正在结算你的中奖。",
-            "status": "结算中"
-          },
-          "manualSettleOffered": {
-            "label": "结算慢",
-            "detail": "结算延迟。你可以作为兜底手动结算本回合。",
-            "status": "可手动结算"
-          },
-          "settled": {
-            "label": "回合已结算",
-            "detail": "链上结算已确认，正在准备最终结果证明。",
-            "status": "已结算"
-          },
-          "refundable": {
-            "label": "可退款",
-            "detail": "VRF 未在协议超时时间前完成。你可以退回本金。",
-            "status": "可退款"
-          },
-          "resultUnbooked": {
-            "status": "待结算"
-          },
-          "failed": {
-            "label": "回合监控失败",
-            "detail": "无法从 RPC provider 读取最新回合状态。",
-            "status": "失败"
-          },
-          "ready": {
-            "label": "准备就绪",
-            "detail": "点击一次即可在需要时完成授权、下注，并自动跟踪结算。",
-            "status": "就绪"
-          },
-          "voided": {
-            "status": "本金已退回"
-          }
-        },
-        "metrics": {
-          "vrfEstimate": "随机数费用（最多）",
-          "betId": "投注 ID",
-          "vrfRequest": "VRF 请求"
-        },
-        "actions": {
-          "settleResult": "结算结果",
-          "refundStake": "退回本金"
-        },
-        "steps": {
-          "place": "下注",
-          "random": "随机数",
-          "settle": "结算",
-          "result": "结果"
-        },
-        "pendingSettlement": {
-          "body": "开奖结果已到达，但这笔投注尚未结算。如果结算一直失败，可以在投注详情页将其作废并退回本金。",
-          "notice": "第 #{betId} 号投注已有开奖结果，但尚未结算。你可以继续下注；如果它的结算一直失败，可以在它的详情页将其作废并退回本金。",
-          "link": "查看投注详情"
-        }
-      },
-      "betPanel": {
-        "walletBalance": "钱包余额",
-        "asset": "下注资产",
-        "limits": {
-          "maxBet": "最大下注",
-          "poolPayout": "最高赔付"
-        },
-        "syncing": "同步中...",
-        "notConnected": "未连接",
-        "walletGate": {
-          "title": "连接钱包后即可下注",
-          "detail": "你可以先调整房间参数。连接钱包后，只在真正下注时签名。"
-        },
-        "amount": {
-          "label": "下注金额",
-          "aria": "下注金额",
-          "min": "最小",
-          "max": "最大"
-        },
-        "rolls": {
-          "label": "回合数",
-          "total": "合计: {amount} {symbol}",
-          "aria": "回合数量",
-          "limit": "本游戏每仓最多 {count} 轮",
-          "loadingLimit": "正在读取本游戏轮数上限"
-        },
-        "advanced": {
-          "label": "高级设置",
-          "stopGain": "止盈 ({symbol})",
-          "stopLoss": "止损 ({symbol})",
-          "offPlaceholder": "0 = 关闭",
-          "help": "多回合下注的可选自动停止规则。填 0 表示不启用。",
-          "stopGainHelp": "总盈利达到该金额后停止。",
-          "stopLossHelp": "总亏损达到该金额后停止。",
-          "gainStop": "盈利达到 +{amount} {symbol} 时停止",
-          "lossStop": "亏损达到 {amount} {symbol} 时停止"
-        },
-        "summary": {
-          "multiplier": "倍率",
-          "winChance": "胜率",
-          "expectedPayout": "潜在赔付"
-        },
-        "placeBet": {
-          "connectWallet": "连接钱包",
-          "failedRetry": "交易失败 - 重试",
-          "roundInProgress": "回合进行中",
-          "betMined": "投注已上链...",
-          "signing": "签名 / 下注中...",
-          "reduceAmount": "降低金额",
-          "increaseAmount": "请增加下注金额",
-          "selectToBet": "请选择下注项",
-          "approveThenPlace": "先授权，再下注",
-          "preparing": "准备回合...",
-          "placeBet": "下注",
-          "revealing": "开奖中..."
-        },
-        "maxSummary": "每轮 {perRound} · 整仓 {total}"
-      },
-      "selection": {
-        "dice": {
-          "rollUnder": "小于或等于目标",
-          "rollOver": "大于目标",
-          "targetRange": "目标区间",
-          "targetAria": "骰子目标点数",
-          "target": "目标",
-          "multiplier": "倍数",
-          "winChance": "胜率",
-          "roll": "结果"
-        },
-        "roulette": {
-          "bets": "投注",
-          "clearAll": "全部清除",
-          "empty": "还没有投注。点击桌面选择投注项。",
-          "labels": {
-            "firstDozen": "第 1 打",
-            "secondDozen": "第 2 打",
-            "thirdDozen": "第 3 打",
-            "even": "双数",
-            "red": "红",
-            "black": "黑",
-            "odd": "单数",
-            "firstColumn": "第 1 列 (2:1)",
-            "secondColumn": "第 2 列 (2:1)",
-            "thirdColumn": "第 3 列 (2:1)",
-            "column": "2:1"
-          }
-        },
-        "coin": {
-          "selectFace": "选择正反面",
-          "heads": "正面",
-          "tails": "反面"
-        },
-        "keno": {
-          "spotsLabel": "/ 5 个号码",
-          "hits": "{hits} 命中",
-          "autoPick": "自动选择",
-          "clear": "清除",
-          "empty": "还没有选择号码。点击网格选择数字。"
-        },
-        "plinko": {
-          "riskProfile": "风险档位",
-          "low": "低",
-          "medium": "中",
-          "high": "高",
-          "lowDetail": "波动更平滑",
-          "mediumDetail": "风险均衡",
-          "highDetail": "冲击边缘槽"
-        },
-        "baccarat": {
-          "betOn": "下注边",
-          "player": "闲",
-          "banker": "庄",
-          "tie": "和"
-        },
-        "sicBo": {
-          "betType": "投注类型",
-          "face": "点数",
-          "total": "总点数",
-          "kinds": {
-            "small": "小",
-            "big": "大",
-            "anyTriple": "任意围骰",
-            "specificTriple": "指定围骰",
-            "total": "指定总点",
-            "specificDouble": "指定对子",
-            "singleFace": "单骰点数"
-          }
-        },
-        "slots": {
-          "profiles": {
-            "classic": "经典 3 轴"
-          },
-          "symbols": {
-            "0": "樱桃",
-            "1": "柠檬",
-            "2": "铃铛",
-            "3": "钻石",
-            "4": "皇冠",
-            "5": "星星",
-            "6": "Bar",
-            "7": "Seven"
-          },
-          "yes": "是",
-          "no": "否"
-        }
-      },
-      "stage": {
-        "loading": "正在加载舞台",
-        "coin": {
-          "awaitingSelection": "等待选择正反面",
-          "selected": "已选择{side}",
-          "waitingVrf": "等待开奖..."
-        },
-        "plinko": {
-          "board": "Plinko 弹珠盘",
-          "dropZone": "设置风险后落球",
-          "waitingVrf": "等待开奖...",
-          "revealing": "弹珠正在穿过钉板...",
-          "slot": "落入 {slot} 槽",
-          "risk": "风险: {risk}"
-        },
-        "slots": {
-          "ready": "匹配 3 个符号赢取赔付",
-          "spinning": "等待开奖...",
-          "result": "{symbols}",
-          "classic": "经典档位"
-        },
-        "baccarat": {
-          "ready": "选择闲、庄或和",
-          "dealing": "等待开奖...",
-          "result": "{side} 胜出",
-          "selected": "已选择: {side}"
-        },
-        "sicBo": {
-          "ready": "选择一个骰宝投注项",
-          "rolling": "等待开奖...",
-          "opened": "开出骰子: {dice}",
-          "total": "总点",
-          "triple": "围骰",
-          "result": "结果"
-        }
-      },
-      "history": {
-        "recent": {
-          "rolls": "最近点数",
-          "numbers": "最近号码",
-          "draws": "最近开奖",
-          "buckets": "最近槽位",
-          "slots": "最近转轴",
-          "hands": "最近牌局",
-          "dice": "最近骰子",
-          "flips": "最近抛掷"
-        },
-        "states": {
-          "settled": "已结算",
-          "refunded": "已退款",
-          "vrfReady": "VRF 就绪",
-          "placed": "已下注",
-          "voided": "已作废"
-        },
-        "empty": "等待第一局..."
-      },
       "result": {
-        "title": "投注详情",
-        "outcomes": {
-          "refunded": {
-            "label": "退款已结算",
-            "detail": "VRF 超时窗口后，退款路径已完成结算。转账状态见下方。"
-          },
-          "win": {
-            "label": "本局中奖",
-            "detail": "本局已在链上完成结算。转账状态见下方。"
-          },
-          "winPending": {
-            "label": "本局中奖",
-            "detail": "VRF 结果已揭晓，赔付结算仍在确认中。"
-          },
-          "returned": {
-            "label": "结算金额等于本金",
-            "detail": "本次结算赔付等于本金。"
-          },
-          "returnedPending": {
-            "label": "预期结算金额等于本金",
-            "detail": "VRF 结果已揭晓，结算确认仍在等待中。"
-          },
-          "loss": {
-            "label": "本局未中奖",
-            "detail": "本局已在链上完成结算，没有净赔付。"
-          },
-          "lossPending": {
-            "label": "本局未中奖",
-            "detail": "VRF 结果已揭晓，最终结算仍在确认中。"
-          },
-          "revealed": {
-            "label": "结果已揭晓",
-            "detail": "开奖号码已由 VRF 给出，资金结算仍在等待中。"
-          },
-          "voided": {
-            "label": "本金已退回",
-            "detail": "已收到开奖结果，但无法完成结算，因此你的本金已作为可领取余额退回给你。VRF 费用不退还。"
-          }
-        },
-        "sections": {
-          "gameResult": "游戏结果",
-          "fairnessData": "公平性数据"
-        },
-        "facts": {
-          "status": "状态",
-          "player": "玩家",
-          "multiplier": "倍率",
-          "betAmount": "投注金额",
-          "payout": "结算金额",
-          "expectedPayout": "潜在赔付",
-          "pending": "等待中",
-          "betId": "投注 ID",
-          "refund": "退款",
-          "requestId": "请求 ID",
-          "netResult": "净结果",
-          "randomHash": "随机哈希",
-          "settlementTx": "结算交易",
-          "resolvedTime": "结算时间",
-          "vrfFee": "随机数费用",
-          "diceTarget": "骰子目标",
-          "diceNumber": "开出点数",
-          "coinChoice": "选择面",
-          "coinDrawn": "开出面",
-          "rouletteBet": "轮盘投注",
-          "rouletteWinningNumber": "中奖号码",
-          "kenoPicked": "已选号码",
-          "kenoDrawn": "开奖号码",
-          "kenoHits": "命中数",
-          "plinkoRisk": "风险档位",
-          "plinkoSlot": "落点槽位",
-          "plinkoPath": "路径",
-          "plinkoMultiplier": "槽位倍率",
-          "slotsProfile": "档位",
-          "slotsSymbols": "开出符号",
-          "slotsMultiplier": "转轴倍率",
-          "slotsJackpot": "Jackpot",
-          "baccaratChoice": "下注边",
-          "baccaratWinner": "胜出边",
-          "baccaratPlayerTotal": "闲点数",
-          "baccaratBankerTotal": "庄点数",
-          "baccaratPlayerCards": "闲开牌",
-          "baccaratBankerCards": "庄开牌",
-          "sicBoBet": "骰宝投注",
-          "sicBoDice": "开出骰子",
-          "sicBoTotal": "总点数",
-          "sicBoTriple": "围骰",
-          "sicBoMultiplier": "本局倍率",
-          "returnedStake": "退回本金"
-        },
         "actions": {
           "close": "关闭",
           "playAgain": "再玩一次",
@@ -779,217 +286,6 @@
           "houseEdgeValue": "{amount} · 赢得金额的 {rate}",
           "refund": "未使用的本金",
           "total": "结算总额"
-        }
-      },
-      "gameInfo": {
-        "roulette": {
-          "tagline": "欧式轮盘 —— 37 个号码格,每一次旋转都由 Chainlink VRF 上链签名。",
-          "bets": [
-            {
-              "key": "straight",
-              "label": "单号 (直注)",
-              "coverage": "1 个号码",
-              "multiplier": "36×"
-            },
-            {
-              "key": "redBlack",
-              "label": "红 / 黑",
-              "coverage": "18 个号码",
-              "multiplier": "2×"
-            },
-            {
-              "key": "evenOdd",
-              "label": "单 / 双",
-              "coverage": "18 个号码",
-              "multiplier": "2×"
-            },
-            {
-              "key": "lowHigh",
-              "label": "1–18 / 19–36",
-              "coverage": "18 个号码",
-              "multiplier": "2×"
-            },
-            {
-              "key": "dozen",
-              "label": "打 (1/2/3st 12)",
-              "coverage": "12 个号码",
-              "multiplier": "3×"
-            },
-            {
-              "key": "column",
-              "label": "列 (2:1)",
-              "coverage": "12 个号码",
-              "multiplier": "3×"
-            }
-          ]
-        },
-        "dice": {
-          "tagline": "点数为 1–100，滑杆可选目标为 2–98。押小在点数小于或等于目标时赢；押大在点数大于目标时赢。",
-          "payoutNote": "表中为扣费前的毛赔率。每轮中奖金额向下取整，庄家费用按各轮毛赔付之和一次计算。",
-          "bets": [
-            {
-              "key": "under",
-              "label": "小于或等于目标",
-              "coverage": "1 … 目标值",
-              "multiplier": "100 / 目标值"
-            },
-            {
-              "key": "over",
-              "label": "大于目标值",
-              "coverage": "目标值 + 1 … 100",
-              "multiplier": "100 / (100 − 目标值)"
-            }
-          ]
-        },
-        "coin-toss": {
-          "tagline": "纯粹的 50/50。选一面,Chainlink VRF 抽一次定输赢。",
-          "bets": [
-            {
-              "key": "heads",
-              "label": "正面",
-              "coverage": "2 个结果之一",
-              "multiplier": "1.96×"
-            },
-            {
-              "key": "tails",
-              "label": "反面",
-              "coverage": "2 个结果之一",
-              "multiplier": "1.96×"
-            }
-          ]
-        },
-        "keno": {
-          "tagline": "从 1–15 中挑 1–5 个号码,合约开 5 个;命中越多,赢得越多。",
-          "bets": [
-            {
-              "key": "p1",
-              "label": "选 1 个号",
-              "coverage": "命中 1/5",
-              "multiplier": "2.97×"
-            },
-            {
-              "key": "p2",
-              "label": "选 2 个号",
-              "coverage": "全中",
-              "multiplier": "最高 8.91×"
-            },
-            {
-              "key": "p3",
-              "label": "选 3 个号",
-              "coverage": "全中",
-              "multiplier": "最高 26.7×"
-            },
-            {
-              "key": "p4",
-              "label": "选 4 个号",
-              "coverage": "全中",
-              "multiplier": "最高 91×"
-            },
-            {
-              "key": "p5",
-              "label": "选 5 个号",
-              "coverage": "全中",
-              "multiplier": "最高 500.5×"
-            }
-          ]
-        },
-        "plinko": {
-          "tagline": "球穿过 9 行钉阵落入桶位。外侧桶赔率更高;风险档决定分布曲线。",
-          "bets": [
-            {
-              "key": "low",
-              "label": "低风险",
-              "coverage": "曲线平缓",
-              "multiplier": "最高 1.53×"
-            },
-            {
-              "key": "medium",
-              "label": "中风险",
-              "coverage": "均衡",
-              "multiplier": "最高 8.27×"
-            },
-            {
-              "key": "high",
-              "label": "高风险",
-              "coverage": "重尾分布",
-              "multiplier": "最高 24.6×"
-            }
-          ]
-        },
-        "slots": {
-          "tagline": "三轴经典老虎机。顶部符号三连得 64×。",
-          "bets": [
-            {
-              "key": "classic",
-              "label": "经典模式",
-              "coverage": "5×5×5 轴权重",
-              "multiplier": "最高 64×"
-            }
-          ]
-        },
-        "baccarat": {
-          "tagline": "可押闲、庄或和。和局时只有押和获赔。复算牌局时，第五个随机数预留给闲家，第六个预留给庄家；即使闲家停牌，庄家仍用第六个随机数补牌。",
-          "bets": [
-            {
-              "key": "player",
-              "label": "闲家",
-              "coverage": "≈ 44.6%",
-              "multiplier": "2.24×"
-            },
-            {
-              "key": "banker",
-              "label": "庄家",
-              "coverage": "≈ 45.8%",
-              "multiplier": "2.18×"
-            },
-            {
-              "key": "tie",
-              "label": "和局",
-              "coverage": "≈ 9.5%",
-              "multiplier": "10.48×"
-            }
-          ]
-        },
-        "sic-bo": {
-          "tagline": "三粒骰子。可押小/大、围骰、对子、单面或总点数。",
-          "bets": [
-            {
-              "key": "smallBig",
-              "label": "小 (4–10) / 大 (11–17)",
-              "coverage": "48.6%",
-              "multiplier": "2.06×"
-            },
-            {
-              "key": "anyTriple",
-              "label": "任意围骰",
-              "coverage": "2.78%",
-              "multiplier": "36×"
-            },
-            {
-              "key": "specificTriple",
-              "label": "指定围骰",
-              "coverage": "0.46%",
-              "multiplier": "216×"
-            },
-            {
-              "key": "specificDouble",
-              "label": "指定对子",
-              "coverage": "7.41%",
-              "multiplier": "13.5×"
-            },
-            {
-              "key": "singleFace",
-              "label": "单面 (1–6)",
-              "coverage": "≈ 42%",
-              "multiplier": "最高 6×"
-            },
-            {
-              "key": "total",
-              "label": "总点数 (4–17)",
-              "coverage": "因点数而异",
-              "multiplier": "因点数而异"
-            }
-          ]
         }
       },
       "feedback": {
@@ -1177,6 +473,759 @@
       },
       "lpDescription": "Base 主网池 1 已开放 USDC 流动性入金，主网投注仍关闭。你可以在 Base Sepolia 使用测试 USDC 试玩。",
       "playOnSepolia": "在 Base Sepolia 试玩"
+    },
+    "table": {
+      "strip": {
+        "preview": "预览版。审计报告公布后，Base 上开放下注。",
+        "testnet": "{chain} 测试网。测试 {symbol} 没有价值。"
+      },
+      "slip": {
+        "label": "下注单",
+        "title": "下注单",
+        "ifWin": "赢了可得",
+        "eachWin": "每赢一局得",
+        "total": "总下注额",
+        "fee": "随机数费用",
+        "feeUpTo": "最多 {fee}",
+        "rounds": "局数",
+        "fewer": "少一局",
+        "more": "多一局",
+        "stake": "下注额",
+        "stakePer": "每局下注额",
+        "half": "减半",
+        "double": "加倍",
+        "max": "最大 {amount}",
+        "maxUnknown": "最大",
+        "balance": "余额 {amount} {symbol}。",
+        "connectHint": "连接钱包后，这里显示你的余额。",
+        "gameRounds": "{game}，{rounds} 局"
+      },
+      "action": {
+        "telegram": "加入 Telegram 频道",
+        "connect": "连接钱包",
+        "switchNetwork": "切换到 {chain}",
+        "signing": {
+          "prepare": {
+            "label": "正在检查这一注",
+            "sub": "检查完会打开钱包"
+          },
+          "one": {
+            "label": "在钱包里确认",
+            "sub": "确认后即下注"
+          },
+          "allow": {
+            "label": "在钱包里授权 {symbol}",
+            "sub": "第 1 步，共 2 步"
+          },
+          "bet": {
+            "label": "在钱包里确认下注",
+            "sub": "第 2 步，共 2 步"
+          }
+        },
+        "poolLoading": "正在读取庄池",
+        "checkAgain": "再检查一次",
+        "raise": "提高到 {amount}",
+        "lower": "降到 {amount}",
+        "setStakeSub": {
+          "min": "最低下注额",
+          "overMax": "当前赔率下的上限",
+          "balance": "全部余额"
+        },
+        "faucetUsdc": "领取测试 {symbol}",
+        "faucetEth": "领取测试 ETH",
+        "blocked": {
+          "noCapacity": "这个赔率下接不了",
+          "balance": "{symbol} 不够",
+          "unconfirmed": "正在等网络确认",
+          "selection": "先选号码"
+        },
+        "checkTransaction": "查看这笔交易",
+        "checking": "正在查看交易",
+        "place": "下注",
+        "placeSub": "{amount} {symbol} + 费用",
+        "approve": "授权 {symbol} 并下注",
+        "approveSub": "钱包里要确认两次"
+      },
+      "notice": {
+        "preview": {
+          "lead": "还没开放下注。",
+          "body": "审计报告公布后开放。"
+        },
+        "network": {
+          "lead": "钱包连在另一个网络上。",
+          "body": "这个游戏运行在 {chain} 上。"
+        },
+        "min": {
+          "lead": "下注额太小。",
+          "body": "每局最低 {amount} {symbol}。"
+        },
+        "overMax": {
+          "lead": "超出庄池能接的金额。",
+          "body": "中奖概率 {chance}% 时，最多能下 {amount} {symbol}。",
+          "bodyPerRound": "中奖概率 {chance}% 时，每局最多能下 {amount} {symbol}。"
+        },
+        "noCapacity": {
+          "lead": "庄池接不了这一注。",
+          "body": "这个赔率下庄池已没有余量。选一个更高的中奖概率，或稍后再看。"
+        },
+        "balance": {
+          "lead": "{symbol} 不够。",
+          "body": "你在 {chain} 上有 {amount} {symbol}。"
+        },
+        "pool": {
+          "unavailable": {
+            "lead": "庄池暂时读不到。",
+            "body": "能检查之后会重新开放下注。"
+          },
+          "paused": {
+            "lead": "庄池暂停了新下注。",
+            "body": "已下的注照常结算。"
+          },
+          "inactive": {
+            "lead": "庄池现在不接新下注。",
+            "body": "已下的注照常结算。"
+          },
+          "full": {
+            "lead": "庄池暂时满了。",
+            "body": "等一注结算后再试。"
+          },
+          "playerLimit": {
+            "lead": "你的未结算下注已到上限。",
+            "body": "等其中一注结算后再下。"
+          },
+          "noLiquidity": {
+            "lead": "庄池是空的。",
+            "body": "流动性提供者存入后开放下注。"
+          },
+          "invalidAccounting": {
+            "lead": "庄池的账对不上。",
+            "body": "核对之前暂停下注。"
+          },
+          "gameUnavailable": {
+            "lead": "这个游戏的设置暂时读不到。",
+            "body": "稍后再检查一次。"
+          },
+          "invalidCount": {
+            "lead": "局数太多。",
+            "body": "一注最多 {rounds} 局。"
+          }
+        },
+        "error": {
+          "paused": {
+            "lead": "庄池暂停了新下注。",
+            "body": "这一注没有下出去。已下的注照常结算。"
+          },
+          "inactive": {
+            "lead": "庄池现在不接新下注。",
+            "body": "这一注没有下出去。"
+          },
+          "canceled": {
+            "lead": "你在钱包里取消了。",
+            "body": "这一注没有下出去。"
+          },
+          "approvalPending": {
+            "lead": "已授权，但这一注还没下出去。",
+            "body": "网络还没确认授权。稍后再下一次，授权会保留。"
+          },
+          "allowance": {
+            "lead": "{symbol} 授权额度不够。",
+            "body": "再下一次，按这一注需要的金额授权。"
+          },
+          "balance": {
+            "lead": "{symbol} 不够。",
+            "body": "降低下注额或局数，或者先充值。"
+          },
+          "gas": {
+            "lead": "需要一点 ETH。",
+            "body": "随机数费用和网络费都用 {chain} 上的 ETH 支付。"
+          },
+          "quoteChanged": {
+            "lead": "随机数费用变了。",
+            "body": "再下一次，按新的费用签名。"
+          },
+          "capacity": {
+            "lead": "庄池暂时满了。",
+            "body": "等一注结算后再试。"
+          },
+          "playerLimit": {
+            "lead": "你的未结算下注已到上限。",
+            "body": "等其中一注结算后再下。"
+          },
+          "gameClosed": {
+            "lead": "这个游戏已关闭。",
+            "body": "不再接受新下注，已下的注照常结算。"
+          },
+          "minimumStake": {
+            "lead": "下注额太小。",
+            "body": "每局下注额低于最低值。调高后再下一次。"
+          },
+          "liquidity": {
+            "lead": "庄池付不起这笔赔付。",
+            "body": "降低下注额或局数。"
+          },
+          "network": {
+            "lead": "钱包连在另一个网络上。",
+            "body": "这个游戏运行在 {chain} 上。"
+          },
+          "wallet": {
+            "lead": "钱包还没准备好。",
+            "body": "连接或解锁钱包后再下一次。"
+          },
+          "connection": {
+            "lead": "暂时读不到网络。",
+            "body": "检查网络连接。如果钱包已经发出交易，先查看那笔交易再下注。"
+          },
+          "unconfirmed": {
+            "lead": "这一注还没确认。",
+            "body": "先查看这笔交易，不要重复下注。"
+          },
+          "reverted": {
+            "lead": "交易在链上失败了。",
+            "body": "这一注没有下出去，但网络费已经花掉。先看看你的记录再试。"
+          },
+          "contextChanged": {
+            "lead": "钱包、网络或下注内容变了。",
+            "body": "这一注没有下出去。检查下注单后再下一次。"
+          },
+          "input": {
+            "lead": "这一注没通过检查。",
+            "body": "检查下注额、局数和费用后再下一次。"
+          },
+          "houseEdgeChanged": {
+            "lead": "庄家优势变了。",
+            "body": "先看看新的赔付，再下注。"
+          },
+          "notSubmitted": {
+            "lead": "这一注没有下出去。",
+            "body": "发出前的检查没通过。稍后再试，授权会保留。"
+          },
+          "unknown": {
+            "lead": "这一注没能下出去。",
+            "body": "先看看钱包里的记录。如果什么都没发出，再下一次。"
+          }
+        }
+      },
+      "print": {
+        "placing": {
+          "title": "正在下注",
+          "note": "等网络确认这笔交易。"
+        },
+        "waiting": {
+          "title": "正在等随机数",
+          "note": "通常几秒钟。已等 {seconds} 秒。"
+        },
+        "slow": {
+          "title": "还在等随机数",
+          "note": "Chainlink 比平时慢。你的下注额由游戏合约保管，不在我们手里。UTC {time} 前还没到的话，你可以申请退回。"
+        },
+        "settling": {
+          "title": "正在结算",
+          "note": "随机数已到，合约正在结算这一注。"
+        },
+        "settleOffered": {
+          "title": "结算晚了",
+          "note": "随机数已到，但这一注还没结算。作为备用办法，你可以自己结算，网络费由你的钱包支付。",
+          "button": "结算这一注"
+        },
+        "refundable": {
+          "title": "随机数一直没到",
+          "note": "等待期已过，你可以退回 {amount} {symbol} 下注额。随机数费用不退。",
+          "button": "退回 {amount} {symbol}"
+        },
+        "unbooked": {
+          "title": "结果暂时记不上账",
+          "note": "随机数已到，但合约没能结算。它会稍后结算，或者把下注额转成你的可领取余额。"
+        },
+        "failed": {
+          "title": "这一注在这里停止了更新",
+          "note": "它仍在链上。打开看看现在的状态。"
+        },
+        "open": "打开这一注",
+        "seconds": "{seconds} 秒"
+      },
+      "printer": {
+        "ready": "就绪",
+        "waiting": "等随机数，{seconds} 秒",
+        "received": "随机数已到",
+        "printing": "正在打印凭证",
+        "printed": "凭证已打印"
+      },
+      "sheet": {
+        "open": "展开完整下注单",
+        "close": "收起"
+      },
+      "announce": {
+        "signing": "请在钱包里确认。",
+        "placed": "已下注，正在等随机数。",
+        "refundable": "随机数没到，你可以退回下注额。"
+      },
+      "receipt": {
+        "label": "第 {id} 注的凭证",
+        "bet": "第 {id} 注",
+        "net": "净结果",
+        "lines": {
+          "stake": "下注额",
+          "won": "赢得",
+          "houseEdge": "庄家优势 {rate}",
+          "paid": "打到钱包",
+          "owed": "待你领取",
+          "unused": "退回未用下注额",
+          "returned": "退回钱包",
+          "claimable": "可领取余额"
+        },
+        "stamp": {
+          "paid": "已付到钱包",
+          "settled": "已结算",
+          "refunded": "已退回",
+          "voided": "已作废"
+        },
+        "owedNote": "赔付为你保留着，可在领取页面领取。",
+        "proof": {
+          "request": "VRF 请求",
+          "hash": "随机哈希",
+          "settled": "结算交易"
+        },
+        "open": "打开这张凭证",
+        "again": "再下一注",
+        "change": "修改下注",
+        "announce": "{rolled}净结果 {net} {symbol}。"
+      },
+      "sound": {
+        "on": "声音开",
+        "off": "声音关"
+      },
+      "round": "第 {k} 局，共 {n} 局"
+    },
+    "dice": {
+      "head": {
+        "crumb": "全部游戏",
+        "title": "骰子",
+        "lede": "Chainlink VRF 从 1 到 100 里掷出一个数，球就停在这个数上。落在你这一边就赢。"
+      },
+      "table": {
+        "title": "牌桌",
+        "chance": "中奖概率",
+        "pays": "赔付",
+        "line": "分界线",
+        "valueText": "掷出 {from} 到 {to} 赢。中奖概率 {chance}%，赔付是下注额的 {pays} 倍。",
+        "side": "方向",
+        "under": "押小",
+        "over": "押大",
+        "range": "{from} 到 {to}",
+        "rule": "赔付 = 100 ÷ 赢的数字个数，扣 {rate} 庄家优势。球停在 Chainlink VRF 掷出的数上。",
+        "status": {
+          "ready": "拖动分界线，再选一边。",
+          "waiting": "正在等随机数。数到之前，球一直在滚。"
+        }
+      },
+      "receipts": {
+        "title": "最近的骰子凭证",
+        "lede": "真实的下注，赢的输的都有。每一张都能打开它的公开凭证。",
+        "ledeTestnet": "{chain} 测试网上真实的下注，赢的输的都有。每一张都能打开它的公开凭证。",
+        "bet": "第 {id} 注",
+        "desc": "{from}–{to} 赢{count, plural, =1 {} other {，共 # 局}}。掷出 {rolls}。{date}",
+        "net": "净结果",
+        "loading": "正在读取最近的凭证…",
+        "error": "最近的凭证暂时读不到。凭证都在链上，请一分钟后再试。",
+        "empty": "还没有结算的骰子下注。第一张会列在这里。"
+      },
+      "rules": {
+        "title": "骰子怎么赔",
+        "lede": "整个游戏就是一份公开合约。下面逐条说明它做什么。",
+        "roll": {
+          "title": "掷数",
+          "body": "每一注，Chainlink VRF 发来一个随机数。合约用它为每一局算出 1 到 100 之间的一个数，谁也挑不了、换不了。"
+        },
+        "line": {
+          "title": "你的分界线",
+          "body": "押小，掷出分界线或更小的数就赢；押大，掷出比分界线大的数就赢。中奖概率从 2% 到 97%；再高的话，赢了也拿不回比下注额更多的钱。"
+        },
+        "payout": {
+          "title": "赔付",
+          "body": "赢一局得到下注额乘以 100、再除以中奖概率，并从这笔赔付里扣除 {rate} 庄家优势。中奖概率 50% 时，就是下注额的 {pays} 倍。"
+        },
+        "limits": {
+          "title": "限额",
+          "body": "每局最低 {min} {symbol}，一注最多 {rounds} 局。最多能下多少，取决于你的赔率和庄池能赔多少。签名之前，下注单会显示出来。"
+        },
+        "fees": {
+          "title": "费用",
+          "body": "每一注付一次随机数费用（ETH），另加网络费，一注里的所有局共用。今天你的钱包最多为它附带 {fee}。Chainlink 按下注上链时的 gas 价格收费，剩下的在同一笔交易里退回。"
+        },
+        "refund": {
+          "title": "如果随机数没来",
+          "body": "如果 {wait}后随机数还没到，你可以退回下注额。随机数费用不退。"
+        },
+        "contract": "查看合约",
+        "hours": "{count, plural, other {# 小时}}",
+        "minutes": "{count, plural, other {# 分钟}}"
+      },
+      "slip": {
+        "game": "骰子，{from}–{to} 赢"
+      },
+      "receipt": {
+        "rolled": "掷出 {rolls}。",
+        "rolledRounds": "掷出 {rolls}，{count} 局赢 {won} 局。"
+      }
+    },
+    "roulette": {
+      "head": {
+        "crumb": "全部游戏",
+        "title": "轮盘",
+        "lede": "Chainlink VRF 从 0 到 36 里选出一个数，球就落进这个数的格子。你的筹码压着的任何一个数开出，你就赢。"
+      },
+      "table": {
+        "title": "牌桌",
+        "covered": "号码数",
+        "chance": "中奖概率",
+        "pays": "赔付",
+        "history": "最近结果",
+        "noHistory": "还没有开过",
+        "clear": "清除筹码",
+        "board": "下注区",
+        "call": "买定离手",
+        "column": "整列",
+        "columnShort": "列",
+        "rule": "一注覆盖你筹码压着的所有号码。开出其中任何一个，赔付 = 37 ÷ 覆盖的号码数，扣 {rate} 庄家优势。",
+        "status": {
+          "ready": "在下注区放上筹码，再下注。",
+          "all": "筹码已覆盖全部号码。拿掉一个才能下注。",
+          "waiting": "正在等随机数。数到之前，球一直在转。"
+        },
+        "zeroLabel": "零",
+        "numberLabel": "{n}，{colour}",
+        "spotLabel": "{name}，{count} 个号码"
+      },
+      "colour": {
+        "red": "红",
+        "black": "黑",
+        "zero": "绿"
+      },
+      "spot": {
+        "number": "{n} 号",
+        "low": "1–18",
+        "high": "19–36",
+        "even": "双",
+        "odd": "单",
+        "red": "红",
+        "black": "黑",
+        "dozen": "{from}–{to}",
+        "column": "第 {c} 列"
+      },
+      "short": {
+        "number": "{n}",
+        "low": "1–18",
+        "high": "19–36",
+        "even": "双",
+        "odd": "单",
+        "red": "红",
+        "black": "黑",
+        "dozen": "{from}–{to}",
+        "column": "第 {c} 列"
+      },
+      "slip": {
+        "game": "轮盘，{bet}",
+        "none": "轮盘",
+        "more": "另 {count} 处",
+        "numbers": "{count} 个号码",
+        "covers": "覆盖 {numbers}"
+      },
+      "selection": {
+        "empty": {
+          "lead": "先在下注区放一个筹码。",
+          "body": "点牌桌上的号码或下注格。每个筹码都把它的号码加进同一注。"
+        },
+        "all": {
+          "lead": "筹码已覆盖全部号码。",
+          "body": "37 个号码全押，赢了也拿不回比下注额更多的钱。拿掉一个筹码。"
+        }
+      },
+      "receipt": {
+        "one": "{n} {colour}",
+        "zero": "0",
+        "rolled": "开出 {rolls}。",
+        "rolledRounds": "开出 {rolls}，{count} 局赢 {won} 局。"
+      }
+    },
+    "slots": {
+      "head": {
+        "crumb": "全部游戏",
+        "title": "老虎机",
+        "lede": "Chainlink VRF 给三个转轴各挑一个符号，转轴从左到右依次停下。三个相同就赔，三个 7 赔得最多。"
+      },
+      "table": {
+        "title": "机器",
+        "top": "最高赔付",
+        "chance": "中奖概率",
+        "history": "最近结果",
+        "noHistory": "还没有转过",
+        "paytable": "每一行赔多少",
+        "any": "A",
+        "odds": "{total} 次里 {count} 次",
+        "rule": "每个转轴停在 Chainlink VRF 挑的符号上，每个符号机会相同。赔付含本金，扣 {rate} 庄家优势：平均返还下注额的 {back}。",
+        "lines": {
+          "jackpot": "三个 7",
+          "three": "其他三个相同",
+          "pair": "任意两个相同"
+        },
+        "status": {
+          "ready": "在下注单上填好金额，再下注。",
+          "waiting": "正在等随机数。数到之前，转轴一直在转。",
+          "rounds": "开出 <spin></spin>，{count} 局里 {paid} 局有赔付。"
+        }
+      },
+      "symbol": {
+        "cherry": "樱桃",
+        "lemon": "柠檬",
+        "bell": "铃铛",
+        "diamond": "钻石",
+        "crown": "皇冠",
+        "star": "星星",
+        "bar": "BAR",
+        "seven": "7"
+      },
+      "slip": {
+        "game": "老虎机，三个转轴",
+        "pays": {
+          "jackpot": "三个 7 得",
+          "three": "三个相同得",
+          "pair": "两个相同得"
+        }
+      },
+      "receipt": {
+        "trio": "{a}、{b}、{c}",
+        "rolled": "开出 {rolls}。",
+        "rolledRounds": "开出 {rolls}，{count} 局里 {paid} 局有赔付。",
+        "between": "；"
+      }
+    },
+    "keno": {
+      "head": {
+        "crumb": "全部游戏",
+        "title": "基诺",
+        "lede": "选 1 到 5 个号码。Chainlink VRF 从 15 个球里摇出 5 个，摇中你的越多，拿回越多。"
+      },
+      "table": {
+        "title": "牌桌",
+        "picked": "已选",
+        "chance": "中奖概率",
+        "top": "全中赔付",
+        "board": "你的号码，最多 5 个",
+        "spotPicked": "{n}，已选",
+        "clear": "清除选号",
+        "history": "最近结果",
+        "noHistory": "还没有开过",
+        "paystrip": "命中几个赔多少",
+        "rows": {
+          "hits": "命中",
+          "pays": "赔付",
+          "odds": "概率"
+        },
+        "percent": "{value}%",
+        "oneIn": "{n} 次 1 次",
+        "rule": "15 个球摇出 5 个。命中几个都有赔付；浅色的数字拿回的比下注额少。赔付含下注额，按局计算，扣 {rate} 庄家优势。",
+        "status": {
+          "ready": "选 1 到 5 个号码，再在下注单上下注。",
+          "waiting": "正在等随机数。数到之前，球一直在翻滚。",
+          "full": "最多选 5 个。先去掉一个再换。"
+        },
+        "tile": "{hits}/{picked}",
+        "tileLabel": "{picked} 个中 {hits} 个"
+      },
+      "slip": {
+        "game": "基诺，{numbers}",
+        "none": "基诺，还没选号",
+        "allHit": "{count, plural, =1 {摇中你的号码} other {# 个全中}}"
+      },
+      "selection": {
+        "empty": {
+          "lead": "先在牌桌上至少选一个号码。",
+          "body": "在号码板上点 1 到 5 个号码。每局从 15 个里摇出 5 个。"
+        }
+      },
+      "receipt": {
+        "between": "、",
+        "drew": "摇出 {balls}，{picked} 个中 {hits} 个。",
+        "drewRounds": "最后一局摇出 {balls}。每局命中：{list}。"
+      }
+    },
+    "plinko": {
+      "head": {
+        "crumb": "全部游戏",
+        "title": "弹珠台",
+        "lede": "Chainlink VRF 决定每一次弹跳：8 次公平的左或右。球落进哪个杯，就按那个杯赔；越靠两边，赔得越多。"
+      },
+      "table": {
+        "title": "牌桌",
+        "chance": "中奖概率",
+        "outer": "最外两杯",
+        "middle": "正中杯",
+        "risk": "风险",
+        "riskName": {
+          "low": "低",
+          "medium": "中",
+          "high": "高"
+        },
+        "riskLabel": "{name}风险",
+        "cups": "每个杯赔多少，球落进去的概率",
+        "percent": "{value}%",
+        "history": "最近结果",
+        "noHistory": "还没有开过",
+        "rule": "每一次弹跳都是 Chainlink VRF 给的公平左右。风险只改变每个杯赔多少，不改变球往哪走：每一档都是外侧六个杯赢。赔付含下注额，按球计算，扣 {rate} 庄家优势。",
+        "status": {
+          "ready": "选好风险，再在下注单上下注。",
+          "waiting": "正在等随机数。数到之前，球在托架里来回晃。",
+          "falling": "随机数到了，球按它定下的路线落下。"
+        },
+        "ball": "第 {k} 球，共 {n} 球",
+        "tile": "{m}×",
+        "tileLabel": "{m}× 的杯"
+      },
+      "slip": {
+        "game": "弹珠台，{risk, select, low {低} medium {中} other {高}}风险",
+        "outer": "最外两杯赔付"
+      },
+      "receipt": {
+        "between": "、",
+        "step": "、",
+        "left": "左",
+        "right": "右",
+        "fell": "弹跳路线 {path}，落进 {m}× 的杯。",
+        "fellMany": "最后一球路线 {path}，落进 {m}× 的杯。每球落杯：{list}。"
+      }
+    },
+    "coin": {
+      "head": {
+        "crumb": "全部游戏",
+        "title": "抛硬币",
+        "lede": "猜正面还是反面。Chainlink VRF 抛硬币，落地是你猜的那一面，就拿回下注额的 1.96 倍。"
+      },
+      "table": {
+        "title": "牌桌",
+        "chance": "中奖概率",
+        "pays": "猜中赔付",
+        "call": "你猜哪一面",
+        "face": {
+          "heads": "正面",
+          "tails": "反面"
+        },
+        "spot": "赔 {m}×",
+        "spotLabel": "{face}，赔下注额的 {m} 倍",
+        "history": "最近结果",
+        "noHistory": "还没有抛过",
+        "tile": "{face}",
+        "tileMatch": "{face}，猜中",
+        "rule": "硬币是公平的：Chainlink VRF 给每一面一半的概率。猜中赔两倍下注额，扣 {rate} 庄家优势。",
+        "status": {
+          "ready": "把筹码放在正面或反面上，再在下注单上下注。",
+          "waiting": "正在等随机数。数到之前，硬币一直在转。",
+          "falling": "随机数到了，硬币落到它定下的那一面。"
+        },
+        "flip": "第 {k} 次，共 {n} 次"
+      },
+      "slip": {
+        "game": "抛硬币，{face, select, heads {正面} other {反面}}",
+        "match": "猜中得"
+      },
+      "receipt": {
+        "landed": "落地是{face}，你猜的是{call}。",
+        "landedMany": "最后一次是{face}。{n} 次里猜中 {hits} 次。"
+      }
+    },
+    "baccarat": {
+      "head": {
+        "crumb": "全部游戏",
+        "title": "百家乐",
+        "lede": "押闲、押庄或押和。每张牌都由 Chainlink VRF 抽出，点数更接近 9 的一方赢。"
+      },
+      "table": {
+        "title": "牌桌",
+        "chance": "中奖概率",
+        "pays": "赢了赔付",
+        "bets": "你押哪一门",
+        "side": {
+          "player": "闲",
+          "banker": "庄",
+          "tie": "和"
+        },
+        "hand": {
+          "player": "闲家",
+          "banker": "庄家"
+        },
+        "bead": {
+          "player": "闲",
+          "banker": "庄",
+          "tie": "和"
+        },
+        "spot": "赔 {m}×",
+        "spotLabel": "押{side}，赔下注额的 {m} 倍，赢面 {chance}%",
+        "history": "最近结果",
+        "rule": "每张牌都是 Chainlink VRF 的一次独立抽取，花色只作展示。A 算 1 点，10 和人头牌算 0 点，总点数只看个位。和局时押闲或押庄的下注不退还。赔付已扣 {rate} 庄家优势。",
+        "status": {
+          "ready": "把筹码放在闲、庄或和上，再在下注单上下注。",
+          "waiting": "牌已扣着发好，随机数到了就翻开。",
+          "turning": "随机数到了，开牌。",
+          "natural": "{side}例牌 {total} 点。",
+          "naturals": "两家都是例牌：闲 {player} 点，庄 {banker} 点。",
+          "draws": "{side}补第三张牌。",
+          "hand": "第 {k} 局，共 {n} 局"
+        },
+        "result": "{winner, select, tie {和局，{player} 比 {banker}。} player {闲赢，{player} 比 {banker}。} other {庄赢，{banker} 比 {player}。}}"
+      },
+      "slip": {
+        "game": "百家乐，押{side, select, player {闲} banker {庄} other {和}}"
+      },
+      "receipt": {
+        "came": "{result}你押的是{side}。",
+        "cameMany": "最后一局：{result}{n} 局里赢 {hits} 局。",
+        "last": "最后一局"
+      }
+    },
+    "sicBo": {
+      "head": {
+        "crumb": "全部游戏",
+        "title": "骰宝",
+        "lede": "三颗骰子扣在玻璃罩里。在桌面上选一个位置下注；Chainlink VRF 掷骰，所有被骰子说中的位置都会亮起。"
+      },
+      "table": {
+        "title": "牌桌",
+        "yourBet": "你押的",
+        "chance": "中奖概率",
+        "pays": "赢了赔付",
+        "eachDie": "每颗 {m}×",
+        "layout": "桌面：选一个位置",
+        "area": "{kind, select, small {小} big {大} anyTriple {全围} specificTriple {围骰 {value}} specificDouble {对子 {value}} total {点数 {value}} singleFace {单骰 {value}} other {}}",
+        "range": {
+          "small": "4 至 10 点",
+          "big": "11 至 17 点",
+          "anyTriple": "任意三颗相同"
+        },
+        "areaLabel": "{area}，赔下注额的 {m} 倍，中奖概率 {chance}%",
+        "singleLabel": "{area}，每出现一颗赔下注额的 {m} 倍，中奖概率 {chance}%",
+        "dice": "{a}、{b}、{c}",
+        "total": "{total} 点",
+        "roll": "第 {k} 次，共 {n} 次",
+        "history": "最近结果",
+        "noHistory": "还没有掷过",
+        "tile": "开出 {dice}",
+        "tilePaid": "开出 {dice}，中了",
+        "status": {
+          "ready": "把筹码放在桌面的一个位置上，再在下注单上下注。",
+          "waiting": "骰盅在摇。随机数一到，骰子就停下。",
+          "falling": "随机数到了，骰子停下，揭开骰盅。"
+        },
+        "rule": "三颗公平的骰子，来自 Chainlink VRF。开出围骰时，押大、押小都输。单骰按出现的颗数赔：一颗 {one}×，两颗 {two}×，三颗 {three}×。赔付已扣 {rate} 庄家优势。"
+      },
+      "slip": {
+        "game": "骰宝，{area}",
+        "dice": "{count, plural, =1 {一颗} =2 {两颗} other {三颗}}"
+      },
+      "receipt": {
+        "rolled": "开出 {dice}，共 {total} 点。你押的是{bet}。",
+        "rolledMany": "最后一次开出 {dice}，共 {total} 点。{n} 次里中 {hits} 次。",
+        "came": "共 {total} 点。你押的是{bet}。",
+        "cameMany": "最后一次 {total} 点。{n} 次里中 {hits} 次。"
+      }
     }
   },
   "portfolio": {
@@ -2273,314 +2322,172 @@
       }
     }
   },
-  "marketing": {
-    "errors": {
-      "recentBetsFailed": "最近活动加载失败"
-    },
-    "format": {
-      "syncing": "同步中",
-      "awaitingReserveSync": "等待储备同步",
-      "pending": "等待中",
-      "walletPending": "钱包待确认",
-      "assetFallback": "资产",
-      "roomFallback": "房间",
-      "placedFallback": "已下注"
-    },
-    "timeAgo": {
-      "now": "刚刚",
-      "seconds": "{count}s 前",
-      "minutes": "{count}m 前",
-      "hours": "{count}h 前",
-      "days": "{count}d 前"
-    },
+  "home": {
     "hero": {
-      "channel": "链上赌场",
-      "title": "链上游戏，逐笔可验",
-      "description": "每一局都用 Chainlink VRF 抽号，结算后生成公开凭证；中了直接从 Bank 支付到你的钱包。",
-      "enterCasino": "进入赌场",
-      "viewBank": "查看金库",
-      "scrollHint": "继续查看链上凭证",
-      "visual": {
-        "status": "已派彩",
-        "wallet": "到钱包",
-        "receipt": "公开凭证",
-        "proof": "证明"
+      "title": "每一注都打印一张凭证。",
+      "lede": "Base 上的链上游戏。每个结果由 Chainlink VRF 决定，赢了直接打到你的钱包，凭证永久留在链上，任何人都能查。",
+      "browse": "先看看有哪些游戏",
+      "preview": {
+        "note": "审计报告公布后，Base 上即开放下注。",
+        "channel": "Telegram",
+        "join": "加入频道",
+        "fine": "X 上也有：<x>@arbi_game_fi</x>。受限地区不提供服务。",
+        "dock": "加入 Telegram 频道"
       },
-      "consoleLabel": "实时状态",
-      "live": "实时",
-      "metrics": {
-        "freeReserve": "可用储备",
-        "bankAssets": "金库资产",
-        "rooms": "房间"
+      "testnet": {
+        "note": "{chain} 上的下注使用测试 USDC，没有价值。审计报告公布后，Base 上开放真实 USDC 下注。",
+        "play": "在测试网上玩",
+        "faucet": "领取测试 USDC"
       },
-      "proofRows": {
-        "vrf": {
-          "title": "每一局都有收据",
-          "detail": "投注 ID、VRF 请求、随机哈希、结算交易全部公开。"
-        },
-        "bytecode": {
-          "title": "庄家金库看得见",
-          "detail": "最大赔付能力和协议费都从实时合约读取。"
-        }
-      },
-      "exploreGames": "浏览游戏"
-    },
-    "stats": {
-      "vault": {
-        "label": "全站金库",
-        "detail": "所选资产在 active Banks 中的总资金 —— 链上直读。"
-      },
-      "turnover": {
-        "label": "全站周转额",
-        "detail": "所选资产在 active Banks 中的历史投注流水 —— 链上直读。"
-      },
-      "protocolFee": {
-        "label": "全站协议费",
-        "detail": "所选资产在 active Banks 中已累计的协议费 —— 链上直读。"
-      },
-      "verifiable": "链上可验证",
-      "indexed": "索引·可能延迟",
-      "assetContext": "资产上下文"
-    },
-    "rooms": {
-      "eyebrow": "全部游戏",
-      "title": "游戏房间。一个钱包。",
-      "detail": "每款游戏走自己的合约结算。挑一个点进去 —— 不用注册。",
-      "actionLabel": "全部查看"
-    },
-    "roomCards": {
-      "dice": {
-        "title": "骰子",
-        "badge": "精密房间",
-        "summary": "设置目标和下注金额，然后进入快速骰子房间。",
-        "facts": {
-          "0": "快速下注",
-          "1": "链上凭证",
-          "2": "单一资产"
-        }
-      },
-      "coinToss": {
-        "title": "抛硬币",
-        "badge": "二元房间",
-        "summary": "选择正面或反面，跟进链上开奖结果。",
-        "facts": {
-          "0": "快速进入",
-          "1": "二元玩法",
-          "2": "单一结果"
-        }
-      },
-      "roulette": {
-        "title": "轮盘",
-        "badge": "欧式桌台",
-        "summary": "进入标准欧式轮盘桌：真实桌面、清晰下注单、可读凭证复核。",
-        "facts": {
-          "0": "0-36 桌台",
-          "1": "清晰下注单",
-          "2": "标准下注"
-        }
-      },
-      "keno": {
-        "title": "Keno",
-        "badge": "矩阵房间",
-        "summary": "选择号码、确定下注金额，等待链上随机数开奖。",
-        "facts": {
-          "0": "棋盘优先",
-          "1": "实时开奖",
-          "2": "重复游玩"
-        }
-      },
-      "plinko": {
-        "title": "Plinko",
-        "badge": "弹珠板",
-        "summary": "选择风险档位，落入桶位后由链上随机数揭示结果。",
-        "facts": {
-          "0": "风险档位",
-          "1": "桶位揭示",
-          "2": "快速复玩"
-        }
-      },
-      "slots": {
-        "title": "Slots",
-        "badge": "转轮房间",
-        "summary": "三符号转轮，倍率清晰，最终结果带链上凭证。",
-        "facts": {
-          "0": "3 个转轮",
-          "1": "符号可见",
-          "2": "凭证回执"
-        }
-      },
-      "baccarat": {
-        "title": "百家乐",
-        "badge": "牌桌",
-        "summary": "选择闲、庄或和，VRF 返回后直接查看开牌结果。",
-        "facts": {
-          "0": "开牌可见",
-          "1": "闲庄和",
-          "2": "最终回执"
-        }
-      },
-      "sic-bo": {
-        "title": "骰宝",
-        "badge": "三骰桌台",
-        "summary": "选择桌面投注，掷出三颗骰子，并查看总点数、围骰和赔付。",
-        "facts": {
-          "0": "3 颗骰子",
-          "1": "总点投注",
-          "2": "开骰结果"
-        }
+      "live": {
+        "play": "开始游戏"
       }
     },
-    "bank": {
-      "eyebrow": "金库储备",
-      "title": "先展示储备账本，再谈营销收益。",
-      "description": "金库余额和已保留负债都来自协议读取。页面不会编造 APY，也不会用促销数字遮住待履约义务。",
-      "freeReserve": "可用储备",
-      "totalBankAssets": "金库总资产",
-      "releaseDigest": "版本",
-      "inspectBank": "检查金库"
-    },
-    "activity": {
-      "eyebrow": "实时",
-      "title": "最近几局",
-      "viewAll": "全部记录",
-      "headers": {
-        "player": "玩家",
-        "room": "游戏",
-        "state": "状态",
-        "age": "时间",
-        "payout": "派彩"
+    "receipt": {
+      "label": "第 {id} 注的凭证",
+      "bet": "第 {id} 注",
+      "where": "{chain}，区块 {block}",
+      "stampPaid": "已付到钱包",
+      "stampSettled": "已结算",
+      "net": "净结果",
+      "lines": {
+        "stake": "下注额",
+        "won": "赢得",
+        "houseEdge": "庄家优势 {rate}",
+        "paid": "打到钱包",
+        "unused": "退回未用下注额"
       },
-      "empty": "做第一个吧。",
-      "live": "实时"
-    },
-    "proof": {
-      "traceLabel": "链上轨迹",
-      "proofSurface": "链上实时",
-      "eyebrow": "为什么公平",
-      "title": "每一笔下注都能在链上回放。",
-      "description": "你的钱包、游戏、随机数，各走各的合约。任何人都能从链上拿同一笔下注重放，结果一致。",
-      "actionLabel": "查看凭证"
+      "proof": {
+        "request": "VRF 请求",
+        "hash": "随机哈希",
+        "settled": "结算交易"
+      },
+      "open": "打开这张凭证",
+      "reprint": "再打印一张",
+      "announce": "第 {id} 注，{game}。净结果 {net} {symbol}。",
+      "caption": "最近结算的下注，赢的输的都有。",
+      "captionTestnet": "测试网上最近结算的下注，赢的输的都有。测试资金没有价值。",
+      "loading": "正在读取最近的凭证…",
+      "error": "最近的凭证暂时读不到。凭证都在链上，请一分钟后再试。",
+      "empty": "还没有结算的下注。第一张凭证会在这里打印。"
     },
     "verify": {
-      "eyebrow": "开源可验证",
-      "title": "别信我们，自己验。",
-      "description": "每个游戏的规则都是公开的链上函数。没有暗中可调的参数：任何参数变更都要公开排队至少 72 小时才能生效。你可以读到精确的字节码，自己跑一遍。",
-      "sourceNote": "此处为代表性节选；以链上部署的合约为准——可在区块浏览器核对完整源码。",
-      "verifyCta": "在区块浏览器验证"
-    },
-    "footerCta": {
-      "eyebrow": "你说开始就开始",
-      "title": "连钱包。挑游戏。开始。",
-      "description": "下注前，钱一直在你自己钱包里。中奖原路返回。",
-      "primary": "开始玩",
-      "secondary": "浏览游戏"
-    },
-    "home": {
-      "stats": {
-        "vault": {
-          "label": "所选资产金库",
-          "detail": "支撑所选资产每一笔赔付的资金 —— 链上直读。"
-        },
-        "turnover": {
-          "label": "所选资产周转额",
-          "detail": "所选资产历史承接的投注流水 —— 链上直读。"
-        },
-        "protocolFee": {
-          "label": "所选资产协议费",
-          "detail": "所选资产已累计的协议费 —— 链上直读。"
-        },
-        "assetContext": "所选资产"
+      "title": "下注前先查一查",
+      "lede": "这里没有一条需要你相信我们的话。每一行都打开公开记录。",
+      "results": {
+        "title": "结果",
+        "detail": "每个结果由 Chainlink VRF 决定。任何人，包括我们，都无法选择或重抽。",
+        "action": "查看随机数合约"
       },
-      "roomCards": {
-        "dice": {
-          "summary": "设置目标和下注金额，然后进入快速骰子房间。"
-        },
+      "rules": {
+        "title": "游戏规则",
+        "detail": "每个游戏都是经过验证的合约，赔付算法写在源码里。",
+        "action": "阅读游戏合约"
+      },
+      "houseEdge": {
+        "title": "庄家优势",
+        "detail": "每个游戏从赢得的金额中保留 {rate}。下面的倍数已经扣除。",
+        "action": "查看设置位置"
+      },
+      "changes": {
+        "title": "规则变更",
+        "detail": "每项变更至少在公开时间锁中等待 72 小时才生效。",
+        "action": "查看时间锁"
+      },
+      "status": {
+        "title": "系统状态",
+        "detail": "结算、随机数和下注索引此刻是否正常。",
+        "action": "打开状态页"
+      },
+      "audit": {
+        "title": "审计",
+        "detail": "外部审计报告会在开放下注前公布在这里。",
+        "pending": "尚未公布"
+      }
+    },
+    "games": {
+      "title": "游戏和赔付",
+      "lede": "每张票根右侧是一注最多能拿回的倍数，已扣除 {rate} 的庄家优势。实际上限还取决于庄池的可用资金，会在你签名前显示。",
+      "pays": "赔付",
+      "upTo": "最高",
+      "note": "一笔交易最多可玩 {rounds} 轮。你签名的报价会列出下注额、倍数、中奖概率和费用。",
+      "items": {
         "coinToss": {
-          "summary": "选择正面或反面，几秒内完成一局。"
+          "name": "抛硬币",
+          "desc": "正面或反面。"
+        },
+        "dice": {
+          "name": "骰子",
+          "desc": "设定一条线，选一边。中奖概率 2% 到 97%。"
         },
         "roulette": {
-          "summary": "进入标准欧式轮盘桌：真实桌面、清晰下注、可读复核。"
+          "name": "欧式轮盘",
+          "desc": "单零轮盘。"
+        },
+        "baccarat": {
+          "name": "百家乐",
+          "desc": "押闲、押庄或押和。"
+        },
+        "sicBo": {
+          "name": "骰宝",
+          "desc": "押三颗骰子的点数。"
+        },
+        "slots": {
+          "name": "Slots 拉霸",
+          "desc": "三个转轴。对子、三连和三个 7 有赔付。"
+        },
+        "plinko": {
+          "name": "Plinko 弹珠盘",
+          "desc": "选一个风险档位，让小球落过八排钉子。"
         },
         "keno": {
-          "summary": "选择号码、设置下注金额，等待链上随机数开奖。"
+          "name": "Keno 选号",
+          "desc": "最多选五个号码，对上开奖号。"
         }
       }
     },
-    "landing": {
-      "scrollHint": "浏览游戏",
-      "bankHint": "按当前网络查看金库余额和已预留资金。",
-      "visual": {
-        "status": "示意图",
-        "wallet": "你的钱包 · 你的交易记录",
-        "receipt": "凭证预览",
-        "proof": "结算",
-        "title": "每一局，都有迹可循",
-        "request": "随机数请求",
-        "transaction": "结算交易凭证"
-      },
-      "mechanisms": {
-        "rules": {
-          "label": "游戏规则",
-          "value": "开源可查",
-          "detail": "下注前查看各游戏规则和当前费用，按实际报价做决定。"
+    "steps": {
+      "title": "一注是怎么完成的",
+      "items": [
+        {
+          "title": "选游戏和金额",
+          "detail": "签名之前，你会看到倍数、中奖概率和费用。"
         },
-        "randomness": {
-          "label": "随机数来源",
-          "value": "Chainlink VRF",
-          "detail": "每笔投注的随机数请求与证明记录均可追溯。"
+        {
+          "title": "签一笔交易",
+          "detail": "你的下注额进入公开的庄池合约，同时向 Chainlink 请求一个随机数。"
         },
-        "receipts": {
-          "label": "交易记录",
-          "value": "逐笔凭证",
-          "detail": "从提交投注到链上结算，沿交易记录核对每一步。"
+        {
+          "title": "收款，留下凭证",
+          "detail": "随机数到达时下注即结算。赢了在同一笔交易里直接打到你的钱包。"
         }
-      },
-      "steps": {
-        "eyebrow": "如何开始",
-        "title": "从选游戏，到核对最终凭证",
-        "items": {
-          "0": {
-            "title": "选择游戏",
-            "detail": "浏览游戏，了解玩法，并确认当前网络和支持的资产。"
-          },
-          "1": {
-            "title": "核对后签名",
-            "detail": "连接钱包，检查投注金额、赔付报价和费用，再确认交易。"
-          },
-          "2": {
-            "title": "跟进开奖结果",
-            "detail": "等待随机数与结算交易确认，打开凭证核对结果和实际派彩。"
-          }
-        }
-      },
-      "verifyDescription": "游戏逻辑和部署合约可供核对。实际赔付还取决于投注参数及协议配置的费用，可结合源码与交易凭证检查。",
-      "activityEyebrow": "近期记录",
-      "receiptCta": "查看投注凭证",
-      "bank": {
-        "title": "下注前，先核对金库",
-        "description": "按当前网络从合约读取余额，不同资产分别展示。未预留资金为净资产扣除待结算投注的预留金额，不代表赔付保证。",
-        "freeLabel": "未预留资金",
-        "freeDetail": "所选资产的净资产减去预留负债，最低记为零。",
-        "loading": "正在读取金库余额…",
-        "error": "暂时无法读取金库余额。可以重试，或进入金库页面核对。",
-        "empty": "当前版本没有可展示的金库余额记录。",
-        "unavailable": "当前网络暂无可用部署。",
-        "retry": "重新读取余额"
-      }
+      ],
+      "late": "<lead>如果随机数一直没有到达，</lead>{wait}后你可以取回下注额。这次请求的随机数费用不退。",
+      "hours": "{count, plural, one {1 小时} other {# 小时}}",
+      "minutes": "{count, plural, one {1 分钟} other {# 分钟}}"
     },
-    "preview": {
-      "note": "本网站的投注入口已关闭。",
-      "follow": "在 Telegram 获取上线消息",
-      "footerTitle": "投注关闭期间可以查看游戏规则。",
-      "footerDescription": "关注官方频道，了解投注开放动态。",
-      "join": "加入 Telegram 频道"
-    },
-    "testnet": {
-      "note": "这里是 {chain} 测试网。你可以使用没有货币价值的测试 USDC 试玩。",
-      "faucet": "领取测试 USDC",
-      "play": "在测试网试玩",
-      "footerTitle": "用测试 USDC 把每个游戏都玩一遍。",
-      "footerDescription": "测试资金没有价值。哪里出错或看不懂，请在 Telegram 告诉我们。"
+    "liquidity": {
+      "title": "或者，做每一注的对手方",
+      "lede": "流动性提供者为支付赢家的庄池出资。存入之前，先看这三个最重要的答案。",
+      "earn": {
+        "title": "你能赚什么",
+        "detail": "每一注结算后的庄家优势中的一部分，按池内份额分配。不承诺任何回报。"
+      },
+      "lose": {
+        "title": "你可能亏多少",
+        "detail": "你的存款用来支付赢家，玩家连续赢钱会让它减少，最坏情况下归零。"
+      },
+      "leave": {
+        "title": "多快能退出",
+        "detail": "每笔存款 24 小时后解锁。之后可在庄池可用资金范围内取出，先到先得。"
+      },
+      "figures": {
+        "label": "{symbol} 庄池",
+        "pool": "庄池内资金",
+        "free": "可用于赔付",
+        "turnover": "上线以来下注额"
+      },
+      "more": "了解流动性"
     }
   },
   "legal": {
@@ -2975,40 +2882,6 @@
         "a": "从页脚打开「责任游戏」，可设置会话提醒，或自我排除一段固定时间。两者都只保存在当前浏览器中：自我排除不适用于其他浏览器、设备或应用。你必须达到所在地区的法定年龄才能游玩。"
       }
     ]
-  },
-  "onboarding": {
-    "aria": "新手引导",
-    "stepLabel": "第 {current} / {total} 步",
-    "skip": "跳过",
-    "back": "上一步",
-    "next": "下一步",
-    "done": "明白了",
-    "steps": {
-      "welcome": {
-        "title": "欢迎来到 ArbiGameFi",
-        "body": "30 秒快速了解一局怎么玩。随时可跳过。"
-      },
-      "wallet": {
-        "title": "连接钱包",
-        "body": "从这里开始。连接钱包并选择网络 —— 不用注册、不用托管。"
-      },
-      "stage": {
-        "title": "选择下注",
-        "body": "这是游戏区。直接在面板上选号码、选边或选风险。"
-      },
-      "amount": {
-        "title": "设置金额",
-        "body": "输入下注金额。胜率和潜在派彩会实时更新。"
-      },
-      "place": {
-        "title": "下注",
-        "body": "在钱包中确认。Chainlink VRF 返回随机数后自动结算。"
-      },
-      "fairness": {
-        "title": "验证每个结果",
-        "body": "每局结束后可复制公平性证明并在链上核验。这正是我们的核心。"
-      }
-    }
   },
   "statusPage": {
     "metadata": {

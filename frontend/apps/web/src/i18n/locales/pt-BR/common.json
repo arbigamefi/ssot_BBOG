@@ -178,40 +178,6 @@
       "message": "Você está jogando há cerca de {minutes} minutos. Faça uma pausa se precisar."
     }
   },
-  "onboarding": {
-    "aria": "Tour de introdução",
-    "stepLabel": "Passo {current} de {total}",
-    "skip": "Pular",
-    "back": "Voltar",
-    "next": "Próximo",
-    "done": "Entendi",
-    "steps": {
-      "welcome": {
-        "title": "Bem-vindo ao ArbiGameFi",
-        "body": "Um tour rápido de 30 segundos sobre como funciona uma rodada. Você pode pular a qualquer momento."
-      },
-      "wallet": {
-        "title": "Conecte sua carteira",
-        "body": "Comece aqui. Conecte uma carteira e escolha sua rede — sem cadastro, sem custódia."
-      },
-      "stage": {
-        "title": "Escolha sua aposta",
-        "body": "Este é o jogo. Escolha seus números, lado ou risco direto no tabuleiro."
-      },
-      "amount": {
-        "title": "Defina o valor",
-        "body": "Digite quanto apostar. Sua chance de ganhar e o pagamento potencial atualizam em tempo real."
-      },
-      "place": {
-        "title": "Faça a aposta",
-        "body": "Confirme na sua carteira. A rodada liquida automaticamente assim que o Chainlink VRF responde."
-      },
-      "fairness": {
-        "title": "Verifique cada resultado",
-        "body": "Após cada rodada você pode copiar um comprovante de imparcialidade e conferir on-chain. É esse o ponto."
-      }
-    }
-  },
   "support": {
     "faq": {
       "eyebrow": "Central de ajuda",
@@ -324,283 +290,172 @@
       }
     }
   },
-  "marketing": {
-    "errors": {
-      "recentBetsFailed": "Falha ao carregar a atividade recente"
-    },
-    "format": {
-      "syncing": "Sincronizando",
-      "awaitingReserveSync": "Aguardando sincronização da reserva",
-      "pending": "Pendente",
-      "walletPending": "Carteira pendente",
-      "assetFallback": "Ativo",
-      "roomFallback": "Sala",
-      "placedFallback": "Apostado"
-    },
-    "timeAgo": {
-      "now": "agora mesmo",
-      "seconds": "há {count}s",
-      "minutes": "há {count}min",
-      "hours": "há {count}h",
-      "days": "há {count}d"
-    },
+  "home": {
     "hero": {
-      "channel": "Cassino on-chain",
-      "title": "Jogos on-chain. Resultados verificáveis.",
-      "description": "Salas de cassino com aleatoriedade Chainlink VRF, recibos públicos e pagamentos que liquidam direto na sua carteira.",
-      "enterCasino": "Entrar no cassino",
-      "viewBank": "Ver bankroll",
-      "scrollHint": "Rolar para a prova ao vivo",
-      "visual": {
-        "status": "Pago",
-        "wallet": "para carteira",
-        "receipt": "Recibo público",
-        "proof": "Prova"
+      "title": "Cada aposta imprime um recibo.",
+      "lede": "Jogos de cassino na Base. O Chainlink VRF escolhe cada resultado, um ganho vai direto para a sua carteira e o recibo fica on-chain, onde qualquer pessoa pode conferir.",
+      "browse": "Conheça os jogos",
+      "preview": {
+        "note": "As apostas abrem na Base depois que o relatório de auditoria for publicado.",
+        "channel": "Telegram",
+        "join": "Entrar no canal",
+        "fine": "Também no X: <x>@arbi_game_fi</x>. Indisponível em regiões restritas.",
+        "dock": "Entrar no Telegram"
       },
-      "consoleLabel": "Status ao vivo",
-      "live": "Ao vivo",
-      "metrics": {
-        "freeReserve": "Reserva livre",
-        "bankAssets": "Bankroll",
-        "rooms": "Salas"
+      "testnet": {
+        "note": "As apostas na {chain} usam USDC de teste, que não tem valor. As apostas com USDC real abrem na Base depois que o relatório de auditoria for publicado.",
+        "play": "Jogar na testnet",
+        "faucet": "Obter USDC de teste"
       },
-      "proofRows": {
-        "vrf": {
-          "title": "Cada resultado tem recibo",
-          "detail": "ID da aposta, solicitação VRF, hash aleatório e transação de liquidação ficam públicos."
-        },
-        "bytecode": {
-          "title": "O bankroll da casa fica visível",
-          "detail": "Capacidade de pagamento e taxas do protocolo vêm dos contratos ativos."
-        }
-      },
-      "exploreGames": "Explorar os jogos"
-    },
-    "stats": {
-      "vault": {
-        "label": "Banca da rede",
-        "detail": "Capital total do ativo selecionado em Banks ativos — lido direto da chain."
-      },
-      "turnover": {
-        "label": "Turnover da rede",
-        "detail": "Fluxo vitalício do ativo selecionado em Banks ativos — lido direto da chain."
-      },
-      "protocolFee": {
-        "label": "Taxas da rede",
-        "detail": "Taxas acumuladas do ativo selecionado em Banks ativos — lidas da chain."
-      },
-      "verifiable": "On-chain",
-      "indexed": "Indexado · pode atrasar",
-      "assetContext": "Contexto do ativo"
-    },
-    "rooms": {
-      "eyebrow": "Todos os jogos",
-      "title": "Salas de jogo. Uma carteira.",
-      "detail": "Cada jogo liquida no próprio contrato. Escolha um e entre — sem cadastro.",
-      "actionLabel": "Ver todos"
-    },
-    "roomCards": {
-      "dice": {
-        "title": "Dados",
-        "badge": "Sala de precisão",
-        "summary": "Defina o alvo, escolha a aposta e entre numa sala de dados rápida.",
-        "facts": {
-          "0": "Aposta rápida",
-          "1": "Recibo público",
-          "2": "Ativo único"
-        }
-      },
-      "coinToss": {
-        "title": "Cara ou Coroa",
-        "badge": "Sala binária",
-        "summary": "Escolha cara ou coroa e acompanhe o resultado on-chain.",
-        "facts": {
-          "0": "Entrada rápida",
-          "1": "Jogo binário",
-          "2": "Resultado único"
-        }
-      },
-      "roulette": {
-        "title": "Roleta",
-        "badge": "Mesa europeia",
-        "summary": "Entre numa mesa de roleta europeia padrão com tabuleiro real, slip de aposta claro e revisão de recibo legível.",
-        "facts": {
-          "0": "Mesa 0-36",
-          "1": "Slip claro",
-          "2": "Apostas padrão"
-        }
-      },
-      "keno": {
-        "title": "Keno",
-        "badge": "Sala matriz",
-        "summary": "Escolha o tabuleiro, defina a aposta e mantenha o sorteio no centro da sala.",
-        "facts": {
-          "0": "Tabuleiro primeiro",
-          "1": "Sorteio ao vivo",
-          "2": "Jogadas repetidas"
-        }
-      },
-      "plinko": {
-        "title": "Plinko",
-        "badge": "Tabuleiro arcade",
-        "summary": "Solte por um tabuleiro de risco compacto e revele o balde a partir da aleatoriedade on-chain.",
-        "facts": {
-          "0": "Perfis de risco",
-          "1": "Revelação do balde",
-          "2": "Replay rápido"
-        }
-      },
-      "slots": {
-        "title": "Caça-níqueis",
-        "badge": "Sala de rolos",
-        "summary": "Gire uma sala simples de três símbolos com multiplicadores legíveis e prova final.",
-        "facts": {
-          "0": "3 rolos",
-          "1": "Símbolos visíveis",
-          "2": "Recibo de prova"
-        }
-      },
-      "baccarat": {
-        "title": "Bacará",
-        "badge": "Sala de mesa",
-        "summary": "Escolha jogador, banca ou empate e inspecione as cartas abertas depois que o VRF responde.",
-        "facts": {
-          "0": "Revelação de cartas",
-          "1": "Jogador banca empate",
-          "2": "Recibo final"
-        }
-      },
-      "sic-bo": {
-        "title": "Sic Bo",
-        "badge": "Três dados",
-        "summary": "Escolha uma aposta de mesa, role três dados e revise total, trinca e pagamento.",
-        "facts": {
-          "0": "3 dados",
-          "1": "Apostas de total",
-          "2": "Rolagem aberta"
-        }
+      "live": {
+        "play": "Jogar agora"
       }
     },
-    "bank": {
-      "eyebrow": "Reserva de bankroll",
-      "title": "Livro de reserva antes do rendimento de marketing.",
-      "description": "Os saldos do banco e os passivos reservados vêm de leituras do protocolo. A página não inventa APY nem esconde obrigações pendentes atrás de um número promocional.",
-      "freeReserve": "Reserva livre",
-      "totalBankAssets": "Bankroll total",
-      "releaseDigest": "Build",
-      "inspectBank": "Inspecionar bankroll"
-    },
-    "activity": {
-      "eyebrow": "Ao vivo",
-      "title": "Últimas apostas",
-      "viewAll": "Toda a atividade",
-      "headers": {
-        "player": "Jogador",
-        "room": "Jogo",
-        "state": "Status",
-        "age": "Quando",
-        "payout": "Pagamento"
+    "receipt": {
+      "label": "Recibo da aposta {id}",
+      "bet": "Aposta {id}",
+      "where": "{chain}, bloco {block}",
+      "stampPaid": "Pago na carteira",
+      "stampSettled": "Liquidada",
+      "net": "Resultado líquido",
+      "lines": {
+        "stake": "Aposta",
+        "won": "Ganho",
+        "houseEdge": "Vantagem da casa, {rate}",
+        "paid": "Pago na carteira",
+        "unused": "Aposta não usada devolvida"
       },
-      "empty": "Seja o primeiro.",
-      "live": "Ao vivo"
-    },
-    "proof": {
-      "traceLabel": "Rastro on-chain",
-      "proofSurface": "ao vivo on-chain",
-      "eyebrow": "Como se mantém justo",
-      "title": "Cada aposta deixa um rastro que você pode seguir.",
-      "description": "Sua carteira, o jogo e a aleatoriedade são contratos separados. Qualquer um pode reproduzir a mesma aposta a partir da blockchain e obter a mesma resposta.",
-      "actionLabel": "Ver recibos"
+      "proof": {
+        "request": "Pedido VRF",
+        "hash": "Hash aleatório",
+        "settled": "Liquidada em"
+      },
+      "open": "Abrir este recibo",
+      "reprint": "Imprimir outro recibo",
+      "announce": "Aposta {id}, {game}. Resultado líquido {net} {symbol}.",
+      "caption": "As últimas apostas liquidadas, ganhos e perdas.",
+      "captionTestnet": "As últimas apostas liquidadas na testnet, ganhos e perdas. Fundos de teste não têm valor.",
+      "loading": "Lendo os últimos recibos…",
+      "error": "Não foi possível ler os últimos recibos. Todo recibo fica on-chain; tente de novo em um minuto.",
+      "empty": "Nenhuma aposta foi liquidada ainda. A primeira será impressa aqui."
     },
     "verify": {
-      "eyebrow": "Código aberto",
-      "title": "Não confie. Verifique.",
-      "description": "As regras de cada jogo são uma função on-chain pública. Nada de botões ocultos: qualquer mudança de parâmetro fica publicamente na fila por pelo menos 72 horas antes de entrar em vigor. Leia o bytecode exato e rode você mesmo.",
-      "sourceNote": "Trecho representativo. O contrato implantado é a fonte da verdade — verifique o código completo on-chain.",
-      "verifyCta": "Verificar no explorer"
-    },
-    "footerCta": {
-      "eyebrow": "Quando você quiser",
-      "title": "Conecte uma carteira. Escolha um jogo. Gire.",
-      "description": "Seu dinheiro fica na sua carteira até você apostar. Os prêmios voltam do mesmo jeito.",
-      "primary": "Começar a jogar",
-      "secondary": "Ver jogos"
-    },
-    "landing": {
-      "scrollHint": "Explorar os jogos",
-      "bankHint": "Consulte saldos e fundos reservados na rede selecionada.",
-      "visual": {
-        "status": "Ilustração",
-        "wallet": "Sua carteira · seu histórico",
-        "receipt": "Prévia do recibo",
-        "proof": "Liquidação",
-        "title": "Cada resultado, rastreável.",
-        "request": "Pedido de aleatoriedade",
-        "transaction": "Recibo da transação"
+      "title": "Confira antes de apostar",
+      "lede": "Nada aqui pede que você confie na nossa palavra. Cada linha abre o registro público.",
+      "results": {
+        "title": "Resultados",
+        "detail": "O Chainlink VRF escolhe cada resultado. Ninguém, nem nós, pode escolhê-lo ou sorteá-lo de novo.",
+        "action": "Ver o contrato de aleatoriedade"
       },
-      "mechanisms": {
-        "rules": {
-          "label": "Regras do jogo",
-          "value": "Código aberto",
-          "detail": "Confira as regras e as taxas atuais de cada jogo antes de apostar."
-        },
-        "randomness": {
-          "label": "Aleatoriedade",
-          "value": "Chainlink VRF",
-          "detail": "Acompanhe o pedido de aleatoriedade e a prova de cada aposta."
-        },
-        "receipts": {
-          "label": "Histórico de transações",
-          "value": "Recibos públicos",
-          "detail": "Acompanhe a aposta desde o envio até a liquidação on-chain."
-        }
+      "rules": {
+        "title": "Regras dos jogos",
+        "detail": "Cada jogo é um contrato verificado. A conta do pagamento está no código-fonte.",
+        "action": "Ler um contrato de jogo"
       },
-      "steps": {
-        "eyebrow": "Como funciona",
-        "title": "Da escolha ao recibo final.",
-        "items": {
-          "0": {
-            "title": "Escolha um jogo",
-            "detail": "Explore os jogos, leia as regras e confira a rede e o ativo aceito."
-          },
-          "1": {
-            "title": "Revise e assine",
-            "detail": "Conecte a carteira. Confira o valor, a cotação do pagamento e as taxas antes de confirmar."
-          },
-          "2": {
-            "title": "Acompanhe o resultado",
-            "detail": "Aguarde a aleatoriedade e a confirmação da liquidação. Abra o recibo para conferir o resultado e o pagamento."
-          }
-        }
+      "houseEdge": {
+        "title": "Vantagem da casa",
+        "detail": "Cada jogo fica com {rate} de um ganho. Isso já está nos multiplicadores abaixo.",
+        "action": "Ver onde é definida"
       },
-      "verifyDescription": "Leia a lógica do jogo e confira o contrato implantado. O pagamento também depende dos parâmetros da aposta e das taxas configuradas no protocolo.",
-      "activityEyebrow": "Atividade recente",
-      "receiptCta": "Ver recibos",
-      "bank": {
-        "title": "Confira a banca antes de jogar.",
-        "description": "Os saldos são lidos dos contratos da rede selecionada, separados por ativo. Os fundos não reservados equivalem ao patrimônio líquido menos as reservas para apostas abertas; não são garantia de pagamento.",
-        "freeLabel": "Fundos não reservados",
-        "freeDetail": "Patrimônio líquido do ativo menos obrigações reservadas, com mínimo de zero.",
-        "loading": "Lendo os saldos…",
-        "error": "Não foi possível ler os saldos. Tente novamente ou consulte a banca.",
-        "empty": "Esta versão não tem saldos de banca disponíveis.",
-        "unavailable": "Não há implantação disponível para a rede selecionada.",
-        "retry": "Tentar novamente"
+      "changes": {
+        "title": "Mudanças de regras",
+        "detail": "Toda mudança espera pelo menos 72 horas em um timelock público antes de valer.",
+        "action": "Ver o timelock"
+      },
+      "status": {
+        "title": "Status do sistema",
+        "detail": "Se a liquidação, a aleatoriedade e o índice de apostas estão funcionando agora.",
+        "action": "Abrir a página de status"
+      },
+      "audit": {
+        "title": "Auditoria",
+        "detail": "O relatório da auditoria externa será publicado aqui antes de as apostas abrirem.",
+        "pending": "Ainda não publicado"
       }
     },
-    "preview": {
-      "note": "As apostas estão fechadas neste site.",
-      "follow": "Novidades do lançamento no Telegram",
-      "footerTitle": "Explore os jogos enquanto as apostas estão fechadas.",
-      "footerDescription": "Acompanhe o canal oficial para saber quando as apostas estarão disponíveis.",
-      "join": "Entrar no Telegram"
+    "games": {
+      "title": "Jogos e quanto pagam",
+      "lede": "O lado direito de cada canhoto é o máximo que uma aposta pode render, já com a vantagem da casa de {rate} descontada. O máximo ao vivo também depende do capital livre do pool da casa e aparece antes de você assinar.",
+      "pays": "paga",
+      "upTo": "até",
+      "note": "Uma transação pode jogar até {rounds} rodadas. A cotação que você assina mostra a aposta, o multiplicador, a chance de ganhar e as taxas.",
+      "items": {
+        "coinToss": {
+          "name": "Cara ou Coroa",
+          "desc": "Cara ou coroa."
+        },
+        "dice": {
+          "name": "Dados",
+          "desc": "Defina uma linha e escolha um lado. Chance de ganhar de 2% a 97%."
+        },
+        "roulette": {
+          "name": "Roleta Europeia",
+          "desc": "Uma roda com um único zero."
+        },
+        "baccarat": {
+          "name": "Bacará",
+          "desc": "Aposte no jogador, na banca ou no empate."
+        },
+        "sicBo": {
+          "name": "Sic Bo",
+          "desc": "Aposte no lançamento de três dados."
+        },
+        "slots": {
+          "name": "Caça-níqueis",
+          "desc": "Três rolos. Pares, trincas e três setes pagam."
+        },
+        "plinko": {
+          "name": "Plinko",
+          "desc": "Escolha um nível de risco e solte a bola por oito fileiras."
+        },
+        "keno": {
+          "name": "Keno",
+          "desc": "Escolha até cinco números e acerte o sorteio."
+        }
+      }
     },
-    "testnet": {
-      "note": "Esta é a rede de teste {chain}. Jogue com USDC de teste sem valor monetário.",
-      "faucet": "Obter USDC de teste",
-      "play": "Jogar na testnet",
-      "footerTitle": "Experimente todos os jogos com USDC de teste.",
-      "footerDescription": "Fundos de teste não têm valor. Conte no Telegram o que falhar ou confundir você."
+    "steps": {
+      "title": "Como funciona uma aposta",
+      "items": [
+        {
+          "title": "Escolha um jogo e um valor",
+          "detail": "Você vê o multiplicador, a chance de ganhar e as taxas antes de assinar qualquer coisa."
+        },
+        {
+          "title": "Assine uma transação",
+          "detail": "Sua aposta vai para o contrato público do pool da casa, e o Chainlink recebe o pedido de um número aleatório."
+        },
+        {
+          "title": "Receba e guarde o recibo",
+          "detail": "A aposta é liquidada quando o número chega. Um ganho vai direto para a sua carteira na mesma transação."
+        }
+      ],
+      "late": "<lead>Se o número aleatório nunca chegar,</lead> você pode recuperar sua aposta depois de {wait}. A taxa de aleatoriedade desse pedido não é devolvida.",
+      "hours": "{count, plural, one {uma hora} other {# horas}}",
+      "minutes": "{count, plural, one {um minuto} other {# minutos}}"
+    },
+    "liquidity": {
+      "title": "Ou fique do outro lado de cada aposta",
+      "lede": "Os provedores de liquidez financiam o pool da casa que paga os vencedores. Antes de depositar, estas são as três respostas que importam.",
+      "earn": {
+        "title": "O que você ganha",
+        "detail": "Uma parte da vantagem da casa em cada aposta liquidada, dividida pelo pool. Nenhum retorno é prometido."
+      },
+      "lose": {
+        "title": "O que você pode perder",
+        "detail": "Seu depósito paga os vencedores, então uma sequência de ganhos dos jogadores pode reduzi-lo, no pior caso a zero."
+      },
+      "leave": {
+        "title": "Com que rapidez você pode sair",
+        "detail": "Cada depósito é desbloqueado após 24 horas. Depois disso, você pode sacar até o capital livre do pool, por ordem de chegada."
+      },
+      "figures": {
+        "label": "Pool da casa em {symbol}",
+        "pool": "No pool da casa",
+        "free": "Livre para pagar vencedores",
+        "turnover": "Apostado desde o lançamento"
+      },
+      "more": "Como a liquidez funciona"
     }
   },
   "legal": {
@@ -1194,16 +1049,6 @@
         "baccarat": "Bacará",
         "sicBo": "Sic Bo"
       },
-      "shell": {
-        "liveModule": "Jogo ao vivo",
-        "houseEdge": "Vantagem da casa",
-        "maxPayout": "Pagamento máximo",
-        "maxBet": "Aposta máxima",
-        "selectBetFirst": "Escolha primeiro",
-        "noCapacity": "Sem capacidade",
-        "testnetModule": "Testnet",
-        "previewModule": "Prévia"
-      },
       "empty": {
         "moduleNotFound": "Jogo não encontrado",
         "gameNotFound": "Jogo não encontrado."
@@ -1211,379 +1056,7 @@
       "warnings": {
         "vrfTimeout": "Aguardando o sorteio... a aleatoriedade pode levar 30-120s em testnets."
       },
-      "stage": {
-        "loading": "Carregando mesa",
-        "coin": {
-          "awaitingSelection": "Aguardando escolha do lado",
-          "selected": "{side} selecionado",
-          "waitingVrf": "Aguardando sorteio..."
-        },
-        "plinko": {
-          "board": "Tabuleiro Plinko",
-          "dropZone": "Defina o risco e solte",
-          "waitingVrf": "Aguardando sorteio...",
-          "revealing": "Caindo pelo tabuleiro...",
-          "slot": "Casa {slot}",
-          "risk": "Risco: {risk}"
-        },
-        "slots": {
-          "ready": "Combine 3 símbolos para ganhar",
-          "spinning": "Aguardando sorteio...",
-          "result": "{symbols}",
-          "classic": "Perfil clássico"
-        },
-        "baccarat": {
-          "ready": "Aposte no jogador, banca ou empate",
-          "dealing": "Aguardando sorteio...",
-          "result": "{side} vence",
-          "selected": "Selecionado: {side}"
-        },
-        "sicBo": {
-          "ready": "Escolha uma aposta de mesa do Sic Bo",
-          "rolling": "Aguardando sorteio...",
-          "opened": "Dados abertos: {dice}",
-          "total": "Total",
-          "triple": "Trinca",
-          "result": "Resultado"
-        }
-      },
-      "history": {
-        "recent": {
-          "rolls": "ROLAGENS RECENTES",
-          "numbers": "NÚMEROS RECENTES",
-          "draws": "SORTEIOS RECENTES",
-          "buckets": "BALDES RECENTES",
-          "slots": "GIROS RECENTES",
-          "hands": "MÃOS RECENTES",
-          "dice": "DADOS RECENTES",
-          "flips": "LANÇAMENTOS RECENTES"
-        },
-        "states": {
-          "settled": "LIQUIDADO",
-          "refunded": "REEMBOLSADO",
-          "vrfReady": "VRF PRONTO",
-          "placed": "APOSTADO",
-          "voided": "ANULADO"
-        },
-        "empty": "Aguardando a primeira jogada..."
-      },
-      "betPanel": {
-        "walletBalance": "Saldo da carteira",
-        "asset": "Ativo da aposta",
-        "limits": {
-          "maxBet": "Aposta máx.",
-          "poolPayout": "Pool paga"
-        },
-        "syncing": "Sincronizando...",
-        "notConnected": "Não conectado",
-        "walletGate": {
-          "title": "Conecte a carteira para apostar",
-          "detail": "Defina as opções da sala agora. A aposta só é assinada depois que sua carteira estiver conectada."
-        },
-        "amount": {
-          "label": "Valor da aposta",
-          "aria": "Valor da aposta",
-          "min": "Mín",
-          "max": "Máx"
-        },
-        "rolls": {
-          "label": "Rolagens",
-          "total": "Total: {amount} {symbol}",
-          "aria": "Número de rolagens",
-          "limit": "Até {count} rodadas por posição neste jogo",
-          "loadingLimit": "Consultando o limite de rodadas deste jogo"
-        },
-        "advanced": {
-          "label": "Avançado",
-          "stopGain": "Parar no lucro ({symbol})",
-          "stopLoss": "Parar na perda ({symbol})",
-          "offPlaceholder": "0 = desligado",
-          "help": "Regras opcionais de parada automática para rodadas múltiplas. Defina 0 para desativar.",
-          "stopGainHelp": "Para após o lucro total atingir este valor.",
-          "stopLossHelp": "Para após a perda total atingir este valor.",
-          "gainStop": "Parar no lucro de +{amount} {symbol}",
-          "lossStop": "Parar na perda de {amount} {symbol}"
-        },
-        "summary": {
-          "multiplier": "Multiplicador",
-          "winChance": "Chance de ganhar",
-          "expectedPayout": "Pagamento potencial"
-        },
-        "placeBet": {
-          "connectWallet": "CONECTAR CARTEIRA",
-          "failedRetry": "FALHA NA TRANSAÇÃO - TENTAR DE NOVO",
-          "roundInProgress": "RODADA EM ANDAMENTO",
-          "betMined": "APOSTA MINERADA...",
-          "signing": "ASSINANDO / APOSTANDO...",
-          "reduceAmount": "REDUZIR VALOR",
-          "increaseAmount": "Increase bet amount",
-          "selectToBet": "ESCOLHA UMA APOSTA",
-          "approveThenPlace": "APROVAR E DEPOIS APOSTAR",
-          "preparing": "PREPARANDO RODADA...",
-          "placeBet": "APOSTAR",
-          "revealing": "Revelando..."
-        },
-        "maxSummary": "{perRound} por rodada · {total} no total"
-      },
-      "roundStatus": {
-        "title": "Status da rodada",
-        "phases": {
-          "loadingQuote": {
-            "label": "Estimando taxa do VRF",
-            "detail": "Lendo a taxa atual de aleatoriedade antes de você apostar.",
-            "status": "Estimando"
-          },
-          "waitingVrf": {
-            "label": "Aguardando sorteio",
-            "detail": "Sua aposta está on-chain. Aguardando aleatoriedade verificável para abrir o resultado.",
-            "status": "Aguardando sorteio"
-          },
-          "timeoutSoft": {
-            "label": "O sorteio está demorando mais que o normal",
-            "detail": "A rodada continua segura. Mantenha esta página aberta enquanto o Chainlink atende o pedido.",
-            "status": "Aguardando"
-          },
-          "placing": {
-            "label": "Fazendo a aposta",
-            "detail": "Aprove se necessário e assine a aposta. A rodada começa quando a transação é minerada.",
-            "status": "Apostando"
-          },
-          "settling": {
-            "label": "Resultado revelado",
-            "detail": "Os números estão abertos. Liquidando seu ganho agora.",
-            "status": "Liquidando"
-          },
-          "manualSettleOffered": {
-            "label": "Liquidação lenta",
-            "detail": "A liquidação está atrasada. Você pode liquidar este resultado manualmente como alternativa.",
-            "status": "Liquidação manual disponível"
-          },
-          "settled": {
-            "label": "Rodada liquidada",
-            "detail": "A liquidação está confirmada on-chain. Preparando a prova final do resultado.",
-            "status": "Liquidado"
-          },
-          "refundable": {
-            "label": "Reembolso disponível",
-            "detail": "O VRF não foi concluído antes do tempo limite do protocolo. Você pode reembolsar a aposta.",
-            "status": "Reembolsável"
-          },
-          "resultUnbooked": {
-            "status": "Liquidação pendente"
-          },
-          "failed": {
-            "label": "Falha no monitor da rodada",
-            "detail": "Não foi possível ler o estado mais recente da rodada no provedor RPC.",
-            "status": "Falhou"
-          },
-          "ready": {
-            "label": "Pronto",
-            "detail": "Um clique aprova se necessário, faz a aposta e acompanha a liquidação.",
-            "status": "Pronto"
-          },
-          "voided": {
-            "status": "Aposta devolvida"
-          }
-        },
-        "metrics": {
-          "vrfEstimate": "Estimativa do VRF",
-          "betId": "ID da aposta",
-          "vrfRequest": "Pedido VRF"
-        },
-        "actions": {
-          "settleResult": "Liquidar resultado",
-          "refundStake": "Reembolsar aposta"
-        },
-        "steps": {
-          "place": "Apostar",
-          "random": "Aleatório",
-          "settle": "Liquidar",
-          "result": "Resultado"
-        },
-        "pendingSettlement": {
-          "body": "O resultado do sorteio chegou, mas esta aposta ainda não foi liquidada. Se a liquidação continuar falhando, a aposta pode ser anulada na página dela e o valor apostado devolvido a você.",
-          "notice": "A aposta #{betId} já tem o resultado do sorteio, mas ainda não foi liquidada. Você pode continuar jogando; se a liquidação continuar falhando, ela pode ser anulada na página dela e o valor apostado devolvido a você.",
-          "link": "Abrir detalhes da aposta"
-        }
-      },
-      "selection": {
-        "dice": {
-          "rollUnder": "Menor ou igual ao alvo",
-          "rollOver": "Acima",
-          "targetRange": "Faixa-alvo",
-          "targetAria": "Alvo dos dados",
-          "target": "Alvo",
-          "multiplier": "Mult",
-          "winChance": "Ganho",
-          "roll": "Rolar"
-        },
-        "roulette": {
-          "bets": "Apostas",
-          "clearAll": "Limpar tudo",
-          "empty": "Nenhuma aposta. Clique no pano para apostar.",
-          "labels": {
-            "firstDozen": "1ª dúzia",
-            "secondDozen": "2ª dúzia",
-            "thirdDozen": "3ª dúzia",
-            "even": "Par",
-            "red": "Vermelho",
-            "black": "Preto",
-            "odd": "Ímpar",
-            "firstColumn": "Coluna 1 (2:1)",
-            "secondColumn": "Coluna 2 (2:1)",
-            "thirdColumn": "Coluna 3 (2:1)",
-            "column": "2:1"
-          }
-        },
-        "coin": {
-          "selectFace": "Escolha o lado",
-          "heads": "Cara",
-          "tails": "Coroa"
-        },
-        "keno": {
-          "spotsLabel": "/ 5 números",
-          "hits": "{hits} acertos",
-          "autoPick": "Escolha automática",
-          "clear": "Limpar",
-          "empty": "Nenhum número escolhido. Clique na grade para escolher."
-        },
-        "plinko": {
-          "riskProfile": "Perfil de risco",
-          "low": "Baixo",
-          "medium": "Médio",
-          "high": "Alto",
-          "lowDetail": "Tabuleiro mais suave",
-          "mediumDetail": "Risco equilibrado",
-          "highDetail": "Baldes extremos"
-        },
-        "baccarat": {
-          "betOn": "Apostar em",
-          "player": "Jogador",
-          "banker": "Banca",
-          "tie": "Empate"
-        },
-        "sicBo": {
-          "betType": "Tipo de aposta",
-          "face": "Face",
-          "total": "Total",
-          "kinds": {
-            "small": "Pequeno",
-            "big": "Grande",
-            "anyTriple": "Qualquer trinca",
-            "specificTriple": "Trinca específica",
-            "total": "Total exato",
-            "specificDouble": "Par específico",
-            "singleFace": "Face única"
-          }
-        },
-        "slots": {
-          "profiles": {
-            "classic": "Clássico 3 rolos"
-          },
-          "symbols": {
-            "0": "Cereja",
-            "1": "Limão",
-            "2": "Sino",
-            "3": "Diamante",
-            "4": "Coroa",
-            "5": "Estrela",
-            "6": "Barra",
-            "7": "Sete"
-          },
-          "yes": "Sim",
-          "no": "Não"
-        }
-      },
       "result": {
-        "title": "Detalhes da aposta",
-        "outcomes": {
-          "refunded": {
-            "label": "Aposta reembolsada",
-            "detail": "O reembolso devolveu a aposta após o tempo limite do VRF."
-          },
-          "win": {
-            "label": "Aposta ganha",
-            "detail": "A rodada foi liquidada on-chain e o pagamento está confirmado."
-          },
-          "winPending": {
-            "label": "Aposta ganha",
-            "detail": "O resultado do VRF foi revelado. A liquidação do pagamento ainda está pendente."
-          },
-          "returned": {
-            "label": "Aposta devolvida",
-            "detail": "O pagamento liquidado é igual à aposta."
-          },
-          "returnedPending": {
-            "label": "Aposta devolvida",
-            "detail": "O resultado do VRF foi revelado. A confirmação da liquidação ainda está pendente."
-          },
-          "loss": {
-            "label": "Aposta perdida",
-            "detail": "A rodada foi liquidada on-chain sem pagamento líquido."
-          },
-          "lossPending": {
-            "label": "Aposta perdida",
-            "detail": "O resultado do VRF foi revelado. A liquidação final ainda está pendente."
-          },
-          "revealed": {
-            "label": "Resultado revelado",
-            "detail": "Os números abertos vêm do VRF. A liquidação ainda está pendente."
-          },
-          "voided": {
-            "label": "Aposta devolvida",
-            "detail": "O resultado foi recebido, mas não pôde ser liquidado, então sua aposta foi devolvida a você como saldo a resgatar. A taxa de VRF não é reembolsada."
-          }
-        },
-        "sections": {
-          "gameResult": "Resultado do jogo",
-          "fairnessData": "Dados de imparcialidade"
-        },
-        "facts": {
-          "status": "Status",
-          "player": "Jogador",
-          "multiplier": "Multiplicador",
-          "betAmount": "Valor da aposta",
-          "payout": "Total devolvido",
-          "expectedPayout": "Pagamento potencial",
-          "pending": "Pendente",
-          "betId": "ID da aposta",
-          "refund": "Reembolso",
-          "requestId": "ID do pedido",
-          "netResult": "Resultado líquido",
-          "randomHash": "Hash aleatório",
-          "settlementTx": "Tx de liquidação",
-          "resolvedTime": "Horário resolvido",
-          "vrfFee": "Taxa de número aleatório",
-          "diceTarget": "Alvo dos dados",
-          "diceNumber": "Número sorteado",
-          "coinChoice": "Lado escolhido",
-          "coinDrawn": "Lado sorteado",
-          "rouletteBet": "Aposta na roleta",
-          "rouletteWinningNumber": "Número vencedor",
-          "kenoPicked": "Números escolhidos",
-          "kenoDrawn": "Números sorteados",
-          "kenoHits": "Acertos",
-          "plinkoRisk": "Perfil de risco",
-          "plinkoSlot": "Casa",
-          "plinkoPath": "Caminho",
-          "plinkoMultiplier": "Multiplicador da casa",
-          "slotsProfile": "Perfil",
-          "slotsSymbols": "Símbolos sorteados",
-          "slotsMultiplier": "Multiplicador do rolo",
-          "slotsJackpot": "Jackpot",
-          "baccaratChoice": "Lado escolhido",
-          "baccaratWinner": "Lado vencedor",
-          "baccaratPlayerTotal": "Total do jogador",
-          "baccaratBankerTotal": "Total da banca",
-          "baccaratPlayerCards": "Cartas do jogador",
-          "baccaratBankerCards": "Cartas da banca",
-          "sicBoBet": "Aposta no Sic Bo",
-          "sicBoDice": "Dados abertos",
-          "sicBoTotal": "Total",
-          "sicBoTriple": "Trinca",
-          "sicBoMultiplier": "Multiplicador da rolagem",
-          "returnedStake": "Aposta devolvida"
-        },
         "actions": {
           "close": "Fechar",
           "playAgain": "Jogar de novo",
@@ -1649,117 +1122,7 @@
         }
       },
       "audit": {
-        "loading": "Carregando o fluxo de auditoria",
-        "headers": {
-          "timestampAuth": "Horário / Auth",
-          "submodule": "Jogo",
-          "wagerParameters": "Parâmetros da aposta",
-          "settlementState": "Estado da liquidação",
-          "audit": "Auditoria"
-        },
-        "selection": "Seleção de {game}",
-        "amountAndId": "{amount} {asset} - ID: {id}",
-        "openAudit": "Abrir auditoria da aposta {betId}",
-        "empty": {
-          "title": "Fluxo de auditoria imutável",
-          "description": "Aguardando emissão de transação on-chain..."
-        },
-        "tabs": {
-          "live": "Apostas ao vivo",
-          "mine": "Minhas apostas",
-          "top": "Maiores ganhos",
-          "info": "Info do jogo",
-          "leaderboard": "Ranking",
-          "analytics": "Análises"
-        },
-        "columns": {
-          "time": "Horário",
-          "player": "Jogador",
-          "stake": "Aposta",
-          "multiplier": "Multiplicador",
-          "payout": "Pagamento",
-          "state": "Estado",
-          "bet": "Aposta",
-          "coverage": "Chance / condição",
-          "winChance": "Chance de ganhar",
-          "bets": "Apostas",
-          "volume": "Volume"
-        },
-        "emptyStates": {
-          "live": "Nenhuma aposta ainda — seja o primeiro a jogar.",
-          "mine": "Você ainda não jogou este jogo.",
-          "top": "Nenhum ganho classificado nesta rede ainda.",
-          "connectWallet": "Conecte a carteira para ver seu histórico."
-        },
-        "viewBet": "Ver aposta {betId}",
-        "houseEdgeLabel": "Vantagem da casa",
-        "maxMultiplier": "{multiplier} máx.",
-        "howToPlayLabel": "Como funciona",
-        "betTypesLabel": "Tipos de aposta",
-        "justNow": "agora mesmo",
-        "minutesAgo": "há {n}min",
-        "hoursAgo": "há {n}h",
-        "daysAgo": "há {n}d",
-        "filters": {
-          "all": "Todas",
-          "pending": "Pendentes",
-          "won": "Ganhas",
-          "lost": "Perdidas",
-          "refunded": "Reembolsadas",
-          "voided": "Anuladas"
-        },
-        "stateLabel": {
-          "won": "Ganha",
-          "lost": "Perdida",
-          "pending": "Pendente",
-          "settled": "Liquidada",
-          "cancelled": "Reembolsada",
-          "voided": "Anulada"
-        },
-        "openOnExplorer": "Abrir transação no explorador de blocos",
-        "openOnExplorerWithChain": "Abrir no explorador da {chain}",
-        "newActivityBadge": "{n} nova(s)",
-        "onChain": "Na {chain}",
-        "leaderboard": {
-          "title": "Ranking",
-          "empty": "Nenhum jogador classificado nesta rede ainda.",
-          "scope": "Classificado por volume",
-          "scopeTopWin": "Classificado por múltiplo de pagamento",
-          "views": {
-            "turnover": "Por volume",
-            "topWin": "Maiores ganhos"
-          },
-          "you": "Você",
-          "yourPosition": "Sua posição"
-        },
-        "analytics": {
-          "empty": "Nenhuma análise nesta rede ainda.",
-          "volume": "Volume",
-          "bets": "Apostas",
-          "players": "Jogadores",
-          "settled": "Liquidadas",
-          "rtp": "RTP",
-          "wagered": "Total apostado",
-          "payout": "Total pago",
-          "transactions": "Transações",
-          "won": "Ganhas",
-          "gainRatio": "Taxa de ganho",
-          "trend": "Volume de 7 dias",
-          "trendWindow": "Volume diário pelo horário da aposta on-chain",
-          "bestEffort": "Indexado · melhor esforço",
-          "views": {
-            "game": "Este jogo",
-            "all": "Todos os jogos"
-          },
-          "windowLabel": "Período",
-          "windows": {
-            "all": "Tudo",
-            "d1": "24h",
-            "d7": "7d",
-            "d30": "30d"
-          }
-        },
-        "infoFormulaNote": "A chance de vitória é a probabilidade do evento. Os multiplicadores exibidos são os pagamentos ao jogador após a vantagem atual da casa."
+        "loading": "Carregando o fluxo de auditoria"
       },
       "errors": {
         "quoteFailed": "Não foi possível estimar a taxa do VRF.",
@@ -1777,219 +1140,7 @@
         "kenoSelectionInvalid": "Selecione de 1 a 5 números do Keno entre 1 e 15.",
         "mainnetRiskInDisabled": "As apostas do cassino na mainnet estão desativadas até a aprovação de acesso do frontend.",
         "invalidCasinoPool": "O pool do ativo selecionado não está disponível. Escolha outro ativo.",
-        "noActiveCasinoPool": "Nenhum jogo de cassino está ativo nesta rede agora.",
-        "unexpected": "Ocorreu um erro inesperado."
-      },
-      "gameInfo": {
-        "roulette": {
-          "tagline": "Roleta europeia — 37 casas, cada giro assinado on-chain pelo Chainlink VRF.",
-          "bets": [
-            {
-              "key": "straight",
-              "label": "Pleno (número seco)",
-              "coverage": "1 número",
-              "multiplier": "36×"
-            },
-            {
-              "key": "redBlack",
-              "label": "Vermelho / Preto",
-              "coverage": "18 números",
-              "multiplier": "2×"
-            },
-            {
-              "key": "evenOdd",
-              "label": "Par / Ímpar",
-              "coverage": "18 números",
-              "multiplier": "2×"
-            },
-            {
-              "key": "lowHigh",
-              "label": "1–18 / 19–36",
-              "coverage": "18 números",
-              "multiplier": "2×"
-            },
-            {
-              "key": "dozen",
-              "label": "Dúzia (1ª/2ª/3ª)",
-              "coverage": "12 números",
-              "multiplier": "3×"
-            },
-            {
-              "key": "column",
-              "label": "Coluna (2:1)",
-              "coverage": "12 números",
-              "multiplier": "3×"
-            }
-          ]
-        },
-        "dice": {
-          "tagline": "O dado vai de 1 a 100. Use o controle deslizante para escolher um alvo de 2 a 98. Na aposta abaixo, acertar o alvo também ganha. Na aposta acima, é preciso superar o alvo.",
-          "payoutNote": "Os multiplicadores são brutos. O pagamento de cada rodada vencedora é arredondado para baixo. A taxa da casa é calculada uma vez sobre o total bruto.",
-          "bets": [
-            {
-              "key": "under",
-              "label": "Até o alvo, inclusive",
-              "coverage": "1 … alvo",
-              "multiplier": "100 / alvo"
-            },
-            {
-              "key": "over",
-              "label": "Acima do alvo",
-              "coverage": "alvo + 1 … 100",
-              "multiplier": "100 / (100 − alvo)"
-            }
-          ]
-        },
-        "coin-toss": {
-          "tagline": "50/50 puro. Escolha um lado; um sorteio do Chainlink VRF decide.",
-          "bets": [
-            {
-              "key": "heads",
-              "label": "Cara",
-              "coverage": "1 de 2 resultados",
-              "multiplier": "1,96×"
-            },
-            {
-              "key": "tails",
-              "label": "Coroa",
-              "coverage": "1 de 2 resultados",
-              "multiplier": "1,96×"
-            }
-          ]
-        },
-        "keno": {
-          "tagline": "Escolha de 1 a 5 números num quadro de 15. O contrato sorteia 5; acerte mais, ganhe mais.",
-          "bets": [
-            {
-              "key": "p1",
-              "label": "Escolher 1 número",
-              "coverage": "Acerte 1 de 5",
-              "multiplier": "2,97×"
-            },
-            {
-              "key": "p2",
-              "label": "Escolher 2 números",
-              "coverage": "Acerte os dois",
-              "multiplier": "máx. 8,91×"
-            },
-            {
-              "key": "p3",
-              "label": "Escolher 3 números",
-              "coverage": "Acerte os 3",
-              "multiplier": "máx. 26,7×"
-            },
-            {
-              "key": "p4",
-              "label": "Escolher 4 números",
-              "coverage": "Acerte os 4",
-              "multiplier": "máx. 91×"
-            },
-            {
-              "key": "p5",
-              "label": "Escolher 5 números",
-              "coverage": "Acerte os 5",
-              "multiplier": "máx. 500,5×"
-            }
-          ]
-        },
-        "plinko": {
-          "tagline": "Solte uma bola por um campo de 9 linhas de pinos. Baldes externos pagam mais; o perfil de risco molda a curva.",
-          "bets": [
-            {
-              "key": "low",
-              "label": "Risco baixo",
-              "coverage": "Curva mais plana",
-              "multiplier": "máx. 1,53×"
-            },
-            {
-              "key": "medium",
-              "label": "Risco médio",
-              "coverage": "Curva equilibrada",
-              "multiplier": "máx. 8,27×"
-            },
-            {
-              "key": "high",
-              "label": "Risco alto",
-              "coverage": "Cauda pesada",
-              "multiplier": "máx. 24,6×"
-            }
-          ]
-        },
-        "slots": {
-          "tagline": "Clássico de 3 rolos. Combine o símbolo do topo em três para 64x.",
-          "bets": [
-            {
-              "key": "classic",
-              "label": "Perfil clássico",
-              "coverage": "Pesos de rolo 5×5×5",
-              "multiplier": "máx. 64×"
-            }
-          ]
-        },
-        "baccarat": {
-          "tagline": "Aposte no Jogador, na Banca ou no Empate. No empate, só ganha a aposta em Empate. Ao reproduzir a mão, o quinto sorteio fica reservado ao Jogador e o sexto à Banca, mesmo que o Jogador não compre carta.",
-          "bets": [
-            {
-              "key": "player",
-              "label": "Jogador",
-              "coverage": "≈ 44,6%",
-              "multiplier": "2,24×"
-            },
-            {
-              "key": "banker",
-              "label": "Banca",
-              "coverage": "≈ 45,8%",
-              "multiplier": "2,18×"
-            },
-            {
-              "key": "tie",
-              "label": "Empate",
-              "coverage": "≈ 9,5%",
-              "multiplier": "10,48×"
-            }
-          ]
-        },
-        "sic-bo": {
-          "tagline": "Três dados. Escolha pequeno/grande, uma trinca, um par, uma face única ou um total.",
-          "bets": [
-            {
-              "key": "smallBig",
-              "label": "Pequeno (4–10) / Grande (11–17)",
-              "coverage": "48.6%",
-              "multiplier": "2,06×"
-            },
-            {
-              "key": "anyTriple",
-              "label": "Qualquer trinca",
-              "coverage": "2.78%",
-              "multiplier": "36×"
-            },
-            {
-              "key": "specificTriple",
-              "label": "Trinca específica",
-              "coverage": "0.46%",
-              "multiplier": "216×"
-            },
-            {
-              "key": "specificDouble",
-              "label": "Par específico",
-              "coverage": "7.41%",
-              "multiplier": "13.5×"
-            },
-            {
-              "key": "singleFace",
-              "label": "Face única (1–6)",
-              "coverage": "≈ 42%",
-              "multiplier": "até 6×"
-            },
-            {
-              "key": "total",
-              "label": "Soma total (4–17)",
-              "coverage": "varia",
-              "multiplier": "varia"
-            }
-          ]
-        }
+        "noActiveCasinoPool": "Nenhum jogo de cassino está ativo nesta rede agora."
       },
       "poolStatus": {
         "full": "O pool atingiu o limite de posições abertas. Atualize após a liquidação de uma aposta existente.",
@@ -2036,6 +1187,759 @@
       },
       "lpDescription": "O pool 1 aceita depósitos de liquidez em USDC na Base. As apostas na rede principal estão fechadas. Jogue com USDC de teste na Base Sepolia.",
       "playOnSepolia": "Jogar na Base Sepolia"
+    },
+    "table": {
+      "strip": {
+        "preview": "Prévia. As apostas abrem na Base depois que o relatório de auditoria for publicado.",
+        "testnet": "Rede de teste {chain}. O {symbol} de teste não tem valor."
+      },
+      "slip": {
+        "label": "Boletim de aposta",
+        "title": "Boletim",
+        "ifWin": "Se ganhar",
+        "eachWin": "Cada ganho paga",
+        "total": "Aposta total",
+        "fee": "Taxa de aleatoriedade",
+        "feeUpTo": "até {fee}",
+        "rounds": "Rodadas",
+        "fewer": "Uma rodada a menos",
+        "more": "Uma rodada a mais",
+        "stake": "Aposta",
+        "stakePer": "Aposta por rodada",
+        "half": "Metade",
+        "double": "Dobro",
+        "max": "Máx. {amount}",
+        "maxUnknown": "Máx.",
+        "balance": "Saldo {amount} {symbol}.",
+        "connectHint": "Conecte uma carteira para ver seu saldo aqui.",
+        "gameRounds": "{game}, {rounds} rodadas"
+      },
+      "action": {
+        "telegram": "Entrar no Telegram",
+        "connect": "Conectar carteira",
+        "switchNetwork": "Mudar para {chain}",
+        "signing": {
+          "prepare": {
+            "label": "Verificando a aposta",
+            "sub": "Antes de abrir a carteira"
+          },
+          "one": {
+            "label": "Confirme na carteira",
+            "sub": "Depois a aposta é feita"
+          },
+          "allow": {
+            "label": "Aprove {symbol} na carteira",
+            "sub": "Passo 1 de 2"
+          },
+          "bet": {
+            "label": "Confirme a aposta na carteira",
+            "sub": "Passo 2 de 2"
+          }
+        },
+        "poolLoading": "Lendo o pool da casa",
+        "checkAgain": "Verificar de novo",
+        "raise": "Subir para {amount}",
+        "lower": "Baixar para {amount}",
+        "setStakeSub": {
+          "min": "O mínimo",
+          "overMax": "O máximo com estas chances",
+          "balance": "Todo o seu saldo"
+        },
+        "faucetUsdc": "Obter {symbol} de teste",
+        "faucetEth": "Obter ETH de teste",
+        "blocked": {
+          "noCapacity": "Sem espaço com estas chances",
+          "balance": "{symbol} insuficiente",
+          "unconfirmed": "Aguardando a rede",
+          "selection": "Escolha seus números"
+        },
+        "checkTransaction": "Verificar a transação",
+        "checking": "Verificando a transação",
+        "place": "Fazer aposta",
+        "placeSub": "{amount} {symbol} + taxa",
+        "approve": "Aprovar {symbol} e apostar",
+        "approveSub": "Dois passos na carteira"
+      },
+      "notice": {
+        "preview": {
+          "lead": "As apostas ainda não abriram.",
+          "body": "Elas abrem depois que o relatório de auditoria for publicado."
+        },
+        "network": {
+          "lead": "Sua carteira está em outra rede.",
+          "body": "Este jogo roda na {chain}."
+        },
+        "min": {
+          "lead": "Muito baixo.",
+          "body": "As apostas começam em {amount} {symbol} por rodada."
+        },
+        "overMax": {
+          "lead": "Alto demais para o pool da casa.",
+          "body": "Com {chance}% de chance, o máximo que você pode apostar é {amount} {symbol}.",
+          "bodyPerRound": "Com {chance}% de chance, o máximo que você pode apostar é {amount} {symbol} por rodada."
+        },
+        "noCapacity": {
+          "lead": "O pool da casa não pode aceitar esta aposta.",
+          "body": "Não há espaço para uma aposta com estas chances. Escolha uma chance de ganhar maior ou verifique mais tarde."
+        },
+        "balance": {
+          "lead": "{symbol} insuficiente.",
+          "body": "Você tem {amount} {symbol} na {chain}."
+        },
+        "pool": {
+          "unavailable": {
+            "lead": "Não foi possível ler o pool da casa.",
+            "body": "As apostas reabrem quando ele puder ser verificado."
+          },
+          "paused": {
+            "lead": "O pool da casa pausou novas apostas.",
+            "body": "As apostas já feitas continuam sendo liquidadas."
+          },
+          "inactive": {
+            "lead": "O pool da casa não está aceitando apostas agora.",
+            "body": "As apostas já feitas continuam sendo liquidadas."
+          },
+          "full": {
+            "lead": "O pool da casa está cheio por enquanto.",
+            "body": "Tente de novo depois que uma aposta aberta for liquidada."
+          },
+          "playerLimit": {
+            "lead": "Você já tem o máximo de apostas abertas.",
+            "body": "Faça a próxima depois que uma delas for liquidada."
+          },
+          "noLiquidity": {
+            "lead": "O pool da casa está vazio.",
+            "body": "As apostas abrem quando os provedores de liquidez depositarem."
+          },
+          "invalidAccounting": {
+            "lead": "Os números do pool da casa não batem.",
+            "body": "As apostas ficam fechadas até eles serem verificados."
+          },
+          "gameUnavailable": {
+            "lead": "Não foi possível ler as configurações deste jogo.",
+            "body": "Verifique de novo daqui a pouco."
+          },
+          "invalidCount": {
+            "lead": "Rodadas demais.",
+            "body": "Uma aposta pode ter até {rounds} rodadas."
+          }
+        },
+        "error": {
+          "paused": {
+            "lead": "O pool da casa pausou novas apostas.",
+            "body": "Nada foi apostado. As apostas já feitas continuam sendo liquidadas."
+          },
+          "inactive": {
+            "lead": "O pool da casa não está aceitando apostas agora.",
+            "body": "Nada foi apostado."
+          },
+          "canceled": {
+            "lead": "Você cancelou na carteira.",
+            "body": "Nada foi apostado."
+          },
+          "approvalPending": {
+            "lead": "Aprovado, mas a aposta não foi feita.",
+            "body": "A rede ainda não confirmou a aprovação. Faça a aposta de novo daqui a pouco; a aprovação é mantida."
+          },
+          "allowance": {
+            "lead": "A aprovação de {symbol} é baixa demais.",
+            "body": "Faça a aposta de novo para aprovar o valor necessário."
+          },
+          "balance": {
+            "lead": "{symbol} insuficiente.",
+            "body": "Baixe a aposta ou as rodadas, ou adicione fundos."
+          },
+          "gas": {
+            "lead": "Você precisa de um pouco de ETH.",
+            "body": "A taxa de aleatoriedade e o gás da rede são pagos em ETH na {chain}."
+          },
+          "quoteChanged": {
+            "lead": "A taxa de aleatoriedade mudou.",
+            "body": "Faça a aposta de novo para assinar a nova taxa."
+          },
+          "capacity": {
+            "lead": "O pool da casa está cheio por enquanto.",
+            "body": "Tente de novo depois que uma aposta aberta for liquidada."
+          },
+          "playerLimit": {
+            "lead": "Você já tem o máximo de apostas abertas.",
+            "body": "Faça a próxima depois que uma delas for liquidada."
+          },
+          "gameClosed": {
+            "lead": "Este jogo está fechado.",
+            "body": "Não aceitam novas apostas. As apostas já feitas continuam sendo liquidadas."
+          },
+          "minimumStake": {
+            "lead": "Muito baixo.",
+            "body": "A aposta por rodada está abaixo do mínimo. Aumente e aposte de novo."
+          },
+          "liquidity": {
+            "lead": "O pool da casa não cobre este pagamento.",
+            "body": "Baixe a aposta ou as rodadas."
+          },
+          "network": {
+            "lead": "Sua carteira está em outra rede.",
+            "body": "Este jogo roda na {chain}."
+          },
+          "wallet": {
+            "lead": "Sua carteira não está pronta.",
+            "body": "Conecte ou desbloqueie a carteira e aposte de novo."
+          },
+          "connection": {
+            "lead": "Não foi possível ler a rede.",
+            "body": "Verifique sua conexão. Se a carteira enviou uma transação, confira antes de apostar de novo."
+          },
+          "unconfirmed": {
+            "lead": "A aposta ainda não foi confirmada.",
+            "body": "Verifique a transação antes de apostar de novo."
+          },
+          "reverted": {
+            "lead": "A transação falhou on-chain.",
+            "body": "Nada foi apostado, mas o gás foi gasto. Confira sua atividade antes de tentar de novo."
+          },
+          "contextChanged": {
+            "lead": "Sua carteira, rede ou aposta mudou.",
+            "body": "Nada foi apostado. Confira o boletim e aposte de novo."
+          },
+          "input": {
+            "lead": "A aposta não passou na verificação.",
+            "body": "Confira a aposta, as rodadas e a taxa, e aposte de novo."
+          },
+          "houseEdgeChanged": {
+            "lead": "A vantagem da casa mudou.",
+            "body": "Confira o novo pagamento antes de apostar."
+          },
+          "notSubmitted": {
+            "lead": "A aposta não foi feita.",
+            "body": "A verificação antes do envio falhou. Tente de novo daqui a pouco; qualquer aprovação é mantida."
+          },
+          "unknown": {
+            "lead": "Não foi possível fazer a aposta.",
+            "body": "Confira a atividade da sua carteira. Se nada foi enviado, aposte de novo."
+          }
+        }
+      },
+      "print": {
+        "placing": {
+          "title": "Fazendo sua aposta",
+          "note": "Aguardando a rede confirmar."
+        },
+        "waiting": {
+          "title": "Aguardando a aleatoriedade",
+          "note": "Normalmente leva alguns segundos. {seconds} s até agora."
+        },
+        "slow": {
+          "title": "Ainda aguardando a aleatoriedade",
+          "note": "O Chainlink está mais lento que o normal. Sua aposta fica com o contrato do jogo, não com a gente. Se nenhum número chegar até {time} UTC, você pode pedir o reembolso."
+        },
+        "settling": {
+          "title": "Liquidando o resultado",
+          "note": "O número chegou. O contrato está liquidando a aposta."
+        },
+        "settleOffered": {
+          "title": "A liquidação atrasou",
+          "note": "O número chegou, mas a aposta ainda não foi liquidada. Como alternativa, você mesmo pode liquidá-la; sua carteira paga o gás.",
+          "button": "Liquidar a aposta"
+        },
+        "refundable": {
+          "title": "Nenhum número aleatório chegou",
+          "note": "O prazo acabou, então você pode reembolsar sua aposta de {amount} {symbol}. A taxa de aleatoriedade não é reembolsada.",
+          "button": "Reembolsar {amount} {symbol}"
+        },
+        "unbooked": {
+          "title": "O resultado ainda não pode ser registrado",
+          "note": "O número chegou, mas o contrato não conseguiu liquidá-lo. Ele será liquidado depois, ou sua aposta vira um saldo a resgatar."
+        },
+        "failed": {
+          "title": "Esta aposta parou de atualizar aqui",
+          "note": "Ela continua on-chain. Abra para ver onde ela está."
+        },
+        "open": "Abrir esta aposta",
+        "seconds": "{seconds} s"
+      },
+      "printer": {
+        "ready": "Pronta",
+        "waiting": "Aguardando o número aleatório, {seconds} s",
+        "received": "Número recebido",
+        "printing": "Imprimindo o recibo",
+        "printed": "Recibo impresso"
+      },
+      "sheet": {
+        "open": "Mostrar o boletim completo",
+        "close": "Mostrar menos"
+      },
+      "announce": {
+        "signing": "Confirme na sua carteira.",
+        "placed": "Aposta feita. Aguardando a aleatoriedade.",
+        "refundable": "Nenhum número aleatório chegou. Você pode reembolsar sua aposta."
+      },
+      "receipt": {
+        "label": "Recibo da aposta {id}",
+        "bet": "Aposta {id}",
+        "net": "Resultado líquido",
+        "lines": {
+          "stake": "Aposta",
+          "won": "Ganho",
+          "houseEdge": "Vantagem da casa, {rate}",
+          "paid": "Pago na carteira",
+          "owed": "A receber",
+          "unused": "Aposta não usada devolvida",
+          "returned": "Reembolsado na carteira",
+          "claimable": "Saldo a resgatar"
+        },
+        "stamp": {
+          "paid": "Pago na carteira",
+          "settled": "Liquidada",
+          "refunded": "Reembolsada",
+          "voided": "Anulada"
+        },
+        "owedNote": "O pagamento fica guardado para você. Resgate na página de resgates.",
+        "proof": {
+          "request": "Pedido VRF",
+          "hash": "Hash aleatório",
+          "settled": "Liquidada em"
+        },
+        "open": "Abrir este recibo",
+        "again": "Apostar de novo",
+        "change": "Mudar aposta",
+        "announce": "{rolled} Resultado líquido {net} {symbol}."
+      },
+      "sound": {
+        "on": "Som ligado",
+        "off": "Som desligado"
+      },
+      "round": "Rodada {k} de {n}"
+    },
+    "dice": {
+      "head": {
+        "crumb": "Todos os jogos",
+        "title": "Dados",
+        "lede": "O Chainlink VRF sorteia um número de 1 a 100 e a bola para nele. Do seu lado da linha, você ganha."
+      },
+      "table": {
+        "title": "A mesa",
+        "chance": "Chance de ganhar",
+        "pays": "Paga",
+        "line": "Linha",
+        "valueText": "Ganha de {from} a {to}. Chance de {chance}%, paga {pays} vezes a aposta.",
+        "side": "Lado",
+        "under": "Abaixo",
+        "over": "Acima",
+        "range": "{from} a {to}",
+        "rule": "Paga 100 ÷ os números vencedores, menos {rate} de vantagem da casa. A bola para no número que o Chainlink VRF sorteia.",
+        "status": {
+          "ready": "Arraste a linha e escolha um lado.",
+          "waiting": "Aguardando o número aleatório. A bola rola até ele chegar."
+        }
+      },
+      "receipts": {
+        "title": "Últimos recibos de dados",
+        "lede": "Apostas reais, ganhos e perdas. Cada uma abre seu recibo público.",
+        "ledeTestnet": "Apostas reais na rede de teste {chain}, ganhos e perdas. Cada uma abre seu recibo público.",
+        "bet": "Aposta {id}",
+        "desc": "Ganha de {from} a {to}{count, plural, =1 {} other {, # rodadas}}. Saiu {rolls}. {date}",
+        "net": "líquido",
+        "loading": "Lendo os últimos recibos…",
+        "error": "Não foi possível ler os últimos recibos. Todo recibo fica on-chain; tente de novo em um minuto.",
+        "empty": "Nenhuma aposta de dados foi liquidada ainda. A primeira aparece aqui."
+      },
+      "rules": {
+        "title": "Como os Dados pagam",
+        "lede": "O jogo inteiro é um contrato público. Veja o que ele faz, linha por linha.",
+        "roll": {
+          "title": "O sorteio",
+          "body": "O Chainlink VRF envia um número aleatório para cada aposta. O contrato o transforma em um número de 1 a 100 para cada rodada, então ninguém pode escolher nem sortear de novo."
+        },
+        "line": {
+          "title": "Sua linha",
+          "body": "Abaixo ganha na sua linha ou em qualquer número abaixo dela. Acima ganha em qualquer número acima dela. Sua chance de ganhar vai de 2% a 97%; acima disso, um ganho não pagaria mais do que a aposta."
+        },
+        "payout": {
+          "title": "O pagamento",
+          "body": "Um ganho paga sua aposta vezes 100, dividido pela sua chance de ganhar, menos uma vantagem da casa de {rate} tirada desse pagamento. Com 50% de chance, isso dá {pays} vezes a aposta."
+        },
+        "limits": {
+          "title": "Limites",
+          "body": "As apostas começam em {min} {symbol} por rodada, e uma aposta pode ter até {rounds} rodadas. O máximo que você pode apostar depende das suas chances e do que o pool da casa pode pagar. O boletim mostra antes de você assinar."
+        },
+        "fees": {
+          "title": "Taxas",
+          "body": "Cada aposta paga uma taxa de aleatoriedade em ETH, mais o gás da rede, e todas as rodadas dividem essa taxa. Hoje sua carteira anexa até {fee} para ela. O Chainlink cobra pelo preço do gás quando a aposta entra, e o resto volta na mesma transação."
+        },
+        "refund": {
+          "title": "Se nenhum número chegar",
+          "body": "Se o número aleatório não chegar depois de {wait}, você pode reembolsar sua aposta. A taxa de aleatoriedade não é reembolsada."
+        },
+        "contract": "Ler o contrato",
+        "hours": "{count, plural, one {uma hora} other {# horas}}",
+        "minutes": "{count, plural, one {# minuto} other {# minutos}}"
+      },
+      "slip": {
+        "game": "Dados, ganha de {from} a {to}"
+      },
+      "receipt": {
+        "rolled": "Saiu {rolls}.",
+        "rolledRounds": "Saiu {rolls}. {won} de {count} ganharam."
+      }
+    },
+    "roulette": {
+      "head": {
+        "crumb": "Todos os jogos",
+        "title": "Roleta",
+        "lede": "O Chainlink VRF sorteia um número de 0 a 36 e a bola cai na casa dele. Qualquer número sob as suas fichas ganha."
+      },
+      "table": {
+        "title": "A mesa",
+        "covered": "Números",
+        "chance": "Chance de ganhar",
+        "pays": "Paga",
+        "history": "Últimos resultados",
+        "noHistory": "Nenhum giro ainda",
+        "clear": "Tirar fichas",
+        "board": "Pano de apostas",
+        "call": "Apostas encerradas",
+        "column": "Coluna",
+        "columnShort": "Col",
+        "rule": "Uma aposta cobre todos os números sob as suas fichas. Qualquer um deles paga 37 ÷ os números cobertos, menos {rate} de vantagem da casa.",
+        "status": {
+          "ready": "Coloque fichas no pano e faça a aposta.",
+          "all": "Suas fichas cobrem todos os números. Tire uma para apostar.",
+          "waiting": "Aguardando o número aleatório. A bola gira até ele chegar."
+        },
+        "zeroLabel": "Zero",
+        "numberLabel": "{n}, {colour}",
+        "spotLabel": "{name}, {count} números"
+      },
+      "colour": {
+        "red": "vermelho",
+        "black": "preto",
+        "zero": "verde"
+      },
+      "spot": {
+        "number": "número {n}",
+        "low": "1–18",
+        "high": "19–36",
+        "even": "par",
+        "odd": "ímpar",
+        "red": "vermelho",
+        "black": "preto",
+        "dozen": "{from}–{to}",
+        "column": "coluna {c}"
+      },
+      "short": {
+        "number": "{n}",
+        "low": "1–18",
+        "high": "19–36",
+        "even": "Par",
+        "odd": "Ímpar",
+        "red": "Vermelho",
+        "black": "Preto",
+        "dozen": "{from}–{to}",
+        "column": "Coluna {c}"
+      },
+      "slip": {
+        "game": "Roleta, {bet}",
+        "none": "Roleta",
+        "more": "mais {count}",
+        "numbers": "{count} números",
+        "covers": "Cobre {numbers}"
+      },
+      "selection": {
+        "empty": {
+          "lead": "Coloque uma ficha no pano.",
+          "body": "Toque num número ou numa aposta da mesa. Cada ficha soma os seus números a uma só aposta."
+        },
+        "all": {
+          "lead": "Suas fichas cobrem todos os números.",
+          "body": "Uma aposta nos 37 números não pode ganhar mais do que aposta. Tire uma ficha."
+        }
+      },
+      "receipt": {
+        "one": "{n} {colour}",
+        "zero": "0",
+        "rolled": "Saiu {rolls}.",
+        "rolledRounds": "Saiu {rolls}. {won} de {count} ganharam."
+      }
+    },
+    "slots": {
+      "head": {
+        "crumb": "Todos os jogos",
+        "title": "Caça-níqueis",
+        "lede": "O Chainlink VRF sorteia um símbolo para cada um dos três rolos, e eles param nele, da esquerda para a direita. Três iguais pagam; três setes pagam mais."
+      },
+      "table": {
+        "title": "A máquina",
+        "top": "Prêmio máximo",
+        "chance": "Chance de ganhar",
+        "history": "Últimos resultados",
+        "noHistory": "Nenhum giro ainda",
+        "paytable": "Quanto paga cada linha",
+        "any": "A",
+        "odds": "{count} em {total}",
+        "rule": "Cada rolo para num símbolo sorteado pelo Chainlink VRF, todos com a mesma chance. Os pagamentos incluem a sua aposta, menos uma vantagem da casa de {rate}: em média voltam {back} do que é apostado.",
+        "lines": {
+          "jackpot": "Três setes",
+          "three": "Outros três iguais",
+          "pair": "Dois iguais"
+        },
+        "status": {
+          "ready": "Defina a aposta no boletim e faça a aposta.",
+          "waiting": "Aguardando o número aleatório. Os rolos giram até ele chegar.",
+          "rounds": "Saiu <spin></spin>. {paid} de {count} pagaram."
+        }
+      },
+      "symbol": {
+        "cherry": "cereja",
+        "lemon": "limão",
+        "bell": "sino",
+        "diamond": "diamante",
+        "crown": "coroa",
+        "star": "estrela",
+        "bar": "bar",
+        "seven": "sete"
+      },
+      "slip": {
+        "game": "Caça-níqueis, três rolos",
+        "pays": {
+          "jackpot": "Três setes pagam",
+          "three": "Três iguais pagam",
+          "pair": "Dois iguais pagam"
+        }
+      },
+      "receipt": {
+        "trio": "{a}, {b}, {c}",
+        "rolled": "Saiu {rolls}.",
+        "rolledRounds": "Saiu {rolls}. {paid} de {count} pagaram.",
+        "between": "; "
+      }
+    },
+    "keno": {
+      "head": {
+        "crumb": "Todos os jogos",
+        "title": "Keno",
+        "lede": "Escolha de 1 a 5 números. O Chainlink VRF sorteia 5 das 15 bolas; quanto mais das suas saírem, mais você recebe."
+      },
+      "table": {
+        "title": "A mesa",
+        "picked": "Escolhidos",
+        "chance": "Chance de ganhar",
+        "top": "Paga se acertar tudo",
+        "board": "Seus números, até 5",
+        "spotPicked": "{n}, escolhido",
+        "clear": "Limpar números",
+        "history": "Últimos resultados",
+        "noHistory": "Nenhum sorteio ainda",
+        "paystrip": "Quanto paga cada número de acertos",
+        "rows": {
+          "hits": "Acertos",
+          "pays": "Paga",
+          "odds": "Chance"
+        },
+        "percent": "{value}%",
+        "oneIn": "1 em {n}",
+        "rule": "Saem 5 das 15 bolas. Todo número de acertos paga algo; um pagamento esmaecido devolve menos que a aposta. Os pagamentos incluem a sua aposta e são por rodada, menos {rate} de vantagem da casa.",
+        "status": {
+          "ready": "Escolha de 1 a 5 números e faça a aposta no boletim.",
+          "waiting": "Aguardando o número aleatório. As bolas giram até ele chegar.",
+          "full": "Até 5 números. Tire um para trocar."
+        },
+        "tile": "{hits}/{picked}",
+        "tileLabel": "{hits} de {picked} acertos"
+      },
+      "slip": {
+        "game": "Keno, {numbers}",
+        "none": "Keno, nenhum número ainda",
+        "allHit": "{count, plural, =1 {Seu número sai} other {Saem todos os #}}"
+      },
+      "selection": {
+        "empty": {
+          "lead": "Escolha primeiro um número na mesa.",
+          "body": "Toque de 1 a 5 números no painel. Cada rodada sorteia 5 dos 15."
+        }
+      },
+      "receipt": {
+        "between": ", ",
+        "drew": "Saíram {balls}. {hits} de {picked} acertos.",
+        "drewRounds": "A última rodada tirou {balls}. Acertos por rodada: {list}."
+      }
+    },
+    "plinko": {
+      "head": {
+        "crumb": "Todos os jogos",
+        "title": "Plinko",
+        "lede": "O Chainlink VRF decide cada quique: oito esquerdas ou direitas justas. A bola paga o que diz o seu copo; quanto mais para fora, mais."
+      },
+      "table": {
+        "title": "A mesa",
+        "chance": "Chance de ganhar",
+        "outer": "Copos externos",
+        "middle": "Copo do meio",
+        "risk": "Risco",
+        "riskName": {
+          "low": "Baixo",
+          "medium": "Médio",
+          "high": "Alto"
+        },
+        "riskLabel": "Risco {name}",
+        "cups": "Quanto paga cada copo e com que frequência a bola cai nele",
+        "percent": "{value}%",
+        "history": "Últimos resultados",
+        "noHistory": "Nenhuma queda ainda",
+        "rule": "Cada quique é uma esquerda ou direita justa do Chainlink VRF. O risco muda quanto os copos pagam, nunca para onde a bola vai: em todos os níveis os seis copos externos ganham. Os pagamentos incluem a sua aposta e são por bola, menos {rate} de vantagem da casa.",
+        "status": {
+          "ready": "Escolha um risco e faça a aposta no boletim.",
+          "waiting": "Aguardando o número aleatório. A bola balança no berço até ele chegar.",
+          "falling": "O número aleatório chegou. A bola cai pelo caminho que ele escolheu."
+        },
+        "ball": "Bola {k} de {n}",
+        "tile": "{m}×",
+        "tileLabel": "Copo de {m}×"
+      },
+      "slip": {
+        "game": "Plinko, risco {risk, select, low {baixo} medium {médio} other {alto}}",
+        "outer": "Copos externos pagam"
+      },
+      "receipt": {
+        "between": ", ",
+        "step": ", ",
+        "left": "esquerda",
+        "right": "direita",
+        "fell": "Quicou {path} e caiu no copo de {m}×.",
+        "fellMany": "A última bola quicou {path} e caiu no copo de {m}×. Copos por bola: {list}."
+      }
+    },
+    "coin": {
+      "head": {
+        "crumb": "Todos os jogos",
+        "title": "Cara ou Coroa",
+        "lede": "Escolha cara ou coroa. A Chainlink VRF joga a moeda; se cair no lado que você escolheu, você recebe 1,96 vez a sua aposta."
+      },
+      "table": {
+        "title": "A mesa",
+        "chance": "Chance de ganhar",
+        "pays": "Acertar paga",
+        "call": "Sua escolha",
+        "face": {
+          "heads": "Cara",
+          "tails": "Coroa"
+        },
+        "spot": "Paga {m}×",
+        "spotLabel": "{face}, paga {m} vezes a aposta",
+        "history": "Últimos resultados",
+        "noHistory": "Nenhuma jogada ainda",
+        "tile": "{face}",
+        "tileMatch": "{face}, você acertou",
+        "rule": "A moeda é justa: a Chainlink VRF escolhe cada lado metade das vezes. Acertar paga o dobro da aposta, menos uma vantagem da casa de {rate}.",
+        "status": {
+          "ready": "Coloque sua ficha em cara ou coroa e faça a aposta no boletim.",
+          "waiting": "Aguardando o número aleatório. A moeda gira até ele chegar.",
+          "falling": "O número aleatório chegou. A moeda cai no lado que ele escolheu."
+        },
+        "flip": "Jogada {k} de {n}"
+      },
+      "slip": {
+        "game": "Cara ou coroa, {face, select, heads {cara} other {coroa}}",
+        "match": "Acertar paga"
+      },
+      "receipt": {
+        "landed": "Deu {face}. Você escolheu {call}.",
+        "landedMany": "A última jogada deu {face}. Você acertou {hits} de {n} jogadas."
+      }
+    },
+    "baccarat": {
+      "head": {
+        "crumb": "Todos os jogos",
+        "title": "Bacará",
+        "lede": "Aposte no Jogador, na Banca ou no empate. O Chainlink VRF tira cada carta; vence a mão mais perto de nove."
+      },
+      "table": {
+        "title": "A mesa",
+        "chance": "Chance de ganhar",
+        "pays": "Uma vitória paga",
+        "bets": "Sua aposta",
+        "side": {
+          "player": "Jogador",
+          "banker": "Banca",
+          "tie": "Empate"
+        },
+        "hand": {
+          "player": "Jogador",
+          "banker": "Banca"
+        },
+        "bead": {
+          "player": "J",
+          "banker": "B",
+          "tie": "E"
+        },
+        "spot": "Paga {m}×",
+        "spotLabel": "{side}, paga {m} vezes a aposta, vence {chance}% das mãos",
+        "history": "Últimos resultados",
+        "rule": "Cada carta é um sorteio novo do Chainlink VRF; os naipes são só para mostrar. Ás vale 1, dez e figuras valem 0, e só conta o último dígito do total. Um empate perde as apostas no Jogador e na Banca. Os pagamentos já descontam a vantagem da casa de {rate}.",
+        "status": {
+          "ready": "Coloque sua ficha no Jogador, na Banca ou no Empate e faça a aposta no boletim.",
+          "waiting": "As cartas são dadas viradas para baixo. Elas viram quando o número aleatório chegar.",
+          "turning": "O número aleatório chegou. As cartas viram.",
+          "natural": "{side} tem um natural {total}.",
+          "naturals": "Os dois têm um natural: Jogador {player}, Banca {banker}.",
+          "draws": "{side} tira uma terceira carta.",
+          "hand": "Mão {k} de {n}"
+        },
+        "result": "{winner, select, tie {Empate, {player} a {banker}.} player {Jogador vence, {player} a {banker}.} other {Banca vence, {banker} a {player}.}}"
+      },
+      "slip": {
+        "game": "Bacará, {side, select, player {Jogador} banker {Banca} other {Empate}}"
+      },
+      "receipt": {
+        "came": "{result} Você apostou em {side}.",
+        "cameMany": "Última mão: {result} {hits} de {n} mãos venceram.",
+        "last": "Última mão"
+      }
+    },
+    "sicBo": {
+      "head": {
+        "crumb": "Todos os jogos",
+        "title": "Sic Bo",
+        "lede": "Três dados sob uma cúpula de vidro. Escolha uma área da mesa; o Chainlink VRF lança os dados, e toda área que eles acertam se acende."
+      },
+      "table": {
+        "title": "A mesa",
+        "yourBet": "Sua aposta",
+        "chance": "Chance de ganhar",
+        "pays": "Uma vitória paga",
+        "eachDie": "{m}× por dado",
+        "layout": "A mesa: escolha uma área",
+        "area": "{kind, select, small {Pequeno} big {Grande} anyTriple {Qualquer trinca} specificTriple {Trinca de {value}} specificDouble {Par de {value}} total {Total {value}} singleFace {Face {value}} other {}}",
+        "range": {
+          "small": "4 a 10",
+          "big": "11 a 17",
+          "anyTriple": "Três iguais"
+        },
+        "areaLabel": "{area}, paga {m} vezes a aposta, vence {chance}% das jogadas",
+        "singleLabel": "{area}, paga {m} vezes a aposta por dado que mostrar a face, vence {chance}% das jogadas",
+        "dice": "{a}, {b}, {c}",
+        "total": "Total {total}",
+        "roll": "Jogada {k} de {n}",
+        "history": "Últimos resultados",
+        "noHistory": "Nenhuma jogada ainda",
+        "tile": "Saiu {dice}",
+        "tilePaid": "Saiu {dice}, pagou",
+        "status": {
+          "ready": "Coloque sua ficha em uma área da mesa e faça a aposta no boletim.",
+          "waiting": "A cúpula está sendo agitada. Os dados param quando o número aleatório chegar.",
+          "falling": "O número aleatório chegou. Os dados param e a cúpula se levanta."
+        },
+        "rule": "Três dados justos do Chainlink VRF. Pequeno e Grande perdem com qualquer trinca. Uma face paga por cada dado que a mostrar: {one}× por um, {two}× por dois, {three}× por três. Os pagamentos já descontam a vantagem da casa de {rate}."
+      },
+      "slip": {
+        "game": "Sic Bo, {area}",
+        "dice": "{count, plural, =1 {Um dado} =2 {Dois dados} other {Três dados}}"
+      },
+      "receipt": {
+        "rolled": "Saiu {dice}, total {total}. Você apostou em {bet}.",
+        "rolledMany": "Última jogada {dice}, total {total}. {hits} de {n} jogadas pagaram.",
+        "came": "Total {total}. Você apostou em {bet}.",
+        "cameMany": "Última jogada, total {total}. {hits} de {n} jogadas pagaram."
+      }
     }
   },
   "portfolio": {
