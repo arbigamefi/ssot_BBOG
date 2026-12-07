@@ -54,7 +54,7 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <div className="ml-auto flex items-center gap-2 text-note md:gap-4">
+        <div className="ml-auto flex min-w-0 items-center gap-2 text-note md:gap-4">
           <div className="hidden lg:block">
             <LanguageMenu />
           </div>

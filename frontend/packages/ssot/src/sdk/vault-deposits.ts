@@ -1,11 +1,5 @@
 import { getAddress, type Address, type PublicClient } from "viem";
-import type {
-  DepositCursor,
-  DomainDepositPage,
-  DomainDepositPosition,
-  DomainDepositWithdrawalQuote,
-  LPStatus
-} from "../domain";
+import type { DepositCursor, DomainDepositPage, DomainDepositPosition, LPStatus } from "../domain";
 import { getContractAbis } from "../abis/index.mjs";
 
 import { MAX_TREE_CAPITAL, NFT_WITHDRAWAL_ONE } from "../domain/liquidity";
@@ -113,32 +107,6 @@ export async function readDepositPosition(
     throw new Error("Inconsistent authoritative NFT withdrawal quote.");
   }
   return position;
-}
-
-export function quoteNftWithdrawal(
-  position: DomainDepositPosition,
-  percent: bigint
-): DomainDepositWithdrawalQuote {
-  const validPercent = percent > 0n && percent <= NFT_WITHDRAWAL_ONE;
-  const assets = validPercent ? (position.assets * percent) / NFT_WITHDRAWAL_ONE : 0n;
-  const closeOnly = validPercent && percent === NFT_WITHDRAWAL_ONE && position.assets === 0n;
-  const reason = !validPercent
-    ? "invalidPercent"
-    : position.status !== "ready"
-      ? position.status
-      : assets === 0n && !closeOnly
-        ? "zeroWithdrawal"
-        : percent > position.maxPercent
-          ? "insufficientFreeCapital"
-          : undefined;
-  return {
-    position,
-    percent,
-    assets,
-    executable: reason === undefined,
-    closeOnly,
-    ...(reason ? { reason } : {})
-  };
 }
 
 export async function readDepositsPage(

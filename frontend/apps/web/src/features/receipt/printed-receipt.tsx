@@ -73,6 +73,7 @@ export function PrintedReceipt({
   children?: React.ReactNode;
 }) {
   const t = useTranslations("receipt");
+  const stamp = t(`stamp.${receipt.stamp}`);
   const lineLabel = (key: Receipt["lines"][number]["key"]) =>
     key === "houseEdge" ? t("lines.houseEdge", { rate: houseEdgeRate }) : t(`lines.${key}`);
   const note = receipt.owed
@@ -120,9 +121,10 @@ export function PrintedReceipt({
         {details ? <div className="pr-20">{details}</div> : null}
         <div
           aria-hidden="true"
-          className={`print-stamp absolute grid place-items-center text-center text-note leading-tight font-extrabold motion-safe:animate-stamp ${stampClassName}`}
+          className={`print-stamp absolute grid place-items-center text-center px-2.5 text-note leading-tight font-extrabold text-balance motion-safe:animate-stamp ${stampClassName}`}
+          style={{ fontSize: stampFontSize(stamp) }}
         >
-          {t(`stamp.${receipt.stamp}`)}
+          {stamp}
         </div>
         <div className={bodyClassName}>
           <hr className={DIVIDER} />
@@ -179,4 +181,11 @@ function ProofRow({ label, value, href, short }: Omit<ReceiptProofRow, "key">) {
       </dd>
     </div>
   );
+}
+
+/** The type size, 14px at most, that keeps a stamp's longest word inside its inner ring. */
+function stampFontSize(text: string) {
+  // Chinese wraps between any two characters, so it always fits.
+  if (/\p{Script=Han}/u.test(text)) return 14;
+  return Math.min(14, 82 / Math.max(...text.split(/\s+/).map((word) => word.length)));
 }

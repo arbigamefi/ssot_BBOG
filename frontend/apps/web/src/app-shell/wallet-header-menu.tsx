@@ -27,8 +27,11 @@ function shortAddress(address: string) {
   return `${address.slice(0, 6)}…${address.slice(-4)}`;
 }
 
-/** The one filled button on carbon is paper; ink never sits on carbon. */
-const CONNECT_BUTTON = `inline-grid min-h-11 place-items-center rounded-print bg-paper px-4 font-semibold whitespace-nowrap text-ink hover:bg-on-carbon-muted disabled:cursor-default disabled:opacity-60 ${FOCUS_ON_CARBON}`;
+/**
+ * The one filled button on carbon is paper; ink never sits on carbon. On a narrow phone a long
+ * label takes two lines, so the menu button beside it stays on the screen.
+ */
+const CONNECT_BUTTON = `inline-grid min-h-11 min-w-0 place-items-center rounded-print bg-paper px-3 leading-tight font-semibold sm:px-4 sm:whitespace-nowrap text-ink hover:bg-on-carbon-muted disabled:cursor-default disabled:opacity-60 ${FOCUS_ON_CARBON}`;
 const ICON_BUTTON = `grid size-11 shrink-0 place-items-center rounded-print text-on-carbon-muted hover:text-paper ${FOCUS_ON_CARBON}`;
 
 /**

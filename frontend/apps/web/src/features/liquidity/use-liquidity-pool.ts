@@ -4,6 +4,7 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { DepositCursor, DomainError } from "@ssot/ssot";
+import { quoteNftWithdrawal } from "@ssot/ssot/domain";
 import { toast } from "../../components/toaster";
 
 import { isLpDepositEnabledForChain } from "../../config/casino-access";
@@ -29,10 +30,13 @@ const ERROR_COPY: Readonly<Record<string, string>> = {
 /** Journal actions of a deposit, with its approval, and of a withdrawal. */
 const TX_ACTIONS = ["APPROVE_DEPOSIT", "DEPOSIT", "WITHDRAW"];
 
+const POLL_MS = 15_000;
+
 /**
  * The liquidity page's controller: the chosen house pool, its snapshot at one block, the wallet's
- * deposit NFTs and withdrawal quote read at that block, and the deposit and withdrawal flows with
- * their fresh checks before every signature. The page renders from it and never changes a flow.
+ * deposit NFTs with a withdrawal quote from them, and the deposit and withdrawal flows with their
+ * fresh checks before every signature. Reads repeat in the background and keep the last good one on
+ * the page. The page renders from it and never changes a flow.
  */
 export function useLiquidityPool() {
   const t = useTranslations();
@@ -86,23 +90,21 @@ export function useLiquidityPool() {
       return value;
     },
     staleTime: 10_000,
-    refetchInterval: 15_000
+    refetchInterval: POLL_MS
   });
-  const snapshot = snapshotQuery.error ? undefined : snapshotQuery.data;
+  const snapshot = snapshotQuery.data;
   const deposits = useInfiniteQuery({
-    queryKey: ["ssot", "liquidity", "deposits", inputScope, snapshot?.updatedAtBlock.toString()],
+    // No block in the key: a new block would empty the list until it is read again.
+    queryKey: ["ssot", "liquidity", "deposits", inputScope],
     enabled: Boolean(enabled && sdk?.account && snapshot),
     initialPageParam: undefined as DepositCursor | undefined,
     queryFn: ({ pageParam }) =>
-      sdk!.vault.getDeposits(poolId!, sdk!.account!, {
-        cursor: pageParam,
-        limit: 25,
-        blockNumber: snapshot!.updatedAtBlock
-      }),
+      sdk!.vault.getDeposits(poolId!, sdk!.account!, { cursor: pageParam, limit: 25 }),
     getNextPageParam: (lastPage) => lastPage.nextCursor,
-    staleTime: 10_000
+    staleTime: 10_000,
+    refetchInterval: POLL_MS
   });
-  const items = deposits.error ? [] : (deposits.data?.pages.flatMap((page) => page.items) ?? []);
+  const items = deposits.data?.pages.flatMap((page) => page.items) ?? [];
   const selected =
     (withdrawal?.scope === inputScope
       ? items.find((item) => item.depositId === withdrawal.id)
@@ -115,29 +117,13 @@ export function useLiquidityPool() {
   const setPercent = (value: string) => {
     if (selected) setWithdrawal({ scope: inputScope, id: selected.depositId, percent: value });
   };
-  const quoteQuery = useQuery({
-    queryKey: [
-      "ssot",
-      "liquidity",
-      "withdrawQuote",
-      inputScope,
-      selected?.depositId.toString(),
-      parsedPercent?.toString(),
-      snapshot?.updatedAtBlock.toString()
-    ],
-    enabled: Boolean(enabled && snapshot && selected && parsedPercent != null),
-    queryFn: () =>
-      sdk!.vault.quoteWithdrawal(poolId!, selected!.depositId, parsedPercent!, {
-        blockNumber: snapshot!.updatedAtBlock
-      }),
-    staleTime: 10_000
-  });
-  const quote = quoteQuery.error || parsedPercent == null ? undefined : quoteQuery.data;
+  const quote =
+    selected && parsedPercent != null ? quoteNftWithdrawal(selected, parsedPercent) : undefined;
   const wallet = useQuery({
     queryKey: ["ssot", "liquidity", "wallet", inputScope],
     enabled: Boolean(enabled && sdk?.account),
     queryFn: () => sdk!.bank.getAssetBalance(context!.asset.address, sdk!.account!),
-    refetchInterval: 15_000
+    refetchInterval: POLL_MS
   });
   const ledger = useProviderLedger({
     sdk,
@@ -280,9 +266,8 @@ export function useLiquidityPool() {
       parsedPercent,
       setPercent,
       quote,
-      quotePending: quoteQuery.isFetching,
       loading: deposits.isLoading,
-      failed: Boolean(deposits.error || quoteQuery.error || snapshotQuery.error),
+      failed: Boolean(deposits.error || snapshotQuery.error),
       hasMore: Boolean(deposits.hasNextPage),
       loadingMore: deposits.isFetchingNextPage,
       loadMore: () => void deposits.fetchNextPage(),

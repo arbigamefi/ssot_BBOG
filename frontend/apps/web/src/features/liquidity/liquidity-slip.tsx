@@ -289,11 +289,7 @@ function WithdrawPanel({ pool }: { pool: LiquidityPool }) {
   const reason = quote?.reason ?? selected?.status;
   const money = (value: bigint | undefined) => formatTokenAmount(value, decimals, symbol, 6);
   const ready =
-    pool.writable &&
-    Boolean(pool.snapshot) &&
-    !withdraw.failed &&
-    !withdraw.quotePending &&
-    Boolean(quote?.executable);
+    pool.writable && Boolean(pool.snapshot) && !withdraw.failed && Boolean(quote?.executable);
 
   return (
     <>

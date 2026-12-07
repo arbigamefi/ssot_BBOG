@@ -196,12 +196,44 @@ describe("liquidity page", () => {
         1_000_000_000_000n
       )
     );
+    // The signature follows a fresh quote, not the one on the page.
     expect(state.sdk.vault.quoteWithdrawal).toHaveBeenCalledWith(
       1,
       1099511627776n,
-      1_000_000_000_000n,
-      { blockNumber: 10n }
+      1_000_000_000_000n
     );
+  });
+  it("keeps the deposits and the open withdrawal on the page while a newer block is read", async () => {
+    mount();
+    fireEvent.click(screen.getByRole("tab", { name: "liquidity.slip.withdraw" }));
+    const button = await screen.findByRole("button", { name: /^liquidity\.action\.withdraw/ });
+    await waitFor(() => expect(button).not.toBeDisabled());
+    // The next reads do not answer.
+    let answer!: (page: unknown) => void;
+    state.sdk.bank.getSnapshot.mockResolvedValue(snapshot({ updatedAtBlock: 11n }));
+    state.sdk.vault.getDeposits.mockImplementation(
+      () => new Promise((resolve) => (answer = resolve))
+    );
+    fireEvent.click(screen.getByRole("button", { name: "liquidity.slip.refresh" }));
+    await waitFor(() => expect(answer).toBeTypeOf("function"));
+    await waitFor(() => expect(state.sdk.bank.getSnapshot).toHaveBeenCalledTimes(2));
+    expect(screen.getAllByRole("radio")).toHaveLength(1);
+    expect(screen.queryByText("liquidity.loading")).toBeNull();
+    expect(button).toBeInTheDocument();
+    expect(button).not.toBeDisabled();
+    answer({ items: [position({ assets: 8_000_000n, maxAssets: 8_000_000n })] });
+    await waitFor(() => expect(button).toHaveTextContent("8 USDC"));
+  });
+  it("keeps the deposits on the page but closes the withdrawal when a later read fails", async () => {
+    mount();
+    fireEvent.click(screen.getByRole("tab", { name: "liquidity.slip.withdraw" }));
+    const button = await screen.findByRole("button", { name: /^liquidity\.action\.withdraw/ });
+    await waitFor(() => expect(button).not.toBeDisabled());
+    state.sdk.bank.getSnapshot.mockRejectedValue(new Error("RPC offline"));
+    fireEvent.click(screen.getByRole("button", { name: "liquidity.slip.refresh" }));
+    expect(await screen.findAllByText("liquidity.notice.unavailable")).not.toHaveLength(0);
+    expect(screen.getAllByRole("radio")).toHaveLength(1);
+    expect(button).toBeDisabled();
   });
   it("does not withdraw after current ownership changes during preflight", async () => {
     mount();
@@ -289,8 +321,7 @@ describe("liquidity page", () => {
     expect(screen.getByTitle("3 USDC")).toBeTruthy();
     expect(state.sdk.vault.getDeposits).toHaveBeenCalledWith(1, ACCOUNT, {
       cursor,
-      limit: 25,
-      blockNumber: 10n
+      limit: 25
     });
     expect(screen.queryByText("26 USDC")).toBeNull();
   });
@@ -381,13 +412,8 @@ describe("liquidity page", () => {
   it.each(["coolingDown", "unbookedResult", "unavailable"])(
     "says why a withdrawal is blocked: %s",
     async (reason) => {
-      state.sdk.vault.quoteWithdrawal.mockResolvedValue({
-        position: position(),
-        percent: 1_000_000_000_000n,
-        assets: 0n,
-        executable: false,
-        closeOnly: false,
-        reason
+      state.sdk.vault.getDeposits.mockResolvedValue({
+        items: [position({ status: reason, maxPercent: 0n, maxAssets: 0n })]
       });
       mount();
       fireEvent.click(screen.getByRole("tab", { name: "liquidity.slip.withdraw" }));
@@ -395,25 +421,24 @@ describe("liquidity page", () => {
       expect(screen.getByRole("button", { name: /^liquidity\.action\.withdraw/ })).toBeDisabled();
     }
   );
-  it("uses the most the pool can pay now, and offers to close an empty NFT", async () => {
+  it("uses the most the pool can pay now", async () => {
     state.sdk.vault.getDeposits.mockResolvedValue({
-      items: [position({ maxPercent: 123_456_789_012n, maxAssets: 864_197n })],
-      nftCount: 1n,
-      complete: true,
-      updatedAtBlock: 10n
-    });
-    state.sdk.vault.quoteWithdrawal.mockResolvedValue({
-      position: position(),
-      percent: 1_000_000_000_000n,
-      assets: 0n,
-      executable: true,
-      closeOnly: true
+      items: [position({ maxPercent: 123_456_789_012n, maxAssets: 864_197n })]
     });
     mount();
     fireEvent.click(screen.getByRole("tab", { name: "liquidity.slip.withdraw" }));
-    expect(await screen.findByRole("button", { name: "liquidity.action.close" })).toBeTruthy();
+    expect(await screen.findByText("liquidity.status.insufficientFreeCapital")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "liquidity.slip.max" }));
     expect(screen.getByLabelText("liquidity.slip.percent")).toHaveValue("12.3456789012");
+    expect(screen.getByRole("button", { name: /^liquidity\.action\.withdraw/ })).toBeEnabled();
+  });
+  it("offers to close an empty NFT", async () => {
+    state.sdk.vault.getDeposits.mockResolvedValue({
+      items: [position({ assets: 0n, maxAssets: 0n })]
+    });
+    mount();
+    fireEvent.click(screen.getByRole("tab", { name: "liquidity.slip.withdraw" }));
+    expect(await screen.findByRole("button", { name: "liquidity.action.close" })).toBeEnabled();
   });
   it("shows an unexpected thrown error as generic copy", async () => {
     state.sdk.vault.addDeposit.mockRejectedValue(new Error("raw provider text 0xdeadbeef"));

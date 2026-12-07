@@ -267,11 +267,11 @@
       },
       "casinoRoom": {
         "title": "{game}",
-        "description": "Base üzerinde USDC ile {game} oynayın. Her sonucu Chainlink VRF belirler ve sonuçlanan her bahsin herkese açık bir makbuzu vardır."
+        "description": "Base üzerinde USDC ile {game} oynayın. Her sonucu Chainlink VRF belirler ve sonuçlanan her bahsin herkese açık bir fişi vardır."
       },
       "casinoReceipt": {
-        "title": "Bahis makbuzu #{betId}",
-        "description": "#{betId} numaralı bahsin herkese açık makbuzu: sonuç, ödeme, rastgelelik ve gezgin bağlantıları."
+        "title": "Bahis fişi #{betId}",
+        "description": "#{betId} numaralı bahsin herkese açık fişi: sonuç, ödeme, rastgelelik ve gezgin bağlantıları."
       },
       "portfolio": {
         "title": "Portföy",
@@ -1310,8 +1310,8 @@
         "ready": "Hazır",
         "waiting": "Rastgele sayı bekleniyor, {seconds} sn",
         "received": "Sayı geldi",
-        "printing": "Makbuz yazdırılıyor",
-        "printed": "Makbuz yazdırıldı"
+        "printing": "Fiş basılıyor",
+        "printed": "Fiş basıldı"
       },
       "sheet": {
         "open": "Kuponun tamamını göster",

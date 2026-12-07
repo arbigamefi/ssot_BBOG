@@ -85,6 +85,7 @@ export function QuoteSlip({
     room.houseEdgeBps == null || perRound === 0n || room.missing
       ? "—"
       : `${amount(payout(perRound, room.houseEdgeBps))} ${symbol}`;
+  const stakeLabel = rounds > 1 ? t("slip.stakePer") : t("slip.stake");
   const bad = ["min", "overMax", "balance"].includes(quote.notice?.kind ?? "");
 
   return (
@@ -169,7 +170,7 @@ export function QuoteSlip({
         className={`mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 ${SHEET_FULL}`}
       >
         <label htmlFor={`${game.id}-stake`} className="font-semibold">
-          {rounds > 1 ? t("slip.stakePer") : t("slip.stake")}
+          {stakeLabel}
         </label>
         <div className="flex gap-2">
           <button
@@ -218,6 +219,8 @@ export function QuoteSlip({
           <span className="flex min-w-0 flex-[1000_1_112px] items-center md:flex-1">
             <input
               id={`${game.id}-stake`}
+              // A closed phone sheet hides the label.
+              aria-label={stakeLabel}
               type="text"
               inputMode="decimal"
               autoComplete="off"

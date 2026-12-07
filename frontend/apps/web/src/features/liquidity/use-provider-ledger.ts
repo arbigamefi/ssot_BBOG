@@ -5,6 +5,8 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import type { Address, SSOTSDK, VaultProviderLedgerEntry } from "@ssot/ssot/sdk";
 
 const LEDGER_PAGE_SIZE = 25;
+/** The ledger follows finalized blocks, so a faster poll would find nothing more. */
+const POLL_MS = 60_000;
 
 type ProviderLedgerApiRow = Omit<
   VaultProviderLedgerEntry,
@@ -31,11 +33,14 @@ type ProviderLedgerCursor = {
   beforeLogIndex: number;
 };
 
+/** Later pages read up to the block the first page did. */
+type ProviderLedgerPageParam = ProviderLedgerCursor & { endBlock?: number };
+
 type UseProviderLedgerInput = {
   poolId?: number;
   enabled?: boolean;
   sdk?: SSOTSDK;
-  startBlock?: number;
+  /** The newest block to read up to; a later one takes effect at the next read. */
   endBlock?: bigint;
 };
 
@@ -57,7 +62,6 @@ export function useProviderLedger({
   enabled = true,
   poolId,
   sdk,
-  startBlock,
   endBlock
 }: UseProviderLedgerInput) {
   const query = useInfiniteQuery({
@@ -69,11 +73,9 @@ export function useProviderLedger({
       sdk?.release?.releaseDigest,
       sdk?.release?.pools.find((pool) => pool.poolId === poolId)?.vault.toLowerCase(),
       poolId,
-      sdk?.account,
-      startBlock,
-      endBlock?.toString()
+      sdk?.account
     ],
-    initialPageParam: undefined as ProviderLedgerCursor | undefined,
+    initialPageParam: undefined as ProviderLedgerPageParam | undefined,
     enabled: Boolean(enabled && sdk?.account && poolId && endBlock != null),
     queryFn: async ({ pageParam }): Promise<ProviderLedgerApiResponse> => {
       if (!sdk?.account || !poolId) return { rows: [] };
@@ -85,8 +87,8 @@ export function useProviderLedger({
       });
       const vault = sdk.release.pools.find((pool) => pool.poolId === poolId)?.vault;
       if (vault) params.set("vault", vault);
-      if (startBlock != null) params.set("startBlock", String(startBlock));
-      if (endBlock != null) params.set("endBlock", endBlock.toString());
+      const until = pageParam?.endBlock ?? endBlock;
+      if (until != null) params.set("endBlock", until.toString());
       if (pageParam) {
         params.set("beforeBlock", String(pageParam.beforeBlock));
         params.set("beforeLogIndex", String(pageParam.beforeLogIndex));
@@ -102,27 +104,23 @@ export function useProviderLedger({
       }
       return (await response.json()) as ProviderLedgerApiResponse;
     },
-    getNextPageParam: (lastPage) => (lastPage.page?.hasMore ? lastPage.page.nextCursor : undefined),
-    staleTime: Infinity
+    getNextPageParam: ({ page, coverage }): ProviderLedgerPageParam | undefined =>
+      page?.hasMore && page.nextCursor
+        ? { ...page.nextCursor, endBlock: coverage?.toBlock }
+        : undefined,
+    refetchInterval: POLL_MS
   });
 
+  const pages = query.data?.pages;
   const entries = React.useMemo(
-    () =>
-      query.data?.pages.flatMap((page) =>
-        page.rows
-          .filter((row) => endBlock != null && BigInt(row.blockNumber) <= endBlock)
-          .map(rowFromApi)
-      ) ?? [],
-    [query.data, endBlock]
+    () => pages?.flatMap((page) => page.rows.map(rowFromApi)) ?? [],
+    [pages]
   );
 
   return {
     ...query,
     entries,
     coverageComplete:
-      !query.error &&
-      query.data?.pages.at(-1)?.coverage?.complete === true &&
-      query.data.pages.every((page) => page.coverage?.toBlock === Number(endBlock)) &&
-      query.hasNextPage === false
+      !query.error && pages?.at(-1)?.coverage?.complete === true && query.hasNextPage === false
   };
 }

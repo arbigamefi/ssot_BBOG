@@ -2,6 +2,7 @@ import { getAddress, zeroAddress, type Address } from "viem";
 import { ERC20_ABI } from "../abis/erc20";
 import { getContractAbis } from "../abis/index.mjs";
 import type { DomainBankSnapshot } from "../domain";
+import { quoteNftWithdrawal } from "../domain/liquidity";
 import {
   allowanceNotConfirmed,
   planExactApproval,
@@ -12,7 +13,6 @@ import { notSent, type Pool, type SdkContext } from "./context";
 import { toDomainError } from "./errors";
 import {
   MAX_TREE_CAPITAL,
-  quoteNftWithdrawal,
   readDepositPosition,
   readDepositsPage,
   verifyVaultBinding
