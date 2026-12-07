@@ -463,13 +463,13 @@
           "0": "O frontend é uma interface para sistemas públicos on-chain; os contratos decidem cada aposta e cada saque.",
           "1": "Toda mudança em pools, jogos e parâmetros espera pelo menos 72 horas em um timelock de governança público e pode ser cancelada durante a espera.",
           "2": "Uma pausa só impede novas apostas e novos depósitos. Liquidação, reembolsos, resgates e saques continuam.",
-          "3": "Uma aposta cujo resultado chega mas não pode ser liquidada pode ser anulada: o valor apostado é devolvido, a taxa de VRF não.",
+          "3": "Uma aposta cujo resultado chega mas não pode ser liquidada pode ser anulada: o valor apostado é devolvido, a taxa de aleatoriedade não.",
           "4": "O usuário continua responsável pela custódia da carteira, pela revisão das transações, pelo gas e pela conformidade local."
         },
         "sections": {
           "0": {
             "title": "Uso do frontend",
-            "body": "O frontend da ArbiGameFi oferece acesso nativo por carteira a salas de jogo on-chain e a páginas de pools. Acessar o frontend não dispensa revisar o conteúdo da transação, as taxas cotadas, as condições da rede e os contratos chamados antes de assinar."
+            "body": "O frontend da ArbiGameFi oferece acesso nativo por carteira a jogos on-chain e ao pool da casa. Acessar o frontend não dispensa revisar o conteúdo da transação, as taxas cotadas, as condições da rede e os contratos chamados antes de assinar."
           },
           "1": {
             "title": "Carteiras e execução",
@@ -481,7 +481,7 @@
           },
           "3": {
             "title": "Resultados, reembolsos e anulações",
-            "body": "Cada aposta solicita um valor aleatório ao Chainlink VRF e normalmente é liquidada na transação que o entrega. Se nenhum valor aleatório chegar até o prazo de reembolso da aposta (uma hora por padrão, nunca mais de um dia), qualquer pessoa pode reembolsá-la. Depois que um valor aleatório chega, ele nunca é sorteado de novo: a aposta é liquidada com ele, e qualquer pessoa pode repetir uma liquidação que falhou. Se a liquidação continuar falhando, qualquer pessoa pode anular a aposta 24 horas após o pedido, quando uma janela de anulação a cobre, ou 7 dias após o pedido sem janela. A anulação primeiro tenta liquidar a aposta mais uma vez; só se isso falhar o valor apostado é devolvido como saldo a resgatar. A taxa de VRF não é reembolsada, e uma aposta anulada não paga prêmio, mesmo que seu resultado fosse vencedor."
+            "body": "Cada aposta solicita um valor aleatório ao Chainlink VRF e normalmente é liquidada na transação que o entrega. Se nenhum valor aleatório chegar até o prazo de reembolso da aposta (uma hora por padrão, nunca mais de um dia), qualquer pessoa pode reembolsá-la. Depois que um valor aleatório chega, ele nunca é sorteado de novo: a aposta é liquidada com ele, e qualquer pessoa pode repetir uma liquidação que falhou. Se a liquidação continuar falhando, qualquer pessoa pode anular a aposta 24 horas após o pedido, quando uma janela de anulação a cobre, ou 7 dias após o pedido sem janela. A anulação primeiro tenta liquidar a aposta mais uma vez; só se isso falhar o valor apostado é devolvido como saldo a resgatar. A taxa de aleatoriedade não é reembolsada, e uma aposta anulada não paga prêmio, mesmo que seu resultado fosse vencedor."
           },
           "4": {
             "title": "Quem decide sobre anulações",
@@ -500,8 +500,8 @@
             "body": "Cada depósito cria seu próprio NFT com bloqueio de saque de 24 horas. Um pool pode receber depósitos antes de as apostas começarem: as apostas só começam depois que uma ativação separada espera 72 horas no timelock. Passado o bloqueio, o dono do NFT pode sacar até o capital livre do pool. O capital de LP é a contraparte de cada aposta, e depósitos anteriores e posteriores podem compartilhar resultados; o aviso de risco explica como."
           },
           "8": {
-            "title": "Risco de protocolo e das salas",
-            "body": "As salas ao vivo dependem de contratos inteligentes, provedores de aleatoriedade ou de oráculos, indexadores, infraestrutura de RPC e provedores de carteira de terceiros. A disponibilidade do serviço e a visibilidade dos resultados podem ser afetadas por qualquer uma dessas camadas."
+            "title": "Risco de protocolo e dos jogos",
+            "body": "Os jogos dependem de contratos inteligentes, provedores de aleatoriedade ou de oráculos, indexadores, infraestrutura de RPC e provedores de carteira de terceiros. A disponibilidade do serviço e a visibilidade dos resultados podem ser afetadas por qualquer uma dessas camadas."
           },
           "9": {
             "title": "Disponibilidade não universal",
@@ -520,11 +520,11 @@
         "sections": {
           "0": {
             "title": "Dados públicos da blockchain",
-            "body": "Endereços de carteira, hashes de transação, estados de apostas, resultados de liquidação e atividade dos pools podem aparecer nos feeds públicos das salas porque já são visíveis on-chain."
+            "body": "Endereços de carteira, hashes de transação, estados de apostas, resultados de liquidação e atividade dos pools podem aparecer nas listas públicas de apostas porque já são visíveis on-chain."
           },
           "1": {
             "title": "Análises do frontend",
-            "body": "O frontend pode coletar análises de produto, métricas de desempenho e sinais de engajamento para melhorar o layout das salas, a integração de novos usuários, a visibilidade operacional e a qualidade dos lançamentos."
+            "body": "O frontend pode coletar análises de produto, métricas de desempenho e sinais de engajamento para melhorar o layout das páginas, a integração de novos usuários, a visibilidade operacional e a qualidade dos lançamentos."
           },
           "2": {
             "title": "Serviços de terceiros",
@@ -548,7 +548,7 @@
         "sections": {
           "0": {
             "title": "Risco de protocolo",
-            "body": "Falhas em contratos inteligentes, interrupções de oráculos, atraso de finalidade, defasagem de indexadores, falhas de clientes de carteira ou congestionamento da rede podem afetar a experiência do usuário ou a visibilidade temporária das salas."
+            "body": "Falhas em contratos inteligentes, interrupções de oráculos, atraso de finalidade, defasagem de indexadores, falhas de clientes de carteira ou congestionamento da rede podem afetar a experiência do usuário ou temporariamente o que o site mostra."
           },
           "1": {
             "title": "Liquidez e saques",
@@ -560,7 +560,7 @@
           },
           "3": {
             "title": "Saídas durante um incidente",
-            "body": "Em um incidente, os saques seguem a ordem de chegada: um LP que sai cedo pode sacar tudo enquanto houver capital livre, e os depósitos restantes carregam todas as apostas em aberto. Uma pausa impede novas apostas e depósitos, mas nunca saques ou resgates de XP, então também não pode conter um defeito nesses caminhos. O timelock de 72 horas só permite que os LPs saiam antes de uma mudança entrar em vigor se o pool for desativado cedo o bastante e nenhum resultado estiver pendente; com apostas em andamento, um depósito grande pode não sair por inteiro."
+            "body": "Em um incidente, os saques seguem a ordem de chegada: um LP que sai cedo pode sacar tudo enquanto houver capital livre, e os depósitos restantes carregam todas as apostas em aberto. Uma pausa impede novas apostas e depósitos, mas nunca saques ou resgates de recompensas, então também não pode conter um defeito nesses caminhos. O timelock de 72 horas só permite que os LPs saiam antes de uma mudança entrar em vigor se o pool for desativado cedo o bastante e nenhum resultado estiver pendente; com apostas em andamento, um depósito grande pode não sair por inteiro."
           },
           "4": {
             "title": "Governança e guardião",
@@ -568,7 +568,7 @@
           },
           "5": {
             "title": "Anulações",
-            "body": "Uma anulação devolve apenas o valor apostado: a taxa de VRF não é reembolsada, e uma aposta que seria vencedora não paga prêmio. Quem abre uma janela de anulação escolhe o momento, depois que os valores aleatórios já são públicos, e enquanto a falha durar a ordem de execução decide quais apostas são anuladas primeiro."
+            "body": "Uma anulação devolve apenas o valor apostado: a taxa de aleatoriedade não é reembolsada, e uma aposta que seria vencedora não paga prêmio. Quem abre uma janela de anulação escolhe o momento, depois que os valores aleatórios já são públicos, e enquanto a falha durar a ordem de execução decide quais apostas são anuladas primeiro."
           },
           "6": {
             "title": "Capacidade do pool",
@@ -576,7 +576,7 @@
           },
           "7": {
             "title": "Risco de resultado e liquidação",
-            "body": "As salas de cassino dependem do Chainlink VRF. A liquidação pode atrasar quando o provedor de aleatoriedade fica para trás ou a rede atrasa as transações; uma aposta cujo valor aleatório nunca chega é reembolsada após o prazo."
+            "body": "Os jogos dependem do Chainlink VRF. A liquidação pode atrasar quando o provedor de aleatoriedade fica para trás ou a rede atrasa as transações; uma aposta cujo valor aleatório nunca chega é reembolsada após o prazo."
           },
           "8": {
             "title": "Emissor do ativo",
@@ -584,7 +584,7 @@
           },
           "9": {
             "title": "Jurisdição e conformidade",
-            "body": "Cada usuário deve verificar por conta própria se o uso do frontend, a participação nas salas ou a atividade de LP são permitidos na sua jurisdição. Os contratos não exigem permissão: nem nas apostas nem nos depósitos de LP eles verificam onde o usuário está ou quem ele é. As restrições por país valem apenas para este frontend. A confirmação de entrada, a autoexclusão e os lembretes ficam salvos no navegador em que foram feitos e só valem nele. Nada disso se aplica a quem interage diretamente com os contratos."
+            "body": "Cada usuário deve verificar por conta própria se o uso do frontend, a participação nos jogos ou a atividade de LP são permitidos na sua jurisdição. Os contratos não exigem permissão: nem nas apostas nem nos depósitos de LP eles verificam onde o usuário está ou quem ele é. As restrições por país valem apenas para este frontend. A confirmação de entrada, a autoexclusão e os lembretes ficam salvos no navegador em que foram feitos e só valem nele. Nada disso se aplica a quem interage diretamente com os contratos."
           }
         }
       }

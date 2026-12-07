@@ -1914,13 +1914,13 @@
           "0": "The frontend is an interface for public on-chain systems; the contracts decide every bet and withdrawal.",
           "1": "Every change to pools, games and parameters waits at least 72 hours in a public governance timelock and can be cancelled while it waits.",
           "2": "A pause stops new bets and new deposits only. Settlement, refunds, claims and withdrawals continue.",
-          "3": "A bet whose result arrives but cannot be settled can be voided: the stake is returned, the VRF fee is not.",
+          "3": "A bet whose result arrives but cannot be settled can be voided: the stake is returned, the randomness fee is not.",
           "4": "Users remain responsible for wallet custody, transaction review, gas, and local compliance."
         },
         "sections": {
           "0": {
             "title": "Use of the frontend",
-            "body": "The ArbiGameFi frontend presents wallet-native access to on-chain game rooms and bankroll surfaces. Access to the frontend does not remove the need to review transaction contents, quoted fees, network conditions, or the contracts being called before signing."
+            "body": "The ArbiGameFi frontend presents wallet-native access to on-chain games and the house pool. Access to the frontend does not remove the need to review transaction contents, quoted fees, network conditions, or the contracts being called before signing."
           },
           "1": {
             "title": "Wallets and execution",
@@ -1932,7 +1932,7 @@
           },
           "3": {
             "title": "Results, refunds and voids",
-            "body": "Each bet requests one random value from Chainlink VRF and normally settles in the transaction that delivers it. If no random value arrives by the bet's refund deadline (one hour by default, never more than one day), anyone can refund the bet. Once a random value has arrived it is never drawn again: the bet settles with it, and anyone can retry a settlement that failed. If settlement keeps failing, anyone can void the bet 24 hours after its request when a void window covers it, or 7 days after its request without one. A void first tries to settle the bet once more; only if that fails is the stake returned as a claimable balance. The VRF fee is not refunded, and a voided bet pays no winnings, even when its result would have won."
+            "body": "Each bet requests one random value from Chainlink VRF and normally settles in the transaction that delivers it. If no random value arrives by the bet's refund deadline (one hour by default, never more than one day), anyone can refund the bet. Once a random value has arrived it is never drawn again: the bet settles with it, and anyone can retry a settlement that failed. If settlement keeps failing, anyone can void the bet 24 hours after its request when a void window covers it, or 7 days after its request without one. A void first tries to settle the bet once more; only if that fails is the stake returned as a claimable balance. The randomness fee is not refunded, and a voided bet pays no winnings, even when its result would have won."
           },
           "4": {
             "title": "Who decides about voids",
@@ -1951,8 +1951,8 @@
             "body": "Each deposit creates its own NFT with a 24-hour withdrawal lock. A pool can take deposits before betting starts: betting begins only after a separate activation has waited 72 hours in the timelock. Once the lock has passed, the NFT's owner can withdraw up to the pool's free capital. LP capital takes the other side of every bet, and earlier and later deposits can share results; the risk disclaimer explains how."
           },
           "8": {
-            "title": "Protocol and room risk",
-            "body": "Live rooms depend on smart contracts, randomness or oracle providers, indexers, RPC infrastructure, and third-party wallet providers. Service availability and outcome visibility may be affected by any of these layers."
+            "title": "Protocol and game risk",
+            "body": "Games depend on smart contracts, randomness or oracle providers, indexers, RPC infrastructure, and third-party wallet providers. Service availability and outcome visibility may be affected by any of these layers."
           },
           "9": {
             "title": "No universal availability",
@@ -1971,11 +1971,11 @@
         "sections": {
           "0": {
             "title": "Public blockchain data",
-            "body": "Wallet addresses, transaction hashes, bet states, settlement outcomes, and bankroll activity may be rendered in public room feeds because they are already visible on-chain."
+            "body": "Wallet addresses, transaction hashes, bet states, settlement outcomes, and house pool activity may be shown in public lists of bets because they are already visible on-chain."
           },
           "1": {
             "title": "Frontend analytics",
-            "body": "The frontend may collect product analytics, performance metrics, and engagement signals to improve room layouts, onboarding, operational visibility, and release quality."
+            "body": "The frontend may collect product analytics, performance metrics, and engagement signals to improve page layouts, onboarding, operational visibility, and release quality."
           },
           "2": {
             "title": "Third-party services",
@@ -1999,7 +1999,7 @@
         "sections": {
           "0": {
             "title": "Protocol risk",
-            "body": "Smart contract bugs, oracle disruptions, delayed finality, indexer lag, wallet client failures, or network congestion can affect the user experience or temporarily affect room visibility."
+            "body": "Smart contract bugs, oracle disruptions, delayed finality, indexer lag, wallet client failures, or network congestion can affect the user experience or temporarily affect what the site shows."
           },
           "1": {
             "title": "Liquidity and withdrawals",
@@ -2011,7 +2011,7 @@
           },
           "3": {
             "title": "Exits during an incident",
-            "body": "In an incident, withdrawals are first come, first served: an early LP can withdraw in full while free capital lasts, and the remaining deposits carry every open bet. A pause stops new bets and deposits but never withdrawals or XP claims, so it cannot stop a defect in those paths either. The 72-hour timelock lets LPs leave before a change takes effect only if the pool is deactivated early enough and no result is waiting; while bets keep running, a large deposit may not exit in full."
+            "body": "In an incident, withdrawals are first come, first served: an early LP can withdraw in full while free capital lasts, and the remaining deposits carry every open bet. A pause stops new bets and deposits but never withdrawals or reward claims, so it cannot stop a defect in those paths either. The 72-hour timelock lets LPs leave before a change takes effect only if the pool is deactivated early enough and no result is waiting; while bets keep running, a large deposit may not exit in full."
           },
           "4": {
             "title": "Governance and the guardian",
@@ -2019,7 +2019,7 @@
           },
           "5": {
             "title": "Voids",
-            "body": "A void returns only the stake: the VRF fee is not refunded, and a bet that would have won pays no winnings. Whoever opens a void window chooses when, after the random values are public, and while a failure lasts the order of execution decides which bets are voided first."
+            "body": "A void returns only the stake: the randomness fee is not refunded, and a bet that would have won pays no winnings. Whoever opens a void window chooses when, after the random values are public, and while a failure lasts the order of execution decides which bets are voided first."
           },
           "6": {
             "title": "Pool capacity",
@@ -2027,7 +2027,7 @@
           },
           "7": {
             "title": "Outcome and settlement risk",
-            "body": "Casino rooms depend on Chainlink VRF. Settlement may be delayed when the randomness provider lags or the network delays transactions; a bet whose random value never arrives is refunded after its deadline."
+            "body": "Games depend on Chainlink VRF. Settlement may be delayed when the randomness provider lags or the network delays transactions; a bet whose random value never arrives is refunded after its deadline."
           },
           "8": {
             "title": "Asset issuer",
@@ -2035,7 +2035,7 @@
           },
           "9": {
             "title": "Jurisdiction and compliance",
-            "body": "Users must determine for themselves whether use of the frontend, room participation, or LP activity is lawful in their jurisdiction. The contracts are permissionless: for bets and for LP deposits alike, they do not check where a user is or who they are. Country restrictions apply only to this frontend. The entry confirmation, self-exclusion and reminders are stored in the browser where they were made and apply only there. None of them covers anyone who interacts with the contracts directly."
+            "body": "Users must determine for themselves whether use of the frontend, playing, or LP activity is lawful in their jurisdiction. The contracts are permissionless: for bets and for LP deposits alike, they do not check where a user is or who they are. Country restrictions apply only to this frontend. The entry confirmation, self-exclusion and reminders are stored in the browser where they were made and apply only there. None of them covers anyone who interacts with the contracts directly."
           }
         }
       }

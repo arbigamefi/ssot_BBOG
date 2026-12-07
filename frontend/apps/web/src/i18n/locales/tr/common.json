@@ -463,13 +463,13 @@
           "0": "Arayüz, herkese açık zincir üstü sistemlere erişim sağlar; her bahsi ve her çekimi sözleşmeler belirler.",
           "1": "Havuzlarda, oyunlarda ve parametrelerde yapılan her değişiklik, herkese açık bir yönetişim zaman kilidinde en az 72 saat bekler ve beklerken iptal edilebilir.",
           "2": "Duraklatma yalnızca yeni bahisleri ve yeni yatırımları durdurur. Sonuçlandırma, iadeler, talepler ve çekimler devam eder.",
-          "3": "Sonucu gelen ama sonuçlandırılamayan bir bahis geçersiz kılınabilir: bahis tutarı iade edilir, VRF ücreti edilmez.",
+          "3": "Sonucu gelen ama sonuçlandırılamayan bir bahis geçersiz kılınabilir: bahis tutarı iade edilir, rastgelelik ücreti edilmez.",
           "4": "Cüzdan saklama, işlem kontrolü, gas ve yerel uyumluluk kullanıcının sorumluluğundadır."
         },
         "sections": {
           "0": {
             "title": "Arayüzün kullanımı",
-            "body": "ArbiGameFi arayüzü, zincir üstü oyun odalarına ve havuz sayfalarına cüzdanla erişim sağlar. Arayüze erişmek, imzalamadan önce işlem içeriğini, gösterilen ücretleri, ağ koşullarını ve çağrılan sözleşmeleri kontrol etme gerekliliğini ortadan kaldırmaz."
+            "body": "ArbiGameFi arayüzü, zincir üstü oyunlara ve casino havuzuna cüzdanla erişim sağlar. Arayüze erişmek, imzalamadan önce işlem içeriğini, gösterilen ücretleri, ağ koşullarını ve çağrılan sözleşmeleri kontrol etme gerekliliğini ortadan kaldırmaz."
           },
           "1": {
             "title": "Cüzdanlar ve yürütme",
@@ -481,7 +481,7 @@
           },
           "3": {
             "title": "Sonuçlar, iadeler ve geçersiz kılma",
-            "body": "Her bahis Chainlink VRF'ten bir rastgele değer ister ve normalde bu değeri getiren işlemde sonuçlandırılır. Bahsin iade süresine kadar (varsayılan bir saat, en fazla bir gün) rastgele değer gelmezse bahsi herkes iade edebilir. Gelen rastgele değer bir daha çekilmez: bahis onunla sonuçlandırılır ve başarısız olan bir sonuçlandırmayı herkes yeniden deneyebilir. Sonuçlandırma başarısız olmaya devam ederse, bir geçersiz kılma penceresi kapsıyorsa talepten 24 saat sonra, pencere yoksa talepten 7 gün sonra bahsi herkes geçersiz kılabilir. Geçersiz kılma önce bahsi bir kez daha sonuçlandırmayı dener; ancak bu da başarısız olursa bahis tutarı talep edilebilir bakiye olarak iade edilir. VRF ücreti iade edilmez ve geçersiz kılınan bir bahis, sonucu kazandıracak olsa bile kazanç ödemez."
+            "body": "Her bahis Chainlink VRF'ten bir rastgele değer ister ve normalde bu değeri getiren işlemde sonuçlandırılır. Bahsin iade süresine kadar (varsayılan bir saat, en fazla bir gün) rastgele değer gelmezse bahsi herkes iade edebilir. Gelen rastgele değer bir daha çekilmez: bahis onunla sonuçlandırılır ve başarısız olan bir sonuçlandırmayı herkes yeniden deneyebilir. Sonuçlandırma başarısız olmaya devam ederse, bir geçersiz kılma penceresi kapsıyorsa talepten 24 saat sonra, pencere yoksa talepten 7 gün sonra bahsi herkes geçersiz kılabilir. Geçersiz kılma önce bahsi bir kez daha sonuçlandırmayı dener; ancak bu da başarısız olursa bahis tutarı talep edilebilir bakiye olarak iade edilir. Rastgelelik ücreti iade edilmez ve geçersiz kılınan bir bahis, sonucu kazandıracak olsa bile kazanç ödemez."
           },
           "4": {
             "title": "Geçersiz kılmaya kim karar verir",
@@ -500,8 +500,8 @@
             "body": "Her yatırım, 24 saatlik çekim kilidi olan kendi NFT'sini oluşturur. Bir havuz bahisler başlamadan yatırım kabul edebilir: bahisler ancak ayrı bir etkinleştirme zaman kilidinde 72 saat bekledikten sonra başlar. Kilit süresi dolunca NFT sahibi havuzun serbest sermayesi kadar çekim yapabilir. LP sermayesi her bahsin karşı tarafıdır ve önceki ile sonraki yatırımlar sonuçları paylaşabilir; nasıl olduğunu risk bildirimi açıklar."
           },
           "8": {
-            "title": "Protokol ve oda riski",
-            "body": "Canlı odalar akıllı sözleşmelere, rastgelelik veya oracle sağlayıcılarına, indeksleyicilere, RPC altyapısına ve üçüncü taraf cüzdan sağlayıcılarına bağlıdır. Hizmetin erişilebilirliği ve sonuçların görünürlüğü bu katmanlardan herhangi birinden etkilenebilir."
+            "title": "Protokol ve oyun riski",
+            "body": "Oyunlar akıllı sözleşmelere, rastgelelik veya oracle sağlayıcılarına, indeksleyicilere, RPC altyapısına ve üçüncü taraf cüzdan sağlayıcılarına bağlıdır. Hizmetin erişilebilirliği ve sonuçların görünürlüğü bu katmanlardan herhangi birinden etkilenebilir."
           },
           "9": {
             "title": "Her yerde erişilebilir değil",
@@ -520,11 +520,11 @@
         "sections": {
           "0": {
             "title": "Herkese açık blokzincir verileri",
-            "body": "Cüzdan adresleri, işlem hash'leri, bahis durumları, sonuçlandırma sonuçları ve havuz hareketleri zincir üstünde zaten görünür olduğu için odaların herkese açık akışlarında gösterilebilir."
+            "body": "Cüzdan adresleri, işlem hash'leri, bahis durumları, sonuçlandırma sonuçları ve havuz hareketleri zincir üstünde zaten görünür olduğu için herkese açık bahis listelerinde gösterilebilir."
           },
           "1": {
             "title": "Arayüz analitiği",
-            "body": "Arayüz; oda düzenlerini, kullanıcıların sisteme alışmasını, operasyonel görünürlüğü ve sürüm kalitesini iyileştirmek için ürün analitiği, performans ölçümleri ve etkileşim sinyalleri toplayabilir."
+            "body": "Arayüz; sayfa düzenlerini, kullanıcıların sisteme alışmasını, operasyonel görünürlüğü ve sürüm kalitesini iyileştirmek için ürün analitiği, performans ölçümleri ve etkileşim sinyalleri toplayabilir."
           },
           "2": {
             "title": "Üçüncü taraf hizmetler",
@@ -548,7 +548,7 @@
         "sections": {
           "0": {
             "title": "Protokol riski",
-            "body": "Akıllı sözleşme hataları, oracle kesintileri, geciken kesinlik, indeksleyici gecikmesi, cüzdan istemcisi arızaları veya ağ tıkanıklığı kullanıcı deneyimini ya da odaların görünürlüğünü geçici olarak etkileyebilir."
+            "body": "Akıllı sözleşme hataları, oracle kesintileri, geciken kesinlik, indeksleyici gecikmesi, cüzdan istemcisi arızaları veya ağ tıkanıklığı kullanıcı deneyimini ya da sitenin gösterdiklerini geçici olarak etkileyebilir."
           },
           "1": {
             "title": "Likidite ve çekimler",
@@ -560,7 +560,7 @@
           },
           "3": {
             "title": "Olay sırasında çıkışlar",
-            "body": "Bir olay sırasında çekimler ilk gelen ilk alır usulüyle yapılır: erken davranan bir LP, serbest sermaye yettiği sürece tamamını çekebilir ve kalan yatırımlar tüm açık bahisleri taşır. Duraklatma yeni bahisleri ve yatırımları durdurur ama çekimleri veya XP taleplerini hiçbir zaman durdurmaz; bu yüzden bu yollardaki bir kusuru da durduramaz. 72 saatlik zaman kilidi, LP'lerin bir değişiklik yürürlüğe girmeden ayrılmasına ancak havuz yeterince erken kapatılırsa ve bekleyen bir sonuç yoksa izin verir; bahisler sürerken büyük bir yatırım tamamen çıkamayabilir."
+            "body": "Bir olay sırasında çekimler ilk gelen ilk alır usulüyle yapılır: erken davranan bir LP, serbest sermaye yettiği sürece tamamını çekebilir ve kalan yatırımlar tüm açık bahisleri taşır. Duraklatma yeni bahisleri ve yatırımları durdurur ama çekimleri veya ödül taleplerini hiçbir zaman durdurmaz; bu yüzden bu yollardaki bir kusuru da durduramaz. 72 saatlik zaman kilidi, LP'lerin bir değişiklik yürürlüğe girmeden ayrılmasına ancak havuz yeterince erken kapatılırsa ve bekleyen bir sonuç yoksa izin verir; bahisler sürerken büyük bir yatırım tamamen çıkamayabilir."
           },
           "4": {
             "title": "Yönetişim ve koruyucu (guardian)",
@@ -568,7 +568,7 @@
           },
           "5": {
             "title": "Geçersiz kılma",
-            "body": "Geçersiz kılma yalnızca bahis tutarını iade eder: VRF ücreti iade edilmez ve kazanacak olan bir bahis kazanç ödemez. Geçersiz kılma penceresini açan, rastgele değerler herkese açık olduktan sonra zamanlamayı seçer; arıza sürdükçe yürütme sırası hangi bahislerin önce geçersiz kılınacağını belirler."
+            "body": "Geçersiz kılma yalnızca bahis tutarını iade eder: rastgelelik ücreti iade edilmez ve kazanacak olan bir bahis kazanç ödemez. Geçersiz kılma penceresini açan, rastgele değerler herkese açık olduktan sonra zamanlamayı seçer; arıza sürdükçe yürütme sırası hangi bahislerin önce geçersiz kılınacağını belirler."
           },
           "6": {
             "title": "Havuz kapasitesi",
@@ -576,7 +576,7 @@
           },
           "7": {
             "title": "Sonuç ve sonuçlandırma riski",
-            "body": "Kumarhane odaları Chainlink VRF'e bağlıdır. Rastgelelik sağlayıcısı geciktiğinde veya ağ işlemleri geciktirdiğinde sonuçlandırma gecikebilir; rastgele değeri hiç gelmeyen bir bahis, süresi dolduktan sonra iade edilir."
+            "body": "Oyunlar Chainlink VRF'e bağlıdır. Rastgelelik sağlayıcısı geciktiğinde veya ağ işlemleri geciktirdiğinde sonuçlandırma gecikebilir; rastgele değeri hiç gelmeyen bir bahis, süresi dolduktan sonra iade edilir."
           },
           "8": {
             "title": "Varlık ihraççısı",
@@ -584,7 +584,7 @@
           },
           "9": {
             "title": "Yargı bölgesi ve uyumluluk",
-            "body": "Kullanıcılar, arayüzün kullanımının, odalara katılımın veya LP faaliyetinin kendi yargı bölgelerinde yasal olup olmadığını kendileri belirlemelidir. Sözleşmeler izin gerektirmez: ne bahislerde ne de LP yatırımlarında kullanıcının nerede olduğunu veya kim olduğunu kontrol eder. Ülke kısıtlamaları yalnızca bu arayüz için geçerlidir. Giriş onayı, kendini dışlama ve hatırlatmalar yapıldıkları tarayıcıda saklanır ve yalnızca orada geçerlidir. Sözleşmelerle doğrudan etkileşime girenler bunların hiçbirinin kapsamında değildir."
+            "body": "Kullanıcılar, arayüzün kullanımının, oyunlara katılımın veya LP faaliyetinin kendi yargı bölgelerinde yasal olup olmadığını kendileri belirlemelidir. Sözleşmeler izin gerektirmez: ne bahislerde ne de LP yatırımlarında kullanıcının nerede olduğunu veya kim olduğunu kontrol eder. Ülke kısıtlamaları yalnızca bu arayüz için geçerlidir. Giriş onayı, kendini dışlama ve hatırlatmalar yapıldıkları tarayıcıda saklanır ve yalnızca orada geçerlidir. Sözleşmelerle doğrudan etkileşime girenler bunların hiçbirinin kapsamında değildir."
           }
         }
       }
