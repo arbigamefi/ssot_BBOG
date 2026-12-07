@@ -3,10 +3,10 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import type { CasinoAccess } from "../../../app-shell/casino-access";
+import type { CasinoAccess } from "../config/casino-access";
 
 /** The line over a game room off the live site: betting closed, or test tokens on a test network. */
-export function RoomStrip({
+export function SiteStrip({
   access,
   chainName,
   symbol

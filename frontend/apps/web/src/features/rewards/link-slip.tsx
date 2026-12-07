@@ -3,12 +3,12 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import { requestWalletConnect } from "../../app-shell/wallet-connect-events";
+import { requestWalletConnect } from "../../lib/wallet-connect-events";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
 import { useSSOTSDK } from "../../ssot/sdk";
-import { DIVIDER, LINE_BUTTON, MAIN_BUTTON } from "../casino/table/styles";
+import { DIVIDER, LINE_BUTTON, MAIN_BUTTON } from "../../components/styles";
 import { useChainName } from "../portfolio/portfolio-head";
-import { shortId } from "../receipt/receipt";
+import { shortId } from "../../lib/format";
 import { buildShareIntentUrl, buildShareUrl } from "../share/share-link";
 import { useReferrer } from "./useRewards";
 

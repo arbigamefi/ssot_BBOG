@@ -1,14 +1,51 @@
 import js from "@eslint/js";
 import nextPlugin from "@next/eslint-plugin-next";
 import tsParser from "@typescript-eslint/parser";
+import reactHooks from "eslint-plugin-react-hooks";
 
-/**
- * Flat ESLint config.
- *
- * This repo uses ESLint primarily for **architecture enforcement** ("SDK-only", "no deep imports").
- * TypeScript semantic rules can be tightened later without changing repo boundaries.
- */
+// ESLint holds the import boundaries; TypeScript checks the rest.
+
+const SDK_SOURCE = {
+  regex: "(^|/)packages/[^/]+/src/|^@ssot/ssot/src/",
+  message: "Import the package, not its source."
+};
+const VIEM = { name: "viem", message: "Use the @ssot/ssot SDK." };
+const WALLET = ["wagmi", "@wagmi/core", "@rainbow-me/rainbowkit"].map((name) => ({
+  name,
+  message: "Wallet libraries stay in app-shell, where the providers are wired."
+}));
+const ETHERS = { name: "ethers", message: "Use the @ssot/ssot SDK." };
+
+/** Files under `src/` that may not import these packages and, by relative path, these folders. */
+function limit(files, { packages = [], folders = [], message, ignores = [] }) {
+  return {
+    files: files.map((file) => `apps/web/src/${file}`),
+    ignores: ignores.map((file) => `apps/web/src/${file}`),
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [...packages, ETHERS],
+          patterns: [
+            SDK_SOURCE,
+            ...(folders.length > 0
+              ? [{ regex: `^(\\.\\./)+(${folders.join("|")})(/|$)`, message }]
+              : [])
+          ]
+        }
+      ]
+    }
+  };
+}
+
+const TESTS = ["**/*.test.{ts,tsx}"];
+const DRAWING = ["react", "react-dom", "next-intl"].map((name) => ({
+  name,
+  message: "Rules are plain functions: no React, no copy."
+}));
+
 export default [
+  { ignores: ["**/node_modules/**", "**/.next/**", "**/dist/**"] },
   js.configs.recommended,
   {
     ...nextPlugin.flatConfig.coreWebVitals,
@@ -16,146 +53,64 @@ export default [
     rules: {
       ...nextPlugin.flatConfig.coreWebVitals.rules,
       "@next/next/no-html-link-for-pages": "off",
-      // The web app uses local SVGs for brand marks, token marks, and locale
-      // flags. These are small UI glyphs, not LCP/content images.
+      // Local SVGs only: brand marks, token marks and flags.
       "@next/next/no-img-element": "off"
     },
-    settings: {
-      next: {
-        rootDir: "apps/web/"
-      }
-    }
+    settings: { next: { rootDir: "apps/web/" } }
   },
-  {
-    ignores: ["**/node_modules/**", "**/.next/**", "**/dist/**"]
-  },
-
-  // Minimal TS parsing so that rules apply consistently on TS/TSX files.
-  // Disable no-undef and no-unused-vars for TS — TypeScript's own checks are
-  // strictly more capable and these ESLint rules produce false positives on
-  // type annotations, DOM globals, and destructuring patterns in TS files.
   {
     files: ["apps/**/*.{ts,tsx}", "packages/**/*.{ts,tsx}"],
-    languageOptions: {
-      parser: tsParser
-    },
-    rules: {
-      "no-undef": "off",
-      "no-unused-vars": "off"
-    }
+    languageOptions: { parser: tsParser },
+    rules: { "no-undef": "off", "no-unused-vars": "off" }
   },
-
-  // apps/web: prevent deep imports and enforce "SDK-only".
   {
     files: ["apps/web/src/**/*.{ts,tsx}"],
-    rules: {
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            "../../packages/*/src/*",
-            "../..//packages/*/src/*",
-            "packages/*/src/*",
-            "@ssot/ssot/src/*"
-          ],
-          paths: [
-            { name: "viem", message: "Use @ssot/ssot SDK instead of importing viem in apps/web." },
-            {
-              name: "wagmi",
-              message:
-                "wagmi is allowed only in app provider wiring; do not import it in pages/features."
-            },
-            {
-              name: "@wagmi/core",
-              message: "Use @ssot/ssot SDK instead of @wagmi/core in apps/web."
-            },
-            {
-              name: "@rainbow-me/rainbowkit",
-              message: "RainbowKit is allowed only in app provider wiring (ADR-028)."
-            },
-            { name: "ethers", message: "Do not introduce ethers; use @ssot/ssot SDK." }
-          ]
-        }
-      ]
-    }
+    plugins: { "react-hooks": reactHooks },
+    rules: { "react-hooks/rules-of-hooks": "error", "react-hooks/exhaustive-deps": "error" }
   },
 
-  // apps/web provider wiring: allow wagmi/RainbowKit, but keep other restrictions.
-  {
-    files: ["apps/web/src/app-shell/**/*.{ts,tsx}"],
-    rules: {
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            "../../packages/*/src/*",
-            "../..//packages/*/src/*",
-            "packages/*/src/*",
-            "@ssot/ssot/src/*"
-          ],
-          paths: [
-            { name: "viem", message: "Use @ssot/ssot SDK instead of importing viem in apps/web." },
-            { name: "@wagmi/core", message: "Avoid @wagmi/core; prefer wagmi hooks/config." },
-            { name: "ethers", message: "Do not introduce ethers; use @ssot/ssot SDK." }
-          ]
-        }
-      ]
-    }
-  },
-
-  // apps/web server boundary: allow viem for server-side aggregation routes.
-  // This code runs behind API routes and must not be imported by client components.
-  {
-    files: ["apps/web/src/server/**/*.{ts,tsx}"],
-    rules: {
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            "../../packages/*/src/*",
-            "../..//packages/*/src/*",
-            "packages/*/src/*",
-            "@ssot/ssot/src/*"
-          ],
-          paths: [
-            { name: "wagmi", message: "wagmi is not available in server aggregation modules." },
-            {
-              name: "@wagmi/core",
-              message: "Use viem clients directly in server aggregation modules."
-            },
-            {
-              name: "@rainbow-me/rainbowkit",
-              message: "RainbowKit is not available in server aggregation modules."
-            },
-            { name: "ethers", message: "Do not introduce ethers; use viem." }
-          ]
-        }
-      ]
-    }
-  },
-
-  // apps/web workers: allow viem for direct chain I/O (off-thread indexers).
-  // Workers cannot use SDK factories — they need direct viem RPC access.
-  {
-    files: ["apps/web/src/workers/**/*.{ts,tsx}"],
-    rules: {
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            "../../packages/*/src/*",
-            "../..//packages/*/src/*",
-            "packages/*/src/*",
-            "@ssot/ssot/src/*"
-          ],
-          paths: [
-            { name: "wagmi", message: "wagmi is not available in web workers." },
-            { name: "@wagmi/core", message: "Use viem client directly in workers." },
-            { name: "@rainbow-me/rainbowkit", message: "RainbowKit is not available in workers." },
-            { name: "ethers", message: "Do not introduce ethers; use viem." }
-          ]
-        }
-      ]
-    }
-  }
+  // The web app's layers, top to bottom (docs/design/11-component-library.md §2). The last block
+  // that matches a file replaces the ones before it, so each lists everything it forbids.
+  limit(["**/*.{ts,tsx}"], { packages: [VIEM, ...WALLET] }),
+  limit(["app-shell/**/*.{ts,tsx}"], { packages: [VIEM] }),
+  limit(["server/**/*.{ts,tsx}"], { packages: WALLET }),
+  limit(["features/**/*.{ts,tsx}"], {
+    packages: [VIEM, ...WALLET],
+    folders: ["app", "app-shell"],
+    message: "A feature does not know the pages or the shell around it.",
+    ignores: TESTS
+  }),
+  limit(["components/**/*.{ts,tsx}"], {
+    packages: [VIEM, ...WALLET],
+    folders: ["app", "app-shell", "features", "server"],
+    message: "A shared component does not know the features that use it.",
+    ignores: TESTS
+  }),
+  limit(["{config,lib,i18n}/**/*.{ts,tsx}"], {
+    packages: [VIEM, ...WALLET],
+    folders: ["app", "app-shell", "features", "components", "server"],
+    message: "Foundations do not know what is built on them.",
+    ignores: TESTS
+  }),
+  limit(["features/casino/room/**/*.ts"], {
+    packages: [
+      VIEM,
+      ...WALLET,
+      { name: "next-intl", message: "The room decides; the table finds the words." }
+    ],
+    folders: [
+      "app",
+      "app-shell",
+      "components",
+      "(casino/)?(table|dice|roulette|keno|plinko|slots|coin-toss|baccarat|sic-bo)"
+    ],
+    message: "The room runs every game and draws none: no UI, no single game.",
+    ignores: TESTS
+  }),
+  limit(["features/casino/{*/*-rules,*/*-game,*/*-motion,payout,lobby-odds,games}.ts"], {
+    packages: [VIEM, ...WALLET, ...DRAWING],
+    folders: ["app", "app-shell", "components", "(casino/)?table"],
+    message: "Rules and motion are plain functions: no UI.",
+    ignores: TESTS
+  })
 ];

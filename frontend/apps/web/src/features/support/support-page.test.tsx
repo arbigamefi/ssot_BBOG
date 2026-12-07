@@ -12,11 +12,11 @@ import zhHans from "../../i18n/locales/zh-Hans/common.json";
 
 const state = vi.hoisted(() => ({ access: "testnet", openRgDialog: vi.fn() }));
 
-vi.mock("../../app-shell/casino-access", () => ({
+vi.mock("../../config/casino-access", () => ({
   getCasinoAccess: () => state.access,
   isBettingClosed: (access: string) => access === "preview" || access === "lp"
 }));
-vi.mock("../../app-shell/compliance", () => ({
+vi.mock("../compliance", () => ({
   useCompliance: () => ({ openRgDialog: state.openRgDialog })
 }));
 vi.mock("../../ssot/release/ReleaseProvider", () => ({

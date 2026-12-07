@@ -3,12 +3,11 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { getExplorerAddressUrl } from "../../app-shell/chain-registry";
-import { FOCUS_ON_PAPER, LINK } from "../casino/table/styles";
-import { PrintedFigure } from "../receipt/printed-figure";
-import { splitAmount } from "../receipt/receipt";
-import { formatTokenAmount, shortHex } from "../assets/format";
-import { HEADING, SECTION_GRID } from "../../components/page-styles";
+import { getExplorerAddressUrl } from "../../config/chain-registry";
+import { FOCUS_ON_PAPER, HEADING, LINK, SECTION_GRID } from "../../components/styles";
+import { PrintedFigure } from "../../components/printed-figure";
+import { splitAmount } from "../../lib/amount";
+import { formatTokenAmount, shortHex } from "../../lib/format";
 import type { LiquidityPool } from "./useLiquidityPool";
 
 /** Where the pool's money is, read at one block: three figures, then every balance behind them. */

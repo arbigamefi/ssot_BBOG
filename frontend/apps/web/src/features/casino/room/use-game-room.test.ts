@@ -21,8 +21,8 @@ const chain = vi.hoisted(() => ({
 }));
 
 vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams() }));
-vi.mock("../../../app-shell/rpc", () => ({ resolvePublicWsRpcUrl: () => undefined }));
-vi.mock("../../../app-shell/casino-access", () => ({
+vi.mock("../../../config/rpc", () => ({ resolvePublicWsRpcUrl: () => undefined }));
+vi.mock("../../../config/casino-access", () => ({
   isCasinoRiskInEnabledForChain: () => chain.bettingOpen
 }));
 vi.mock("../../../ssot/sdk", () => {

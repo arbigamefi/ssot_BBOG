@@ -7,17 +7,22 @@ import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import type { Address } from "@ssot/ssot/sdk";
 
-import { getCasinoAccess } from "../../app-shell/casino-access";
-import { getAppChain, getExplorerAddressUrl } from "../../app-shell/chain-registry";
-import { OUTLINE_ON_CARBON, PAPER_BUTTON, SECTION_GRID } from "../../components/page-styles";
+import { getCasinoAccess } from "../../config/casino-access";
+import { getAppChain, getExplorerAddressUrl } from "../../config/chain-registry";
+import {
+  FOCUS_ON_CARBON,
+  OUTLINE_ON_CARBON,
+  PAPER_BUTTON,
+  SECTION_GRID
+} from "../../components/styles";
 import { useSSOTSDK } from "../../ssot/sdk";
 import { readCasinoOutcome } from "../casino/room/outcome";
-import { FOCUS_ON_CARBON } from "../casino/table/styles";
 import { useGameName } from "../casino/use-game-name";
 import { buildShareUrl } from "../share/share-link";
 import { describeOutcome } from "./outcome";
 import { PrintedReceipt, RECEIPT_LINK, type ReceiptProofRow } from "./printed-receipt";
-import { exactAmount, shortId } from "./receipt";
+import { exactAmount } from "../../lib/amount";
+import { shortId } from "../../lib/format";
 import { ReceiptClaim } from "./receipt-claim";
 import type { ReceiptPageBet, ReceiptPageView } from "./receipt-page-model";
 import { buildReceiptPath } from "./receipt-path";

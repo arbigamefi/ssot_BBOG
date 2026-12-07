@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { figureOf, figureText } from "../../receipt/receipt";
+import { figureOf, joined } from "../../../lib/amount";
 import { Felt, Figure, NetWin } from "../table/felt";
 import { SoundButton, useTableSound } from "../table/table-controls";
 import { useHistory, useTable, type TableProps } from "../table/use-table";
@@ -251,7 +251,7 @@ export function BaccaratTable({
           const chosen = spot === side;
           const isUp = up?.side === spot;
           const pays = multiples[spot];
-          const m = pays ? figureText(pays) : "–";
+          const m = pays ? joined(pays) : "–";
           return (
             <button
               key={spot}

@@ -4,8 +4,8 @@ import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { formatList } from "../../receipt/outcome";
-import { PrintedFigure } from "../../receipt/printed-figure";
-import { figureText } from "../../receipt/receipt";
+import { PrintedFigure } from "../../../components/printed-figure";
+import { joined } from "../../../lib/amount";
 import { reducedMotion } from "../../../lib/reduced-motion";
 import type { OutcomeOf } from "../room/outcome";
 import { Felt, NetWin } from "../table/felt";
@@ -315,7 +315,7 @@ export function DiceTable({
             from,
             to,
             chance: wins,
-            pays: pays ? figureText(pays) : "—"
+            pays: pays ? joined(pays) : "—"
           })}
           onChange={(event) => setLine(Number(event.target.value))}
           className="sr-only"

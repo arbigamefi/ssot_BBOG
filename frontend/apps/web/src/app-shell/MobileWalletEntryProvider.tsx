@@ -4,7 +4,7 @@ import * as React from "react";
 import { WalletEntryContext } from "./wallet-entry-context";
 import { useConnectModal } from "@rainbow-me/rainbowkit";
 import { useAccount } from "wagmi";
-import { WALLET_CONNECT_REQUEST_EVENT } from "./wallet-connect-events";
+import { WALLET_CONNECT_REQUEST_EVENT } from "../lib/wallet-connect-events";
 import { isMobileBrowser, isWalletBrowser } from "./mobile-wallet-browser";
 
 export function MobileWalletEntryProvider({ children }: { children: React.ReactNode }) {

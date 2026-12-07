@@ -1,4 +1,4 @@
-import { formatUnits } from "../assets/units";
+import { formatUnits } from "../../lib/units";
 import type { GovernanceArgValue, GovernanceCallView } from "./types";
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;

@@ -71,7 +71,7 @@ vi.mock("./ActiveChainProvider", () => ({
   })
 }));
 
-vi.mock("./chain-registry", () => ({
+vi.mock("../config/chain-registry", () => ({
   getExplorerAddressUrl: () => "https://sepolia.basescan.org/address/test"
 }));
 

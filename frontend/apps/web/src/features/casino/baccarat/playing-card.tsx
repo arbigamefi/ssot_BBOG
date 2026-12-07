@@ -71,7 +71,7 @@ export function PlayingCard({
       ],
       { duration: 380, delay, easing: "cubic-bezier(.2, .7, .3, 1)", fill: "backwards" }
     );
-    // A card is dealt once, when it mounts.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a card is dealt once, when it mounts
   }, []);
 
   const label = rank == null ? "" : rankLabel(rank);

@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import { HEADING } from "../../components/page-styles";
+import { HEADING } from "../../components/styles";
 import { ChangeList } from "./change-list";
 import { groupOperations, useGovernanceQueue } from "./useGovernance";
 

@@ -3,7 +3,7 @@
 import * as React from "react";
 import type { PlinkoRisk } from "@ssot/ssot/encoding";
 
-import { figureOf } from "../../receipt/receipt";
+import { figureOf } from "../../../lib/amount";
 import type { OutcomeOf } from "../room/outcome";
 import { Felt, Figure, figureLabel, NetWin } from "../table/felt";
 import { SoundButton, useTableSound } from "../table/table-controls";
@@ -115,7 +115,8 @@ export function PlinkoTable({
   });
 
   // Draw the balls again once React has made their groups.
-  React.useLayoutEffect(table.draw, [balls, table.draw]);
+  const { draw } = table;
+  React.useLayoutEffect(() => draw(), [balls, draw]);
 
   // Changing the risk after a result clears the table for the next bet.
   const chooseRisk = (next: PlinkoRisk) => {

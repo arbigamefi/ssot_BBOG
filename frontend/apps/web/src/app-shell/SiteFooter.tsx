@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { OFFICIAL_CHANNELS } from "../config/site";
-import { useCompliance } from "./compliance";
-import { FOCUS_ON_CARBON } from "../features/casino/table/styles";
+import { useCompliance } from "../features/compliance";
+import { FOCUS_ON_CARBON } from "../components/styles";
 
 const LINK = `inline-flex min-h-11 items-center text-on-carbon-muted decoration-1 underline-offset-4 hover:text-paper hover:underline ${FOCUS_ON_CARBON}`;
 const INLINE_LINK = `font-semibold text-paper underline decoration-1 underline-offset-4 ${FOCUS_ON_CARBON}`;

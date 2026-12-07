@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import type { CasinoAccess } from "../../../app-shell/casino-access";
+import type { CasinoAccess } from "../../../config/casino-access";
 import type { Room } from "../room/use-game-room";
 import { PrintingSlip } from "./printing-slip";
 import { QuoteSlip } from "./quote-slip";

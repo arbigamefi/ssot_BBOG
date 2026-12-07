@@ -1,4 +1,4 @@
-import { splitAmount, type SignedAmount } from "../receipt/receipt";
+import { splitAmount, type SignedAmount } from "../../lib/amount";
 
 // What a winning round pays. The game's module works out a gross payout from the stake, GameHub
 // takes the house edge off it, and both round down.

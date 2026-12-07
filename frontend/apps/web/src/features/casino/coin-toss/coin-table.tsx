@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { figureOf, figureText } from "../../receipt/receipt";
+import { figureOf, joined } from "../../../lib/amount";
 import type { OutcomeOf } from "../room/outcome";
 import { Felt, Figure, NetWin } from "../table/felt";
 import { SoundButton, useTableSound } from "../table/table-controls";
@@ -120,7 +120,7 @@ export function CoinTable({
             ? ""
             : t("table.status.ready");
   const multiple = houseEdgeBps != null ? matchMultiplier(houseEdgeBps) : null;
-  const multipleText = multiple ? figureText(multiple) : "–";
+  const multipleText = multiple ? joined(multiple) : "–";
   const size = "text-[30px] @max-[460px]/felt:text-[24px]";
 
   return (

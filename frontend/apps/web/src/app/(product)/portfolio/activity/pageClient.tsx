@@ -4,8 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { SECTION_GRID } from "../../../../components/page-styles";
-import { FOCUS_ON_PAPER, LINK } from "../../../../features/casino/table/styles";
+import { FOCUS_ON_PAPER, LINK, SECTION_GRID } from "../../../../components/styles";
 import {
   BET_FILTERS,
   inBetFilter,

@@ -3,14 +3,14 @@
 import * as React from "react";
 import { useLocale } from "next-intl";
 
-import { getCasinoAccess, isBettingClosed } from "../../../app-shell/casino-access";
-import { getAppChain } from "../../../app-shell/chain-registry";
+import { getCasinoAccess, isBettingClosed } from "../../../config/casino-access";
+import { getAppChain } from "../../../config/chain-registry";
 import { useGameName } from "../use-game-name";
 import type { Room } from "../room/use-game-room";
 import { GameClosedState } from "./game-closed";
 import { Printer, usePrinter } from "./printer";
 import { RoomSlip } from "./room-slip";
-import { RoomStrip } from "./room-strip";
+import { SiteStrip } from "../../../components/site-strip";
 import type { SlipGame } from "./slip-parts";
 import { TableSwitch } from "./table-switch";
 
@@ -85,7 +85,7 @@ export function TableRoom({
       data-hushed={printer.hushed || undefined}
       className="house-floor bg-carbon font-text text-body text-paper"
     >
-      <RoomStrip access={access} chainName={chainName} symbol={room.symbol} />
+      <SiteStrip access={access} chainName={chainName} symbol={room.symbol} />
       <TableSwitch current={room.meta.slug} />
       <div className="mx-auto box-content grid max-w-page grid-cols-[minmax(0,1fr)_minmax(360px,400px)] grid-rows-[auto_1fr] gap-x-[clamp(24px,3vw,48px)] px-gutter pt-4 pb-section max-[1080px]:grid-cols-1 max-[1080px]:gap-y-5 max-[720px]:gap-y-3">
         <div className="house-lights col-start-1 row-start-1 pb-5 max-[1080px]:row-start-auto max-[1080px]:pb-0">

@@ -3,7 +3,7 @@
 import * as React from "react";
 import type { GameConfig, Hex, SSOTSDK } from "@ssot/ssot/sdk";
 
-import { formatUnits } from "../../assets/units";
+import { formatUnits } from "../../../lib/units";
 import type { Availability } from "./pool-reads";
 
 const TERMS_MS = 20_000;

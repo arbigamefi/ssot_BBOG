@@ -3,10 +3,10 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { getExplorerTxUrl } from "../../app-shell/chain-registry";
+import { getExplorerTxUrl } from "../../config/chain-registry";
 import { formatLocalDateTime } from "../../i18n/format";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
-import { formatUnits } from "../assets/units";
+import { formatUnits } from "../../lib/units";
 import { describeGovernanceCall, shortAddress } from "./describe";
 import type { GovernanceOperationView, GovernanceQueueResponse } from "./types";
 import type { groupOperations } from "./useGovernance";

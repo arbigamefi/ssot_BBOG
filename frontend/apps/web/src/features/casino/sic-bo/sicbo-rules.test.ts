@@ -3,7 +3,7 @@ import type { DomainBet } from "@ssot/ssot";
 import { deriveCasinoOutcome } from "@ssot/ssot/domain";
 import { describe, expect, it } from "vitest";
 
-import { figureText } from "../../receipt/receipt";
+import { joined } from "../../../lib/amount";
 import { factorPayout } from "../payout";
 import { areaChance, areaMultiplier, factorOf, ROWS, type Area, type Dice } from "./sicbo-rules";
 
@@ -32,7 +32,7 @@ const bet: DomainBet = {
 };
 
 const AREAS = ROWS.flatMap((row) => row.areas);
-const pays = (area: Area, dice = 1) => figureText(areaMultiplier(area, 200, dice));
+const pays = (area: Area, dice = 1) => joined(areaMultiplier(area, 200, dice));
 const ALL_DICE: Dice[] = [];
 for (let a = 1; a <= 6; a++)
   for (let b = 1; b <= 6; b++) for (let c = 1; c <= 6; c++) ALL_DICE.push([a, b, c]);

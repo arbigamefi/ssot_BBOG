@@ -5,14 +5,14 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { Address } from "@ssot/ssot/sdk";
 
-import { HEADING, SECTION_GRID } from "../../components/page-styles";
+import { FOCUS_ON_PAPER, HEADING, LINE_BUTTON, LINK, SECTION_GRID } from "../../components/styles";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
 import { useSSOTSDK } from "../../ssot/sdk";
-import { FOCUS_ON_PAPER, LINE_BUTTON, LINK } from "../casino/table/styles";
 import { useChainName } from "../portfolio/portfolio-head";
 import { useClaims, type PoolClaims } from "../portfolio/useClaims";
-import { PrintedFigure } from "../receipt/printed-figure";
-import { exactAmount, shortId, splitAmount } from "../receipt/receipt";
+import { PrintedFigure } from "../../components/printed-figure";
+import { exactAmount, splitAmount } from "../../lib/amount";
+import { shortId } from "../../lib/format";
 import { useLockedRewards, useRewardTerms } from "./useRewards";
 
 /** What the wallet's rewards come to: claimable now, vesting and locked, for each pool. */

@@ -2,10 +2,10 @@
 
 import * as React from "react";
 
-import type { SignedAmount } from "../receipt/receipt";
+import type { SignedAmount } from "../../lib/amount";
 import { GAME_SLUGS, gameKey, type GameSlug } from "./games";
 import { topMultiplier } from "./lobby-odds";
-import { TicketStub } from "./ticket-stub";
+import { TicketStub } from "../../components/ticket-stub";
 import { useDisabledGameIds } from "./useDisabledGames";
 
 export type GameStub = {

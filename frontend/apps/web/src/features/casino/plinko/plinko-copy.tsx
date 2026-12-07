@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import { figureText } from "../../receipt/receipt";
+import { joined } from "../../../lib/amount";
 import type { OutcomeOf } from "../room/outcome";
 import { cupMultiplier, pathBits, paysMore } from "./plinko-rules";
 
@@ -25,7 +25,7 @@ export const dropsOf = (outcome: OutcomeOf<"plinko">, houseEdgeBps: number): Dro
   outcome.rolls.map((roll) => ({
     bits: pathBits(roll.path),
     cup: roll.bucket,
-    multiple: figureText(cupMultiplier(outcome.risk, roll.bucket, houseEdgeBps)),
+    multiple: joined(cupMultiplier(outcome.risk, roll.bucket, houseEdgeBps)),
     paid: paysMore(outcome.risk, roll.bucket, houseEdgeBps)
   }));
 

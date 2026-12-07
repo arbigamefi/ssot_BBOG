@@ -8,8 +8,8 @@ import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
 import { useOverlayController } from "../components/overlay";
 import { LanguageList, LanguageMenu } from "./LanguageMenu";
-import { FOCUS_ON_CARBON } from "../features/casino/table/styles";
-import { SITE_NAV, getSiteSection, type SiteSection } from "./site-nav";
+import { FOCUS_ON_CARBON } from "../components/styles";
+import { SITE_NAV, getSiteSection, type SiteSection } from "../config/site-nav";
 import { WalletHeaderMenu } from "./WalletHeaderMenu";
 
 /** The width at which the sections fit in the bar and the menu button goes away. */

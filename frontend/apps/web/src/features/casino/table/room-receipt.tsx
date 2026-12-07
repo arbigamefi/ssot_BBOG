@@ -5,13 +5,15 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { reducedMotion } from "../../../lib/reduced-motion";
-import { PrintedFigure } from "../../receipt/printed-figure";
+import { PrintedFigure } from "../../../components/printed-figure";
 import { PrintedReceipt } from "../../receipt/printed-receipt";
-import { joined, receiptFromResult } from "../../receipt/receipt";
+import { joined } from "../../../lib/amount";
+import { receiptFromResult } from "../../receipt/receipt";
 import type { Room } from "../room/use-game-room";
 import type { CasinoRoundResult } from "../room/use-result";
 import { SheetHead, type SlipSheet } from "./sheet-head";
-import { LINE_BUTTON, LINK, MAIN_BUTTON, SHEET_FULL, SHEET_PHONE } from "./styles";
+import { LINE_BUTTON, LINK, MAIN_BUTTON } from "../../../components/styles";
+import { SHEET_FULL, SHEET_PHONE } from "./styles";
 
 type Tearing = "again" | "change" | null;
 

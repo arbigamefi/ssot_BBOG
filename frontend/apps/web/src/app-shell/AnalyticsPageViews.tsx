@@ -3,7 +3,7 @@
 import * as React from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
-import { useCompliance } from "./compliance";
+import { useCompliance } from "../features/compliance";
 
 const ANALYTICS_ID = process.env.NEXT_PUBLIC_ANALYTICS_ID ?? "";
 const ANALYTICS_HOST = process.env.NEXT_PUBLIC_ANALYTICS_HOST ?? "https://plausible.io";

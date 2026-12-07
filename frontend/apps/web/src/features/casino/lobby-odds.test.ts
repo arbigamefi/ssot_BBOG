@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { joined } from "../receipt/receipt";
+import { joined } from "../../lib/amount";
 import { GAME_SLUGS, type GameSlug } from "./games";
 import { formatWinChance, topMultiplier, winChanceRange } from "./lobby-odds";
 

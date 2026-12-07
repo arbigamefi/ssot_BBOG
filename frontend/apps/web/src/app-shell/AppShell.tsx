@@ -11,7 +11,7 @@ import {
   RealityCheckTimer,
   ResponsibleGamblingDialog,
   SelfExclusionGate
-} from "./compliance";
+} from "../features/compliance";
 import { MobileWalletEntryProvider } from "./MobileWalletEntryProvider";
 import { InstallPrompt } from "./pwa/InstallPrompt";
 import { SiteFooter } from "./SiteFooter";

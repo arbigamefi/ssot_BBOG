@@ -3,7 +3,7 @@
 import * as React from "react";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 
-import { FOCUS_ON_PAPER } from "../../features/casino/table/styles";
+import { FOCUS_ON_PAPER } from "../styles";
 import { useOverlayController } from "./use-overlay-controller";
 import { overlayZ } from "./z";
 

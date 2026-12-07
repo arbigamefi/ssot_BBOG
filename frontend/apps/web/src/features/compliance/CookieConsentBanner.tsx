@@ -5,8 +5,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { BottomStrip } from "../../components/overlay";
-import { OUTLINE_ON_CARBON } from "../../components/page-styles";
-import { FOCUS_ON_CARBON, LINK } from "../../features/casino/table/styles";
+import { FOCUS_ON_CARBON, LINK, OUTLINE_ON_CARBON } from "../../components/styles";
 import { useCompliance } from "./ComplianceProvider";
 
 /**

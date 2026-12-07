@@ -41,7 +41,7 @@ const state = vi.hoisted(() => ({
   cookieConsent: null as "accepted" | "rejected" | null,
   setCookieConsent: vi.fn()
 }));
-vi.mock("../../app-shell/compliance", () => ({ useCompliance: () => state }));
+vi.mock("../compliance", () => ({ useCompliance: () => state }));
 
 function renderPage(slug: LegalSlug) {
   return render(

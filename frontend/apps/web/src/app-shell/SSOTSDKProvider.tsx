@@ -30,6 +30,7 @@ export function SSOTSDKProvider({ children }: { children: React.ReactNode }) {
   // revive a pending operation that captured the previous signing context.
   const signingContext = React.useMemo(
     () => ({ valid: walletMatches && !rel.readOnly }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a change of any of these is a new context
     [address, walletChainId, releaseChainId, walletClient, rel.release, rel.readOnly, walletMatches]
   );
   const currentContext = React.useRef<typeof signingContext | undefined>(signingContext);

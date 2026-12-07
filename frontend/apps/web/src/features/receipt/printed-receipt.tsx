@@ -1,8 +1,9 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import { PrintedFigure } from "./printed-figure";
-import { shortId, type Receipt } from "./receipt";
+import { PrintedFigure } from "../../components/printed-figure";
+import { shortId } from "../../lib/format";
+import { type Receipt } from "./receipt";
 
 export const RECEIPT_LINK =
   "font-semibold underline decoration-1 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink";

@@ -1,4 +1,4 @@
-import type { SignedAmount } from "../receipt/receipt";
+import type { SignedAmount } from "../../lib/amount";
 import { baccaratOdds } from "./baccarat/baccarat-rules";
 import { coinOdds } from "./coin-toss/coin-rules";
 import { diceOdds } from "./dice/dice-rules";

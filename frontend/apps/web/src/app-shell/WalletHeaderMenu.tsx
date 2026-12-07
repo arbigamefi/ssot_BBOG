@@ -14,9 +14,10 @@ import {
 } from "@heroicons/react/24/outline";
 
 import { useActiveChain } from "./ActiveChainProvider";
-import { getExplorerAddressUrl } from "./chain-registry";
-import { FOCUS_ON_CARBON } from "../features/casino/table/styles";
-import { MENU_PANEL, MENU_ROW, WALLET_NAV } from "./site-nav";
+import { getExplorerAddressUrl } from "../config/chain-registry";
+import { FOCUS_ON_CARBON } from "../components/styles";
+import { MENU_PANEL, MENU_ROW } from "./menu-styles";
+import { WALLET_NAV } from "../config/site-nav";
 import { useHeaderMenu } from "./use-header-menu";
 import { useConnectModal } from "./wallet-entry-context";
 

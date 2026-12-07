@@ -4,14 +4,20 @@ import * as React from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 
-import { getCasinoAccess } from "../../app-shell/casino-access";
-import { getAppChain } from "../../app-shell/chain-registry";
-import { HEADING, SECTION_GRID } from "../../components/page-styles";
+import { getCasinoAccess } from "../../config/casino-access";
+import { getAppChain } from "../../config/chain-registry";
+import {
+  DIVIDER,
+  FOCUS_ON_CARBON,
+  HEADING,
+  LINE_BUTTON,
+  LINK,
+  SECTION_GRID
+} from "../../components/styles";
 import { formatAgo } from "../../i18n/format";
 import type { KeeperHealthSnapshot } from "../../server/ops/keeper-health";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
-import { RoomStrip } from "../casino/table/room-strip";
-import { DIVIDER, FOCUS_ON_CARBON, LINE_BUTTON, LINK } from "../casino/table/styles";
+import { SiteStrip } from "../../components/site-strip";
 import { useOpsGovernance } from "../governance/useGovernance";
 import { useSystemStatus } from "../status/useSystemStatus";
 import { needsAttention } from "./attention";
@@ -54,7 +60,7 @@ export function OpsPage() {
 
   return (
     <div className="bg-paper font-text text-body text-carbon">
-      <RoomStrip access={getCasinoAccess(chainId)} chainName={chainName} symbol={symbol} />
+      <SiteStrip access={getCasinoAccess(chainId)} chainName={chainName} symbol={symbol} />
       <header className="bg-carbon text-paper">
         <div className={`${SECTION_GRID} gap-y-10 pt-12 pb-section md:pt-16`}>
           <div className="lg:col-span-6">

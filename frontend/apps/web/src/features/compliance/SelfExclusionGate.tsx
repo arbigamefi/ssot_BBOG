@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 
-import { OUTLINE_ON_CARBON, PAPER_BUTTON } from "../../components/page-styles";
+import { OUTLINE_ON_CARBON, PAPER_BUTTON } from "../../components/styles";
 import { StatePage } from "../../components/state-page";
 import { useCompliance } from "./ComplianceProvider";
 import { formatUntil } from "./format-until";

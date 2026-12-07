@@ -4,8 +4,8 @@ import * as React from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { isBettingClosed, type CasinoAccess } from "../../../app-shell/casino-access";
-import { requestWalletConnect } from "../../../app-shell/wallet-connect-events";
+import { isBettingClosed, type CasinoAccess } from "../../../config/casino-access";
+import { requestWalletConnect } from "../../../lib/wallet-connect-events";
 import {
   OFFICIAL_CHANNELS,
   SEPOLIA_CASINO_URL,
@@ -27,7 +27,8 @@ import {
   type SlipNotice
 } from "./slip-model";
 import { GameLine, QuoteLine, SlipHeader, type Payout, type SlipGame } from "./slip-parts";
-import { DIVIDER, LINE_BUTTON, LINK, MAIN_BUTTON, SHEET, SHEET_FULL } from "./styles";
+import { DIVIDER, LINE_BUTTON, LINK, MAIN_BUTTON } from "../../../components/styles";
+import { SHEET, SHEET_FULL } from "./styles";
 
 const NOTICE = "mb-3 border-l-2 border-ink pl-4 text-note";
 

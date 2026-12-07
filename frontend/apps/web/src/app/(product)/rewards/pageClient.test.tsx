@@ -33,7 +33,7 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/rewards",
   useSearchParams: () => new URLSearchParams(state.ref ? { ref: state.ref } : {})
 }));
-vi.mock("../../../app-shell/wallet-connect-events", () => ({ requestWalletConnect: connectMock }));
+vi.mock("../../../lib/wallet-connect-events", () => ({ requestWalletConnect: connectMock }));
 vi.mock("../../../ssot/release/ReleaseProvider", () => {
   const release = {
     defaultHouseEdgeBps: 200,

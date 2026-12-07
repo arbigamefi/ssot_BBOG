@@ -4,8 +4,8 @@ import * as React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 
-import { getCasinoAccess, isBettingClosed } from "../../app-shell/casino-access";
-import { getAppChain, getExplorerAddressUrl } from "../../app-shell/chain-registry";
+import { getCasinoAccess, isBettingClosed } from "../../config/casino-access";
+import { getAppChain, getExplorerAddressUrl } from "../../config/chain-registry";
 import { useRecentBets } from "../../features/betting/useRecentBets";
 import { useGameStubs } from "../../features/casino/game-stubs";
 import { gameKey, isGameSlug } from "../../features/casino/games";
@@ -19,7 +19,8 @@ import {
   type PoolFigures
 } from "../../features/home/home-sections";
 import { ReceiptPrinter, type PrintableReceipt } from "../../features/home/receipt-printer";
-import { receiptFromRow, splitAmount } from "../../features/receipt/receipt";
+import { splitAmount } from "../../lib/amount";
+import { receiptFromRow } from "../../features/receipt/receipt";
 import {
   fetchLandingOverview,
   type AssetOverview

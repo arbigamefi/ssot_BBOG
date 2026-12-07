@@ -2,8 +2,8 @@
 
 import * as React from "react";
 
-import { PrintedFigure } from "../../receipt/printed-figure";
-import { fractionDigits, splitAmount, type SignedAmount } from "../../receipt/receipt";
+import { PrintedFigure } from "../../../components/printed-figure";
+import { fractionDigits, splitAmount, type SignedAmount } from "../../../lib/amount";
 import { PaidChips, TableLamp, type SoundSwitch } from "./table-controls";
 import type { Table } from "./use-table";
 

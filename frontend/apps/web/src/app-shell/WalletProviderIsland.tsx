@@ -24,7 +24,7 @@ import { WalletDappHandoff } from "./WalletDappHandoff";
 
 import { QueryProvider } from "./QueryProvider";
 import type { AppLocale } from "../i18n/config";
-import { resolveMainnetEnsRpcUrl, resolvePublicRpcUrl, withConfiguredRpc } from "./rpc";
+import { resolveMainnetEnsRpcUrl, resolvePublicRpcUrl, withConfiguredRpc } from "../config/rpc";
 
 const CHAIN_BY_ID: Record<number, any> = {
   [arbitrum.id]: arbitrum,

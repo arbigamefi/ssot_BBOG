@@ -21,3 +21,9 @@ export function formatTokenAmount(
   const body = `${negative ? "-" : ""}${integer}${fraction ? `.${fraction}` : ""}`;
   return symbol ? `${body} ${symbol}` : body;
 }
+
+/** `8657…5639` for a VRF request id, `0x1f63…1013` for a hash. */
+export function shortId(value: string) {
+  const head = value.startsWith("0x") ? 6 : 4;
+  return value.length > head + 6 ? `${value.slice(0, head)}…${value.slice(-4)}` : value;
+}

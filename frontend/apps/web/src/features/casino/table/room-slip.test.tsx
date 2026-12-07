@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { NextIntlClientProvider } from "next-intl";
 import type { DomainBet } from "@ssot/ssot";
 
-import type { CasinoAccess } from "../../../app-shell/casino-access";
+import type { CasinoAccess } from "../../../config/casino-access";
 import en from "../../../i18n/locales/en/common.json";
 import type { DiceBet } from "../dice/dice-rules";
 import { useDiceSlip } from "../dice/dice-slip";
@@ -30,7 +30,7 @@ vi.mock("next/link", () => ({
 }));
 
 const requestWalletConnect = vi.hoisted(() => vi.fn());
-vi.mock("../../../app-shell/wallet-connect-events", () => ({ requestWalletConnect }));
+vi.mock("../../../lib/wallet-connect-events", () => ({ requestWalletConnect }));
 
 function makeRoom(overrides: Partial<DiceRoom> = {}) {
   return {

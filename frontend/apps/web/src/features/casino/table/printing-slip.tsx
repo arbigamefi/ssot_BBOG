@@ -10,7 +10,8 @@ import { useNow } from "./printer";
 import { SheetHead, type SlipSheet } from "./sheet-head";
 import { formatQuote } from "./slip-model";
 import { GameLine, QuoteLine, SlipHeader, type SlipGame } from "./slip-parts";
-import { DIVIDER, LINK, MAIN_BUTTON, SHEET, SHEET_FULL } from "./styles";
+import { DIVIDER, LINK, MAIN_BUTTON } from "../../../components/styles";
+import { SHEET, SHEET_FULL } from "./styles";
 
 /** Placed and waiting: the paper is printing, so its edge is still plain. */
 export function PrintingSlip({

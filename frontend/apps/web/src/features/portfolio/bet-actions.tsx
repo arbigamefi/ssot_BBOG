@@ -5,11 +5,11 @@ import { useLocale, useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
 import type { DomainBet } from "@ssot/ssot";
 
-import { requestWalletConnect } from "../../app-shell/wallet-connect-events";
+import { requestWalletConnect } from "../../lib/wallet-connect-events";
 import { formatLocalDateTime } from "../../i18n/format";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
 import { useSSOTSDK } from "../../ssot/sdk";
-import { DIVIDER, LINE_BUTTON, MAIN_BUTTON } from "../casino/table/styles";
+import { DIVIDER, LINE_BUTTON, MAIN_BUTTON } from "../../components/styles";
 import { ReceiptClaim } from "../receipt/receipt-claim";
 import { useSendTx } from "../tx/useSendTx";
 import { useChainName } from "./portfolio-head";

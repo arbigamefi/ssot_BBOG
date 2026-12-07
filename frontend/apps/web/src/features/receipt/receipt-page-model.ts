@@ -3,7 +3,8 @@ import type { SSOTRelease } from "@ssot/ssot/release";
 
 import type { BetReceiptResponse } from "../betting/responses";
 import { isZeroAddress } from "../referral/referral-link";
-import { exactAmount, receiptFromRow, type Receipt } from "./receipt";
+import { exactAmount } from "../../lib/amount";
+import { receiptFromRow, type Receipt } from "./receipt";
 
 // What the public receipt page shows for one bet (docs/design/04-page-blueprints.md §5), as plain
 // data the server hands the page. Every state of 03-information-architecture.md §5 is a kind here.

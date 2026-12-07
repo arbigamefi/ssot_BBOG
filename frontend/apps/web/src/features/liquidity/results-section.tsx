@@ -4,12 +4,11 @@ import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { useCasinoTimeseries } from "../casino/useCasinoStats";
-import { FOCUS_ON_PAPER } from "../casino/table/styles";
-import { PrintedFigure } from "../receipt/printed-figure";
-import { splitAmount } from "../receipt/receipt";
-import { formatTokenAmount } from "../assets/format";
+import { FOCUS_ON_PAPER, HEADING, SECTION_GRID } from "../../components/styles";
+import { PrintedFigure } from "../../components/printed-figure";
+import { splitAmount } from "../../lib/amount";
+import { formatTokenAmount } from "../../lib/format";
 import { ResultsChart, type ResultsDay } from "./results-chart";
-import { HEADING, SECTION_GRID } from "../../components/page-styles";
 import type { LiquidityPool } from "./useLiquidityPool";
 
 function formatHoldPercent(grossRevenue: bigint, turnover: bigint): string | null {

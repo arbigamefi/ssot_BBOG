@@ -7,20 +7,23 @@ import { useQuery } from "@tanstack/react-query";
 import type { DomainBet } from "@ssot/ssot";
 import type { GameHubTerminalProof } from "@ssot/ssot/sdk";
 
-import { getExplorerAddressUrl, getExplorerTxUrl } from "../../../../../app-shell/chain-registry";
+import { getExplorerAddressUrl, getExplorerTxUrl } from "../../../../../config/chain-registry";
 import {
+  DIVIDER,
+  FOCUS_ON_PAPER,
   HEADING,
+  LINK,
   OUTLINE_ON_CARBON,
   PAPER_BUTTON,
   SECTION_GRID
-} from "../../../../../components/page-styles";
+} from "../../../../../components/styles";
 import { isTerminalBetState } from "../../../../../features/betting/bet-state";
-import { DIVIDER, FOCUS_ON_PAPER, LINK } from "../../../../../features/casino/table/styles";
 import { useGameName } from "../../../../../features/casino/use-game-name";
 import { BetActions } from "../../../../../features/portfolio/bet-actions";
 import { betResult, betSteps, type BetStep } from "../../../../../features/portfolio/bet-progress";
 import { PortfolioHead, useChainName } from "../../../../../features/portfolio/portfolio-head";
-import { exactAmount, shortId, splitAmount } from "../../../../../features/receipt/receipt";
+import { exactAmount, splitAmount } from "../../../../../lib/amount";
+import { shortId } from "../../../../../lib/format";
 import { buildReceiptPath } from "../../../../../features/receipt/receipt-path";
 import { formatLocalDateTime } from "../../../../../i18n/format";
 import { useRelease } from "../../../../../ssot/release/ReleaseProvider";

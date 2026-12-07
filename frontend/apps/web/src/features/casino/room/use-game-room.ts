@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import type { DomainBet } from "@ssot/ssot";
 import type { BetRow } from "@ssot/ssot/bets";
 
-import { isCasinoRiskInEnabledForChain } from "../../../app-shell/casino-access";
+import { isCasinoRiskInEnabledForChain } from "../../../config/casino-access";
 import { useSSOTSDK } from "../../../ssot/sdk";
 import { useRecentBets } from "../../betting/useRecentBets";
 import { useReferralAffiliate } from "../../referral/useReferralAffiliate";

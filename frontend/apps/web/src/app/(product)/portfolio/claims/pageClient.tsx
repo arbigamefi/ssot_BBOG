@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import { HEADING, SECTION_GRID } from "../../../../components/page-styles";
+import { HEADING, SECTION_GRID } from "../../../../components/styles";
 import { ClaimSlip } from "../../../../features/portfolio/claim-slip";
 import { PortfolioHead } from "../../../../features/portfolio/portfolio-head";
 import { useClaims } from "../../../../features/portfolio/useClaims";

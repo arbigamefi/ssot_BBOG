@@ -30,7 +30,7 @@ vi.mock("./MobileWalletEntryProvider", () => ({
 }));
 
 const openRgDialog = vi.fn();
-vi.mock("./compliance", () => ({
+vi.mock("../features/compliance", () => ({
   AgeTermsGate: () => null,
   CookieConsentBanner: () => null,
   ResponsibleGamblingDialog: () => null,

@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { useRelease } from "../../../ssot/release/ReleaseProvider";
 import { useGameStubs } from "../game-stubs";
 import { TableVignette, TableVignetteDefs } from "../table-vignettes";
-import { FOCUS_ON_CARBON } from "./styles";
+import { FOCUS_ON_CARBON } from "../../../components/styles";
 
 /**
  * The way from one table straight to another: every open game as a table seen from across the

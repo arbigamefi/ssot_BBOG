@@ -1,4 +1,4 @@
-import { parseDecimalToUnits } from "../../assets/units";
+import { parseDecimalToUnits } from "../../../lib/units";
 
 const DECIMAL_INPUT_PATTERN = /[^\d.]/g;
 

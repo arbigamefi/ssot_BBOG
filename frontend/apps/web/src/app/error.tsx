@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { OUTLINE_ON_CARBON, PAPER_BUTTON } from "../components/page-styles";
+import { OUTLINE_ON_CARBON, PAPER_BUTTON } from "../components/styles";
 import { StatePage } from "../components/state-page";
 
 /** A page that crashed: try again, or bring the printed error number to support. */

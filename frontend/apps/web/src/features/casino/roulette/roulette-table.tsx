@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
-import { figureOf } from "../../receipt/receipt";
+import { figureOf } from "../../../lib/amount";
 import type { OutcomeOf } from "../room/outcome";
 import { Felt, Figure, NetWin } from "../table/felt";
 import { SoundButton, useTableSound } from "../table/table-controls";

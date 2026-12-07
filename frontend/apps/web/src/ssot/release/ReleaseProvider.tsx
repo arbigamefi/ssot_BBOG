@@ -1,8 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { loadEmbeddedRelease, type SSOTRelease } from "@ssot/ssot/release";
-import { embeddedChainIds } from "@ssot/ssot/release";
+import { embeddedChainIds, loadEmbeddedRelease, type SSOTRelease } from "@ssot/ssot/release";
 
 type ReleaseContextValue = {
   chainId: number;

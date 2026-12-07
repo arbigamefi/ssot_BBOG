@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { useFocusTrap } from "../../app-shell/a11y/useFocusTrap";
+import { useFocusTrap } from "./useFocusTrap";
 
 const openOverlays: symbol[] = [];
 const scrollLocks = new Set<symbol>();

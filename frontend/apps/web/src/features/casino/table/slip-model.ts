@@ -1,5 +1,5 @@
-import { isBettingClosed, type CasinoAccess } from "../../../app-shell/casino-access";
-import { fractionDigits, joined, splitAmount } from "../../receipt/receipt";
+import { isBettingClosed, type CasinoAccess } from "../../../config/casino-access";
+import { fractionDigits, joined, splitAmount } from "../../../lib/amount";
 import { betErrorKind } from "../room/bet-error";
 import type { Placing } from "../room/placing";
 import type { Availability } from "../room/pool-reads";

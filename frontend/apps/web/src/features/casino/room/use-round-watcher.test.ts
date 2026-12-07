@@ -2,7 +2,7 @@ import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SSOTSDK } from "@ssot/ssot/sdk";
 
-vi.mock("../../../app-shell/rpc", () => ({ resolvePublicWsRpcUrl: () => undefined }));
+vi.mock("../../../config/rpc", () => ({ resolvePublicWsRpcUrl: () => undefined }));
 
 import { useRoundWatcher } from "./use-round-watcher";
 

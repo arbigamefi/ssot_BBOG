@@ -72,7 +72,7 @@ export function PaidChips({
       window.removeEventListener("resize", place);
       timers.forEach(clearTimeout);
     };
-    // The chips are paid once.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the chips are paid once, when they mount
   }, []);
 
   return (

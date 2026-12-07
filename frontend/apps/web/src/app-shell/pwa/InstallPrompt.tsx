@@ -4,9 +4,9 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import { useWalletEntry } from "../wallet-entry-context";
-import { useCompliance } from "../compliance";
+import { useCompliance } from "../../features/compliance";
 import { BottomStrip } from "../../components/overlay";
-import { OUTLINE_ON_CARBON, PAPER_BUTTON } from "../../components/page-styles";
+import { OUTLINE_ON_CARBON, PAPER_BUTTON } from "../../components/styles";
 
 const DISMISS_KEY = "arbigamefi.pwaInstall.dismissedV1";
 

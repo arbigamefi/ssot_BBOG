@@ -3,10 +3,9 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { HEADING, SECTION_GRID } from "../../components/page-styles";
+import { DIVIDER, HEADING, SECTION_GRID } from "../../components/styles";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
-import { DIVIDER } from "../casino/table/styles";
-import { exactAmount } from "../receipt/receipt";
+import { exactAmount } from "../../lib/amount";
 import { useRewardPool, useRewardTerms } from "./useRewards";
 
 const STEPS = ["share", "bet", "claim"] as const;

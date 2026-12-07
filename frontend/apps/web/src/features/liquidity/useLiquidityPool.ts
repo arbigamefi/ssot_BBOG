@@ -6,11 +6,11 @@ import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-quer
 import type { DepositCursor, DomainError } from "@ssot/ssot";
 import { toast } from "../../components/toaster";
 
-import { isLpDepositEnabledForChain } from "../../app-shell/casino-access";
+import { isLpDepositEnabledForChain } from "../../config/casino-access";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
 import { useSSOTSDK } from "../../ssot/sdk";
 import { getPoolAssetContext, type PoolAssetContext } from "../assets/pool-asset";
-import { parseDecimalToUnits } from "../assets/units";
+import { parseDecimalToUnits } from "../../lib/units";
 import { thrownErrorMessage, TxCopyError, txErrorMessage } from "../tx/tx-error-copy";
 import { useTxConfirming } from "../tx/useTxConfirming";
 import { depositBlock, parseDepositAmount, parseWithdrawalPercent } from "./slip-model";

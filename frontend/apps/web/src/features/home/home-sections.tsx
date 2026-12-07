@@ -4,18 +4,20 @@ import * as React from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { isBettingClosed, type CasinoAccess } from "../../app-shell/casino-access";
+import { isBettingClosed, type CasinoAccess } from "../../config/casino-access";
 import {
+  FOCUS_ON_CARBON,
+  FOCUS_ON_PAPER,
   HEADING,
+  LINK,
   OUTLINE_ON_CARBON,
   PAPER_BUTTON,
   SECTION_GRID
-} from "../../components/page-styles";
+} from "../../components/styles";
 import { OFFICIAL_CHANNELS, SEPOLIA_CASINO_URL, TESTNET_USDC_FAUCET } from "../../config/site";
 import { GameStubList, type GameStub } from "../casino/game-stubs";
-import { FOCUS_ON_CARBON, FOCUS_ON_PAPER, LINK } from "../casino/table/styles";
-import { PrintedFigure } from "../receipt/printed-figure";
-import type { SignedAmount } from "../receipt/receipt";
+import { PrintedFigure } from "../../components/printed-figure";
+import type { SignedAmount } from "../../lib/amount";
 
 export const FOLLOW_ID = "home-follow";
 

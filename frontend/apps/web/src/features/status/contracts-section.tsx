@@ -4,8 +4,8 @@ import { useTranslations } from "next-intl";
 import type { SSOTRelease } from "@ssot/ssot/release";
 
 import { ExplorerAddress, Fact, FactList } from "../../components/fact-list";
-import { HEADING, SECTION_GRID } from "../../components/page-styles";
-import { shortHex } from "../assets/format";
+import { HEADING, SECTION_GRID } from "../../components/styles";
+import { shortHex } from "../../lib/format";
 import { useGameName } from "../casino/use-game-name";
 
 /** A contract's own name; what it does is `status.contracts.roles.<key>`. */

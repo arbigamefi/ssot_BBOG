@@ -49,7 +49,7 @@ vi.mock("../../../ssot/sdk", () => ({
     switchNetwork: state.switchNetwork
   })
 }));
-vi.mock("../../../app-shell/casino-access", () => ({
+vi.mock("../../../config/casino-access", () => ({
   isLpDepositEnabledForChain: () => state.depositsEnabled,
   getCasinoAccess: () => "testnet"
 }));

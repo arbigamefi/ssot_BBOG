@@ -3,7 +3,11 @@
 import * as React from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
-import { getSupportedAppChains, resolveDefaultAppChainId, type AppChain } from "./chain-registry";
+import {
+  getSupportedAppChains,
+  resolveDefaultAppChainId,
+  type AppChain
+} from "../config/chain-registry";
 
 const STORAGE_KEY = "arbigamefi.activeChainId.v1";
 

@@ -10,7 +10,7 @@ import type { HealthzSnapshot } from "../../server/healthz";
 
 const state = vi.hoisted(() => ({ release: undefined as any }));
 
-vi.mock("../../app-shell/casino-access", () => ({ getCasinoAccess: () => "testnet" }));
+vi.mock("../../config/casino-access", () => ({ getCasinoAccess: () => "testnet" }));
 vi.mock("../../ssot/release/ReleaseProvider", () => ({
   useRelease: () => ({ chainId: 84532, release: state.release })
 }));

@@ -4,16 +4,16 @@ import * as React from "react";
 import { useQueries } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 
-import { getExplorerAddressUrl } from "../../../app-shell/chain-registry";
-import { HEADING, SECTION_GRID } from "../../../components/page-styles";
+import { getExplorerAddressUrl } from "../../../config/chain-registry";
+import { FOCUS_ON_PAPER, HEADING, LINK, SECTION_GRID } from "../../../components/styles";
 import { formatList } from "../../receipt/outcome";
-import { joined, receiptFromRow } from "../../receipt/receipt";
+import { joined } from "../../../lib/amount";
+import { receiptFromRow } from "../../receipt/receipt";
 import { readCasinoOutcome } from "../room/outcome";
-import { TicketStub } from "../ticket-stub";
+import { TicketStub } from "../../../components/ticket-stub";
 import type { Room } from "../room/use-game-room";
 import { formatFee } from "../room/use-game-terms";
 import { formatQuote, quoteRaw } from "../table/slip-model";
-import { FOCUS_ON_PAPER, LINK } from "../table/styles";
 import { diceMultiplier, diceWinRange } from "./dice-rules";
 
 /** How many settled dice bets the room lists. */

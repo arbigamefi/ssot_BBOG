@@ -1,4 +1,4 @@
-import { isSupportedAppChain, resolveDefaultAppChainId } from "../app-shell/chain-registry";
+import { isSupportedAppChain, resolveDefaultAppChainId } from "../config/chain-registry";
 
 export function parseRequestChainId(value?: string | null) {
   const parsed = Number(value);

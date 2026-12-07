@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { SlipDialog } from "../../components/overlay";
-import { FOCUS_ON_PAPER, LINK, MAIN_BUTTON } from "../../features/casino/table/styles";
+import { FOCUS_ON_PAPER, LINK, MAIN_BUTTON } from "../../components/styles";
 import { useCompliance } from "./ComplianceProvider";
 import { isWagerRoute } from "./wager-routes";
 

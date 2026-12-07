@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import type { SignedAmount } from "./receipt";
+import type { SignedAmount } from "../lib/amount";
 
 /**
  * A figure the printer prints, in Doto. Doto's own decimal point is a single dot that

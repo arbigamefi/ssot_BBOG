@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { figureOf, figureText } from "../../receipt/receipt";
+import { figureOf, joined } from "../../../lib/amount";
 import { Felt, Figure, NetWin } from "../table/felt";
 import { SoundButton, useTableSound } from "../table/table-controls";
 import { useHistory, useTable, type TableProps } from "../table/use-table";
@@ -146,7 +146,7 @@ export function SicBoTable({
     houseEdgeBps != null ? areaMultiplier(target, houseEdgeBps, dice) : null;
   const paysText = (target: Area, dice = 1) => {
     const value = pays(target, dice);
-    return value ? figureText(value) : "–";
+    return value ? joined(value) : "–";
   };
   const yourPays = pays(area);
   const figure = "gap-2 @max-[460px]/felt:gap-0.5";
@@ -271,7 +271,7 @@ export function SicBoTable({
             >
               {yourPays && area.kind === "singleFace" ? (
                 <span className={`font-print leading-none font-extrabold text-print ${size}`}>
-                  {t("table.eachDie", { m: figureText(yourPays) })}
+                  {t("table.eachDie", { m: joined(yourPays) })}
                 </span>
               ) : null}
             </Figure>

@@ -4,10 +4,10 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 import type { Address } from "@ssot/ssot/sdk";
 
-import { getCasinoAccess, isBettingClosed } from "../../../app-shell/casino-access";
-import { SECTION_GRID } from "../../../components/page-styles";
+import { getCasinoAccess, isBettingClosed } from "../../../config/casino-access";
+import { SECTION_GRID } from "../../../components/styles";
 import { useAffiliateBets } from "../../../features/betting/useAffiliateBets";
-import { RoomStrip } from "../../../features/casino/table/room-strip";
+import { SiteStrip } from "../../../components/site-strip";
 import { useChainName } from "../../../features/portfolio/portfolio-head";
 import { EarnedSection } from "../../../features/rewards/earned-section";
 import { LinkSlip } from "../../../features/rewards/link-slip";
@@ -40,7 +40,7 @@ export function RewardsPageClient() {
 
   return (
     <div className="bg-paper font-text text-body text-carbon">
-      <RoomStrip access={access} chainName={useChainName()} symbol={symbol} />
+      <SiteStrip access={access} chainName={useChainName()} symbol={symbol} />
       <header className="bg-carbon text-paper">
         <div className={`${SECTION_GRID} gap-y-10 pt-12 pb-section md:pt-16`}>
           <div className="lg:col-span-6">

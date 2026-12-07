@@ -4,10 +4,10 @@ import * as React from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 
-import { FOCUS_ON_PAPER } from "../casino/table/styles";
-import { TicketStub } from "../casino/ticket-stub";
+import { FOCUS_ON_PAPER } from "../../components/styles";
+import { TicketStub } from "../../components/ticket-stub";
 import { useGameName } from "../casino/use-game-name";
-import { exactAmount, figureDigits, splitAmount } from "../receipt/receipt";
+import { exactAmount, figureDigits, splitAmount } from "../../lib/amount";
 import { isOpenBet, type BetLine } from "./bet-line";
 import { useLocalTime } from "./portfolio-head";
 

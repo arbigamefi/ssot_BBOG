@@ -4,12 +4,7 @@ import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { SlipDialog } from "../../components/overlay";
-import {
-  DIVIDER,
-  FOCUS_ON_PAPER,
-  LINE_BUTTON,
-  MAIN_BUTTON
-} from "../../features/casino/table/styles";
+import { DIVIDER, FOCUS_ON_PAPER, LINE_BUTTON, MAIN_BUTTON } from "../../components/styles";
 import { useCompliance } from "./ComplianceProvider";
 import { formatUntil } from "./format-until";
 

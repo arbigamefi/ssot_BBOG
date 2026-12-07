@@ -4,9 +4,15 @@ import * as React from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
-import { HEADING, OUTLINE_ON_CARBON, SECTION_GRID } from "../../../components/page-styles";
-import { getExplorerAddressUrl } from "../../../app-shell/chain-registry";
-import { FOCUS_ON_PAPER, LINK, MAIN_BUTTON } from "../../../features/casino/table/styles";
+import {
+  FOCUS_ON_PAPER,
+  HEADING,
+  LINK,
+  MAIN_BUTTON,
+  OUTLINE_ON_CARBON,
+  SECTION_GRID
+} from "../../../components/styles";
+import { getExplorerAddressUrl } from "../../../config/chain-registry";
 import { isOpenBet, type BetLine } from "../../../features/portfolio/bet-line";
 import { BetStubs } from "../../../features/portfolio/bet-list";
 import { ClaimSummary } from "../../../features/portfolio/claim-slip";
@@ -14,8 +20,9 @@ import { PortfolioHead, useChainName } from "../../../features/portfolio/portfol
 import { useClaims } from "../../../features/portfolio/useClaims";
 import { useHoldings, type Holding } from "../../../features/portfolio/useHoldings";
 import { usePlayerBetLines } from "../../../features/portfolio/usePlayerBetLines";
-import { PrintedFigure } from "../../../features/receipt/printed-figure";
-import { shortId, splitAmount } from "../../../features/receipt/receipt";
+import { PrintedFigure } from "../../../components/printed-figure";
+import { splitAmount } from "../../../lib/amount";
+import { shortId } from "../../../lib/format";
 import { useRelease } from "../../../ssot/release/ReleaseProvider";
 import { useSSOTSDK } from "../../../ssot/sdk";
 
