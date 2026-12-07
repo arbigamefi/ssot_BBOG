@@ -354,7 +354,7 @@ describe("receipt payout breakdown", () => {
       row: { ...row, ...overrides }
     });
 
-  it("states amounts exactly and shows won minus house edge as paid", () => {
+  it("states amounts exactly and shows gross winnings minus house edge", () => {
     expect(build()).toMatchObject({
       stakeValue: "0.8 USDC",
       payoutValue: "0.825263 USDC",
@@ -396,6 +396,7 @@ describe("receipt payment truthfulness", () => {
     state: "finalized",
     stake: "200000",
     payout: "196000",
+    payoutGross: "200000",
     refundAmount: "100000"
   };
   it.each(["transferred", "payable", "unknown"] as const)(
@@ -403,7 +404,16 @@ describe("receipt payment truthfulness", () => {
     (status) => {
       const payment = { status, amount: "296000" };
       const model = buildCasinoReceiptFromBetRow({ ...base, row, payment });
-      expect(model).toMatchObject({ payout: 296000n, net: 96000n, payment });
+      expect(model).toMatchObject({
+        payout: 296000n,
+        net: 96000n,
+        payment,
+        breakdown: {
+          grossValue: "0.2 USDC",
+          houseEdgeValue: "0.004 USDC",
+          refundValue: "0.1 USDC"
+        }
+      });
       const text = buildCasinoReceiptProofText({ model, lastTx: TX, status: "Settled" });
       expect(text).toContain("Settlement amount: 0.296 USDC");
       expect(text).toContain("Transfer evidence:");

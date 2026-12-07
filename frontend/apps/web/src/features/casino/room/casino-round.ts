@@ -61,8 +61,8 @@ export type CasinoRoundSnapshot = {
 
 /**
  * What a bet attaches for randomness: the quote plus the SDK's 50% buffer
- * (`placeBet` in `@ssot/ssot` sdk/create.ts). VRFHub refunds the unused part
- * in the same transaction, so this is the most the wallet can be charged.
+ * (`placeBet` in `@ssot/ssot` sdk/create.ts). VRFHub returns excess ETH or records
+ * a refund credit if the wallet rejects the transfer.
  */
 export function casinoVrfFeeBudget(quote: bigint | undefined) {
   return quote == null ? undefined : quote + quote / 2n;

@@ -269,7 +269,7 @@ export default async function CasinoReceiptPage({
           />
         </div>
 
-        {/* The payout math, exact: won − house edge (+ unused stake) = paid. */}
+        {/* The payout math, exact: gross − house edge + unused stake = settlement total. */}
         {receiptModel.breakdown ? (
           <div className="min-w-0 border-b border-border-soft py-1">
             <Fact label={labels.breakdown.won} value={receiptModel.breakdown.grossValue} />
@@ -287,7 +287,7 @@ export default async function CasinoReceiptPage({
             {receiptModel.breakdown.refundValue ? (
               <Fact label={labels.breakdown.refund} value={receiptModel.breakdown.refundValue} />
             ) : null}
-            <Fact label={labels.breakdown.paid} value={receiptModel.payoutValue} />
+            <Fact label={labels.breakdown.total} value={receiptModel.payoutValue} />
           </div>
         ) : null}
 

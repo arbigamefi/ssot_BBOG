@@ -777,8 +777,8 @@
           "won": "Won",
           "houseEdge": "House edge",
           "houseEdgeValue": "{amount} · {rate} of the win",
-          "refund": "Unused stake returned",
-          "paid": "Paid to wallet"
+          "refund": "Unused stake",
+          "total": "Settlement total"
         }
       },
       "gameInfo": {
@@ -1020,7 +1020,7 @@
         "reviewAgain": "Check settings and continue",
         "approving": "Approving tokens · waiting for confirmation",
         "placing": "Placing bet · waiting for confirmation",
-        "cost": "Total {total} {symbol} · Randomness fee up to {fee}; the unused part comes back in the same transaction. Network gas is extra.",
+        "cost": "Total {total} {symbol} · Randomness fee up to {fee}; excess ETH is returned or credited for later claim. Network gas is extra.",
         "contextChanged": "Your wallet, network or bet settings changed. The next step was stopped; review the current settings before continuing.",
         "capacity": "This pool is temporarily full. Try again after an open bet settles.",
         "minimumStake": "The amount per round is below the pool minimum. Refresh pool state and increase the amount per round.",
@@ -2944,7 +2944,7 @@
       },
       {
         "q": "What is house edge?",
-        "a": "House edge is the margin built into game payouts. In the current v1.6 design, LPs retain 50% of theoretical house edge calculated from used turnover; protocol fees and referral rewards share the other half. This is not a guaranteed LP return. The project has not launched. Each game shows its applicable rate in Game Info."
+        "a": "House edge is the margin built into game payouts. In the current v1.6 design, LPs retain 50% of theoretical house edge calculated from used turnover; protocol fees and referral rewards share the other half. This is not a guaranteed LP return. Each game shows its applicable rate in Game Info."
       },
       {
         "q": "Why is my bet pending?",
@@ -2960,7 +2960,7 @@
       },
       {
         "q": "What fees do I pay?",
-        "a": "Two things: the game's house edge, taken from a win and already reflected in the payouts shown, and a Chainlink VRF fee in ETH for the random number. The room shows the most your wallet will attach; the unused part comes back in the same transaction. Network gas is extra."
+        "a": "Two things: the game's house edge, taken from a win and already reflected in the payouts shown, and a Chainlink VRF fee in ETH for the random number. The room shows the most your wallet will attach; excess ETH is returned or credited for later claim. Network gas is extra."
       },
       {
         "q": "Which wallets are supported?",

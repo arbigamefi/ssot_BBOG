@@ -242,7 +242,7 @@
       },
       {
         "q": "O que é a vantagem da casa?",
-        "a": "A vantagem da casa é a margem nos pagamentos dos jogos. No modelo atual v1.6, os LPs retêm 50% da vantagem teórica calculada sobre o volume efetivamente utilizado; taxas do protocolo e recompensas de indicação dividem a outra metade. Isso não garante retorno aos LPs. O projeto ainda não foi lançado. A taxa aplicável de cada jogo aparece em Info do jogo."
+        "a": "A vantagem da casa é a margem nos pagamentos dos jogos. No modelo atual v1.6, os LPs retêm 50% da vantagem teórica calculada sobre o volume efetivamente utilizado; taxas do protocolo e recompensas de indicação dividem a outra metade. Isso não garante retorno aos LPs. A taxa aplicável de cada jogo aparece em Info do jogo."
       },
       {
         "q": "Por que minha aposta está pendente?",
@@ -258,7 +258,7 @@
       },
       {
         "q": "Quais taxas eu pago?",
-        "a": "Duas coisas: a vantagem da casa do jogo, descontada de um prêmio e já refletida nos pagamentos exibidos, e uma taxa do Chainlink VRF em ETH pelo número aleatório. A sala mostra o máximo que sua carteira vai anexar; a parte não usada volta na mesma transação. O gas da rede é cobrado à parte."
+        "a": "Duas coisas: a vantagem da casa do jogo, descontada de um prêmio e já refletida nos pagamentos exibidos, e uma taxa do Chainlink VRF em ETH pelo número aleatório. A sala mostra o máximo que sua carteira vai anexar; o ETH excedente é devolvido ou fica como crédito para resgate posterior. O gas da rede é cobrado à parte."
       },
       {
         "q": "Quais carteiras são compatíveis?",

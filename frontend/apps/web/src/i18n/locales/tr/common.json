@@ -242,7 +242,7 @@
       },
       {
         "q": "Casino avantajı (house edge) nedir?",
-        "a": "Casino avantajı, oyun ödemelerindeki marjdır. Mevcut v1.6 tasarımında LP’ler, kullanılan bahis hacminden hesaplanan teorik casino avantajının %50’sini korur; protokol ücretleri ve yönlendirme ödülleri diğer yarıyı paylaşır. Bu, LP getirisi garantisi değildir. Proje henüz kullanıma açılmamıştır. Her oyunun geçerli oranı Oyun Bilgisi bölümünde gösterilir."
+        "a": "Casino avantajı, oyun ödemelerindeki marjdır. Mevcut v1.6 tasarımında LP’ler, kullanılan bahis hacminden hesaplanan teorik casino avantajının %50’sini korur; protokol ücretleri ve yönlendirme ödülleri diğer yarıyı paylaşır. Bu, LP getirisi garantisi değildir. Her oyunun geçerli oranı Oyun Bilgisi bölümünde gösterilir."
       },
       {
         "q": "Bahsim neden beklemede?",
@@ -258,7 +258,7 @@
       },
       {
         "q": "Hangi ücretleri öderim?",
-        "a": "İki şey: kazançtan düşülen ve gösterilen ödemelere zaten yansıtılmış olan oyunun kasa avantajı ve rastgele sayı için ETH cinsinden bir Chainlink VRF ücreti. Oda, cüzdanınızın ekleyeceği en yüksek tutarı gösterir; kullanılmayan kısım aynı işlemde geri gelir. Ağ gas ücreti ayrıca ödenir."
+        "a": "İki şey: kazançtan düşülen ve gösterilen ödemelere zaten yansıtılmış olan oyunun kasa avantajı ve rastgele sayı için ETH cinsinden bir Chainlink VRF ücreti. Oda, cüzdanınızın ekleyeceği en yüksek tutarı gösterir; fazla ETH iade edilir veya daha sonra çekilmek üzere alacak kaydedilir. Ağ gas ücreti ayrıca ödenir."
       },
       {
         "q": "Hangi cüzdanlar destekleniyor?",
