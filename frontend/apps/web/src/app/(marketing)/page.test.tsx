@@ -104,7 +104,7 @@ vi.mock("next-intl", async () => {
   }
 
   function translate(key: string, values?: Record<string, string | number>) {
-    const message = resolveMessage(`marketing.${key}`);
+    const message = resolveMessage(key);
     if (typeof message !== "string") return key;
     return Object.entries(values ?? {}).reduce(
       (text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
@@ -114,7 +114,9 @@ vi.mock("next-intl", async () => {
 
   return {
     useLocale: () => "en",
-    useTranslations: () => translate
+    useTranslations:
+      (namespace: string) => (key: string, values?: Record<string, string | number>) =>
+        translate(`${namespace}.${key}`, values)
   };
 });
 
@@ -296,6 +298,19 @@ describe("HomePage", () => {
     expect(screen.getByRole("link", { name: /Start Playing/ }).getAttribute("href")).toBe(
       "/casino"
     );
+    vi.unstubAllEnvs();
+  });
+
+  it("describes LP-only Base mainnet and sends test play to Sepolia", () => {
+    vi.stubEnv("NEXT_PUBLIC_CASINO_RISK_IN_ENABLED", "false");
+    vi.stubEnv("NEXT_PUBLIC_LP_DEPOSITS_ENABLED", "true");
+    state.release = { name: "Base", chainId: 8453, releaseDigest: "test", contracts: {} };
+    render(<HomePage />);
+    expect(screen.getAllByText(/Pool 1 accepts USDC liquidity deposits/).length).toBeGreaterThan(0);
+    const links = screen.getAllByRole("link", { name: "Play on Base Sepolia" });
+    for (const link of links)
+      expect(link.getAttribute("href")).toBe("https://sepolia.arbigamefi.com/casino");
+    expect(screen.queryByText(/Start Playing/)).toBeNull();
     vi.unstubAllEnvs();
   });
 

@@ -592,14 +592,14 @@
       }
     },
     "preview": {
-      "note": "Bahisler henüz açık değil: denetim raporu yayımlandıktan sonra Base üzerinde açılacak.",
+      "note": "Bu sitede bahisler kapalı.",
       "follow": "Lansman haberleri Telegram'da",
-      "footerTitle": "Bahisler denetim raporu yayımlandıktan sonra açılacak.",
-      "footerDescription": "Paranız siz bahis yapana kadar cüzdanınızda kalır. Lansman tarihi resmi kanalda duyurulacak.",
+      "footerTitle": "Bahisler kapalıyken oyunları inceleyin.",
+      "footerDescription": "Bahislerin açılmasıyla ilgili haberler için resmî kanalı takip edin.",
       "join": "Telegram'a katıl"
     },
     "testnet": {
-      "note": "Burası {chain} testnet'i. Bahisler değeri olmayan test USDC ile yapılır; gerçek USDC ile bahis, denetim raporu yayımlandıktan sonra Base'de açılacak.",
+      "note": "Burası {chain} test ağıdır. Parasal değeri olmayan test USDC ile oynayabilirsiniz.",
       "faucet": "Test USDC al",
       "play": "Testnet'te oyna",
       "footerTitle": "Tüm oyunları test USDC ile deneyin.",
@@ -2030,13 +2030,15 @@
     },
     "availability": {
       "title": "Bahisler henüz açık değil",
-      "description": "Oyunları ve kurallarını inceleyebilirsiniz. Bahisler, denetim raporu yayımlandıktan sonra Base'de açılacak.",
+      "description": "Oyunları ve kurallarını inceleyebilirsiniz. Bu sitede bahisler kapalı.",
       "followTelegram": "Lansman haberleri Telegram'da",
       "testnet": {
         "title": "Testnet",
-        "description": "Buradaki bahisler {chain} üzerindeki değeri olmayan test USDC ile yapılır; gas için biraz test ETH de gerekir. Gerçek USDC ile bahis, denetim raporu yayımlandıktan sonra Base'de açılacak.",
+        "description": "Burada {chain} ağında parasal değeri olmayan test USDC ile bahis oynanır. Ağ ücreti için az miktarda test ETH gerekir.",
         "faucet": "Test USDC al"
-      }
+      },
+      "lpDescription": "Base ana ağındaki 1 numaralı havuz USDC likidite yatırımlarını kabul ediyor. Ana ağda bahisler kapalı. Base Sepolia’da test USDC ile oynayabilirsiniz.",
+      "playOnSepolia": "Base Sepolia’da oyna"
     }
   },
   "portfolio": {

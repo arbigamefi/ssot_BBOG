@@ -44,6 +44,16 @@ describe("CasinoAvailabilityNotice", () => {
     expect(screen.getByRole("link").getAttribute("href")).toBe("https://t.me/arbigamefi");
   });
 
+  it("links the LP-only mainnet to the separate testnet site", () => {
+    vi.stubEnv("NEXT_PUBLIC_CASINO_RISK_IN_ENABLED", "false");
+    vi.stubEnv("NEXT_PUBLIC_LP_DEPOSITS_ENABLED", "true");
+    render(<CasinoAvailabilityNotice chainId={8453} />);
+    expect(screen.getByText(/Pool 1 accepts USDC liquidity deposits/)).toBeDefined();
+    expect(screen.getByRole("link", { name: "Play on Base Sepolia" }).getAttribute("href")).toBe(
+      "https://sepolia.arbigamefi.com/casino"
+    );
+  });
+
   it("says an open test chain uses test USDC and links the faucet", () => {
     vi.stubEnv("NEXT_PUBLIC_CASINO_RISK_IN_ENABLED", "true");
     render(<CasinoAvailabilityNotice chainId={84532} />);

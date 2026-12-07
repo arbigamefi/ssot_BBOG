@@ -27,9 +27,13 @@ import type {
   LandingRoom,
   LandingStat
 } from "../../features/marketing/home-types";
-import { getCasinoAccess, type CasinoAccess } from "../../app-shell/casino-access";
+import {
+  getCasinoAccess,
+  isLpDepositEnabledForChain,
+  type CasinoAccess
+} from "../../app-shell/casino-access";
 import { getAppChain } from "../../app-shell/chain-registry";
-import { OFFICIAL_CHANNELS, TESTNET_USDC_FAUCET } from "../../config/site";
+import { OFFICIAL_CHANNELS, SEPOLIA_CASINO_URL, TESTNET_USDC_FAUCET } from "../../config/site";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
 
 import { fetchLandingOverview } from "../../features/marketing/landing-overview";
@@ -69,6 +73,7 @@ const FOOTER_CTA_KEYS = {
 
 export function HomePageClient() {
   const t = useTranslations("marketing");
+  const availability = useTranslations("casino.availability");
   const tBetState = useTranslations("casino.room.receipt.status");
   const locale = useLocale();
   const { chainId, release } = useRelease();
@@ -250,6 +255,8 @@ export function HomePageClient() {
   // on a test chain it says the funds are test funds and where to get them.
   const access = getCasinoAccess(chainId);
   const preview = access === "preview";
+  const lpOnly = preview && release?.chainId === 8453 && isLpDepositEnabledForChain(chainId);
+  const previewHref = lpOnly ? SEPOLIA_CASINO_URL : OFFICIAL_CHANNELS.telegram;
   const chainName = getAppChain(chainId)?.name ?? String(chainId);
   const verifyContractAddress =
     release?.gamesMeta?.find((meta) => meta.slug === "dice")?.module ?? release?.contracts.gameHub;
@@ -264,9 +271,9 @@ export function HomePageClient() {
         notice={
           preview
             ? {
-                note: t("preview.note"),
-                follow: t("preview.follow"),
-                href: OFFICIAL_CHANNELS.telegram
+                note: lpOnly ? availability("lpDescription") : t("preview.note"),
+                follow: lpOnly ? availability("playOnSepolia") : t("preview.follow"),
+                href: previewHref
               }
             : access === "testnet"
               ? {
@@ -427,12 +434,14 @@ export function HomePageClient() {
       </section>
 
       <HomeFooterCta
-        primaryHref={preview ? OFFICIAL_CHANNELS.telegram : "/casino"}
+        primaryHref={preview ? previewHref : "/casino"}
         copy={{
           eyebrow: t("footerCta.eyebrow"),
           title: t(FOOTER_CTA_KEYS[access].title),
-          description: t(FOOTER_CTA_KEYS[access].description),
-          primary: t(FOOTER_CTA_KEYS[access].primary),
+          description: lpOnly
+            ? availability("lpDescription")
+            : t(FOOTER_CTA_KEYS[access].description),
+          primary: lpOnly ? availability("playOnSepolia") : t(FOOTER_CTA_KEYS[access].primary),
           secondary: t("landing.receiptCta")
         }}
       />

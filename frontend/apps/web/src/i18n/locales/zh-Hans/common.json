@@ -1168,13 +1168,15 @@
     },
     "availability": {
       "title": "下注尚未开放",
-      "description": "你可以先看看游戏和规则。审计报告公布后，Base 上才开放下注。",
+      "description": "你可以查看游戏和规则。本网站的投注入口已关闭。",
       "followTelegram": "在 Telegram 获取上线消息",
       "testnet": {
         "title": "测试网",
-        "description": "这里下注用的是 {chain} 上的测试 USDC，没有价值，另需少量测试 ETH 付 gas。审计报告公布后，Base 上才开放真实 USDC 下注。",
+        "description": "这里使用 {chain} 上没有货币价值的测试 USDC 投注，并用少量测试 ETH 支付 gas。",
         "faucet": "领取测试 USDC"
-      }
+      },
+      "lpDescription": "Base 主网池 1 已开放 USDC 流动性入金，主网投注仍关闭。你可以在 Base Sepolia 使用测试 USDC 试玩。",
+      "playOnSepolia": "在 Base Sepolia 试玩"
     }
   },
   "portfolio": {
@@ -2567,14 +2569,14 @@
       }
     },
     "preview": {
-      "note": "下注尚未开放：审计报告公布后，Base 上才开放下注。",
+      "note": "本网站的投注入口已关闭。",
       "follow": "在 Telegram 获取上线消息",
-      "footerTitle": "审计报告公布后开放下注。",
-      "footerDescription": "下注之前，钱一直在你自己的钱包里。上线日期会在官方频道公布。",
+      "footerTitle": "投注关闭期间可以查看游戏规则。",
+      "footerDescription": "关注官方频道，了解投注开放动态。",
       "join": "加入 Telegram 频道"
     },
     "testnet": {
-      "note": "这里是 {chain} 测试网。下注用的是测试 USDC，没有价值；审计报告公布后，Base 上才开放真实 USDC 下注。",
+      "note": "这里是 {chain} 测试网。你可以使用没有货币价值的测试 USDC 试玩。",
       "faucet": "领取测试 USDC",
       "play": "在测试网试玩",
       "footerTitle": "用测试 USDC 把每个游戏都玩一遍。",

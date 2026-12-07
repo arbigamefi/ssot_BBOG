@@ -592,14 +592,14 @@
       }
     },
     "preview": {
-      "note": "As apostas ainda não estão abertas: elas abrem na Base depois que o relatório de auditoria for publicado.",
+      "note": "As apostas estão fechadas neste site.",
       "follow": "Novidades do lançamento no Telegram",
-      "footerTitle": "As apostas abrem depois que o relatório de auditoria for publicado.",
-      "footerDescription": "Seu dinheiro fica na sua carteira até você apostar. A data de lançamento será publicada no canal oficial.",
+      "footerTitle": "Explore os jogos enquanto as apostas estão fechadas.",
+      "footerDescription": "Acompanhe o canal oficial para saber quando as apostas estarão disponíveis.",
       "join": "Entrar no Telegram"
     },
     "testnet": {
-      "note": "Esta é a testnet {chain}. As apostas usam USDC de teste, que não tem valor; apostas com USDC real abrem na Base depois que o relatório de auditoria for publicado.",
+      "note": "Esta é a rede de teste {chain}. Jogue com USDC de teste sem valor monetário.",
       "faucet": "Obter USDC de teste",
       "play": "Jogar na testnet",
       "footerTitle": "Experimente todos os jogos com USDC de teste.",
@@ -2030,13 +2030,15 @@
     },
     "availability": {
       "title": "As apostas ainda não estão abertas",
-      "description": "Você pode explorar os jogos e as regras. As apostas abrem na Base depois que o relatório de auditoria for publicado.",
+      "description": "Explore os jogos e suas regras. As apostas estão fechadas neste site.",
       "followTelegram": "Novidades do lançamento no Telegram",
       "testnet": {
         "title": "Testnet",
-        "description": "As apostas aqui usam USDC de teste na {chain}, que não tem valor, além de um pouco de ETH de teste para o gas. Apostas com USDC real abrem na Base depois que o relatório de auditoria for publicado.",
+        "description": "Aqui você aposta com USDC de teste sem valor monetário na rede {chain} e usa um pouco de ETH de teste para pagar o gás.",
         "faucet": "Obter USDC de teste"
-      }
+      },
+      "lpDescription": "O pool 1 aceita depósitos de liquidez em USDC na Base. As apostas na rede principal estão fechadas. Jogue com USDC de teste na Base Sepolia.",
+      "playOnSepolia": "Jogar na Base Sepolia"
     }
   },
   "portfolio": {

@@ -1168,13 +1168,15 @@
     },
     "availability": {
       "title": "Betting isn't open yet",
-      "description": "You can explore the games and their rules. Betting opens on Base after the audit report is published.",
+      "description": "Explore the games and their rules. Betting is closed on this site.",
       "followTelegram": "Launch news on Telegram",
       "testnet": {
         "title": "Testnet",
-        "description": "Bets here use test USDC on {chain}, which has no value, plus a little test ETH for gas. Betting with real USDC opens on Base after the audit report is published.",
+        "description": "Bets here use test USDC on {chain}, which has no value, plus a little test ETH for gas.",
         "faucet": "Get test USDC"
-      }
+      },
+      "lpDescription": "Pool 1 accepts USDC liquidity deposits on Base. Mainnet betting is closed. You can play with test USDC on Base Sepolia.",
+      "playOnSepolia": "Play on Base Sepolia"
     }
   },
   "portfolio": {
@@ -2567,14 +2569,14 @@
       }
     },
     "preview": {
-      "note": "Betting isn't open yet: it opens on Base after the audit report is published.",
+      "note": "Betting is closed on this site.",
       "follow": "Get launch news on Telegram",
-      "footerTitle": "Betting opens after the audit report is published.",
-      "footerDescription": "Your money stays in your wallet until you place a bet. The launch date will be posted on the official channel.",
+      "footerTitle": "Explore the games while betting is closed.",
+      "footerDescription": "Follow the official channel for updates on betting availability.",
       "join": "Join on Telegram"
     },
     "testnet": {
-      "note": "This is the {chain} testnet. Bets use test USDC, which has no value; betting with real USDC opens on Base after the audit report is published.",
+      "note": "This is the {chain} testnet. Play with test USDC, which has no monetary value.",
       "faucet": "Get test USDC",
       "play": "Play on testnet",
       "footerTitle": "Try every game with test USDC.",

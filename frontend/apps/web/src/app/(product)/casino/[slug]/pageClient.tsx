@@ -21,7 +21,6 @@ import { useCasinoPoolAssetSelection } from "../../../../features/assets/useCasi
 import { toGameMeta, type GameMeta } from "../../../../features/casino/room/model";
 import {
   calculateGameWinChance,
-  clampDiceTarget,
   type BaccaratSide,
   type PlinkoRisk,
   type SicBoKind
@@ -525,11 +524,8 @@ export function GamePageClient({ slug }: { slug: string }) {
         onDiceRevealComplete={completeStageReveal}
         onCoinRevealComplete={completeStageReveal}
         onRouletteRevealComplete={completeStageReveal}
-        onDiceDirectionChange={(direction) => {
-          setDiceDirection(direction);
-          setDiceTarget((target) => clampDiceTarget(direction, target));
-        }}
-        onDiceTargetChange={(target) => setDiceTarget(clampDiceTarget(diceDirection, target))}
+        onDiceDirectionChange={setDiceDirection}
+        onDiceTargetChange={setDiceTarget}
         onCoinSideChange={setCoinSide}
         onRouletteChange={setRouletteSpots}
         onKenoChange={setKenoSpots}
