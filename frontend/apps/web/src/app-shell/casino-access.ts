@@ -14,10 +14,20 @@ export function isLpDepositEnabledForChain(chainId: number) {
   return process.env.NEXT_PUBLIC_LP_DEPOSITS_ENABLED === "true";
 }
 
-export type CasinoAccess = "preview" | "testnet" | "live";
+export type CasinoAccess = "preview" | "lp" | "testnet" | "live";
 
-/** What the website offers on a chain: a preview until betting opens, then test play on a test chain or live play. */
+const BASE_MAINNET = 8453;
+
+/**
+ * What the website offers on a chain. Until betting opens it is a preview, or "lp" on Base mainnet
+ * while the house pool takes deposits. Then it is test play on a test chain or live play.
+ */
 export function getCasinoAccess(chainId: number): CasinoAccess {
-  if (!isCasinoRiskInEnabledForChain(chainId)) return "preview";
+  if (!isCasinoRiskInEnabledForChain(chainId))
+    return chainId === BASE_MAINNET && isLpDepositEnabledForChain(chainId) ? "lp" : "preview";
   return getAppChain(chainId)?.environment === "testnet" ? "testnet" : "live";
+}
+
+export function isBettingClosed(access: CasinoAccess): access is "preview" | "lp" {
+  return access === "preview" || access === "lp";
 }

@@ -45,9 +45,13 @@ vi.mock("../../../../i18n/metadata", () => ({
 
 import GameRoomPage from "./page";
 
-/** The page renders a fragment: [<script ld+json>, <GamePageClient>]. */
+/** The room as a fragment: [<script ld+json>, <GamePageClient>]. */
+function room(page: unknown) {
+  return page as React.ReactElement<{ children?: unknown }>;
+}
+
 function findGameClient(page: unknown): React.ReactElement | undefined {
-  const children = (page as React.ReactElement).props.children;
+  const children = (room(page).props as { children?: unknown }).children;
   const list = Array.isArray(children) ? children : [children];
   return list.find(
     (child): child is React.ReactElement =>
@@ -73,7 +77,7 @@ describe("GameRoomPage", () => {
 
   it("emits game-room JSON-LD structured data", async () => {
     const page = await GameRoomPage({ params: Promise.resolve({ slug: "dice" }) });
-    const children = (page as React.ReactElement).props.children;
+    const children = (room(page).props as { children?: unknown }).children;
     const list = Array.isArray(children) ? children : [children];
     const script = list.find(
       (child): child is React.ReactElement =>

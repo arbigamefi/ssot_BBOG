@@ -68,6 +68,15 @@ describe("getCasinoAccess", () => {
     expect(getCasinoAccess(BASE_SEPOLIA)).toBe("preview");
   });
 
+  it("is lp on Base mainnet alone while only liquidity deposits are open", () => {
+    vi.stubEnv("NEXT_PUBLIC_CASINO_RISK_IN_ENABLED", "false");
+    vi.stubEnv("NEXT_PUBLIC_LP_DEPOSITS_ENABLED", "true");
+    expect(getCasinoAccess(BASE_MAINNET)).toBe("lp");
+    expect(getCasinoAccess(BASE_SEPOLIA)).toBe("preview");
+    vi.stubEnv("NEXT_PUBLIC_CASINO_RISK_IN_ENABLED", "true");
+    expect(getCasinoAccess(BASE_MAINNET)).toBe("live");
+  });
+
   it("is testnet on a test chain and live on a main chain once betting opens", () => {
     vi.stubEnv("NEXT_PUBLIC_CASINO_RISK_IN_ENABLED", "true");
     expect(getCasinoAccess(BASE_SEPOLIA)).toBe("testnet");

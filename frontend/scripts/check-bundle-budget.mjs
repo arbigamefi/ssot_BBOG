@@ -14,7 +14,10 @@ const budgets = [
   // Accepted flagship hero baseline. Keep enough headroom for gzip variance
   // across local and CI builders without loosening product-route budgets.
   { route: "/(marketing)/page", publicPath: "/", maxKb: 162 },
-  { route: "/(product)/casino/page", publicPath: "/casino", maxKb: 180 },
+  // 2026-11-12: the lobby sets out one small felt table per game, each with its piece drawn as
+  // inline SVG (lobby concept v1); it still loads no game stage or SDK encoder. Measured 164.2 kB
+  // locally, up from 160.1 kB for the paper stubs.
+  { route: "/(product)/casino/page", publicPath: "/casino", maxKb: 166 },
   // The casino room route manifest includes all dynamically imported game
   // stages, not only the currently selected room's initial stage. Keep this
   // budget tight, but allow the accepted 8-game mobile stage set.
@@ -24,6 +27,13 @@ const budgets = [
   // 2026-10-12: the launch candidate's inactive-pool and void reads (D) and the required pool-rule disclosure (C4)
   // measured 189.6 kB locally and 190.1 kB on the CI builder, which compresses about 0.5 kB larger.
   { route: "/(product)/earn/page", publicPath: "/earn", maxKb: 192 },
+  // 2026-11-04: the receipt page in Carbon copy reads the bet's draw and randomness fee from the chain
+  // and carries the claim; measured 178.2 kB locally.
+  {
+    route: "/(product)/casino/receipt/[chainId]/[betId]/page",
+    publicPath: "/casino/receipt/[chainId]/[betId]",
+    maxKb: 181
+  },
   { route: "/(product)/ops/page", publicPath: "/ops", maxKb: 220 },
   { route: "/(product)/portfolio/page", publicPath: "/portfolio", maxKb: 190 },
   {

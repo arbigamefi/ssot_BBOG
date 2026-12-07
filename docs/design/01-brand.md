@@ -2,89 +2,165 @@
 
 | Owner | Frontend Lead + Product |
 | Status | Active |
-| Last Updated | 2026-05-18 |
+| Last Updated | 2026-11-12 |
 | Depends on | `../strategy/fullstack-product-architecture.md`, `10-design-tokens.md` |
-| Supersedes | Draft v1 brand book |
+| Supersedes | The 2026-05-18 dark-dashboard direction |
 
-ArbiGameFi should look like a serious, verifiable casino product,
-not a promo-heavy casino skin.
+The ArbiGameFi brand is **Carbon copy** (复写联). The owner adopted it on 2026-11-03 after
+reviewing the home page and dice room concepts, and added the table layer on 2026-11-09 after
+the receipt-only dice room "didn't feel like a game".
 
-## 1. Position
+## 1. What the brand has to prove
 
-The brand communicates:
+| Reader                      | What they must be able to see                                                                                                                                       |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Player                      | The money stays in their wallet until they bet, the odds and the most they can win are on the slip before they sign, and every result has a receipt they can check. |
+| Liquidity provider          | What their deposit funds (the house pool), what it can lose, and how and when they can take it out.                                                                 |
+| Auditor, regulator, partner | The site claims only what the contracts and the release do.                                                                                                         |
 
-1. **Non-custodial play** — players do not deposit into an opaque platform
-   wallet before betting.
-2. **Verifiable settlement** — results, payouts, release artifacts, and
-   bankroll state are inspectable.
-3. **Bankroll seriousness** — LPs and operators can reason about reserves,
-   liabilities, and risk.
-4. **B2C clarity** — users should understand how to play without reading
-   contract docs.
+The brand serves these readers. It is never a promo skin over them.
 
-## 2. Visual Direction
+## 2. Concept
 
-Use these references:
+Every bet prints two copies: one goes to the player's wallet, one stays on chain. The
+settlement receipt is the product's strongest asset, so it is the visual language itself, not
+an illustration on a card.
 
-- Polymarket: neutral, event/proof-forward surfaces.
-- Hyperliquid: dense data and restrained visual hierarchy.
-- Linear/Vercel dashboards: calm dark UI and precise typography.
+- The home page shows real receipts as evidence.
+- A game room has two layers: **the table is immersion, the paper is trust.**
+  - **The table** is the game: a physical object (felt, a padded rail, the layout printed on
+    the felt, a ball, chips) whose motion follows the bet's chain state. The dice ball rolls
+    while Chainlink VRF has not answered and stops on the number it returns.
+  - **The paper** is the proof: one sheet that starts as the quote (the slip), prints into the
+    receipt when the ball stops, and is torn off for the next bet.
 
-Avoid these references:
+## 3. Colour roles
 
-- promo-heavy casino pages;
-- high-saturation slot-machine UI;
-- mascot/character branding;
-- coin-stack, chip-stack, or stadium stock imagery.
+| Token             | Role                                                                                        |
+| ----------------- | ------------------------------------------------------------------------------------------- |
+| `carbon`          | The dark surface. Headings on paper.                                                        |
+| `carbon-deep`     | Status strips and the footer: quieter than anything under them.                             |
+| `paper`           | The light surface, and text on carbon.                                                      |
+| `ink`             | Carbon-copy ink: printed objects (receipts, slips, stubs, stamps) and things you can press. |
+| `ink-bright`      | Ink under the pointer.                                                                      |
+| `faded`           | Secondary text on paper; the edge of an input on paper.                                     |
+| `thermal`         | Lines that separate content on paper; disabled text.                                        |
+| `on-carbon-muted` | Secondary text on carbon.                                                                   |
 
-## 3. Logo
+Rules:
+
+- Ink never sits on carbon (1.43:1). On carbon, links and buttons are paper.
+- Thermal is too light (1.73:1) to mark a control's edge. Inputs on paper use faded.
+- No other hue exists. Games, liquidity and portfolio get no colour families of their own.
+- A page alternates carbon and paper sections. The home page puts the hero and liquidity on
+  carbon, and verification, games and steps on paper.
+
+The table layer has its own materials (`felt`, `rail`, `groove`, `print`, `ivory`, `lamp`,
+`chip`). They are used only on a game table, never on a page surface or on paper.
+
+Values and contrast figures are in [`10-design-tokens.md`](./10-design-tokens.md).
+
+## 4. Type
+
+- **Schibsted Grotesk sets every word**, at 400, 600 and 800 only. Chinese uses the system's
+  own Chinese face (PingFang SC, Microsoft YaHei, Noto Sans CJK SC), with a body line height
+  of 1.8.
+- **Doto 800 prints figures only**: the net result on a receipt, multipliers on ticket stubs,
+  and win chances, multipliers and rolls in a game room. Doto's full stop looks like a plus, so
+  the decimal point stays in Schibsted. Signs use Doto's own glyphs; minus is U+2212.
+- **Small amounts and hashes** use Schibsted 600 with tabular figures. The product uses no
+  monospace face.
+- **Five text sizes**: note, body, lede, heading, display. Receipts and stubs add two figure
+  sizes, total and price. Phones get a smaller step; nothing scales with the viewport width.
+- **Chinese headings** use weight 800 and break only at punctuation (`word-break: keep-all`), so
+  a word such as 每一注 never splits.
+- No sentence gets one phrase in bold or a different colour to make it stand out.
+
+## 5. Lines and edges
+
+There are four kinds of line, and nothing else:
+
+| Line       | Meaning                                                                                       |
+| ---------- | --------------------------------------------------------------------------------------------- |
+| 1px solid  | Structure: section tops, table rows, ticket edges                                             |
+| 2px dashed | A tear or cut: the divider inside a receipt, a stub's perforation, the line on the dice scale |
+| 2px dotted | A leader between a label and its amount on a receipt                                          |
+| 2px ring   | A stamp: the settled stamp, step numbers, the 18+ mark                                        |
+
+A torn zigzag edge means a finished receipt. Paper still being filled in or printed has plain
+edges.
+
+## 6. Printed objects
+
+On the page and on paper, only printed objects are boxed: receipts, slips, ticket stubs and
+stamps. Nothing else on the site is a card. Lists sit under a 1px top line on the page grid.
+
+A game table is the one object outside this rule. It is drawn as a thing on the page (felt in a
+rail, under a lamp), and its layout is printed on the felt in paper-white ink, never as cards.
+
+## 7. Wins and losses
+
+On paper there are no win or lose colours. A win is printed in ink; a loss is blank paper. No
+confetti and no celebration copy: the receipt states the facts, including the house edge taken
+from a win.
+
+On the table a net win is paid the way a dealer pays it: chips slide from the house onto the
+bet, the net amount lights up on the felt, the winning print brightens and the lamp warms, more
+for a bigger multiple. A loss, or a payout below the stake, gets nothing. The rules are in
+`02-voice-and-copy.md` §11.
+
+## 8. Logo
 
 - Use the `ArbiGameFi` wordmark in the header.
-- Use the geometric mark only for favicon/app icon/tight spaces.
-- Do not animate, gradient-fill, stretch, shadow, or recolor the wordmark.
+- Use the geometric mark only for the favicon, app icon and tight spaces.
+- Do not animate, gradient-fill, stretch, shadow or recolour the wordmark.
 
-## 4. Color
+## 9. Imagery
 
-- Use the token palette from [`10-design-tokens.md`](./10-design-tokens.md).
-- One product, one brand color.
-- Casino, portfolio, earn, and ops do not receive separate hue families.
-- Semantic colors are for state only: success, warning, danger.
+Allowed: real receipts and chain data, diagrams drawn from the brand's lines, and the icons
+already in use.
 
-## 5. Typography
+Not allowed: casino photography, coins, stadiums, AI illustrations, mascots, decorative
+external image URLs and per-game visual brands. Chips appear only as table objects drawn from
+the table tokens, never as pictures.
 
-- Use the project sans for display/body.
-- Use mono only for hashes, addresses, digests, and numeric readouts.
-- Do not add a third display font.
-- Do not use mono for body copy.
+## 10. What the brand leaves out
 
-## 6. Visual Assets
+- all-caps labels above headings;
+- metadata strings joined with middle dots;
+- arrows appended to button and link text;
+- numbered markers, except where the content is a real sequence (the three steps of a bet);
+- gradient washes and soft shadows used as decoration.
 
-Allowed:
+## 11. Rollout
 
-- geometric diagrams;
-- data visualizations;
-- Heroicons/lucide icons where already used;
-- local textures/assets only.
+Pages move to Carbon copy one at a time: the home page and the dice room first, then
+Liquidity, Portfolio, the receipt page, the entry card and the other game rooms. A page that has
+not moved keeps the old dark tokens, and nothing new is built on them. The old tokens are
+deleted with the last page.
 
-Not allowed:
+Moved so far: the site header and footer (`app-shell/SiteHeader.tsx`, `SiteFooter.tsx`, with the one
+navigation of `03-information-architecture.md` §4), the home page (`app/(marketing)`,
+`features/home`), the casino lobby (`app/(product)/casino/pageClient.tsx`), every game room
+(`features/casino/*-room`) and the receipt page (`app/(product)/casino/receipt`). The header sits on
+carbon above every page, including pages that have not moved; the root layout loads the Carbon copy
+faces for it. `isCarbonCopyPage` in `app-shell/AppShell.tsx` lists the moved pages.
 
-- stock casino photography;
-- AI casino illustrations;
-- mascot art;
-- decorative external image URLs;
-- per-game visual brands.
+- **Rooms.** The dice room's table is the reference for the others. Every room reads the same
+  controller (`features/casino/room/use-game-room.ts`) and renders its own table and slip.
+- **Lobby.** No paper: each game is its room's table in miniature
+  (`features/casino/lobby-tables.tsx`, pieces in `features/casino/table-vignettes.tsx`, the
+  `table-tile` utilities). The home page prints the game stubs (`features/casino/game-stubs.tsx`),
+  and every stub is the one `TicketStub` (`features/casino/ticket-stub.tsx`).
+- **Receipt.** The home printer, the rooms and the receipt page print one receipt
+  (`features/receipt`): its model, sheet and figures are shared, and the page adds each game's draw,
+  the randomness fee and the claim.
 
-## 7. Product Surface Rules
-
-- Game variety comes from rules, layout, and module visuals, not hue changes.
-- Marketing pages may be more expressive, but still must show the actual
-  product and proof surfaces.
-- Ops pages prioritize density and scanability over visual flourish.
-
-## 8. Verification
+## 12. Verification
 
 ```bash
 rg -nE "bg-\\[#|text-\\[#|border-\\[#|shadow-\\[" frontend/apps/web/src frontend/packages/ui/src
 rg -nE "game.*(purple|emerald|amber|fuchsia|rose)|--game-" frontend/apps/web/src frontend/packages/ui/src
 rg -nE "http.*(grainy|unsplash|pexels|pixabay)" frontend/apps/web/src frontend/packages/ui/src
+pnpm -C frontend/packages/ui exec vitest run -c vitest.config.ts src/tokens
 ```

@@ -14,42 +14,10 @@ import {
   type SlotsProfile
 } from "../encoding";
 import type { DomainBet } from "./bet";
+import { kenoGainFactor } from "./kenoGains";
 import { encodePacked, keccak256, stringToHex, type Hex } from "viem";
 
 const RNG_DOMAIN = stringToHex("SSOT_RNG_V1");
-
-/**
- * Keno gain factors in 1/10000 units, indexed as `[played][matchCount]`.
- *
- * Single source of truth for Keno payouts on the frontend: mirrors
- * `KenoModule.sol` `_gain(played, matchCount)` exactly (pool N=15, draw M=5).
- * These are gross factors — the GameHub applies house edge separately as
- * fee-on-payout (ADR-0007), so the gross expectation is ~1.0. Total payout =
- * `amountPerRoll * factor / 10000`.
- *
- * Do not hand-tune: if the contract table changes, regenerate from
- * `src/modules/keno/KenoModule.sol`. Pinned by `casinoOutcome.test.ts`.
- */
-export const KENO_GAIN_TABLE: Record<number, readonly number[]> = {
-  1: [7500, 15000],
-  2: [7777, 7000, 35000],
-  3: [9479, 5055, 11375, 113750],
-  4: [13000, 4550, 6066, 27300, 546000],
-  5: [19861, 4766, 4170, 11122, 100100, 5005000]
-};
-
-/** Keno gross gain factor in 1/10000 units; 0 for an invalid `(played, matchCount)`. */
-export function kenoGainFactor(played: number, matchCount: number): number {
-  if (played < 1 || played > 5) return 0;
-  const row = KENO_GAIN_TABLE[played];
-  if (!row || matchCount < 0 || matchCount > played) return 0;
-  return row[matchCount] ?? 0;
-}
-
-/** Keno total-payout multiplier (gross gain factor / 10000). */
-export function kenoMultiplier(played: number, matchCount: number): number {
-  return kenoGainFactor(played, matchCount) / 10000;
-}
 
 const PLINKO_FACTOR_TABLE: Record<PlinkoRisk, readonly number[]> = {
   low: [15264, 13083, 10902, 9812, 8722, 9812, 10902, 13083, 15264],
@@ -133,8 +101,12 @@ export type CasinoOutcome =
       kind: "baccarat";
       side: BaccaratSide;
       rolls: Array<{
+        /** Each card's points: ace 1, 2 to 9 at face value, 10 and pictures 0. */
         playerCards: number[];
         bankerCards: number[];
+        /** Each card's rank as drawn, rank % 13: 0 ace, 1 to 8 for 2 to 9, 9 ten, 10 jack, 11 queen, 12 king. */
+        playerRanks: number[];
+        bankerRanks: number[];
         playerTotal: number;
         bankerTotal: number;
         outcome: BaccaratSide;
@@ -353,6 +325,8 @@ export function deriveCasinoOutcome({
     const rolls: Array<{
       playerCards: number[];
       bankerCards: number[];
+      playerRanks: number[];
+      bankerRanks: number[];
       playerTotal: number;
       bankerTotal: number;
       outcome: BaccaratSide;
@@ -428,29 +402,24 @@ function slotsMultiplier(symbols: readonly [number, number, number]): 0 | 2 | 16
 }
 
 function baccaratRoll(betId: bigint, rollIndex: number, seed: bigint) {
-  const playerCards = [
-    baccaratCardValue(betId, rollIndex, 0, seed),
-    baccaratCardValue(betId, rollIndex, 2, seed)
-  ];
-  const bankerCards = [
-    baccaratCardValue(betId, rollIndex, 1, seed),
-    baccaratCardValue(betId, rollIndex, 3, seed)
-  ];
-  let playerTotal = baccaratTotal(playerCards);
-  let bankerTotal = baccaratTotal(bankerCards);
+  const rank = (cardIndex: number) => baccaratCardRank(betId, rollIndex, cardIndex, seed);
+  const playerRanks = [rank(0), rank(2)];
+  const bankerRanks = [rank(1), rank(3)];
+  let playerTotal = baccaratTotal(playerRanks.map(baccaratPoints));
+  let bankerTotal = baccaratTotal(bankerRanks.map(baccaratPoints));
 
   if (playerTotal < 8 && bankerTotal < 8) {
     const playerDraws = playerTotal <= 5;
     let playerThird = 0;
     if (playerDraws) {
-      playerThird = baccaratCardValue(betId, rollIndex, 4, seed);
-      playerCards.push(playerThird);
-      playerTotal = baccaratTotal(playerCards);
+      playerRanks.push(rank(4));
+      playerThird = baccaratPoints(playerRanks[2]!);
+      playerTotal = baccaratTotal(playerRanks.map(baccaratPoints));
     }
 
     if (bankerDraws(bankerTotal, playerDraws, playerThird)) {
-      bankerCards.push(baccaratCardValue(betId, rollIndex, 5, seed));
-      bankerTotal = baccaratTotal(bankerCards);
+      bankerRanks.push(rank(5));
+      bankerTotal = baccaratTotal(bankerRanks.map(baccaratPoints));
     }
   }
 
@@ -458,16 +427,21 @@ function baccaratRoll(betId: bigint, rollIndex: number, seed: bigint) {
     playerTotal > bankerTotal ? "player" : bankerTotal > playerTotal ? "banker" : "tie";
 
   return {
-    playerCards,
-    bankerCards,
+    playerCards: playerRanks.map(baccaratPoints),
+    bankerCards: bankerRanks.map(baccaratPoints),
+    playerRanks,
+    bankerRanks,
     playerTotal,
     bankerTotal,
     outcome
   };
 }
 
-function baccaratCardValue(betId: bigint, rollIndex: number, cardIndex: number, seed: bigint) {
-  const rank = Number(rngRoll2(betId, rollIndex, cardIndex, seed) % 13n);
+function baccaratCardRank(betId: bigint, rollIndex: number, cardIndex: number, seed: bigint) {
+  return Number(rngRoll2(betId, rollIndex, cardIndex, seed) % 13n);
+}
+
+function baccaratPoints(rank: number) {
   return rank <= 8 ? rank + 1 : 0;
 }
 
