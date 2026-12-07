@@ -123,7 +123,8 @@
     "support": "Suporte",
     "faq": "Ajuda e FAQ",
     "status": "Status do sistema",
-    "community": "Comunidade"
+    "telegram": "Telegram",
+    "x": "X"
   },
   "notFound": {
     "title": "Página não encontrada",
@@ -147,7 +148,7 @@
     },
     "cookies": {
       "title": "Preferências de cookies",
-      "description": "Usamos análises que respeitam a privacidade para entender o tráfego. Nada carrega até você escolher.",
+      "description": "Se você aceitar, contamos visualizações de página com análises que respeitam a privacidade. Alguns serviços carregam de qualquer forma: a Cloudflare, que hospeda o site, conta visitas sem cookies, e o conector de carteira se comunica com o WalletConnect.",
       "learnMore": "Saiba mais",
       "accept": "Aceitar",
       "reject": "Recusar"
@@ -220,10 +221,11 @@
     "contact": {
       "title": "Ainda precisa de ajuda?",
       "description": "Fale com a equipe ou veja o status do sistema em tempo real.",
-      "discord": "Discord",
       "email": "Suporte por e-mail",
       "status": "Status do sistema",
-      "docs": "Documentação"
+      "docs": "Documentação",
+      "telegram": "Telegram",
+      "x": "X"
     },
     "items": [
       {
@@ -240,7 +242,7 @@
       },
       {
         "q": "O que é a vantagem da casa?",
-        "a": "A vantagem da casa é a margem nos pagamentos dos jogos. No modelo atual v1.6, os LPs retêm 50% da vantagem teórica calculada sobre o volume efetivamente utilizado; taxas do protocolo e recompensas de indicação dividem a outra metade. Isso não garante retorno aos LPs. O projeto ainda não foi lançado. A taxa aplicável de cada jogo aparece em Info do jogo."
+        "a": "A vantagem da casa é a margem nos pagamentos dos jogos. No modelo atual v1.6, os LPs retêm 50% da vantagem teórica calculada sobre o volume efetivamente utilizado; taxas do protocolo e recompensas de indicação dividem a outra metade. Isso não garante retorno aos LPs. A taxa aplicável de cada jogo aparece em Info do jogo."
       },
       {
         "q": "Por que minha aposta está pendente?",
@@ -248,7 +250,7 @@
       },
       {
         "q": "E se o número aleatório nunca chegar?",
-        "a": "Se o VRF atrasar além do tempo limite, você mesmo pode reembolsar sua aposta — o botão de reembolso aparece no painel de status da rodada. Nenhum fundo fica preso."
+        "a": "Depois do prazo de reembolso, você mesmo pode recuperar sua aposta; o botão de reembolso aparece no painel de status da rodada. A taxa de aleatoriedade não é reembolsada. Em casos raros, como um congelamento pelo emissor do USDC, um pagamento pode atrasar; veja os Termos."
       },
       {
         "q": "Como verifico se uma aposta foi justa?",
@@ -256,7 +258,7 @@
       },
       {
         "q": "Quais taxas eu pago?",
-        "a": "Duas coisas: a vantagem da casa do jogo (já embutida nas probabilidades) e uma pequena taxa do Chainlink VRF em gas nativo para financiar a solicitação de aleatoriedade. Ambas são mostradas antes de você confirmar."
+        "a": "Duas coisas: a vantagem da casa do jogo, descontada de um prêmio e já refletida nos pagamentos exibidos, e uma taxa do Chainlink VRF em ETH pelo número aleatório. A sala mostra o máximo que sua carteira vai anexar; o ETH excedente é devolvido ou fica como crédito para resgate posterior. O gas da rede é cobrado à parte."
       },
       {
         "q": "Quais carteiras são compatíveis?",
@@ -264,7 +266,7 @@
       },
       {
         "q": "Isto é custodial? Vocês guardam meus fundos?",
-        "a": "Não. O ArbiGameFi é não custodial. Seus fundos ficam na sua carteira até você apostar, e os prêmios voltam direto para sua carteira. Nunca guardamos saldos."
+        "a": "O ArbiGameFi nunca guarda seus fundos em uma conta controlada por nós. Enquanto uma aposta está aberta, o valor fica no contrato público Bank até ser liquidado, e os prêmios vão direto para sua carteira."
       },
       {
         "q": "Como mantenho o controle do meu jogo?",
@@ -371,7 +373,8 @@
           "title": "O bankroll da casa fica visível",
           "detail": "Capacidade de pagamento e taxas do protocolo vêm dos contratos ativos."
         }
-      }
+      },
+      "exploreGames": "Explorar os jogos"
     },
     "stats": {
       "vault": {
@@ -512,7 +515,7 @@
     "verify": {
       "eyebrow": "Código aberto",
       "title": "Não confie. Verifique.",
-      "description": "As regras de cada jogo são uma função on-chain pura — determinística, sem botões ocultos da casa. Leia o bytecode exato e rode você mesmo.",
+      "description": "As regras de cada jogo são uma função on-chain pública. Nada de botões ocultos: qualquer mudança de parâmetro fica publicamente na fila por pelo menos 72 horas antes de entrar em vigor. Leia o bytecode exato e rode você mesmo.",
       "sourceNote": "Trecho representativo. O contrato implantado é a fonte da verdade — verifique o código completo on-chain.",
       "verifyCta": "Verificar no explorer"
     },
@@ -584,6 +587,20 @@
         "unavailable": "Não há implantação disponível para a rede selecionada.",
         "retry": "Tentar novamente"
       }
+    },
+    "preview": {
+      "note": "As apostas estão fechadas neste site.",
+      "follow": "Novidades do lançamento no Telegram",
+      "footerTitle": "Explore os jogos enquanto as apostas estão fechadas.",
+      "footerDescription": "Acompanhe o canal oficial para saber quando as apostas estarão disponíveis.",
+      "join": "Entrar no Telegram"
+    },
+    "testnet": {
+      "note": "Esta é a rede de teste {chain}. Jogue com USDC de teste sem valor monetário.",
+      "faucet": "Obter USDC de teste",
+      "play": "Jogar na testnet",
+      "footerTitle": "Experimente todos os jogos com USDC de teste.",
+      "footerDescription": "Fundos de teste não têm valor. Conte no Telegram o que falhar ou confundir você."
     }
   },
   "legal": {
@@ -1151,13 +1168,17 @@
       },
       "card": {
         "releaseAnchored": "Ao vivo",
-        "playNow": "Jogar agora"
+        "playNow": "Jogar agora",
+        "testnet": "Testnet",
+        "preview": "Prévia"
       },
       "reserve": {
         "title": "Bankroll da casa, on-chain",
         "subtitle": "Banco {bank}",
         "status": "Ao vivo",
-        "cta": "Conferir on-chain"
+        "cta": "Conferir on-chain",
+        "testnet": "Testnet",
+        "preview": "Prévia"
       },
       "bets": "Apostas",
       "clearAll": "Limpar tudo"
@@ -1179,7 +1200,9 @@
         "maxPayout": "Pagamento máximo",
         "maxBet": "Aposta máxima",
         "selectBetFirst": "Escolha primeiro",
-        "noCapacity": "Sem capacidade"
+        "noCapacity": "Sem capacidade",
+        "testnetModule": "Testnet",
+        "previewModule": "Prévia"
       },
       "empty": {
         "moduleNotFound": "Jogo não encontrado",
@@ -2001,6 +2024,18 @@
         "viewBets": "Ver suas apostas",
         "browse": "Ver jogos abertos"
       }
+    },
+    "availability": {
+      "title": "As apostas ainda não estão abertas",
+      "description": "Explore os jogos e suas regras. As apostas estão fechadas neste site.",
+      "followTelegram": "Novidades do lançamento no Telegram",
+      "testnet": {
+        "title": "Testnet",
+        "description": "Aqui você aposta com USDC de teste sem valor monetário na rede {chain} e usa um pouco de ETH de teste para pagar o gás.",
+        "faucet": "Obter USDC de teste"
+      },
+      "lpDescription": "O pool 1 aceita depósitos de liquidez em USDC na Base. As apostas na rede principal estão fechadas. Jogue com USDC de teste na Base Sepolia.",
+      "playOnSepolia": "Jogar na Base Sepolia"
     }
   },
   "portfolio": {
