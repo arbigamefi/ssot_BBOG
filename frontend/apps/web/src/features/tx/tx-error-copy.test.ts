@@ -58,13 +58,13 @@ describe("transaction error copy", () => {
     const refusal = new TxCopyError("app.txErrors.invalidAmount", { decimals: 6 });
     const expected =
       "Enter the amount as a number with a dot for decimals, for example 12.5, and at most 6 decimal places.";
-    expect(thrownErrorMessage(t, refusal, "earn.toast.failed")).toBe(expected);
+    expect(thrownErrorMessage(t, refusal, "liquidity.toast.failed")).toBe(expected);
     expect(txErrorMessage(t, txCopyDomainError(refusal))).toBe(expected);
   });
 
   it("never shows thrown or read text", () => {
-    expect(thrownErrorMessage(t, new Error("raw provider text"), "earn.toast.failed")).toBe(
-      en.earn.toast.failed
+    expect(thrownErrorMessage(t, new Error("raw provider text"), "liquidity.toast.failed")).toBe(
+      en.liquidity.toast.failed
     );
     expect(txErrorMessage(t, { code: "UNKNOWN_TX_ERROR", message: "raw provider text" })).toBe(
       en.app.txErrors.unknown

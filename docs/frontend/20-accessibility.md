@@ -13,9 +13,8 @@ when reduced motion is requested.
 
 For changed transaction flows, check keyboard navigation, labels, focus return,
 and visible status through wallet connection, approval, submission, and result.
-Earn must distinguish wallet shares, pending redemption, claimable assets, and
-player payables. Request, cancel, and claim are separate actions; a pending request
-is not an asset transfer. See [Earn controls](../../frontend/apps/web/src/features/earn).
+The liquidity slip names its fields, announces why an action is blocked, and offers each
+deposit NFT as a radio choice. See [liquidity controls](../../frontend/apps/web/src/features/liquidity).
 
 The [Playwright accessibility suite](../../frontend/apps/web/e2e/a11y.spec.ts)
 checks selected pages with axe. It does not establish complete accessibility

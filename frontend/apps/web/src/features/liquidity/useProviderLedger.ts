@@ -2,14 +2,12 @@
 
 import * as React from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import type { Address, SSOTSDK } from "@ssot/ssot/sdk";
-
-import type { EarnProviderLedgerEntry } from "./types";
+import type { Address, SSOTSDK, VaultProviderLedgerEntry } from "@ssot/ssot/sdk";
 
 const LEDGER_PAGE_SIZE = 25;
 
 type ProviderLedgerApiRow = Omit<
-  EarnProviderLedgerEntry,
+  VaultProviderLedgerEntry,
   "assets" | "depositId" | "percent" | "withdrawAfter"
 > & {
   assets?: string;
@@ -33,7 +31,7 @@ type ProviderLedgerCursor = {
   beforeLogIndex: number;
 };
 
-type UseBankProviderLedgerInput = {
+type UseProviderLedgerInput = {
   poolId?: number;
   enabled?: boolean;
   sdk?: SSOTSDK;
@@ -45,7 +43,7 @@ function parseOptionalBigInt(value?: string) {
   return value == null ? undefined : BigInt(value);
 }
 
-function rowFromApi(row: ProviderLedgerApiRow): EarnProviderLedgerEntry {
+function rowFromApi(row: ProviderLedgerApiRow): VaultProviderLedgerEntry {
   return {
     ...row,
     assets: parseOptionalBigInt(row.assets),
@@ -55,17 +53,17 @@ function rowFromApi(row: ProviderLedgerApiRow): EarnProviderLedgerEntry {
   };
 }
 
-export function useBankProviderLedger({
+export function useProviderLedger({
   enabled = true,
   poolId,
   sdk,
   startBlock,
   endBlock
-}: UseBankProviderLedgerInput) {
+}: UseProviderLedgerInput) {
   const query = useInfiniteQuery({
     queryKey: [
       "ssot",
-      "earn",
+      "liquidity",
       "providerLedger",
       sdk?.release?.chainId,
       sdk?.release?.releaseDigest,

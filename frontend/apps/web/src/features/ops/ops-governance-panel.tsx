@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { getExplorerTxUrl } from "../../app-shell/chain-registry";
 import { formatLocalDateTime } from "../../i18n/format";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
-import { GovernanceCallLine } from "../governance/governance-queue-panel";
+import { GovernanceCallLine } from "../governance/governance-queue";
 import type { GovernanceOperationState, GovernanceOperationView } from "../governance/types";
 import { groupOperations, useOpsGovernance } from "../governance/useGovernance";
 import { shortHex, toneBadgeClass } from "./format";
@@ -124,7 +124,7 @@ export function OpsGovernancePanel() {
                           {t("operations.readyAt", { time: time(first.readyAt) })}
                         </span>
                       </div>
-                      <ul className="mt-3 grid gap-2">
+                      <ul className="mt-3 grid gap-2 text-sm leading-6 text-fg">
                         {group.calls.map((operation) => (
                           <GovernanceCallLine
                             key={`${operation.operationId}:${operation.index}`}

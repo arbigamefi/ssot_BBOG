@@ -1,13 +1,8 @@
-import { getAppChain } from "../../app-shell/chain-registry";
 import { formatUnits } from "../betting/model/units";
-
-export function getExplorerBaseUrl(chainId: number) {
-  return getAppChain(chainId)?.explorerUrl;
-}
 
 export function shortHex(value?: string) {
   if (!value) return "—";
-  return `${value.slice(0, 6)}...${value.slice(-4)}`;
+  return `${value.slice(0, 6)}…${value.slice(-4)}`;
 }
 
 export function formatTokenAmount(
@@ -31,10 +26,4 @@ export function formatHoldPercent(grossRevenue: bigint, turnover: bigint): strin
   if (turnover === 0n) return null;
   const bps = Number((grossRevenue * 10000n) / turnover) / 100;
   return `${bps.toFixed(2)}%`;
-}
-
-export function formatMultiple(numerator: bigint | undefined, denominator?: bigint): string | null {
-  if (numerator == null || !denominator || denominator <= 0n) return null;
-  const hundredths = Number((numerator * 100n) / denominator) / 100;
-  return `${hundredths.toFixed(2)}x`;
 }

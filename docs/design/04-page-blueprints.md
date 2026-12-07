@@ -372,7 +372,7 @@ Must show:
 ## 9. `/liquidity`
 
 Purpose: the entry for liquidity providers. Details in
-[`earn-provider-console-spec.md`](./earn-provider-console-spec.md).
+[`liquidity-page-spec.md`](./liquidity-page-spec.md).
 
 Must show:
 
@@ -380,6 +380,11 @@ Must show:
 - what a deposit funds and the worst case, before the deposit form;
 - deposit and withdraw, with the 24-hour lock and its deadline;
 - a clear reason when a rule blocks an action.
+
+Order: the three answers (earn, lose, leave) and the slip on carbon; the pool's three figures, with
+every balance and contract under one disclosure; what the games have made, stated as the whole
+pool's result and never a deposit's return; the rules and the scheduled changes on carbon; and the
+connected wallet's history. Phones read the answers before the slip, and nothing is docked.
 
 ## 10. `/rewards`
 

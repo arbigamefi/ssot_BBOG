@@ -71,10 +71,10 @@ The user must always understand three things:
 Avoid fixed-height game stages. Dice, roulette, coin toss, and keno must scale
 to the available viewport without pushing the primary CTA out of reach.
 
-## 5. Portfolio, Earn, And Ops
+## 5. Portfolio, Liquidity, And Ops
 
 - Portfolio activity uses stacked rows on mobile.
-- Earn deposit/withdraw forms use full-width panels, not cramped modals.
+- The liquidity slip is a full-width sheet in the page, not a modal.
 - Ops remains functional but can use horizontal table scroll; ops is not the
   primary mobile surface.
 

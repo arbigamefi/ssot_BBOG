@@ -2,7 +2,7 @@
 
 | Owner | Frontend Lead + Product |
 | Status | Active |
-| Last Updated | 2026-11-12 |
+| Last Updated | 2026-12-07 |
 | Depends on | `../strategy/fullstack-product-architecture.md`, `10-design-tokens.md` |
 | Supersedes | The 2026-05-18 dark-dashboard direction |
 
@@ -142,7 +142,8 @@ deleted with the last page.
 Moved so far: the site header and footer (`app-shell/SiteHeader.tsx`, `SiteFooter.tsx`, with the one
 navigation of `03-information-architecture.md` §4), the home page (`app/(marketing)`,
 `features/home`), the casino lobby (`app/(product)/casino/pageClient.tsx`), every game room
-(`features/casino/*-room`) and the receipt page (`app/(product)/casino/receipt`). The header sits on
+(`features/casino/*-room`), the receipt page (`app/(product)/casino/receipt`) and the liquidity page
+(`app/(product)/liquidity`, `features/liquidity`). The header sits on
 carbon above every page, including pages that have not moved; the root layout loads the Carbon copy
 faces for it. `isCarbonCopyPage` in `app-shell/AppShell.tsx` lists the moved pages.
 
@@ -155,6 +156,9 @@ faces for it. `isCarbonCopyPage` in `app-shell/AppShell.tsx` lists the moved pag
 - **Receipt.** The home printer, the rooms and the receipt page print one receipt
   (`features/receipt`): its model, sheet and figures are shared, and the page adds each game's draw,
   the randomness fee and the claim.
+- **Liquidity.** The page reads one controller (`features/liquidity/useLiquidityPool.ts`). What a
+  deposit earns, loses and how it leaves stand on carbon beside the paper slip; each deposit NFT is
+  a stub on the withdrawal slip.
 
 ## 12. Verification
 

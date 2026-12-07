@@ -255,7 +255,7 @@ export function PortfolioPageClient() {
               releaseName={release.name}
             />
             <Link
-              href="/earn"
+              href="/liquidity"
               className="block rounded-md border border-border bg-surface-1 p-5 text-sm font-black uppercase tracking-[0.12em] text-brand shadow-e2 transition hover:bg-surface-2 hover:text-brand-hover"
             >
               {t("portfolio.overview.links.openBankConsole")}

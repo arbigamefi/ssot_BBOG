@@ -31,6 +31,7 @@ export function isCarbonCopyPage(pathname: string) {
   return (
     pathname === "/" ||
     pathname === "/casino" ||
+    pathname === "/liquidity" ||
     pathname.startsWith("/casino/receipt/") ||
     isCasinoGameRoom(pathname)
   );

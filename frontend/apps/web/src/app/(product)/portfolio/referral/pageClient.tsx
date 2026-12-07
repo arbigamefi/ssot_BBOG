@@ -169,7 +169,7 @@ export function ReferralPageClient() {
             {assetOptions.length > 0 ? (
               <div className="min-w-0 rounded-md border border-border-soft bg-surface-1 px-4 py-3 shadow-e1">
                 <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-fg-subtle">
-                  {t("earn.actions.asset")}
+                  {t("app.asset")}
                 </p>
                 <div className="mt-2 flex items-center gap-2">
                   <AssetSelector
@@ -177,7 +177,7 @@ export function ReferralPageClient() {
                     assets={assetOptions}
                     value={selectedAsset}
                     onValueChange={setSelectedAsset}
-                    title={t("earn.actions.asset")}
+                    title={t("app.asset")}
                     renderLogo={(option) => <TokenLogo symbol={option.symbol} size={20} />}
                     className="min-w-0 flex-1"
                   />

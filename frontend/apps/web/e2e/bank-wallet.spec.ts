@@ -159,7 +159,9 @@ test("connected wallet LP cash flow and casino approval-to-callback accounting",
     { rpc: rpc!, account: state.owner }
   );
   await context.addCookies([{ name: "arbi-locale", value: "en", url: baseURL! }]);
-  await page.goto("/earn?chainId=84532");
+  // The slip's main button; the tab of the same name is not a button.
+  const slipWithdraw = page.locator("#liquidity-slip").getByRole("button", { name: /^Withdraw/ });
+  await page.goto("/liquidity?chainId=84532");
   await page.getByRole("button", { name: "Connect wallet", exact: true }).first().click();
   await page.getByRole("button", { name: "Browser Wallet", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -167,8 +169,8 @@ test("connected wallet LP cash flow and casino approval-to-callback accounting",
   // The approval may mine, but the stale flow must never prompt/send the deposit.
   const [, secondAccount] = await wallet.getAddresses();
   await page.evaluate(() => (window as any).bankTestWallet.holdNextSend());
-  await page.locator("#earn-amount").fill("100");
-  await page.getByRole("button", { name: "Deposit assets", exact: true }).click();
+  await page.locator("#liquidity-amount").fill("100");
+  await page.getByRole("button", { name: /^Deposit \d/ }).click();
   await expect
     .poll(() => page.evaluate(() => (window as any).bankTestWallet.isSendHeld()))
     .toBe(true);
@@ -205,13 +207,15 @@ test("connected wallet LP cash flow and casino approval-to-callback accounting",
   // A second exact approval is required for 120. Change network while its response
   // is pending: the app must not continue the deposit on the former network.
   await page.evaluate(() => (window as any).bankTestWallet.holdNextSend());
-  await page.locator("#earn-amount").fill("120");
-  await page.getByRole("button", { name: "Deposit assets", exact: true }).click();
+  await page.locator("#liquidity-amount").fill("120");
+  await page.getByRole("button", { name: /^Deposit \d/ }).click();
   await expect
     .poll(() => page.evaluate(() => (window as any).bankTestWallet.isSendHeld()))
     .toBe(true);
   await page.evaluate(() => (window as any).bankTestWallet.switchChain("0x2105"));
-  await expect(page.getByRole("button", { name: /^(Deposit assets|Executing)$/ })).toBeDisabled();
+  await expect(
+    page.getByRole("button", { name: /^(Check your wallet|Confirming on chain)$/ })
+  ).toBeDisabled();
   await page.evaluate(() => (window as any).bankTestWallet.releaseSend());
   await expect
     .poll(() => page.evaluate(() => (window as any).bankTestWallet.isSendHeld()))
@@ -240,47 +244,45 @@ test("connected wallet LP cash flow and casino approval-to-callback accounting",
   await page.getByRole("button", { name: "Switch wallet", exact: true }).click();
   await page.keyboard.press("Escape");
   // A fresh user action under the restored account consumes the existing exact allowance.
-  await page.locator("#earn-amount").fill("100");
-  await page.getByRole("button", { name: "Deposit assets", exact: true }).click();
+  await page.locator("#liquidity-amount").fill("100");
+  await page.getByRole("button", { name: /^Deposit \d/ }).click();
   const read = (functionName: string, args: readonly unknown[] = []) =>
     client.readContract({ address: state.vault, abi: LiquidityVaultAbi, functionName, args });
   await expect.poll(() => read("balanceOf", [state.owner]), { timeout: 40_000 }).toBe(1n);
   expect(await read("getReserve")).toBe(100_000_000n);
   await expect(
-    page.getByText("Deposit confirmed. A new NFT has its own 24-hour lock.", { exact: true })
+    page.getByText("Deposit confirmed. Its NFT is locked for 24 hours.", { exact: true })
   ).toBeVisible();
-  await page.getByRole("button", { name: "Withdraw", exact: true }).click();
+  await page.getByRole("tab", { name: "Withdraw", exact: true }).click();
   const id = (await read("tokenOfOwnerByIndex", [state.owner, 0n])) as bigint;
-  await expect(page.getByRole("radio", { name: new RegExp(`NFT #${id}`) })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Withdraw now", exact: true })).toBeDisabled();
+  await expect(page.getByRole("radio", { name: new RegExp(`NFT ${id}`) })).toBeVisible();
+  await expect(slipWithdraw).toBeDisabled();
   while (await page.getByRole("button", { name: "Dismiss notification" }).count()) {
     await page.getByRole("button", { name: "Dismiss notification" }).first().click();
   }
   await page
-    .locator("#earn-actions")
+    .locator("#liquidity-slip")
     .screenshot({ path: testInfo.outputPath("nft-locked-desktop.png") });
   const mature = (await read("withdrawAfter", [id])) as bigint;
   await evm.setNextBlockTimestamp({ timestamp: mature });
   await evm.mine({ blocks: 1 });
-  await page.getByRole("button", { name: "Refresh on-chain state", exact: true }).click();
-  await page.locator("#earn-withdraw-percent").fill("40");
-  await expect(page.getByRole("button", { name: "Withdraw now", exact: true })).toBeEnabled();
-  await page.getByRole("button", { name: "Withdraw now", exact: true }).click();
+  await page.getByRole("button", { name: "Check again", exact: true }).click();
+  await page.locator("#liquidity-percent").fill("40");
+  await expect(slipWithdraw).toBeEnabled();
+  await slipWithdraw.click();
   await expect.poll(() => read("getReserve")).toBe(60_000_000n);
-  await expect(
-    page.getByText("Withdrawal confirmed. Refreshing the remaining capital.", { exact: true })
-  ).toBeVisible();
+  await expect(page.getByText("Withdrawal confirmed.", { exact: true })).toBeVisible();
   expect(await read("balanceOf", [state.owner])).toBe(1n);
   const relocked = (await read("withdrawAfter", [id])) as bigint;
   expect(relocked).toBeGreaterThanOrEqual(mature + 86_400n);
-  await expect(page.getByRole("button", { name: "Withdraw now", exact: true })).toBeDisabled();
+  await expect(slipWithdraw).toBeDisabled();
   while (await page.getByRole("button", { name: "Dismiss notification" }).count()) {
     await page.getByRole("button", { name: "Dismiss notification" }).first().click();
   }
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.locator("#earn-actions").scrollIntoViewIfNeeded();
+  await page.locator("#liquidity-slip").scrollIntoViewIfNeeded();
   await page
-    .locator("#earn-actions")
+    .locator("#liquidity-slip")
     .screenshot({ path: testInfo.outputPath("nft-partial-relocked-mobile.png") });
   await page.setViewportSize({ width: 1280, height: 720 });
   const approvals = await page.evaluate(() => (window as any).bankTestWallet.calls.slice(0, 2));
@@ -420,18 +422,18 @@ test("connected wallet LP cash flow and casino approval-to-callback accounting",
   await expect(result).toHaveCount(0);
   await expect(slip).toBeVisible();
   expect(await nextPositionId()).toBe(2n);
-  await page.goto("/earn?chainId=84532");
-  await page.getByRole("button", { name: "Withdraw", exact: true }).click();
+  await page.goto("/liquidity?chainId=84532");
+  await page.getByRole("tab", { name: "Withdraw", exact: true }).click();
   expect(await read("withdrawAfter", [id])).toBe(relocked);
   const latest = await client.getBlock();
   await evm.setNextBlockTimestamp({
     timestamp: latest.timestamp + 1n > relocked ? latest.timestamp + 1n : relocked
   });
   await evm.mine({ blocks: 1 });
-  await page.getByRole("button", { name: "Refresh on-chain state", exact: true }).click();
-  await page.locator("#earn-withdraw-percent").fill("100");
-  await expect(page.getByRole("button", { name: "Withdraw now", exact: true })).toBeEnabled();
-  await page.getByRole("button", { name: "Withdraw now", exact: true }).click();
+  await page.getByRole("button", { name: "Check again", exact: true }).click();
+  await page.locator("#liquidity-percent").fill("100");
+  await expect(slipWithdraw).toBeEnabled();
+  await slipWithdraw.click();
   await expect.poll(() => read("balanceOf", [state.owner])).toBe(0n);
   expect(await read("getReserve")).toBe(0n);
   const erc20 = [

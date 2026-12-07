@@ -22,7 +22,7 @@ build must explicitly enable the action it needs; selecting a test chain does no
 Each image embeds one chain's release. With Base mainnet LP deposits enabled and betting closed,
 the home page, the lobby and the game rooms say that pool 1 takes deposits and betting is closed,
 and link to the separate Base Sepolia site.
-Earn checks the live Bank state before submitting a deposit. With both flags closed the site shows
+The liquidity page checks the live Bank state before submitting a deposit. With both flags closed the site shows
 the preview copy and the Telegram channel. An open build on a test chain is labelled Testnet,
 says bets use test USDC with no value, and links Circle's faucet. Only an open build on a main
 chain shows the launch copy.

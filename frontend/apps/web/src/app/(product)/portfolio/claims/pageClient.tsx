@@ -250,21 +250,21 @@ export function ClaimsPageClient() {
           <section className="grid gap-3 rounded-lg border border-border-soft bg-surface-1 p-4 shadow-e1 md:grid-cols-[minmax(0,22rem)_1fr] md:items-center">
             <div className="min-w-0">
               <div className="mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-fg-subtle">
-                {t("earn.actions.asset")}
+                {t("app.asset")}
               </div>
               <AssetSelector
                 variant="inline"
                 assets={assetOptions}
                 value={selectedAsset}
                 onValueChange={setSelectedAsset}
-                title={t("earn.actions.asset")}
+                title={t("app.asset")}
                 renderLogo={(option) => <TokenLogo symbol={option.symbol} size={20} />}
                 className="max-w-full"
               />
             </div>
             <div className="min-w-0 rounded-md border border-border-soft bg-surface-0 px-4 py-3">
               <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-fg-subtle">
-                {t("earn.actions.asset")}
+                {t("app.asset")}
               </div>
               <div className="mt-1 truncate font-mono text-sm font-bold text-fg">
                 #{poolId ?? "—"} · {symbol}

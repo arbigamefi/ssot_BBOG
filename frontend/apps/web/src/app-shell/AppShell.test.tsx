@@ -6,7 +6,7 @@ import en from "../i18n/locales/en/common.json";
 import { AppShell, isCarbonCopyPage } from "./AppShell";
 
 const state = {
-  pathname: "/earn",
+  pathname: "/liquidity",
   readOnly: false
 };
 
@@ -99,7 +99,7 @@ function linksIn(element: HTMLElement) {
 describe("AppShell", () => {
   afterEach(() => {
     cleanup();
-    state.pathname = "/earn";
+    state.pathname = "/liquidity";
     state.readOnly = false;
   });
 
@@ -110,7 +110,7 @@ describe("AppShell", () => {
     expect(within(header).getByRole("link", { name: "ArbiGameFi" }).getAttribute("href")).toBe("/");
     expect(linksIn(screen.getByRole("navigation", { name: "Main" }))).toEqual([
       ["Casino", "/casino"],
-      ["Liquidity", "/earn"],
+      ["Liquidity", "/liquidity"],
       ["Rewards", "/affiliate"],
       ["Help", "/support"]
     ]);
@@ -148,7 +148,7 @@ describe("AppShell", () => {
     const menu = screen.getByRole("dialog", { name: "Menu" });
     expect(linksIn(within(menu).getByRole("navigation", { name: "Main" }))).toEqual([
       ["Casino", "/casino"],
-      ["Liquidity", "/earn"],
+      ["Liquidity", "/liquidity"],
       ["Rewards", "/affiliate"],
       ["Help", "/support"]
     ]);
@@ -181,7 +181,7 @@ describe("AppShell", () => {
     const group = (name: string) => linksIn(within(footer).getByRole("region", { name }));
     expect(group("Play")).toEqual([["Casino", "/casino"]]);
     expect(group("Liquidity")).toEqual([
-      ["Liquidity", "/earn"],
+      ["Liquidity", "/liquidity"],
       ["System status", "/status"]
     ]);
     expect(group("Help")).toEqual([
@@ -224,12 +224,17 @@ describe("AppShell", () => {
       "baccarat",
       "sic-bo"
     ];
-    for (const pathname of ["/", "/casino", ...rooms.map((slug) => `/casino/${slug}`)]) {
+    for (const pathname of [
+      "/",
+      "/casino",
+      "/liquidity",
+      ...rooms.map((slug) => `/casino/${slug}`)
+    ]) {
       expect(isCarbonCopyPage(pathname), pathname).toBe(true);
     }
     expect(isCarbonCopyPage("/casino/no-such-game")).toBe(false);
 
-    state.pathname = "/earn";
+    state.pathname = "/portfolio";
     const { container } = renderShell();
     expect(container.firstElementChild?.className).toContain("theme-dark");
     expect(screen.getByRole("banner").className).toContain("bg-carbon");

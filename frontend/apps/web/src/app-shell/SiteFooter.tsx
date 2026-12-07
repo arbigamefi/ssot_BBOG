@@ -20,7 +20,7 @@ export const FOOTER_GROUPS = [
   {
     key: "liquidity",
     links: [
-      { key: "liquidity", href: "/earn" },
+      { key: "liquidity", href: "/liquidity" },
       { key: "status", href: "/status" }
     ]
   },
