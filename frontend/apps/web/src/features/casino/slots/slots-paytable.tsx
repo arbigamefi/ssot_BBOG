@@ -42,7 +42,7 @@ export function SlotsPaytable({
     );
 
   return (
-    <table className="mt-[26px] w-full border-separate border-spacing-0 tabular-nums @max-[460px]/felt:mt-4">
+    <table className="w-full border-separate border-spacing-0 tabular-nums">
       <caption className="sr-only">{t("table.paytable")}</caption>
       <tbody>
         {PAY_LINES.map((line) => {

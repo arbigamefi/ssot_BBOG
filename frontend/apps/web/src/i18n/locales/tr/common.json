@@ -1332,64 +1332,22 @@
         "off": "Ses kapalı"
       },
       "round": "Tur {k} / {n}",
-      "switch": {
-        "label": "Masa değiştir",
-        "all": "Tüm oyunlar"
-      }
-    },
-    "dice": {
-      "head": {
-        "title": "Zar",
-        "lede": "Chainlink VRF 1 ile 100 arasında bir sayı atar ve top o sayıda durur. Sayı çizginin sizin tarafınıza düşerse kazanırsınız."
-      },
-      "table": {
-        "title": "Masa",
-        "chance": "Kazanma şansı",
-        "pays": "Öder",
-        "line": "Çizgi",
-        "valueText": "{from} ile {to} arası kazanır. Şans %{chance}, bahsin {pays} katını öder.",
-        "side": "Taraf",
-        "under": "Alt",
-        "over": "Üst",
-        "range": "{from} ile {to} arası",
-        "rule": "100 ÷ kazanan sayı adedi kadar öder, {rate} kasa payı düşülür. Top, Chainlink VRF'nin attığı sayıda durur.",
-        "status": {
-          "ready": "Çizgiyi sürükleyin, sonra bir taraf seçin.",
-          "waiting": "Rastgele sayı bekleniyor. Sayı gelene kadar top yuvarlanır."
-        }
-      },
-      "slip": {
-        "game": "Zar, {from}–{to} kazanır"
-      },
-      "receipt": {
-        "rolled": "Gelen: {rolls}.",
-        "rolledRounds": "Gelen: {rolls}. {count} turun {won} tanesi kazandı."
-      },
-      "receipts": {
-        "title": "Son zar fişleri",
-        "lede": "Kazanan ve kaybeden, gerçek bahisler. Her biri kendi açık fişini açar.",
-        "ledeTestnet": "{chain} test ağında kazanan ve kaybeden, gerçek bahisler. Her biri kendi açık fişini açar.",
-        "bet": "Bahis {id}",
-        "desc": "{from}–{to} kazanır{count, plural, =1 {} other {, # tur}}. Gelen: {rolls}. {date}",
-        "net": "net",
-        "loading": "Son fişler okunuyor…",
-        "error": "Son fişler okunamadı. Her fiş zincirde kalır; bir dakika sonra tekrar deneyin.",
-        "empty": "Henüz sonuçlanan zar bahsi yok. İlki burada listelenir."
+      "chance": "Kazanma şansı",
+      "pays": "Öder",
+      "results": "Son sonuçlar",
+      "noResults": "Henüz yok",
+      "bar": {
+        "games": "Oyunlar",
+        "rules": "Kurallar"
       },
       "rules": {
-        "title": "Zar nasıl öder",
-        "lede": "Oyunun tamamı tek bir açık sözleşmedir. Ne yaptığını satır satır burada görebilirsiniz.",
-        "roll": {
-          "title": "Atış",
-          "body": "Chainlink VRF her bahis için bir rastgele sayı gönderir. Sözleşme bunu her tur için 1 ile 100 arasında bir sayıya çevirir; kimse sayıyı seçemez ya da yeniden atamaz."
+        "title": "{game} kuralları",
+        "close": "Kuralları kapat",
+        "play": {
+          "title": "Nasıl oynanır"
         },
-        "line": {
-          "title": "Çizginiz",
-          "body": "Alt, çizginizde veya altındaki her sayıda kazanır. Üst, çizginin üstündeki her sayıda kazanır. Kazanma şansınız %2 ile %97 arasındadır; daha yükseğinde kazanç bahsinizden fazlasını geri ödemezdi."
-        },
-        "payout": {
-          "title": "Ödeme",
-          "body": "Kazanç, bahsinizin 100 katının kazanma şansınıza bölümünü öder; bu ödemeden {rate} casino avantajı düşülür. %50 şansta bu, bahsinizin {pays} katıdır. Birden çok turda kazanılan her turun ödemesi aşağı yuvarlanır ve kasa avantajı toplam ödemeden bir kez düşülür."
+        "pays": {
+          "title": "Ne öder"
         },
         "limits": {
           "title": "Limitler",
@@ -1406,26 +1364,57 @@
         "contract": "Sözleşmeyi oku",
         "hours": "{count, plural, one {bir saat} other {# saat}}",
         "minutes": "{count, plural, one {# dakika} other {# dakika}}"
+      },
+      "receipts": {
+        "title": "Son fişler",
+        "lede": "Kazanan ve kaybeden, gerçek bahisler. Her biri kendi açık fişini açar.",
+        "ledeTestnet": "{chain} test ağında kazanan ve kaybeden, gerçek bahisler. Her biri kendi açık fişini açar.",
+        "bet": "Bahis {id}",
+        "net": "net",
+        "loading": "Son fişler okunuyor…",
+        "error": "Son fişler okunamadı. Her fiş zincirde kalır; bir dakika sonra tekrar deneyin.",
+        "empty": "Burada henüz sonuçlanan bahis yok. İlki burada listelenir."
+      }
+    },
+    "dice": {
+      "rules": {
+        "play": "Chainlink VRF 1 ile 100 arasında bir sayı atar ve top o sayıda durur. Sayı çizginin sizin tarafınıza düşerse kazanırsınız. Alt, çizginizde veya altındaki her sayıda kazanır. Üst, çizginin üstündeki her sayıda kazanır. Kazanma şansınız %2 ile %97 arasındadır; daha yükseğinde kazanç bahsinizden fazlasını geri ödemezdi.",
+        "pays": "Kazanç, bahsinizin 100 katının kazanma şansınıza bölümünü öder; bu ödemeden {rate} casino avantajı düşülür. %50 şansta bu, bahsinizin {pays} katıdır. Birden çok turda kazanılan her turun ödemesi aşağı yuvarlanır ve kasa avantajı toplam ödemeden bir kez düşülür."
+      },
+      "table": {
+        "title": "Masa",
+        "line": "Çizgi",
+        "valueText": "{from} ile {to} arası kazanır. Şans %{chance}, bahsin {pays} katını öder.",
+        "side": "Taraf",
+        "under": "Alt",
+        "over": "Üst",
+        "range": "{from} ile {to} arası",
+        "status": {
+          "ready": "Çizgiyi sürükleyin, sonra bir taraf seçin.",
+          "waiting": "Rastgele sayı bekleniyor. Sayı gelene kadar top yuvarlanır."
+        }
+      },
+      "slip": {
+        "game": "Zar, {from}–{to} kazanır"
+      },
+      "receipt": {
+        "rolled": "Gelen: {rolls}.",
+        "rolledRounds": "Gelen: {rolls}. {count} turun {won} tanesi kazandı."
       }
     },
     "roulette": {
-      "head": {
-        "title": "Rulet",
-        "lede": "Chainlink VRF 0 ile 36 arasında bir sayı seçer ve top o sayının cebine düşer. Fişlerinizin altındaki her sayı kazanır."
+      "rules": {
+        "play": "Chainlink VRF 0 ile 36 arasında bir sayı seçer ve top o sayının cebine düşer. Fişlerinizin altındaki her sayı kazanır.",
+        "pays": "Tek bahis, fişlerinizin altındaki tüm sayıları kapsar. Herhangi biri 37 ÷ kapsanan sayı adedi kadar öder, {rate} kasa payı düşülür."
       },
       "table": {
         "title": "Masa",
         "covered": "Sayı",
-        "chance": "Kazanma şansı",
-        "pays": "Öder",
-        "history": "Son sonuçlar",
-        "noHistory": "Henüz çevrilmedi",
         "clear": "Fişleri kaldır",
         "board": "Bahis alanı",
         "call": "Bahisler kapandı",
         "column": "Sütun",
         "columnShort": "Süt",
-        "rule": "Tek bahis, fişlerinizin altındaki tüm sayıları kapsar. Herhangi biri 37 ÷ kapsanan sayı adedi kadar öder, {rate} kasa payı düşülür.",
         "status": {
           "ready": "Bahis alanına fiş koyun, sonra bahsinizi yapın.",
           "all": "Fişleriniz tüm sayıları kapsıyor. Bahis için birini kaldırın.",
@@ -1487,20 +1476,16 @@
       }
     },
     "slots": {
-      "head": {
-        "title": "Slot",
-        "lede": "Chainlink VRF üç makaranın her biri için bir sembol seçer ve makaralar soldan sağa o sembolde durur. Üç aynı sembol kazandırır; üç yedi en çok kazandırır."
+      "rules": {
+        "play": "Chainlink VRF üç makaranın her biri için bir sembol seçer ve makaralar soldan sağa o sembolde durur. Üç aynı sembol kazandırır; üç yedi en çok kazandırır.",
+        "pays": "Her makara Chainlink VRF'in seçtiği bir sembolde durur; her sembolün şansı eşittir. Ödemeler bahsinizi içerir, {rate} kasa avantajı düşülür: ortalamada bahislerin {back} kadarı geri döner."
       },
       "table": {
         "title": "Makine",
         "top": "En büyük ödül",
-        "chance": "Kazanma şansı",
-        "history": "Son sonuçlar",
-        "noHistory": "Henüz çevrilmedi",
         "paytable": "Her satır ne öder",
         "any": "A",
         "odds": "{total} çevirmede {count}",
-        "rule": "Her makara Chainlink VRF'in seçtiği bir sembolde durur; her sembolün şansı eşittir. Ödemeler bahsinizi içerir, {rate} kasa avantajı düşülür: ortalamada bahislerin {back} kadarı geri döner.",
         "lines": {
           "jackpot": "Üç yedi",
           "three": "Diğer üç aynı",
@@ -1538,20 +1523,17 @@
       }
     },
     "keno": {
-      "head": {
-        "title": "Keno",
-        "lede": "1 ile 5 arasında sayı seçin. Chainlink VRF 15 toptan 5'ini çeker; sizinkilerden ne kadar çok çıkarsa o kadar çok geri alırsınız."
+      "rules": {
+        "play": "1 ile 5 arasında sayı seçin. Chainlink VRF 15 toptan 5'ini çeker; sizinkilerden ne kadar çok çıkarsa o kadar çok geri alırsınız.",
+        "pays": "15 toptan 5'i çekilir. Her isabet sayısı bir şey öder; soluk yazılan ödeme bahisten azını geri verir. Ödemeler bahsinizi içerir ve tur başınadır, {rate} kasa avantajı düşülür."
       },
       "table": {
         "title": "Masa",
         "picked": "Seçilen",
-        "chance": "Kazanma şansı",
         "top": "Hepsi tutarsa",
         "board": "Sayılarınız, en fazla 5",
         "spotPicked": "{n}, seçildi",
         "clear": "Seçimi temizle",
-        "history": "Son sonuçlar",
-        "noHistory": "Henüz çekiliş yok",
         "paystrip": "Kaç isabet ne öder",
         "rows": {
           "hits": "İsabet",
@@ -1560,7 +1542,6 @@
         },
         "percent": "{value}%",
         "oneIn": "{n} çekilişte 1",
-        "rule": "15 toptan 5'i çekilir. Her isabet sayısı bir şey öder; soluk yazılan ödeme bahisten azını geri verir. Ödemeler bahsinizi içerir ve tur başınadır, {rate} kasa avantajı düşülür.",
         "status": {
           "ready": "1 ile 5 arasında sayı seçin, sonra bahis fişinden bahsinizi yapın.",
           "waiting": "Rastgele sayı bekleniyor. Sayı gelene kadar toplar döner.",
@@ -1587,13 +1568,12 @@
       }
     },
     "plinko": {
-      "head": {
-        "title": "Plinko",
-        "lede": "Her sekmeye Chainlink VRF karar verir: sekiz adil sol ya da sağ. Top, düştüğü haznenin yazdığını öder; kenara yaklaştıkça daha çok."
+      "rules": {
+        "play": "Her sekmeye Chainlink VRF karar verir: sekiz adil sol ya da sağ. Top, düştüğü haznenin yazdığını öder; kenara yaklaştıkça daha çok.",
+        "pays": "Her sekme Chainlink VRF'den gelen adil bir sol ya da sağdır. Risk haznelerin ne ödediğini değiştirir, topun nereye gittiğini asla: her seviyede dıştaki altı hazne kazanır. Ödemeler bahsinizi içerir ve top başınadır, {rate} kasa avantajı düşülür."
       },
       "table": {
         "title": "Masa",
-        "chance": "Kazanma şansı",
         "outer": "Dış hazneler",
         "middle": "Orta hazne",
         "risk": "Risk",
@@ -1605,9 +1585,6 @@
         "riskLabel": "{name} risk",
         "cups": "Her haznenin ne ödediği ve topun oraya ne sıklıkla düştüğü",
         "percent": "{value}%",
-        "history": "Son sonuçlar",
-        "noHistory": "Henüz atış yok",
-        "rule": "Her sekme Chainlink VRF'den gelen adil bir sol ya da sağdır. Risk haznelerin ne ödediğini değiştirir, topun nereye gittiğini asla: her seviyede dıştaki altı hazne kazanır. Ödemeler bahsinizi içerir ve top başınadır, {rate} kasa avantajı düşülür.",
         "status": {
           "ready": "Bir risk seçin, sonra bahis fişinden bahsinizi yapın.",
           "waiting": "Rastgele sayı bekleniyor. Sayı gelene kadar top beşiğinde sallanır.",
@@ -1631,14 +1608,12 @@
       }
     },
     "coin": {
-      "head": {
-        "title": "Yazı Tura",
-        "lede": "Yazı ya da tura seçin. Parayı Chainlink VRF atar; seçtiğiniz yüze düşerse bahsinizin 1,96 katını alırsınız."
+      "rules": {
+        "play": "Yazı ya da tura seçin. Parayı Chainlink VRF atar; seçtiğiniz yüze düşerse kazanırsınız.",
+        "pays": "Para adildir: Chainlink VRF her yüzü zamanın yarısında seçer. Tutan atış bahsin iki katını, {rate} kasa avantajı düşülerek öder."
       },
       "table": {
         "title": "Masa",
-        "chance": "Kazanma şansı",
-        "pays": "Tutarsa ödeme",
         "call": "Seçiminiz",
         "face": {
           "heads": "Tura",
@@ -1646,11 +1621,8 @@
         },
         "spot": "{m}× öder",
         "spotLabel": "{face}, bahsin {m} katını öder",
-        "history": "Son sonuçlar",
-        "noHistory": "Henüz atış yok",
         "tile": "{face}",
         "tileMatch": "{face}, tuttu",
-        "rule": "Para adildir: Chainlink VRF her yüzü zamanın yarısında seçer. Tutan atış bahsin iki katını, {rate} kasa avantajı düşülerek öder.",
         "status": {
           "ready": "Fişinizi yazı ya da turaya koyun, sonra bahis fişinden bahsinizi yapın.",
           "waiting": "Rastgele sayı bekleniyor. Sayı gelene kadar para döner.",
@@ -1668,14 +1640,12 @@
       }
     },
     "baccarat": {
-      "head": {
-        "title": "Bakara",
-        "lede": "Oyuncuya, Bankoya ya da beraberliğe oynayın. Her kartı Chainlink VRF çeker; dokuza en yakın el kazanır."
+      "rules": {
+        "play": "Oyuncuya, Bankoya ya da beraberliğe oynayın. Her kartı Chainlink VRF çeker; dokuza en yakın el kazanır.",
+        "pays": "Her kart Chainlink VRF'nin ayrı bir çekilişidir; kart renkleri yalnızca görünüş içindir. As 1, onlu ve resimli kartlar 0 sayılır ve toplamın yalnızca son hanesi geçer. Beraberlikte yalnızca Beraberlik bahsi kazanır; Oyuncu ve Banko bahisleri kaybeder. Eli yeniden hesaplarken beşinci rastgele sayı Oyuncuya, altıncısı Bankoya ayrılır; Oyuncu kart çekmese de bu değişmez. Ödemelere {rate} kasa avantajı dahildir."
       },
       "table": {
         "title": "Masa",
-        "chance": "Kazanma şansı",
-        "pays": "Kazanç öder",
         "bets": "Bahsiniz",
         "side": {
           "player": "Oyuncu",
@@ -1693,8 +1663,6 @@
         },
         "spot": "{m}× öder",
         "spotLabel": "{side}, bahsin {m} katını öder, ellerin %{chance} kadarını kazanır",
-        "history": "Son sonuçlar",
-        "rule": "Her kart Chainlink VRF'nin ayrı bir çekilişidir; kart renkleri yalnızca görünüş içindir. As 1, onlu ve resimli kartlar 0 sayılır ve toplamın yalnızca son hanesi geçer. Beraberlikte yalnızca Beraberlik bahsi kazanır; Oyuncu ve Banko bahisleri kaybeder. Eli yeniden hesaplarken beşinci rastgele sayı Oyuncuya, altıncısı Bankoya ayrılır; Oyuncu kart çekmese de bu değişmez. Ödemelere {rate} kasa avantajı dahildir.",
         "status": {
           "ready": "Fişinizi Oyuncu, Banko ya da Beraberlik üzerine koyun, sonra bahis fişinden bahsinizi yapın.",
           "waiting": "Kartlar kapalı dağıtıldı. Rastgele sayı gelince açılacaklar.",
@@ -1716,15 +1684,12 @@
       }
     },
     "sicBo": {
-      "head": {
-        "title": "Sic Bo",
-        "lede": "Cam bir kubbenin altında üç zar. Masada bir alan seçin; zarları Chainlink VRF atar ve zarların tuttuğu her alan yanar."
+      "rules": {
+        "play": "Cam bir kubbenin altında üç zar. Masada bir alan seçin; zarları Chainlink VRF atar ve zarların tuttuğu her alan yanar.",
+        "pays": "Chainlink VRF'den üç adil zar. Küçük ve Büyük herhangi bir üçlüde kaybeder. Tek yüz, onu gösteren her zar için öder: biri için {one}×, ikisi için {two}×, üçü için {three}×. Ödemelere {rate} kasa avantajı dahildir."
       },
       "table": {
         "title": "Masa",
-        "yourBet": "Bahsiniz",
-        "chance": "Kazanma şansı",
-        "pays": "Kazanç öder",
         "eachDie": "Zar başına {m}×",
         "layout": "Masa: bir alan seçin",
         "area": "{kind, select, small {Küçük} big {Büyük} anyTriple {Herhangi üçlü} specificTriple {Üçlü {value}} specificDouble {Çift {value}} total {Toplam {value}} singleFace {Tek {value}} other {}}",
@@ -1738,16 +1703,13 @@
         "dice": "{a}, {b}, {c}",
         "total": "Toplam {total}",
         "roll": "Atış {k} / {n}",
-        "history": "Son sonuçlar",
-        "noHistory": "Henüz atış yok",
         "tile": "Gelen {dice}",
         "tilePaid": "Gelen {dice}, kazandı",
         "status": {
           "ready": "Fişinizi masadaki bir alana koyun, sonra bahis fişinden bahsinizi yapın.",
           "waiting": "Kubbe sallanıyor. Rastgele sayı gelince zarlar durur.",
           "falling": "Rastgele sayı geldi. Zarlar duruyor ve kubbe kalkıyor."
-        },
-        "rule": "Chainlink VRF'den üç adil zar. Küçük ve Büyük herhangi bir üçlüde kaybeder. Tek yüz, onu gösteren her zar için öder: biri için {one}×, ikisi için {two}×, üçü için {three}×. Ödemelere {rate} kasa avantajı dahildir."
+        }
       },
       "slip": {
         "game": "Sic Bo, {area}",
@@ -1865,8 +1827,6 @@
       "casino": "Casinoya git",
       "retry": "Tekrar dene",
       "activity": "Etkinliğinizde açın",
-      "copy": "Bağlantıyı kopyala",
-      "copied": "Bağlantı kopyalandı.",
       "testnet": "{chain} test ağı fişi. Test fonlarının değeri yoktur.",
       "loading": "Fiş yazdırılıyor…",
       "details": {
@@ -1894,6 +1854,14 @@
           "protocol": "Protokol ücreti"
         }
       }
+    },
+    "onChain": "Zincirdeki kanıt",
+    "share": {
+      "label": "Fişi paylaş",
+      "copied": "Bağlantı kopyalandı.",
+      "copiedOwn": "Bağlantı kopyalandı. Davet eden olarak cüzdan adresinizi içerir.",
+      "sharedOwn": "Bağlantı, davet eden olarak cüzdan adresinizi içerir.",
+      "failed": "Bağlantı kopyalanamadı."
     }
   },
   "portfolio": {

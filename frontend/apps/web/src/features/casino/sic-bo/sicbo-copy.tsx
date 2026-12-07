@@ -32,7 +32,7 @@ export function useSicBoCopy() {
         : t("receipt.rolled", { ...values, bet: area(bet) });
     };
     const dicePrint = (dice: Dice) => (
-      <span className="mr-1.5 inline-flex gap-0.5 align-[-3px]">
+      <span className="mr-1.5 inline-flex gap-0.5 align-middle">
         {dice.map((n, k) => (
           <MiniDie key={k} n={n} />
         ))}

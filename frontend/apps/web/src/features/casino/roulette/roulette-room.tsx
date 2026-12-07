@@ -21,8 +21,7 @@ export function RouletteRoom({ setup }: { setup: RoomSetup }) {
       room={room}
       frame={frame}
       slip={useRouletteSlip(room)}
-      title={t("head.title")}
-      lede={t("head.lede")}
+      rules={{ play: t("rules.play"), pays: t("rules.pays", { rate: frame.houseEdgeRate }) }}
       table={
         <RouletteTable
           spots={room.bet}

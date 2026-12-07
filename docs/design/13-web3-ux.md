@@ -132,8 +132,8 @@ authority for the final receipt.
 
 ## 9. Privacy
 
-- Do not put wallet addresses in shareable URLs unless the page is explicitly a
-  public wallet view.
+- Do not put wallet addresses in shareable URLs, except the player's own referral link and a link
+  to their own receipt, which names them as the referrer and says so.
 - Do not send raw wallet addresses to analytics.
 - Do not persist signatures or approval payloads.
 

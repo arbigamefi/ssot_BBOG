@@ -13,7 +13,6 @@ function props(overrides: Partial<Props> = {}): Props {
     side: "HEADS",
     onSideChange: vi.fn(),
     houseEdgeBps: 200,
-    houseEdgeRate: "2%",
     locked: false,
     phase: "idle",
     outcome: null,
@@ -68,8 +67,7 @@ describe("CoinTable", () => {
   it("prints the win chance, what a match pays and the call as two spots", () => {
     renderTable();
     expect(screen.getByText("Win chance").parentElement?.textContent).toContain("50.0%");
-    expect(screen.getByText("A match pays").parentElement?.textContent).toContain("1.96×");
-    expect(screen.getByText(/less a 2% house edge/)).toBeDefined();
+    expect(screen.getByText("Pays").parentElement?.textContent).toContain("1.96×");
     const call = screen.getByRole("group", { name: "Your call" });
     expect(within(call).getAllByRole("button")).toHaveLength(2);
     expect(spot("Heads").getAttribute("aria-pressed")).toBe("true");
@@ -78,7 +76,7 @@ describe("CoinTable", () => {
     // The coin: two faces and a reeded edge of stacked discs.
     expect(document.querySelectorAll('.table-coin [data-c="face"]')).toHaveLength(2);
     expect(document.querySelectorAll('.table-coin [data-c="edge"]')).toHaveLength(12);
-    expect(screen.getByText("No flips yet")).toBeDefined();
+    expect(screen.getByText("None yet")).toBeDefined();
   });
 
   it("moves your chip with the call, and locks the spots while a bet is out", () => {

@@ -21,15 +21,11 @@ export function SlotsRoom({ setup }: { setup: RoomSetup }) {
       room={room}
       frame={frame}
       slip={useSlotsSlip(room)}
-      title={t("head.title")}
-      lede={t("head.lede")}
-      table={
-        <SlotsTable
-          returnRate={frame.returnRate}
-          outcome={outcomeOf("slots", room.outcome)}
-          {...frame.tableProps}
-        />
-      }
+      rules={{
+        play: t("rules.play"),
+        pays: t("rules.pays", { rate: frame.houseEdgeRate, back: frame.returnRate })
+      }}
+      table={<SlotsTable outcome={outcomeOf("slots", room.outcome)} {...frame.tableProps} />}
     />
   );
 }

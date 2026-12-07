@@ -13,7 +13,6 @@ function props(overrides: Partial<Props> = {}): Props {
     risk: "medium",
     onRiskChange: vi.fn(),
     houseEdgeBps: 200,
-    houseEdgeRate: "2%",
     locked: false,
     phase: "idle",
     outcome: null,
@@ -113,7 +112,6 @@ describe("PlinkoTable", () => {
     expect(screen.getByText("Win chance").parentElement?.textContent).toContain("28.9%");
     expect(screen.getByText("Outer cups").parentElement?.textContent).toContain("8.10×");
     expect(screen.getByText("Middle cup").parentElement?.textContent).toContain("0.20×");
-    expect(screen.getByText(/less a 2% house edge/)).toBeDefined();
     // Eight rows of pins over nine cups, the outer pins making the triangle.
     expect(document.querySelectorAll('[data-b="cup"]')).toHaveLength(9);
     expect(document.querySelectorAll('[data-b="pin"]').length).toBeGreaterThan(36);

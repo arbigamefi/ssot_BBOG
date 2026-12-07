@@ -6,7 +6,7 @@ import { useKenoCopy } from "./keno-copy";
 import { MAX_PICKS, POOL } from "./keno-rules";
 
 /**
- * Keno's board, printed on the felt: fifteen numbers in three rows of five. A tap puts a chip on a
+ * Keno's board, printed on the felt: fifteen numbers in one row, or three of five on a narrow felt. A tap puts a chip on a
  * number or takes it off; a sixth pick is refused with a hint. Drawn numbers get a printed ring,
  * and the player's drawn numbers light with a red chip.
  */
@@ -41,7 +41,7 @@ export function KenoBoard({
     <div
       role="group"
       aria-labelledby={labelId}
-      className="grid grid-cols-5 gap-2 @max-[460px]/felt:gap-1.5"
+      className="grid grid-cols-15 gap-1.5 @max-[620px]/felt:grid-cols-5"
     >
       <span id={labelId} className="sr-only">
         {t("table.board")}

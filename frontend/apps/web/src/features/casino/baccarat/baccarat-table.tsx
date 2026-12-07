@@ -1,10 +1,11 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 
 import { figureOf, joined } from "../../../lib/amount";
-import { Felt, Figure, NetWin } from "../table/felt";
-import { SoundButton, useTableSound } from "../table/table-controls";
+import { Felt, Figure, LastResults } from "../table/felt";
+import { useSound } from "../table/sound";
 import { useHistory, useTable, type TableProps } from "../table/use-table";
 import { useBaccaratCopy } from "./baccarat-copy";
 import {
@@ -52,15 +53,15 @@ export function BaccaratTable({
   side: BaccaratSide;
   onSideChange: (side: BaccaratSide) => void;
 } & TableProps<BaccaratOutcome>) {
-  const { houseEdgeBps, houseEdgeRate, locked, outcome } = props;
+  const { houseEdgeBps, locked, outcome } = props;
   const copy = useBaccaratCopy();
   const { t } = copy;
+  const tt = useTranslations("casino.table");
   const betsId = React.useId();
-  const roadId = React.useId();
   const betsRef = React.useRef<HTMLDivElement>(null);
   const shoeRef = React.useRef<HTMLDivElement>(null);
   const paidRef = React.useRef<HTMLSpanElement>(null);
-  const sound = useTableSound();
+  const sound = useSound();
 
   const [view, setView] = React.useState<DealView>(EMPTY_VIEW);
   /** The hands of the bet on the felt, for their suits. */
@@ -158,7 +159,6 @@ export function BaccaratTable({
   const multiples = Object.fromEntries(
     SPOTS.map((spot) => [spot, houseEdgeBps != null ? sideMultiplier(spot, houseEdgeBps) : null])
   ) as Record<BaccaratSide, ReturnType<typeof sideMultiplier> | null>;
-  const size = "text-[30px] @max-[460px]/felt:text-[24px]";
 
   const road = [...history].reverse();
   const start = Math.max(0, (Math.ceil(road.length / ROAD_ROWS) - ROAD_COLS) * ROAD_ROWS);
@@ -167,82 +167,98 @@ export function BaccaratTable({
   return (
     <Felt
       table={table}
-      sound={sound}
       title={t("table.title")}
-      className="px-8 pt-[26px] pb-4 max-[720px]:px-3 max-[720px]:pt-[18px]"
-      hush="inset-0 [--hush-at:50%_38%] [--hush-size:54%_36%] @max-[460px]/felt:[--hush-size:80%_36%]"
-      rule={t("table.rule", { rate: houseEdgeRate })}
+      className="[--results:164px]"
+      hush="inset-0 [--hush-at:50%_52%] [--hush-size:54%_36%] @max-[460px]/felt:[--hush-size:80%_36%]"
+      wide
+      figures={
+        <>
+          <Figure label={tt("chance")} value={figureOf(sideChance(side))} suffix="%" />
+          <Figure label={tt("pays")} value={multiples[side]} suffix="×" />
+        </>
+      }
+      results={
+        <LastResults className="table-road">
+          {Array.from({ length: ROAD_ROWS * ROAD_COLS }, (_, k) => {
+            const bead = beads[k];
+            if (!bead) return <li key={`e${k}`} aria-hidden="true" data-side="none" />;
+            return (
+              <li
+                key={bead.id}
+                data-side={bead.side}
+                data-new={start + k === road.length - 1 || undefined}
+              >
+                <span aria-hidden="true">{t(`table.bead.${bead.side}`)}</span>
+                <span className="sr-only">{copy.side(bead.side)}</span>
+              </li>
+            );
+          })}
+        </LastResults>
+      }
+      stage={
+        <>
+          <div ref={shoeRef} aria-hidden="true" className="table-shoe">
+            <span />
+          </div>
+          <div
+            aria-hidden="true"
+            className="table-hands relative z-7"
+            data-tie={view.winner === "tie" || undefined}
+          >
+            {HANDS.map((hand) => {
+              const cards = view.cards[hand];
+              const total = view.totals[hand];
+              return (
+                <div
+                  key={hand}
+                  className="table-hand"
+                  data-side={hand}
+                  data-win={view.winner === hand || undefined}
+                  data-lose={
+                    (view.winner != null && view.winner !== hand && view.winner !== "tie") ||
+                    undefined
+                  }
+                >
+                  <p data-c="head">
+                    <span data-c="name">{t(`table.hand.${hand}`)}</span>
+                    <span data-c="total" data-on={total != null || undefined}>
+                      {total ?? "–"}
+                    </span>
+                  </p>
+                  <div data-c="cards">
+                    {SLOT_ORDER[hand].map((k) => {
+                      const card = cards[k];
+                      return (
+                        <span key={k} data-c="slot" data-k={k} data-filled={card ? "" : undefined}>
+                          {card ? (
+                            <PlayingCard
+                              key={card.key}
+                              rank={card.rank}
+                              suit={suitOfCard(card.key, hand, k)}
+                              up={card.up}
+                              gone={card.gone}
+                              delay={card.delay}
+                              shoe={shoeRef}
+                            />
+                          ) : null}
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      }
+      status={status}
       paidRef={paidRef}
     >
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex min-w-0 flex-wrap gap-x-7 gap-y-2 @max-[460px]/felt:gap-x-5 @max-[460px]/felt:gap-y-1">
-          <Figure
-            label={t("table.chance")}
-            value={figureOf(sideChance(side))}
-            suffix="%"
-            size={size}
-          />
-          <Figure label={t("table.pays")} value={multiples[side]} suffix="×" size={size} />
-        </div>
-        <div ref={shoeRef} aria-hidden="true" className="table-shoe">
-          <span />
-        </div>
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="table-hands relative z-7"
-        data-tie={view.winner === "tie" || undefined}
-      >
-        {HANDS.map((hand) => {
-          const cards = view.cards[hand];
-          const total = view.totals[hand];
-          return (
-            <div
-              key={hand}
-              className="table-hand"
-              data-side={hand}
-              data-win={view.winner === hand || undefined}
-              data-lose={
-                (view.winner != null && view.winner !== hand && view.winner !== "tie") || undefined
-              }
-            >
-              <p data-c="head">
-                <span data-c="name">{t(`table.hand.${hand}`)}</span>
-                <span data-c="total" data-on={total != null || undefined}>
-                  {total ?? "–"}
-                </span>
-              </p>
-              <div data-c="cards">
-                {SLOT_ORDER[hand].map((k) => {
-                  const card = cards[k];
-                  return (
-                    <span key={k} data-c="slot" data-k={k} data-filled={card ? "" : undefined}>
-                      {card ? (
-                        <PlayingCard
-                          key={card.key}
-                          rank={card.rank}
-                          suit={suitOfCard(card.key, hand, k)}
-                          up={card.up}
-                          gone={card.gone}
-                          delay={card.delay}
-                          shoe={shoeRef}
-                        />
-                      ) : null}
-                    </span>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
       <div
         ref={betsRef}
         role="group"
         aria-labelledby={betsId}
-        className="mt-4 grid grid-cols-[1fr_0.82fr_1fr] gap-3 @max-[460px]/felt:mt-3 @max-[460px]/felt:gap-2"
+        className="grid grid-cols-[1fr_0.82fr_1fr] gap-3 @max-[460px]/felt:gap-2"
       >
         <span id={betsId} className="sr-only">
           {t("table.bets")}
@@ -276,45 +292,6 @@ export function BaccaratTable({
             </button>
           );
         })}
-      </div>
-
-      <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-5 gap-y-3 @max-[460px]/felt:mt-3 @max-[460px]/felt:grid-cols-1">
-        <div className="grid min-w-0 gap-2 @max-[460px]/felt:hidden">
-          <NetWin table={table} className="text-[34px] @max-[620px]/felt:text-[28px]" />
-          <p
-            aria-hidden="true"
-            className="min-h-[1.45em] max-w-[24em] text-note leading-normal text-print-soft"
-          >
-            {status}
-          </p>
-        </div>
-        <div className="flex items-end gap-3 @max-[460px]/felt:items-center @max-[460px]/felt:justify-between">
-          <SoundButton
-            sound={sound}
-            compact="w-8 flex-none justify-center px-0! [&_[data-label]]:sr-only @max-[460px]/felt:size-[30px]"
-          />
-          <div>
-            <p id={roadId} className="sr-only">
-              {t("table.history")}
-            </p>
-            <ol aria-labelledby={roadId} className="table-road">
-              {Array.from({ length: ROAD_ROWS * ROAD_COLS }, (_, k) => {
-                const bead = beads[k];
-                if (!bead) return <li key={`e${k}`} aria-hidden="true" data-side="none" />;
-                return (
-                  <li
-                    key={bead.id}
-                    data-side={bead.side}
-                    data-new={start + k === road.length - 1 || undefined}
-                  >
-                    <span aria-hidden="true">{t(`table.bead.${bead.side}`)}</span>
-                    <span className="sr-only">{copy.side(bead.side)}</span>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </div>
       </div>
     </Felt>
   );

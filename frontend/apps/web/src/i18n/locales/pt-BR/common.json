@@ -1332,64 +1332,22 @@
         "off": "Som desligado"
       },
       "round": "Rodada {k} de {n}",
-      "switch": {
-        "label": "Trocar de mesa",
-        "all": "Todos os jogos"
-      }
-    },
-    "dice": {
-      "head": {
-        "title": "Dados",
-        "lede": "O Chainlink VRF sorteia um número de 1 a 100 e a bola para nele. Do seu lado da linha, você ganha."
-      },
-      "table": {
-        "title": "A mesa",
-        "chance": "Chance de ganhar",
-        "pays": "Paga",
-        "line": "Linha",
-        "valueText": "Ganha de {from} a {to}. Chance de {chance}%, paga {pays} vezes a aposta.",
-        "side": "Lado",
-        "under": "Abaixo",
-        "over": "Acima",
-        "range": "{from} a {to}",
-        "rule": "Paga 100 ÷ os números vencedores, menos {rate} de vantagem da casa. A bola para no número que o Chainlink VRF sorteia.",
-        "status": {
-          "ready": "Arraste a linha e escolha um lado.",
-          "waiting": "Aguardando o número aleatório. A bola rola até ele chegar."
-        }
-      },
-      "slip": {
-        "game": "Dados, ganha de {from} a {to}"
-      },
-      "receipt": {
-        "rolled": "Saiu {rolls}.",
-        "rolledRounds": "Saiu {rolls}. {won} de {count} ganharam."
-      },
-      "receipts": {
-        "title": "Últimos recibos de dados",
-        "lede": "Apostas reais, ganhos e perdas. Cada uma abre seu recibo público.",
-        "ledeTestnet": "Apostas reais na rede de teste {chain}, ganhos e perdas. Cada uma abre seu recibo público.",
-        "bet": "Aposta {id}",
-        "desc": "Ganha de {from} a {to}{count, plural, =1 {} other {, # rodadas}}. Saiu {rolls}. {date}",
-        "net": "líquido",
-        "loading": "Lendo os últimos recibos…",
-        "error": "Não foi possível ler os últimos recibos. Todo recibo fica on-chain; tente de novo em um minuto.",
-        "empty": "Nenhuma aposta de dados foi liquidada ainda. A primeira aparece aqui."
+      "chance": "Chance de ganhar",
+      "pays": "Paga",
+      "results": "Últimos resultados",
+      "noResults": "Nenhum ainda",
+      "bar": {
+        "games": "Jogos",
+        "rules": "Regras"
       },
       "rules": {
-        "title": "Como os Dados pagam",
-        "lede": "O jogo inteiro é um contrato público. Veja o que ele faz, linha por linha.",
-        "roll": {
-          "title": "O sorteio",
-          "body": "O Chainlink VRF envia um número aleatório para cada aposta. O contrato o transforma em um número de 1 a 100 para cada rodada, então ninguém pode escolher nem sortear de novo."
+        "title": "Regras: {game}",
+        "close": "Fechar as regras",
+        "play": {
+          "title": "Como jogar"
         },
-        "line": {
-          "title": "Sua linha",
-          "body": "Abaixo ganha na sua linha ou em qualquer número abaixo dela. Acima ganha em qualquer número acima dela. Sua chance de ganhar vai de 2% a 97%; acima disso, um ganho não pagaria mais do que a aposta."
-        },
-        "payout": {
-          "title": "O pagamento",
-          "body": "Um ganho paga sua aposta vezes 100, dividido pela sua chance de ganhar, menos uma vantagem da casa de {rate} tirada desse pagamento. Com 50% de chance, isso dá {pays} vezes a aposta. Com várias rodadas, o pagamento de cada rodada vencedora é arredondado para baixo e a vantagem da casa é descontada uma vez, do total."
+        "pays": {
+          "title": "Quanto paga"
         },
         "limits": {
           "title": "Limites",
@@ -1406,26 +1364,57 @@
         "contract": "Ler o contrato",
         "hours": "{count, plural, one {uma hora} other {# horas}}",
         "minutes": "{count, plural, one {# minuto} other {# minutos}}"
+      },
+      "receipts": {
+        "title": "Últimos recibos",
+        "lede": "Apostas reais, ganhos e perdas. Cada uma abre seu recibo público.",
+        "ledeTestnet": "Apostas reais na rede de teste {chain}, ganhos e perdas. Cada uma abre seu recibo público.",
+        "bet": "Aposta {id}",
+        "net": "líquido",
+        "loading": "Lendo os últimos recibos…",
+        "error": "Não foi possível ler os últimos recibos. Todo recibo fica on-chain; tente de novo em um minuto.",
+        "empty": "Nenhuma aposta foi liquidada aqui ainda. A primeira aparece aqui."
+      }
+    },
+    "dice": {
+      "rules": {
+        "play": "O Chainlink VRF sorteia um número de 1 a 100 e a bola para nele. Do seu lado da linha, você ganha. Abaixo ganha na sua linha ou em qualquer número abaixo dela. Acima ganha em qualquer número acima dela. Sua chance de ganhar vai de 2% a 97%; acima disso, um ganho não pagaria mais do que a aposta.",
+        "pays": "Um ganho paga sua aposta vezes 100, dividido pela sua chance de ganhar, menos uma vantagem da casa de {rate} tirada desse pagamento. Com 50% de chance, isso dá {pays} vezes a aposta. Com várias rodadas, o pagamento de cada rodada vencedora é arredondado para baixo e a vantagem da casa é descontada uma vez, do total."
+      },
+      "table": {
+        "title": "A mesa",
+        "line": "Linha",
+        "valueText": "Ganha de {from} a {to}. Chance de {chance}%, paga {pays} vezes a aposta.",
+        "side": "Lado",
+        "under": "Abaixo",
+        "over": "Acima",
+        "range": "{from} a {to}",
+        "status": {
+          "ready": "Arraste a linha e escolha um lado.",
+          "waiting": "Aguardando o número aleatório. A bola rola até ele chegar."
+        }
+      },
+      "slip": {
+        "game": "Dados, ganha de {from} a {to}"
+      },
+      "receipt": {
+        "rolled": "Saiu {rolls}.",
+        "rolledRounds": "Saiu {rolls}. {won} de {count} ganharam."
       }
     },
     "roulette": {
-      "head": {
-        "title": "Roleta",
-        "lede": "O Chainlink VRF sorteia um número de 0 a 36 e a bola cai na casa dele. Qualquer número sob as suas fichas ganha."
+      "rules": {
+        "play": "O Chainlink VRF sorteia um número de 0 a 36 e a bola cai na casa dele. Qualquer número sob as suas fichas ganha.",
+        "pays": "Uma aposta cobre todos os números sob as suas fichas. Qualquer um deles paga 37 ÷ os números cobertos, menos {rate} de vantagem da casa."
       },
       "table": {
         "title": "A mesa",
         "covered": "Números",
-        "chance": "Chance de ganhar",
-        "pays": "Paga",
-        "history": "Últimos resultados",
-        "noHistory": "Nenhum giro ainda",
         "clear": "Tirar fichas",
         "board": "Pano de apostas",
         "call": "Apostas encerradas",
         "column": "Coluna",
         "columnShort": "Col",
-        "rule": "Uma aposta cobre todos os números sob as suas fichas. Qualquer um deles paga 37 ÷ os números cobertos, menos {rate} de vantagem da casa.",
         "status": {
           "ready": "Coloque fichas no pano e faça a aposta.",
           "all": "Suas fichas cobrem todos os números. Tire uma para apostar.",
@@ -1487,20 +1476,16 @@
       }
     },
     "slots": {
-      "head": {
-        "title": "Caça-níqueis",
-        "lede": "O Chainlink VRF sorteia um símbolo para cada um dos três rolos, e eles param nele, da esquerda para a direita. Três iguais pagam; três setes pagam mais."
+      "rules": {
+        "play": "O Chainlink VRF sorteia um símbolo para cada um dos três rolos, e eles param nele, da esquerda para a direita. Três iguais pagam; três setes pagam mais.",
+        "pays": "Cada rolo para num símbolo sorteado pelo Chainlink VRF, todos com a mesma chance. Os pagamentos incluem a sua aposta, menos uma vantagem da casa de {rate}: em média voltam {back} do que é apostado."
       },
       "table": {
         "title": "A máquina",
         "top": "Prêmio máximo",
-        "chance": "Chance de ganhar",
-        "history": "Últimos resultados",
-        "noHistory": "Nenhum giro ainda",
         "paytable": "Quanto paga cada linha",
         "any": "A",
         "odds": "{count} em {total}",
-        "rule": "Cada rolo para num símbolo sorteado pelo Chainlink VRF, todos com a mesma chance. Os pagamentos incluem a sua aposta, menos uma vantagem da casa de {rate}: em média voltam {back} do que é apostado.",
         "lines": {
           "jackpot": "Três setes",
           "three": "Outros três iguais",
@@ -1538,20 +1523,17 @@
       }
     },
     "keno": {
-      "head": {
-        "title": "Keno",
-        "lede": "Escolha de 1 a 5 números. O Chainlink VRF sorteia 5 das 15 bolas; quanto mais das suas saírem, mais você recebe."
+      "rules": {
+        "play": "Escolha de 1 a 5 números. O Chainlink VRF sorteia 5 das 15 bolas; quanto mais das suas saírem, mais você recebe.",
+        "pays": "Saem 5 das 15 bolas. Todo número de acertos paga algo; um pagamento esmaecido devolve menos que a aposta. Os pagamentos incluem a sua aposta e são por rodada, menos {rate} de vantagem da casa."
       },
       "table": {
         "title": "A mesa",
         "picked": "Escolhidos",
-        "chance": "Chance de ganhar",
         "top": "Paga se acertar tudo",
         "board": "Seus números, até 5",
         "spotPicked": "{n}, escolhido",
         "clear": "Limpar números",
-        "history": "Últimos resultados",
-        "noHistory": "Nenhum sorteio ainda",
         "paystrip": "Quanto paga cada número de acertos",
         "rows": {
           "hits": "Acertos",
@@ -1560,7 +1542,6 @@
         },
         "percent": "{value}%",
         "oneIn": "1 em {n}",
-        "rule": "Saem 5 das 15 bolas. Todo número de acertos paga algo; um pagamento esmaecido devolve menos que a aposta. Os pagamentos incluem a sua aposta e são por rodada, menos {rate} de vantagem da casa.",
         "status": {
           "ready": "Escolha de 1 a 5 números e faça a aposta no boletim.",
           "waiting": "Aguardando o número aleatório. As bolas giram até ele chegar.",
@@ -1587,13 +1568,12 @@
       }
     },
     "plinko": {
-      "head": {
-        "title": "Plinko",
-        "lede": "O Chainlink VRF decide cada quique: oito esquerdas ou direitas justas. A bola paga o que diz o seu copo; quanto mais para fora, mais."
+      "rules": {
+        "play": "O Chainlink VRF decide cada quique: oito esquerdas ou direitas justas. A bola paga o que diz o seu copo; quanto mais para fora, mais.",
+        "pays": "Cada quique é uma esquerda ou direita justa do Chainlink VRF. O risco muda quanto os copos pagam, nunca para onde a bola vai: em todos os níveis os seis copos externos ganham. Os pagamentos incluem a sua aposta e são por bola, menos {rate} de vantagem da casa."
       },
       "table": {
         "title": "A mesa",
-        "chance": "Chance de ganhar",
         "outer": "Copos externos",
         "middle": "Copo do meio",
         "risk": "Risco",
@@ -1605,9 +1585,6 @@
         "riskLabel": "Risco {name}",
         "cups": "Quanto paga cada copo e com que frequência a bola cai nele",
         "percent": "{value}%",
-        "history": "Últimos resultados",
-        "noHistory": "Nenhuma queda ainda",
-        "rule": "Cada quique é uma esquerda ou direita justa do Chainlink VRF. O risco muda quanto os copos pagam, nunca para onde a bola vai: em todos os níveis os seis copos externos ganham. Os pagamentos incluem a sua aposta e são por bola, menos {rate} de vantagem da casa.",
         "status": {
           "ready": "Escolha um risco e faça a aposta no boletim.",
           "waiting": "Aguardando o número aleatório. A bola balança no berço até ele chegar.",
@@ -1631,14 +1608,12 @@
       }
     },
     "coin": {
-      "head": {
-        "title": "Cara ou Coroa",
-        "lede": "Escolha cara ou coroa. A Chainlink VRF joga a moeda; se cair no lado que você escolheu, você recebe 1,96 vez a sua aposta."
+      "rules": {
+        "play": "Escolha cara ou coroa. A Chainlink VRF joga a moeda; se cair no lado que você escolheu, você ganha.",
+        "pays": "A moeda é justa: a Chainlink VRF escolhe cada lado metade das vezes. Acertar paga o dobro da aposta, menos uma vantagem da casa de {rate}."
       },
       "table": {
         "title": "A mesa",
-        "chance": "Chance de ganhar",
-        "pays": "Acertar paga",
         "call": "Sua escolha",
         "face": {
           "heads": "Cara",
@@ -1646,11 +1621,8 @@
         },
         "spot": "Paga {m}×",
         "spotLabel": "{face}, paga {m} vezes a aposta",
-        "history": "Últimos resultados",
-        "noHistory": "Nenhuma jogada ainda",
         "tile": "{face}",
         "tileMatch": "{face}, você acertou",
-        "rule": "A moeda é justa: a Chainlink VRF escolhe cada lado metade das vezes. Acertar paga o dobro da aposta, menos uma vantagem da casa de {rate}.",
         "status": {
           "ready": "Coloque sua ficha em cara ou coroa e faça a aposta no boletim.",
           "waiting": "Aguardando o número aleatório. A moeda gira até ele chegar.",
@@ -1668,14 +1640,12 @@
       }
     },
     "baccarat": {
-      "head": {
-        "title": "Bacará",
-        "lede": "Aposte no Jogador, na Banca ou no empate. O Chainlink VRF tira cada carta; vence a mão mais perto de nove."
+      "rules": {
+        "play": "Aposte no Jogador, na Banca ou no empate. O Chainlink VRF tira cada carta; vence a mão mais perto de nove.",
+        "pays": "Cada carta é um sorteio novo do Chainlink VRF; os naipes são só para mostrar. Ás vale 1, dez e figuras valem 0, e só conta o último dígito do total. No empate, só ganha a aposta em Empate; as apostas no Jogador e na Banca perdem. Ao reproduzir a mão, o quinto sorteio fica reservado ao Jogador e o sexto à Banca, mesmo que o Jogador não compre carta. Os pagamentos já descontam a vantagem da casa de {rate}."
       },
       "table": {
         "title": "A mesa",
-        "chance": "Chance de ganhar",
-        "pays": "Uma vitória paga",
         "bets": "Sua aposta",
         "side": {
           "player": "Jogador",
@@ -1693,8 +1663,6 @@
         },
         "spot": "Paga {m}×",
         "spotLabel": "{side}, paga {m} vezes a aposta, vence {chance}% das mãos",
-        "history": "Últimos resultados",
-        "rule": "Cada carta é um sorteio novo do Chainlink VRF; os naipes são só para mostrar. Ás vale 1, dez e figuras valem 0, e só conta o último dígito do total. No empate, só ganha a aposta em Empate; as apostas no Jogador e na Banca perdem. Ao reproduzir a mão, o quinto sorteio fica reservado ao Jogador e o sexto à Banca, mesmo que o Jogador não compre carta. Os pagamentos já descontam a vantagem da casa de {rate}.",
         "status": {
           "ready": "Coloque sua ficha no Jogador, na Banca ou no Empate e faça a aposta no boletim.",
           "waiting": "As cartas são dadas viradas para baixo. Elas viram quando o número aleatório chegar.",
@@ -1716,15 +1684,12 @@
       }
     },
     "sicBo": {
-      "head": {
-        "title": "Sic Bo",
-        "lede": "Três dados sob uma cúpula de vidro. Escolha uma área da mesa; o Chainlink VRF lança os dados, e toda área que eles acertam se acende."
+      "rules": {
+        "play": "Três dados sob uma cúpula de vidro. Escolha uma área da mesa; o Chainlink VRF lança os dados, e toda área que eles acertam se acende.",
+        "pays": "Três dados justos do Chainlink VRF. Pequeno e Grande perdem com qualquer trinca. Uma face paga por cada dado que a mostrar: {one}× por um, {two}× por dois, {three}× por três. Os pagamentos já descontam a vantagem da casa de {rate}."
       },
       "table": {
         "title": "A mesa",
-        "yourBet": "Sua aposta",
-        "chance": "Chance de ganhar",
-        "pays": "Uma vitória paga",
         "eachDie": "{m}× por dado",
         "layout": "A mesa: escolha uma área",
         "area": "{kind, select, small {Pequeno} big {Grande} anyTriple {Qualquer trinca} specificTriple {Trinca de {value}} specificDouble {Par de {value}} total {Total {value}} singleFace {Face {value}} other {}}",
@@ -1738,16 +1703,13 @@
         "dice": "{a}, {b}, {c}",
         "total": "Total {total}",
         "roll": "Jogada {k} de {n}",
-        "history": "Últimos resultados",
-        "noHistory": "Nenhuma jogada ainda",
         "tile": "Saiu {dice}",
         "tilePaid": "Saiu {dice}, pagou",
         "status": {
           "ready": "Coloque sua ficha em uma área da mesa e faça a aposta no boletim.",
           "waiting": "A cúpula está sendo agitada. Os dados param quando o número aleatório chegar.",
           "falling": "O número aleatório chegou. Os dados param e a cúpula se levanta."
-        },
-        "rule": "Três dados justos do Chainlink VRF. Pequeno e Grande perdem com qualquer trinca. Uma face paga por cada dado que a mostrar: {one}× por um, {two}× por dois, {three}× por três. Os pagamentos já descontam a vantagem da casa de {rate}."
+        }
       },
       "slip": {
         "game": "Sic Bo, {area}",
@@ -1865,8 +1827,6 @@
       "casino": "Ir ao cassino",
       "retry": "Tentar de novo",
       "activity": "Abrir na sua atividade",
-      "copy": "Copiar link",
-      "copied": "Link copiado.",
       "testnet": "Recibo da rede de teste {chain}. Fundos de teste não têm valor.",
       "loading": "Imprimindo o recibo…",
       "details": {
@@ -1894,6 +1854,14 @@
           "protocol": "Taxa do protocolo"
         }
       }
+    },
+    "onChain": "Prova on-chain",
+    "share": {
+      "label": "Compartilhar recibo",
+      "copied": "Link copiado.",
+      "copiedOwn": "Link copiado. Ele leva o endereço da sua carteira como quem indicou.",
+      "sharedOwn": "O link leva o endereço da sua carteira como quem indicou.",
+      "failed": "Não foi possível copiar o link."
     }
   },
   "portfolio": {

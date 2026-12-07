@@ -298,10 +298,24 @@ describe("DiceReceipt", () => {
     expect(receipt.getAllByText("Paid to wallet")).toHaveLength(2);
     expect(receipt.getByText("House edge, 2%")).toBeDefined();
     expect(receipt.getByText("0.825263")).toBeDefined();
-    expect(receipt.getByRole("link", { name: "Open this receipt" }).getAttribute("href")).toBe(
+    expect(receipt.getByRole("link", { name: "On-chain proof" }).getAttribute("href")).toBe(
       "/casino/receipt/84532/5?hub=0x00000000000000000000000000000000000000aa"
     );
     expect(screen.getByText("Rolled 67. Net result +0.025263 USDC.")).toBeDefined();
+  });
+
+  it("shares your own receipt with you as the referrer", async () => {
+    const writeText = vi.fn(async () => {});
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+    const account = "0x5Ea1000000000000000000000000000000007C04";
+    renderSlip({ ...settled, account } as never);
+    const [button] = screen.getAllByRole("button", { name: "Share receipt" });
+    fireEvent.click(button!);
+    vi.unstubAllGlobals();
+    await vi.waitFor(() => expect(writeText).toHaveBeenCalled());
+    expect(writeText).toHaveBeenCalledWith(
+      expect.stringMatching(/\/casino\/receipt\/84532\/5\?hub=0x0+aa&ref=0x5ea1/i)
+    );
   });
 
   it("waits for the ball to stop before it prints", () => {

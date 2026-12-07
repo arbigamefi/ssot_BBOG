@@ -1,12 +1,13 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "next-intl";
 import type { PlinkoRisk } from "@ssot/ssot/encoding";
 
 import { figureOf } from "../../../lib/amount";
 import type { OutcomeOf } from "../room/outcome";
-import { Felt, Figure, figureLabel, NetWin } from "../table/felt";
-import { SoundButton, useTableSound } from "../table/table-controls";
+import { Felt, Figure, LastResults } from "../table/felt";
+import { useSound } from "../table/sound";
 import { useHistory, useTable, type TableProps } from "../table/use-table";
 import { createDropMotion, type DropMotion } from "./drop-motion";
 import { drawBoard, flashPin, PlinkoBoard, type BoardRefs } from "./plinko-board";
@@ -34,15 +35,15 @@ export function PlinkoTable({
   risk: PlinkoRisk;
   onRiskChange: (risk: PlinkoRisk) => void;
 } & TableProps<PlinkoOutcome>) {
-  const { houseEdgeBps, houseEdgeRate, locked } = props;
+  const { houseEdgeBps, locked } = props;
   const copy = usePlinkoCopy();
   const { t } = copy;
+  const tt = useTranslations("casino.table");
   const riskId = React.useId();
-  const historyId = React.useId();
   const cupsRef = React.useRef<HTMLDivElement>(null);
   const boardRefs = React.useRef<BoardRefs>({ svg: null, balls: [], traces: [] });
   const paidRef = React.useRef<HTMLSpanElement>(null);
-  const sound = useTableSound();
+  const sound = useSound();
 
   const [balls, setBalls] = React.useState(1);
   const [counts, setCounts] = React.useState<readonly number[]>(NO_COUNTS);
@@ -141,57 +142,42 @@ export function PlinkoTable({
             : t("table.status.ready");
   const pays = (cup: number) =>
     houseEdgeBps != null ? cupMultiplier(risk, cup, houseEdgeBps) : null;
-  const size = "text-[24px] @max-[620px]/felt:text-[26px] @max-[460px]/felt:text-[22px]";
 
   return (
     <Felt
       table={table}
-      sound={sound}
       title={t("table.title")}
-      className="px-8 pt-7 pb-4 max-[720px]:px-3 max-[720px]:pt-[18px]"
-      hush="inset-0 [--hush-at:34%_46%] [--hush-size:44%_52%] @max-[620px]/felt:[--hush-at:50%_52%] @max-[620px]/felt:[--hush-size:70%_40%]"
-      rule={t("table.rule", { rate: houseEdgeRate })}
-      paidRef={paidRef}
-    >
-      <div className="grid grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] items-start gap-x-[22px] gap-y-4 [grid-template-areas:'board_head'_'board_foot'] @max-[620px]/felt:grid-cols-1 @max-[620px]/felt:gap-3.5 @max-[620px]/felt:[grid-template-areas:'head'_'board'_'foot']">
-        <div className="grid min-w-0 gap-4 [grid-area:head] @max-[460px]/felt:gap-2.5">
-          <div className="grid grid-cols-[auto_auto] justify-start gap-x-4 gap-y-2.5 @max-[620px]/felt:flex @max-[620px]/felt:flex-wrap @max-[620px]/felt:gap-x-6 @max-[620px]/felt:gap-y-1.5 @max-[460px]/felt:flex-nowrap @max-[460px]/felt:gap-x-[18px]">
-            <Figure
-              label={t("table.chance")}
-              value={houseEdgeBps != null ? figureOf(plinkoChance(risk, houseEdgeBps)) : null}
-              suffix="%"
-              size={size}
-              className="col-span-full gap-2 @max-[460px]/felt:gap-1"
-            />
-            <Figure label={t("table.outer")} value={pays(0)} suffix="×" size={size} />
-            <Figure label={t("table.middle")} value={pays(CUPS >> 1)} suffix="×" size={size} />
-          </div>
-          <div
-            role="group"
-            aria-labelledby={riskId}
-            className="grid gap-2 @max-[460px]/felt:grid-cols-[auto_minmax(0,1fr)] @max-[460px]/felt:items-center @max-[460px]/felt:gap-2.5"
-          >
-            <p id={riskId} className={figureLabel}>
-              {t("table.risk")}
-            </p>
-            <div className="table-tabs">
-              {RISKS.map((level) => (
-                <button
-                  key={level}
-                  type="button"
-                  aria-pressed={level === risk}
-                  aria-label={t("table.riskLabel", { name: t(`table.riskName.${level}`) })}
-                  disabled={locked}
-                  onClick={() => chooseRisk(level)}
-                >
-                  {t(`table.riskName.${level}`)}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="relative z-7 min-w-0 [grid-area:board] @max-[620px]/felt:w-full @max-[620px]/felt:max-w-[440px] @max-[620px]/felt:justify-self-center">
+      className="[--stage:400px]"
+      hush="inset-0 [--hush-at:50%_42%] [--hush-size:44%_52%] @max-[620px]/felt:[--hush-at:50%_46%] @max-[620px]/felt:[--hush-size:70%_40%]"
+      figures={
+        <>
+          <Figure
+            label={tt("chance")}
+            value={houseEdgeBps != null ? figureOf(plinkoChance(risk, houseEdgeBps)) : null}
+            suffix="%"
+          />
+          <Figure label={t("table.outer")} value={pays(0)} suffix="×" />
+          <Figure label={t("table.middle")} value={pays(CUPS >> 1)} suffix="×" />
+        </>
+      }
+      results={
+        <LastResults>
+          {history.map((item, index) => (
+            <li key={item.id} className="flex">
+              <span
+                data-paid={item.paid || undefined}
+                data-latest={index === 0 || undefined}
+                className="table-result min-w-11 px-[7px]"
+              >
+                <span className="sr-only">{t("table.tileLabel", { m: item.multiple })}</span>
+                <span aria-hidden="true">{t("table.tile", { m: item.multiple })}</span>
+              </span>
+            </li>
+          ))}
+        </LastResults>
+      }
+      stage={
+        <div className="relative z-7">
           <div className="table-well">
             <PlinkoBoard
               refs={boardRefs}
@@ -212,54 +198,31 @@ export function PlinkoTable({
             />
           </div>
         </div>
-
-        <div className="grid min-w-0 gap-2.5 [grid-area:foot]">
-          <NetWin
-            table={table}
-            className="text-[34px] @max-[620px]/felt:text-[28px] @max-[460px]/felt:hidden"
-          />
-          <p
-            aria-hidden="true"
-            className="min-h-[1.45em] max-w-[22em] text-note leading-normal text-print-soft @max-[460px]/felt:hidden"
-          >
-            {status}
-          </p>
-          <div className="flex min-w-0 items-center gap-2.5">
-            <SoundButton
-              sound={sound}
-              compact="w-8 flex-none justify-center px-0! [&_[data-label]]:sr-only @max-[460px]/felt:size-[30px]"
-            />
-            <div className="min-w-0">
-              <p id={historyId} className="sr-only">
-                {t("table.history")}
-              </p>
-              <ol
-                aria-labelledby={historyId}
-                className="m-0 flex max-h-[30px] list-none flex-wrap gap-x-1.5 gap-y-2 overflow-hidden p-0"
-              >
-                {history.length === 0 ? (
-                  <li className="text-note whitespace-nowrap text-print-soft">
-                    {t("table.noHistory")}
-                  </li>
-                ) : (
-                  history.map((item, index) => (
-                    <li key={item.id} className="flex">
-                      <span
-                        data-paid={item.paid || undefined}
-                        data-latest={index === 0 || undefined}
-                        className="table-result min-w-11 px-[7px]"
-                      >
-                        <span className="sr-only">
-                          {t("table.tileLabel", { m: item.multiple })}
-                        </span>
-                        <span aria-hidden="true">{t("table.tile", { m: item.multiple })}</span>
-                      </span>
-                    </li>
-                  ))
-                )}
-              </ol>
-            </div>
-          </div>
+      }
+      status={status}
+      paidRef={paidRef}
+    >
+      <div
+        role="group"
+        aria-labelledby={riskId}
+        className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4"
+      >
+        <span id={riskId} className="text-note text-print-soft">
+          {t("table.risk")}
+        </span>
+        <div className="table-tabs">
+          {RISKS.map((level) => (
+            <button
+              key={level}
+              type="button"
+              aria-pressed={level === risk}
+              aria-label={t("table.riskLabel", { name: t(`table.riskName.${level}`) })}
+              disabled={locked}
+              onClick={() => chooseRisk(level)}
+            >
+              {t(`table.riskName.${level}`)}
+            </button>
+          ))}
         </div>
       </div>
     </Felt>

@@ -146,34 +146,6 @@
   box-shadow: 0 -14px 34px hsl(var(--table-shade) / 0.5);
 }
 
-/* A table seen from across the floor: its rail and felt, and its lamp lit where you are. */
-@utility table-mini {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  padding: 3px 5px;
-  border: 3px solid transparent;
-  border-radius: 14px;
-  background:
-    radial-gradient(120% 90% at 50% 0%, hsl(var(--felt)) 0%, hsl(var(--felt-edge)) 100%) padding-box,
-    linear-gradient(hsl(var(--rail-hi)), hsl(var(--rail)) 26%, hsl(var(--rail-lo))) border-box;
-  box-shadow: 0 0 0 1px hsl(var(--table-sheen) / 0.07);
-  filter: brightness(0.86);
-  transition: filter 0.2s ease-out;
-  :where(a:hover, a:focus-visible) & {
-    filter: none;
-  }
-  :where(a[aria-current]) & {
-    background:
-      radial-gradient(90% 100% at 50% 0%, hsl(var(--lamp) / 0.34), transparent) padding-box,
-      radial-gradient(120% 90% at 50% 0%, hsl(var(--felt)) 0%, hsl(var(--felt-edge)) 100%)
-        padding-box,
-      linear-gradient(hsl(var(--rail-hi)), hsl(var(--rail)) 26%, hsl(var(--rail-lo))) border-box;
-    box-shadow: 0 0 0 2px hsl(var(--paper));
-    filter: none;
-  }
-}
-
 @keyframes print-glow {
   0% {
     filter: none;

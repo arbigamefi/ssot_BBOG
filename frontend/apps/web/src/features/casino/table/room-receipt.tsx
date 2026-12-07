@@ -9,6 +9,7 @@ import { PrintedFigure } from "../../../components/printed-figure";
 import { PrintedReceipt } from "../../receipt/printed-receipt";
 import { joined } from "../../../lib/amount";
 import { receiptFromResult } from "../../receipt/receipt";
+import { ShareReceipt } from "../../share/share-receipt";
 import type { Room } from "../room/use-game-room";
 import type { CasinoRoundResult } from "../room/use-result";
 import { SheetHead, type SlipSheet } from "./sheet-head";
@@ -32,8 +33,7 @@ export type ReceiptGame = {
 
 /**
  * The settled slip, printed out of the slot once the ball has stopped: the rolls, the stamp and
- * the exact amounts, torn along its lower edge. "Bet again" and "Change bet" tear it away; the
- * receipt stays on its public page. A closed phone sheet shows the roll, the net result and the
+ * the exact amounts, torn along its lower edge; its proof is on its public page. "Bet again" and "Change bet" tear it away. A closed phone sheet shows the roll, the net result and the
  * two actions.
  */
 export function RoomReceipt({
@@ -63,6 +63,7 @@ export function RoomReceipt({
     decimals,
     gameHub: room.release.contracts.gameHub
   });
+  const shared = { href: receipt.href, player: room.account };
   const rolled = game.rolled?.text ?? null;
   const net = `${receipt.net.sign}${joined(receipt.net)}`;
   const announcement = t("announce", { rolled: rolled ?? "", net, symbol });
@@ -84,7 +85,12 @@ export function RoomReceipt({
       symbol={symbol}
       houseEdgeRate={houseEdgeRate}
       head={
-        <SheetHead sheet={sheet} title={rolled ?? game.line} display={game.rolled?.print}>
+        <SheetHead
+          sheet={sheet}
+          title={rolled ?? game.line}
+          display={game.rolled?.print}
+          action={<ShareReceipt {...shared} icon className="-mr-2.5 -ml-1" />}
+        >
           <PrintedFigure value={receipt.net} className="text-[22px] leading-none" />
         </SheetHead>
       }
@@ -111,10 +117,12 @@ export function RoomReceipt({
       }`}
       contentClassName={SHEET_FULL}
       stampClassName="top-16 right-4 size-[84px] max-[720px]:top-[118px] max-[720px]:size-[76px] max-[720px]:[animation-delay:0.15s]"
+      share={<ShareReceipt {...shared} />}
+      proof={null}
       links={
-        <p className="mt-4 text-note">
+        <p className="mt-3 text-note">
           <Link href={receipt.href} className={LINK}>
-            {tReceipt("open")}
+            {tReceipt("onChain")}
           </Link>
         </p>
       }

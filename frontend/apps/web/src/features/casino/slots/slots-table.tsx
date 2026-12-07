@@ -5,8 +5,8 @@ import { useTranslations } from "next-intl";
 
 import { figureOf } from "../../../lib/amount";
 import type { OutcomeOf } from "../room/outcome";
-import { Felt, Figure, NetWin } from "../table/felt";
-import { SoundButton, useTableSound } from "../table/table-controls";
+import { Felt, Figure, LastResults } from "../table/felt";
+import { useSound } from "../table/sound";
 import { useHistory, useTable, type TableProps } from "../table/use-table";
 import { createReelMotion, type ReelMotion } from "./reel-motion";
 import { SlotTrio, spinsOf, useSlotsCopy, type Spin } from "./slots-copy";
@@ -37,23 +37,16 @@ const marksFor = (symbols: readonly number[]): Marks => {
  * arrives, then stop on its symbols, left to right (reel-motion.ts). A net win is paid on the pay
  * table.
  */
-export function SlotsTable({
-  returnRate,
-  ...props
-}: {
-  /** What comes back on average, 98% at a 2% edge. */
-  returnRate: string;
-} & TableProps<SlotsOutcome>) {
-  const { houseEdgeBps, houseEdgeRate, locked } = props;
+export function SlotsTable(props: TableProps<SlotsOutcome>) {
+  const { houseEdgeBps, locked } = props;
   const copy = useSlotsCopy();
   const { t } = copy;
   const tt = useTranslations("casino.table");
-  const historyId = React.useId();
   const blurId = `reel-blur${React.useId().replace(/:/g, "")}`;
   const tableRef = React.useRef<HTMLDivElement>(null);
   const stripRefs = React.useRef<Array<HTMLDivElement | null>>([]);
   const paidRef = React.useRef<HTMLSpanElement>(null);
-  const sound = useTableSound();
+  const sound = useSound();
 
   const [marks, setMarks] = React.useState<Marks>(NO_MARKS);
   const [landed, setLanded] = React.useState<Spin[]>([]);
@@ -115,87 +108,48 @@ export function SlotsTable({
         : locked
           ? ""
           : t("table.status.ready");
-  const size = "text-[32px] @max-[460px]/felt:text-[24px]";
 
   return (
     <Felt
       table={table}
-      sound={sound}
       title={t("table.title")}
-      className="px-8 pt-[18px] pb-4 max-[720px]:px-3"
-      hush="inset-0 [--hush-at:36%_30%] [--hush-size:clamp(240px,44cqi,380px)_clamp(150px,28cqi,250px)] @max-[620px]/felt:[--hush-at:50%_42%]"
-      rule={t("table.rule", { rate: houseEdgeRate, back: returnRate })}
-      paidRef={paidRef}
-      paidFrom="end"
-    >
-      <div className="grid grid-cols-[minmax(0,1fr)_224px] items-center gap-x-7 gap-y-5 @max-[620px]/felt:grid-cols-1 @max-[620px]/felt:gap-y-3">
+      className="[--stage:400px]"
+      hush="inset-0 [--hush-at:50%_32%] [--hush-size:clamp(240px,44cqi,380px)_clamp(150px,28cqi,250px)] @max-[620px]/felt:[--hush-at:50%_42%]"
+      figures={
+        <>
+          <Figure label={tt("chance")} value={figureOf(slotsChance())} suffix="%" />
+          <Figure
+            label={t("table.top")}
+            value={houseEdgeBps == null ? null : lineMultiplier(64, houseEdgeBps)}
+            suffix="×"
+          />
+        </>
+      }
+      results={
+        <LastResults>
+          {history.map((spin, index) => (
+            <li key={spin.id} className="flex">
+              <SlotTrio
+                symbols={spin.symbols}
+                paid={spin.paid}
+                latest={index === 0}
+                words={copy.words(spin.symbols)}
+              />
+            </li>
+          ))}
+        </LastResults>
+      }
+      stage={
         <SlotsMachine
           stripRefs={stripRefs}
           lit={table.hushed ? NO_MARKS.lit : marks.lit}
           blurId={blurId}
         />
-
-        <div className="grid min-w-0 content-center gap-3 @max-[620px]/felt:row-start-1 @max-[620px]/felt:grid-cols-[minmax(0,1fr)_auto] @max-[620px]/felt:items-center @max-[620px]/felt:gap-2">
-          <div className="grid grid-cols-[auto_auto] justify-start gap-x-[22px] gap-y-2.5 @max-[620px]/felt:col-span-full @max-[620px]/felt:flex @max-[620px]/felt:flex-wrap @max-[620px]/felt:gap-x-[26px] @max-[620px]/felt:gap-y-1.5">
-            <Figure
-              label={t("table.top")}
-              value={houseEdgeBps == null ? null : lineMultiplier(64, houseEdgeBps)}
-              suffix="×"
-              size={size}
-            />
-            <Figure
-              label={t("table.chance")}
-              value={figureOf(slotsChance())}
-              suffix="%"
-              size={size}
-            />
-          </div>
-          <NetWin
-            table={table}
-            className="text-[34px] @max-[620px]/felt:col-span-full @max-[620px]/felt:text-[28px]"
-          />
-          <p
-            aria-hidden="true"
-            className="min-h-[1.45em] text-note leading-normal text-print-soft @max-[620px]/felt:col-span-full @max-[460px]/felt:hidden"
-          >
-            {status}
-          </p>
-          <div className="grid gap-2 @max-[620px]/felt:grid-cols-[auto_minmax(0,1fr)] @max-[620px]/felt:items-center @max-[620px]/felt:gap-2.5 @max-[460px]/felt:grid-cols-1">
-            <p
-              id={historyId}
-              className="text-note leading-tight text-print-soft @max-[460px]/felt:sr-only"
-            >
-              {t("table.history")}
-            </p>
-            <ol
-              aria-labelledby={historyId}
-              className="m-0 flex list-none flex-wrap gap-1.5 p-0 @max-[620px]/felt:max-h-[30px] @max-[620px]/felt:flex-nowrap @max-[620px]/felt:overflow-hidden"
-            >
-              {history.length === 0 ? (
-                <li className="text-note text-print-faint">{t("table.noHistory")}</li>
-              ) : (
-                history.map((spin, index) => (
-                  <li key={spin.id} className="flex">
-                    <SlotTrio
-                      symbols={spin.symbols}
-                      paid={spin.paid}
-                      latest={index === 0}
-                      words={copy.words(spin.symbols)}
-                    />
-                  </li>
-                ))
-              )}
-            </ol>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <SoundButton
-              sound={sound}
-              compact="@max-[460px]/felt:h-[30px] @max-[460px]/felt:px-2 @max-[460px]/felt:[&_[data-label]]:sr-only"
-            />
-          </div>
-        </div>
-      </div>
-
+      }
+      status={status}
+      paidRef={paidRef}
+      paidFrom="end"
+    >
       <div ref={tableRef}>
         <SlotsPaytable
           houseEdgeBps={houseEdgeBps}

@@ -16,7 +16,7 @@ import {
 } from "../../components/styles";
 import { useSSOTSDK } from "../../ssot/sdk";
 import { useGameName } from "../casino/use-game-name";
-import { buildShareUrl } from "../share/share-link";
+import { useShareReceipt } from "../share/share-receipt";
 import { describeOutcome } from "./outcome";
 import { PrintedReceipt, type ReceiptProofRow } from "./printed-receipt";
 import { exactAmount } from "../../lib/amount";
@@ -118,7 +118,7 @@ function Actions({ view, game }: { view: ReceiptPageView; game?: string }) {
           {game && bet.gameSlug ? t("play", { game }) : t("casino")}
         </Link>
       )}
-      {view.kind === "printed" ? <CopyLink bet={bet} /> : null}
+      {view.kind === "printed" ? <Share bet={bet} player={view.player} /> : null}
       {view.kind === "pending" ? (
         <Link
           href={`/portfolio/activity/${bet.betId}?chainId=${bet.chainId}`}
@@ -131,32 +131,18 @@ function Actions({ view, game }: { view: ReceiptPageView; game?: string }) {
   );
 }
 
-function CopyLink({ bet }: { bet: ReceiptPageBet }) {
-  const t = useTranslations("receipt.page");
+function Share({ bet, player }: { bet: ReceiptPageBet; player?: string }) {
+  const t = useTranslations("receipt.share");
   const { sdk } = useSSOTSDK();
-  const [copied, setCopied] = React.useState(false);
-  const copy = async () => {
-    const path = buildReceiptPath({ betId: bet.betId, chainId: bet.chainId, gameHub: bet.gameHub });
-    const url = buildShareUrl({
-      href: new URL(path, window.location.origin).toString(),
-      referrer: sdk?.account
-    });
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
-  };
+  const own = sdk?.account && player?.toLowerCase() === sdk.account.toLowerCase();
+  const share = useShareReceipt({
+    href: buildReceiptPath({ betId: bet.betId, chainId: bet.chainId, gameHub: bet.gameHub }),
+    player: own ? sdk.account : undefined
+  });
   return (
-    <>
-      <button type="button" onClick={() => void copy()} className={OUTLINE_ON_CARBON}>
-        {t("copy")}
-      </button>
-      <span role="status" className="text-note text-on-carbon-muted">
-        {copied ? t("copied") : ""}
-      </span>
-    </>
+    <button type="button" onClick={() => void share()} className={OUTLINE_ON_CARBON}>
+      {t("label")}
+    </button>
   );
 }
 

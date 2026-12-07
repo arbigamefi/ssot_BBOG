@@ -1,12 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { useTranslations } from "next-intl";
 
 import { reducedMotion } from "../../../lib/reduced-motion";
 import type { TableSound } from "./table-sound";
-
-const SOUND_KEY = "agf-table-sound";
 
 /**
  * Chips slide from the house's side of the felt onto the bet that won, centred on it, and stay
@@ -81,97 +78,6 @@ export function PaidChips({
         <i key={k} className="table-chip absolute top-0 left-0" />
       ))}
     </div>
-  );
-}
-
-export type SoundSwitch = {
-  engine: React.RefObject<TableSound | null>;
-  on: boolean;
-  toggle: () => void;
-};
-
-/**
- * The table's sound: off until the player turns it on, remembered on this device. The synthesiser
- * is loaded only once sound is on.
- */
-export function useTableSound(): SoundSwitch {
-  const engine = React.useRef<TableSound | null>(null);
-  const [on, setOn] = React.useState(false);
-
-  React.useEffect(() => {
-    try {
-      if (window.localStorage.getItem(SOUND_KEY) === "on") setOn(true);
-    } catch {
-      // Storage may be blocked; sound stays off.
-    }
-  }, []);
-
-  React.useEffect(() => {
-    if (!on) return;
-    let cancelled = false;
-    void import("./table-sound").then(({ createTableSound }) => {
-      if (!cancelled) engine.current = createTableSound();
-    });
-    return () => {
-      cancelled = true;
-      engine.current?.close();
-      engine.current = null;
-    };
-  }, [on]);
-
-  const toggle = React.useCallback(() => {
-    setOn((current) => {
-      try {
-        window.localStorage.setItem(SOUND_KEY, current ? "off" : "on");
-      } catch {
-        // The choice lasts for this visit only.
-      }
-      return !current;
-    });
-  }, []);
-
-  return React.useMemo(() => ({ engine, on, toggle }), [on, toggle]);
-}
-
-function SoundIcon({ on }: { on: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      aria-hidden="true"
-      className="size-4"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinejoin="round"
-      strokeLinecap="round"
-    >
-      <path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="currentColor" />
-      {on ? (
-        <path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.3 6.3 0 0 1 0 9" />
-      ) : (
-        <path d="M11 6l4 4M15 6l-4 4" />
-      )}
-    </svg>
-  );
-}
-
-/** The sound switch on the felt: off until pressed, remembered on this device. */
-export function SoundButton({ sound, compact }: { sound: SoundSwitch; compact?: string }) {
-  const t = useTranslations("casino.table.sound");
-  const label = sound.on ? t("on") : t("off");
-  return (
-    <button
-      type="button"
-      aria-pressed={sound.on}
-      aria-label={label}
-      onClick={sound.toggle}
-      className={`inline-flex h-8 items-center gap-2 rounded-full border pr-3 pl-2.5 text-note focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper ${
-        sound.on ? "border-print-soft text-print" : "border-print-faint text-print-soft"
-      } ${compact ?? ""}`}
-    >
-      <SoundIcon on={sound.on} />
-      <span data-label="">{label}</span>
-    </button>
   );
 }
 

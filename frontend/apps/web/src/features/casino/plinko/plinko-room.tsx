@@ -21,8 +21,7 @@ export function PlinkoRoom({ setup }: { setup: RoomSetup }) {
       room={room}
       frame={frame}
       slip={usePlinkoSlip(room)}
-      title={t("head.title")}
-      lede={t("head.lede")}
+      rules={{ play: t("rules.play"), pays: t("rules.pays", { rate: frame.houseEdgeRate }) }}
       table={
         <PlinkoTable
           risk={room.bet}

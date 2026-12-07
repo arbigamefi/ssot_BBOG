@@ -21,8 +21,7 @@ export function BaccaratRoom({ setup }: { setup: RoomSetup }) {
       room={room}
       frame={frame}
       slip={useBaccaratSlip(room)}
-      title={t("head.title")}
-      lede={t("head.lede")}
+      rules={{ play: t("rules.play"), pays: t("rules.pays", { rate: frame.houseEdgeRate }) }}
       table={
         <BaccaratTable
           side={room.bet}

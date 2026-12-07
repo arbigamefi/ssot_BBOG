@@ -13,7 +13,6 @@ function props(overrides: Partial<Props> = {}): Props {
     direction: "under",
     line: 50,
     houseEdgeBps: 200,
-    houseEdgeRate: "2%",
     locked: false,
     phase: "idle",
     outcome: null,
@@ -70,7 +69,6 @@ describe("DiceTable", () => {
     expect(screen.getByText("Roll under")).toBeDefined();
     expect(screen.getByText("1 to 50")).toBeDefined();
     expect(screen.getByText("51 to 100")).toBeDefined();
-    expect(screen.getByText(/Pays 100 ÷ the winning numbers, less a 2% house edge/)).toBeDefined();
     expect(screen.getByText("Drag the line, then pick a side.")).toBeDefined();
     const line = screen.getByRole("slider", { name: "Line" });
     expect(line.getAttribute("aria-valuetext")).toBe(
@@ -136,16 +134,5 @@ describe("DiceTable", () => {
     expect(await screen.findByText("Rolled 12, 80, and 77. 1 of 3 won.")).toBeDefined();
     expect(document.querySelector(".table-pay-glow")).toBeNull();
     expect(document.querySelectorAll("i.table-chip")).toHaveLength(0);
-  });
-
-  it("keeps sound off until it is turned on, and remembers the choice", () => {
-    renderTable();
-    const sound = screen.getByRole("button", { name: "Sound off" });
-    expect(sound.getAttribute("aria-pressed")).toBe("false");
-    fireEvent.click(sound);
-    expect(screen.getByRole("button", { name: "Sound on" }).getAttribute("aria-pressed")).toBe(
-      "true"
-    );
-    expect(window.localStorage.getItem("agf-table-sound")).toBe("on");
   });
 });

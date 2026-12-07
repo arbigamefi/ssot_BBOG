@@ -149,18 +149,18 @@
    number gets a dashed printed ring (data-drawn); drawn and picked, it lights and its chip turns
    red (data-hit). With five picks the others dim (data-dim). */
 @utility table-pick {
-  --pick-chip: 42px;
+  --pick-chip: 34px;
   --pick-ink: var(--ink);
   position: relative;
   display: grid;
   place-items: center;
-  height: 48px;
+  height: 46px;
   padding: 0;
   border: 1.5px solid hsl(var(--paper) / 0.6);
   border-radius: 10px;
   background: transparent;
   color: hsl(var(--paper) / 0.92);
-  font: 800 22px/1 var(--font-text);
+  font: 800 19px/1 var(--font-text);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   transition:
@@ -246,9 +246,7 @@
     display: none;
   }
   @container felt (max-width: 460px) {
-    --pick-chip: 36px;
     height: 40px;
-    font-size: 19px;
   }
 }
 
