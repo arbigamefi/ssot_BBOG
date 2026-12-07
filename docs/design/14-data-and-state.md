@@ -11,13 +11,13 @@ metadata is configuration truth, indexes are acceleration.
 
 ## 1. Truth Hierarchy
 
-| Source               | Role                                                                           |
-| -------------------- | ------------------------------------------------------------------------------ |
-| Contracts            | Authoritative balances, bets, settlements, and payouts.                        |
-| Release manifest     | Authoritative addresses, game ids, asset metadata, decimals, and chain config. |
-| `@ssot/ssot`         | Typed contract/read/write helpers and event reducers.                          |
-| Durable bet index    | Postgres read model for recent/player bet feeds.                               |
-| TanStack Query       | UI cache only.                                                                 |
+| Source            | Role                                                                           |
+| ----------------- | ------------------------------------------------------------------------------ |
+| Contracts         | Authoritative balances, bets, settlements, and payouts.                        |
+| Release manifest  | Authoritative addresses, game ids, asset metadata, decimals, and chain config. |
+| `@ssot/ssot`      | Typed contract/read/write helpers and event reducers.                          |
+| Durable bet index | Postgres read model for recent/player bet feeds.                               |
+| TanStack Query    | UI cache only.                                                                 |
 
 Never use an index row as final proof when a direct chain read or terminal log
 is required.

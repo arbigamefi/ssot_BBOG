@@ -102,7 +102,13 @@ export function useGameRoom(slug: string) {
   // The bet the table has begun to reveal, and the last one it has shown (or could not show). Bet
   // ids are never reused, so neither is cleared.
   const revealStartedRef = React.useRef<bigint | null>(null);
-  const [revealedBetId, setRevealedBetId] = React.useState<bigint | null>(null);
+  const [lastRevealedBetId, setRevealedBetId] = React.useState<bigint | null>(null);
+  // Read off the reveal itself while it stands: a render later, the lights would go down again.
+  const shownBetId = stageReveal?.phase === "revealed" ? stageReveal.betId : null;
+  const revealedBetId = shownBetId ?? lastRevealedBetId;
+  React.useEffect(() => {
+    if (shownBetId != null) setRevealedBetId(shownBetId);
+  }, [shownBetId]);
   const outcomeReadKeyRef = React.useRef<string | null>(null);
 
   React.useEffect(
@@ -346,11 +352,6 @@ export function useGameRoom(slug: string) {
     };
     void read(1);
   }, [casinoRound.activeBet, game, sdk?.gameHub, startStageReveal, terminalBet]);
-
-  const shownBetId = stageReveal?.phase === "revealed" ? stageReveal.betId : null;
-  React.useEffect(() => {
-    if (shownBetId != null) setRevealedBetId(shownBetId);
-  }, [shownBetId]);
 
   const houseEdgeBps = casinoRound.houseEdgeBps;
   const assetDecimals = casinoPoolAsset?.asset.decimals ?? 0;
