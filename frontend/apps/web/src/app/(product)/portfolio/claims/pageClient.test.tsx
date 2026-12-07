@@ -1,366 +1,223 @@
+import "@testing-library/jest-dom/vitest";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { NextIntlClientProvider } from "next-intl";
 import * as React from "react";
 
-const usdcAddress = "0x0000000000000000000000000000000000000001";
-const usdtAddress = "0x0000000000000000000000000000000000000003";
+import en from "../../../../i18n/locales/en/common.json";
 
-const state = {
-  release: {
-    assets: [{ address: usdcAddress, symbol: "USDC", decimals: 6 }],
-    pools: [
-      {
-        poolId: 1,
-        domainId: 1,
-        domain: "Casino",
-        asset: usdcAddress,
-        bank: "0x0000000000000000000000000000000000000002",
-        symbol: "USDC",
-        decimals: 6
-      }
-    ]
-  } as any,
-  readOnly: false,
-  readOnlyReason: null as string | null,
-  chainId: 84532,
+const ACCOUNT = "0x1111111111111111111111111111111111111111";
+const USDC = "0x0000000000000000000000000000000000000001";
+const USDT = "0x0000000000000000000000000000000000000003";
+const usdcPool = { poolId: 1, asset: USDC, bank: USDC, symbol: "USDC", decimals: 6 };
+const usdtPool = { poolId: 2, asset: USDT, bank: USDT, symbol: "USDT", decimals: 6 };
+
+const state = vi.hoisted(() => ({
+  pools: [] as any[],
   sdk: null as any,
-  ready: false,
-  flowError: undefined as any
-};
+  readOnly: false,
+  wrongNetwork: false,
+  switchNetwork: vi.fn()
+}));
+const toastMock = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
 
-vi.mock("next-intl", async () => {
-  const messages = (await import("../../../../i18n/locales/en/common.json")).default as Record<
-    string,
-    unknown
-  >;
-
-  function resolveMessage(key: string) {
-    return key.split(".").reduce<unknown>((current, part) => {
-      if (current && typeof current === "object" && part in current) {
-        return (current as Record<string, unknown>)[part];
-      }
-      return undefined;
-    }, messages);
-  }
-
-  function translate(key: string, values?: Record<string, string | number>) {
-    const message = resolveMessage(key);
-    if (typeof message !== "string") return key;
-    return Object.entries(values ?? {}).reduce(
-      (text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
-      message
-    );
-  }
-
-  return {
-    useTranslations:
-      (namespace?: string) => (key: string, values?: Record<string, string | number>) =>
-        translate(namespace ? `${namespace}.${key}` : key, values)
-  };
-});
-
+vi.mock("next/navigation", () => ({ usePathname: () => "/portfolio/claims" }));
 vi.mock("../../../../ssot/release/ReleaseProvider", () => ({
   useRelease: () => ({
-    release: state.release,
+    chainId: 84532,
     readOnly: state.readOnly,
-    readOnlyReason: state.readOnlyReason,
-    chainId: state.chainId
+    release: {
+      assets: [
+        { address: USDC, symbol: "USDC", decimals: 6 },
+        { address: USDT, symbol: "USDT", decimals: 6 }
+      ],
+      pools: state.pools
+    }
   })
 }));
-
 vi.mock("../../../../ssot/sdk", () => ({
   useSSOTSDK: () => ({
     sdk: state.sdk,
-    ready: state.ready
+    ready: true,
+    wrongNetwork: state.wrongNetwork,
+    switchNetwork: state.switchNetwork
   })
 }));
-
-vi.mock("../../../../components/PageTransition", () => ({
-  PageTransition: ({ children }: { children: React.ReactNode }) => <div>{children}</div>
-}));
-
-vi.mock("../../../../components/ProductStateCard", () => ({
-  ProductStateCard: ({ title, description }: any) => (
-    <div>
-      <h1>{title}</h1>
-      <p>{description}</p>
-    </div>
-  )
-}));
-
-vi.mock("../../../../features/tx/useDirectTxAction", () => ({
-  useDirectTxAction: () => ({
-    status: state.flowError ? "failed" : "idle",
-    steps: [],
-    hasActivity: Boolean(state.flowError),
-    error: state.flowError,
-    txHash: undefined,
-    journalEntry: undefined,
-    busy: false,
-    reset: vi.fn(),
-    execute: vi.fn()
-  })
-}));
-
-const toastMock = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
-
 vi.mock("@ssot/ui", () => ({
-  AssetSelector: ({ title }: any) => <div>{title}</div>,
-  ErrorCallout: ({ title, message, details }: any) => (
-    <div>
-      <strong>{title}</strong>
-      <span>{message}</span>
-      {details ? <pre>{details}</pre> : null}
-    </div>
-  ),
-  cn: (...values: Array<string | false | null | undefined>) => values.filter(Boolean).join(" "),
-  TxStatusChip: ({ status }: any) => <span>{status}</span>,
-  TxStepper: ({ title, subtitle }: any) => (
-    <div>
-      <span>{title}</span>
-      <span>{subtitle}</span>
-    </div>
-  ),
+  cn: (...values: unknown[]) => values.filter(Boolean).join(" "),
   toast: toastMock
 }));
 
 import { ClaimsPageClient } from "./pageClient";
 
-function renderWithQueryClient(ui: React.ReactElement) {
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: { retry: false },
-      mutations: { retry: false }
+const noRewards = { accrued: 0n, locked: 0n, holdback: 0n, holdbackReleasable: 0n };
+
+function connect({
+  payable = async () => 0n,
+  rewards = async () => noRewards,
+  fee = async () => 0n
+}: {
+  payable?: (poolId: number) => Promise<bigint>;
+  rewards?: (poolId: number) => Promise<typeof noRewards>;
+  fee?: () => Promise<bigint>;
+} = {}) {
+  const ok = { ok: true, txHash: `0x${"1".repeat(64)}` };
+  state.sdk = {
+    account: ACCOUNT,
+    release: { chainId: 84532 },
+    bank: {
+      getPlayerPayable: vi.fn(payable),
+      getXPBuckets: vi.fn(rewards),
+      claimPlayerPayable: vi.fn().mockResolvedValue(ok),
+      claimXPAccrued: vi.fn().mockResolvedValue(ok),
+      syncXPHoldback: vi.fn().mockResolvedValue(ok)
+    },
+    vrfHub: {
+      getRefundCredit: vi.fn(fee),
+      claimRefundCredit: vi.fn().mockResolvedValue(ok)
     }
-  });
-  return render(<QueryClientProvider client={queryClient}>{ui}</QueryClientProvider>);
+  };
+  return state.sdk;
 }
+
+function show() {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(
+    <NextIntlClientProvider
+      locale="en"
+      messages={en}
+      timeZone="UTC"
+      onError={(error) => {
+        throw error;
+      }}
+    >
+      <QueryClientProvider client={client}>
+        <ClaimsPageClient />
+      </QueryClientProvider>
+    </NextIntlClientProvider>
+  );
+}
+
+const slip = () => screen.findByTestId("claim-slip");
 
 describe("ClaimsPageClient", () => {
   afterEach(() => {
     cleanup();
-    state.release = {
-      assets: [{ address: usdcAddress, symbol: "USDC", decimals: 6 }],
-      pools: [
-        {
-          poolId: 1,
-          domainId: 1,
-          domain: "Casino",
-          asset: usdcAddress,
-          bank: "0x0000000000000000000000000000000000000002",
-          symbol: "USDC",
-          decimals: 6
-        }
-      ]
-    };
-    state.readOnly = false;
-    state.readOnlyReason = null;
-    state.chainId = 84532;
+    state.pools = [usdcPool];
     state.sdk = null;
-    state.ready = false;
-    state.flowError = undefined;
-    toastMock.error.mockReset();
-    toastMock.success.mockReset();
+    state.readOnly = false;
+    state.wrongNetwork = false;
+    vi.clearAllMocks();
+  });
+  state.pools = [usdcPool];
+
+  it("asks for a wallet and still explains what can be claimed", () => {
+    show();
+    expect(screen.getByRole("heading", { level: 1, name: "Claims" })).toBeInTheDocument();
+    expect(screen.getByText("Connect a wallet to see what it can claim.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Connect wallet" })).toBeInTheDocument();
+    expect(screen.queryByTestId("claim-slip")).toBeNull();
+    expect(screen.getByText("Locked rewards")).toBeInTheDocument();
   });
 
-  it("frames claims as a rewards and protocol claims console", () => {
-    renderWithQueryClient(<ClaimsPageClient />);
-
-    expect(screen.getByRole("heading", { name: /Rewards and protocol claims/i })).toBeDefined();
-    expect(screen.getByText("Reward ledger")).toBeDefined();
-    expect(screen.getByText("Claims transaction console")).toBeDefined();
-    expect(screen.getByText("Connect a wallet to run claim actions.")).toBeDefined();
-    expect(screen.getByText("Session claim activity")).toBeDefined();
-  });
-
-  it("uses the claims pool asset metadata instead of the first release asset", async () => {
-    state.release = {
-      assets: [
-        { address: usdcAddress, symbol: "USDC", decimals: 6 },
-        { address: usdtAddress, symbol: "USDT", decimals: 6 }
-      ],
-      pools: [
-        {
-          poolId: 1,
-          domainId: 1,
-          domain: "Casino",
-          asset: usdtAddress,
-          bank: "0x0000000000000000000000000000000000000002"
-        }
-      ]
-    };
-    state.sdk = {
-      account: "0x1111111111111111111111111111111111111111",
-      release: { chainId: 84532 },
-      bank: {
-        getPlayerPayable: vi.fn().mockResolvedValue(0n),
-        getXPBuckets: vi.fn().mockResolvedValue({
-          accrued: 5_000_000n,
-          locked: 2_000_000n,
-          holdback: 1_500_000n,
-          holdbackReleasable: 750_000n
-        }),
-        getSnapshot: vi.fn().mockResolvedValue({
-          bank: "0x0000000000000000000000000000000000000002",
-          externalPayablesTotal: 4_000_000n,
-          protocolFeesPayable: 1_250_000n,
-          G: 100_000_000n,
-          R: 10_000_000n
-        })
-      }
-    };
-    state.ready = true;
-
-    renderWithQueryClient(<ClaimsPageClient />);
-
-    expect((await screen.findAllByText("5 USDT")).length).toBeGreaterThan(0);
-    expect(screen.getAllByText("1.25 USDT").length).toBeGreaterThan(0);
-  });
-
-  it("lists what every release pool owes the player and claims it", async () => {
-    const usdtBank = "0x0000000000000000000000000000000000000004";
-    state.release = {
-      assets: [
-        { address: usdcAddress, symbol: "USDC", decimals: 6 },
-        { address: usdtAddress, symbol: "USDT", decimals: 6 }
-      ],
-      pools: [
-        {
-          poolId: 1,
-          asset: usdcAddress,
-          bank: "0x0000000000000000000000000000000000000002",
-          symbol: "USDC",
-          decimals: 6
-        },
-        {
-          poolId: 2,
-          asset: usdtAddress,
-          bank: usdtBank,
-          symbol: "USDT",
-          decimals: 6
-        }
-      ]
-    };
-    const account = "0x1111111111111111111111111111111111111111";
-    const claimPlayerPayable = vi
-      .fn()
-      .mockResolvedValue({ ok: true, txHash: `0x${"1".repeat(64)}` });
-    state.sdk = {
-      account,
-      release: { chainId: 84532 },
-      bank: {
-        getPlayerPayable: vi.fn(async (poolId: number) => (poolId === 2 ? 2_500_000n : 0n)),
-        claimPlayerPayable,
-        getXPBuckets: vi
-          .fn()
-          .mockResolvedValue({ accrued: 0n, locked: 0n, holdback: 0n, holdbackReleasable: 0n }),
-        getSnapshot: vi.fn().mockResolvedValue({ protocolFeesPayable: 0n })
-      }
-    };
-    state.ready = true;
-
-    renderWithQueryClient(<ClaimsPageClient />);
-
-    expect(await screen.findByText("2.5 USDT")).toBeDefined();
-    expect(screen.getByText("USDT · Pool #2")).toBeDefined();
-    expect(screen.queryByText("USDC · Pool #1")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Claim" }));
-    await waitFor(() => expect(claimPlayerPayable).toHaveBeenCalledWith(2, account));
-    expect(toastMock.success).toHaveBeenCalledWith(
-      "Claimed 2.5 USDT. It was paid to the player's wallet."
+  it("claims what each pool owes the player, pool by pool", async () => {
+    state.pools = [usdcPool, usdtPool];
+    const sdk = connect({ payable: async (poolId) => (poolId === 2 ? 2_500_000n : 0n) });
+    show();
+    const paper = within(await slip());
+    expect(await paper.findByText("Claimable balance (USDT, pool 2)")).toBeInTheDocument();
+    fireEvent.click(await paper.findByRole("button", { name: "Claim 2.50 USDT" }));
+    await waitFor(() => expect(sdk.bank.claimPlayerPayable).toHaveBeenCalledWith(2, ACCOUNT));
+    await waitFor(() =>
+      expect(toastMock.success).toHaveBeenCalledWith(
+        "Claimed 2.50 USDT. It was paid to the player's wallet."
+      )
     );
+    // The other pool owes nothing, so it has no button.
+    expect(paper.getAllByRole("button")).toHaveLength(1);
   });
 
-  it("never reads a failed balance as nothing to claim", async () => {
-    state.sdk = {
-      account: "0x1111111111111111111111111111111111111111",
-      release: { chainId: 84532 },
-      bank: {
-        getPlayerPayable: vi.fn().mockRejectedValue(new Error("RPC offline")),
-        getXPBuckets: vi
-          .fn()
-          .mockResolvedValue({ accrued: 0n, locked: 0n, holdback: 0n, holdbackReleasable: 0n }),
-        getSnapshot: vi.fn().mockResolvedValue({ protocolFeesPayable: 0n })
-      }
-    };
-    state.ready = true;
-
-    renderWithQueryClient(<ClaimsPageClient />);
-
-    expect(
-      await screen.findByText(
-        "The balance in pool #1 (USDC) could not be read. It is not assumed to be zero."
-      )
-    ).toBeDefined();
-    expect(
-      screen.queryByText("Nothing to claim. No pool owes this wallet anything right now.")
-    ).toBeNull();
+  it("claims all the rewards in the pool's asset, and the fee refund in ETH", async () => {
+    state.pools = [{ ...usdtPool, symbol: undefined, decimals: undefined }];
+    const sdk = connect({
+      rewards: async () => ({ ...noRewards, accrued: 5_000_000n }),
+      fee: async () => 73_170_000_000_000n
+    });
+    show();
+    const paper = within(await slip());
+    fireEvent.click(await paper.findByRole("button", { name: "Claim 5.00 USDT" }));
+    await waitFor(() =>
+      expect(sdk.bank.claimXPAccrued).toHaveBeenCalledWith(2, 5_000_000n, ACCOUNT)
+    );
+    await waitFor(() =>
+      expect(paper.getByRole("button", { name: "Claim 0.00007317 ETH" })).toBeEnabled()
+    );
+    fireEvent.click(paper.getByRole("button", { name: "Claim 0.00007317 ETH" }));
+    await waitFor(() => expect(sdk.vrfHub.claimRefundCredit).toHaveBeenCalled());
   });
 
-  it("says plainly when nothing is owed", async () => {
-    state.sdk = {
-      account: "0x1111111111111111111111111111111111111111",
-      release: { chainId: 84532 },
-      bank: {
-        getPlayerPayable: vi.fn().mockResolvedValue(0n),
-        getXPBuckets: vi
-          .fn()
-          .mockResolvedValue({ accrued: 0n, locked: 0n, holdback: 0n, holdbackReleasable: 0n }),
-        getSnapshot: vi.fn().mockResolvedValue({ protocolFeesPayable: 0n })
-      }
-    };
-    state.ready = true;
-
-    renderWithQueryClient(<ClaimsPageClient />);
-
-    expect(
-      await screen.findByText("Nothing to claim. No pool owes this wallet anything right now.")
-    ).toBeDefined();
+  it("keeps vesting and locked rewards apart from what can be claimed", async () => {
+    const sdk = connect({
+      rewards: async () => ({
+        accrued: 0n,
+        locked: 2_000_000n,
+        holdback: 1_500_000n,
+        holdbackReleasable: 750_000n
+      })
+    });
+    show();
+    const paper = within(await slip());
+    expect(await paper.findByText("Not claimable yet")).toBeInTheDocument();
+    expect(paper.getByText("1.50 USDC")).toBeInTheDocument();
+    expect(paper.getByText("2.00 USDC")).toBeInTheDocument();
+    expect(paper.queryByRole("button", { name: /^Claim/ })).toBeNull();
+    fireEvent.click(paper.getByRole("button", { name: "Make 0.75 USDC claimable" }));
+    await waitFor(() => expect(sdk.bank.syncXPHoldback).toHaveBeenCalledWith(1, ACCOUNT));
   });
-  it("shows claim failures and failed reads as copy, never provider or parser text", async () => {
+
+  it("never reads a failed balance as zero, nor shows the provider's text", async () => {
     const raw = "execution reverted: 0xdeadbeef (provider text)";
-    const claimXPAccrued = vi.fn();
-    state.flowError = {
-      code: "TX_REVERTED",
-      message: raw,
-      severity: "error",
-      details: { args: ["0xdeadbeef", "1000000"] }
-    };
-    state.sdk = {
-      account: "0x1111111111111111111111111111111111111111",
-      release: { chainId: 84532 },
-      bank: {
-        getPlayerPayable: vi.fn().mockResolvedValue(0n),
-        getXPBuckets: vi.fn().mockRejectedValue(new Error(raw)),
-        getSnapshot: vi.fn().mockResolvedValue({ protocolFeesPayable: 0n }),
-        claimXPAccrued
+    connect({
+      payable: async () => {
+        throw new Error(raw);
       }
-    };
-    state.ready = true;
-
-    renderWithQueryClient(<ClaimsPageClient />);
-
-    expect(
-      await screen.findByText(
-        "This could not be read from the chain just now. It is not assumed to be zero; check again shortly."
-      )
-    ).toBeDefined();
-    expect(
-      screen.getByText("The transaction failed on-chain and changed nothing, but gas was spent.")
-    ).toBeDefined();
-    expect(screen.queryByText(raw)).toBeNull();
-    // No raw revert arguments under the localized message.
+    });
+    show();
+    const paper = within(await slip());
+    expect(await paper.findByText("Could not be read")).toBeInTheDocument();
     expect(screen.queryByText(/0xdeadbeef/)).toBeNull();
+  });
 
-    fireEvent.change(screen.getAllByPlaceholderText("0.00")[0]!, { target: { value: "1.2.3" } });
-    // The last "Claim XP" button submits; the first one picks the action.
-    fireEvent.click(screen.getAllByRole("button", { name: "Claim XP" }).at(-1)!);
+  it("explains a failed claim by its code, never the SDK's message", async () => {
+    const sdk = connect({ payable: async () => 1_000_000n });
+    sdk.bank.claimPlayerPayable.mockResolvedValue({
+      ok: false,
+      error: { code: "TX_REVERTED", message: "raw SDK text", severity: "error" }
+    });
+    show();
+    fireEvent.click(await screen.findByRole("button", { name: "Claim 1.00 USDC" }));
     await waitFor(() =>
       expect(toastMock.error).toHaveBeenCalledWith(
-        "Enter the amount as a number with a dot for decimals, for example 12.5, and at most 6 decimal places."
+        "The transaction failed on-chain and changed nothing, but gas was spent."
       )
     );
-    expect(claimXPAccrued).not.toHaveBeenCalled();
+  });
+
+  it("asks for the right network before any claim", async () => {
+    state.wrongNetwork = true;
+    connect({ payable: async () => 1_000_000n });
+    show();
+    expect(await screen.findByRole("button", { name: "Claim 1.00 USDC" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Switch to Base Sepolia" }));
+    expect(state.switchNetwork).toHaveBeenCalled();
+  });
+
+  it("shows the balances but sends nothing while the site is read-only", async () => {
+    state.readOnly = true;
+    connect({ payable: async () => 1_000_000n });
+    show();
+    expect(await screen.findByRole("button", { name: "Claim 1.00 USDC" })).toBeDisabled();
+    expect(screen.getByText(/Claims cannot be sent from this site right now/)).toBeInTheDocument();
   });
 });

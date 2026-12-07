@@ -40,7 +40,7 @@ describe("i18n config", () => {
     expect(
       buildPageMetadata(getMessages("zh-Hans"), "portfolioBetDetail", { betId: "7" })
     ).toMatchObject({
-      title: "投注 7",
+      title: "第 7 注",
       description: expect.stringContaining("7")
     });
   });

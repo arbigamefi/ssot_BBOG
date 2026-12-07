@@ -9,8 +9,11 @@ import type { Address } from "@ssot/ssot/sdk";
 
 import { getCasinoAccess } from "../../app-shell/casino-access";
 import { getAppChain, getExplorerAddressUrl } from "../../app-shell/chain-registry";
+import { OUTLINE_ON_CARBON, PAPER_BUTTON, SECTION_GRID } from "../../components/page-styles";
 import { useSSOTSDK } from "../../ssot/sdk";
 import { readCasinoOutcome } from "../casino/room/outcome";
+import { FOCUS_ON_CARBON } from "../casino/table-room/styles";
+import { useGameName } from "../casino/use-game-name";
 import { buildShareUrl } from "../share/share-link";
 import { describeOutcome } from "./outcome";
 import { PrintedReceipt, RECEIPT_LINK, type ReceiptProofRow } from "./printed-receipt";
@@ -19,26 +22,8 @@ import { ReceiptClaim } from "./receipt-claim";
 import type { ReceiptPageBet, ReceiptPageView } from "./receipt-page-model";
 import { buildReceiptPath } from "./receipt-path";
 
-const SECTION_GRID =
-  "mx-auto box-content grid max-w-page grid-cols-1 gap-x-columns px-gutter lg:grid-cols-12";
-const FOCUS_ON_CARBON =
-  "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-paper";
-/** The one filled button on carbon is paper; ink never sits on carbon. */
-const PAPER_BUTTON = `inline-grid min-h-12 place-items-center rounded-print bg-paper px-5 font-semibold whitespace-nowrap text-ink hover:bg-on-carbon-muted ${FOCUS_ON_CARBON}`;
-const OUTLINE_ON_CARBON = `inline-grid min-h-12 place-items-center rounded-sheet border border-current px-5 font-semibold whitespace-nowrap text-paper hover:bg-paper hover:text-ink ${FOCUS_ON_CARBON}`;
 /** How often a page waiting on its bet asks the server again. */
 const PENDING_REFRESH_MS = 10_000;
-
-function gameKey(slug: string) {
-  return slug.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
-}
-
-function useGameName(bet: ReceiptPageBet) {
-  const t = useTranslations("casino.room.names");
-  if (!bet.gameSlug) return bet.gameLabel;
-  const key = gameKey(bet.gameSlug);
-  return t.has(key) ? t(key) : bet.gameLabel;
-}
 
 /**
  * What the chain holds beyond the index: the randomness fee charged and what the game drew. Read
@@ -72,7 +57,7 @@ export function ReceiptPage({ view }: { view: ReceiptPageView }) {
   const { bet } = view;
   const access = getCasinoAccess(bet.chainId);
   const chainName = getAppChain(bet.chainId)?.name ?? String(bet.chainId);
-  const game = useGameName(bet);
+  const game = useGameName()({ slug: bet.gameSlug, label: bet.gameLabel });
 
   return (
     <div className="bg-carbon font-text text-body text-paper">

@@ -128,20 +128,20 @@
         "description": "赌场投注 #{betId} 的公开结算凭证,包含已索引的赔付、随机数、玩家及区块浏览器证明。"
       },
       "portfolio": {
-        "title": "组合",
-        "description": "查看钱包身份、资产仓位、退款额度和近期协议活动。"
+        "title": "账户",
+        "description": "查看钱包余额、未结算投注和庄池里的资金，以及可领取的款项。"
       },
       "portfolioActivity": {
-        "title": "活动",
-        "description": "查看带链上结算状态的赌场索引活动。"
+        "title": "你的投注",
+        "description": "你的钱包下过的每一注，附结果和凭证。"
       },
       "portfolioBetDetail": {
-        "title": "投注 {betId}",
-        "description": "查看投注 {betId} 的生命周期、赔付、随机数和结算证明。"
+        "title": "第 {betId} 注",
+        "description": "第 {betId} 注的进展、返还和链上证明。"
       },
       "portfolioClaims": {
         "title": "领取",
-        "description": "查看可领取 XP、协议费用、holdback 桶和领取交易准备状态。"
+        "description": "领取退回的下注额、奖励和随机数费用退款。"
       },
       "portfolioReferral": {
         "title": "推广",
@@ -1171,570 +1171,197 @@
   },
   "portfolio": {
     "overview": {
-      "common": {
-        "asset": "资产",
-        "pending": "待读取",
-        "walletRequired": "需要连接钱包",
-        "valueUnavailable": "—",
-        "unknown": "未知",
-        "unconnected": "未连接",
-        "unlimited": "无限额度",
-        "connectWalletInspect": "连接钱包后才能查看账户状态。"
+      "title": "账户",
+      "lede": "钱包 {wallet} 在这里有多少钱、押着多少、还有什么没领。",
+      "connect": "连接钱包，查看它的资金、投注和可领取的款项。",
+      "noRelease": "当前链上暂不可用。",
+      "claims": {
+        "title": "等你领取",
+        "nothing": "没有可领取的款项。投注结算时，派彩会直接打到你的钱包。",
+        "failed": "有些余额没能读取，所以可能还有别的可领取。",
+        "open": "打开领取页"
       },
-      "state": {
-        "noRelease": {
-          "title": "账户组合",
-          "description": "当前链上不可用。"
+      "money": {
+        "title": "你的资金",
+        "lede": "刚从 {chain} 读取。",
+        "loading": "正在读取 {chain} 上的余额",
+        "manage": "管理你的流动性",
+        "wallet": {
+          "title": "在钱包里",
+          "detail": "可以下注、存入庄池，或者留着。"
+        },
+        "pool": {
+          "title": "在庄池里",
+          "detail": "{count, plural, =0 {你没有存款。} other {你的 # 笔存款现在的价值，会随庄池涨跌。}}",
+          "incomplete": "存款太多，这里没能全部读取，所以不显示总额。"
+        },
+        "bets": {
+          "title": "在未结算的投注里",
+          "detail": "{count, plural, =0 {没有等待结果的投注。} other {# 注正在等待结果。}}",
+          "unknown": "读到你的投注后才知道。"
         }
       },
-      "hero": {
-        "eyebrow": "账户概览",
-        "title": "钱包档案",
-        "description": "你的余额、未结算下注、退款和最近游戏记录 —— 一处看全。",
-        "connectedAccount": "已连接账户"
-      },
-      "metrics": {
-        "walletBalance": {
-          "label": "钱包余额",
-          "detail": "你在各游戏资产里的可用余额。"
-        },
-        "bankPosition": {
-          "label": "金库价值",
-          "detail": "所有存款 NFT 的当前树余额；分页未完整读取时不显示合计。"
-        },
-        "refundCredit": {
-          "label": "可退款余额",
-          "detail": "可领取回钱包的退款余额。"
-        }
-      },
-      "alerts": {
-        "readOnly": {
-          "title": "当前不能操作",
-          "message": "请切换到当前产品网络后再提交交易。"
-        },
-        "assetQueryFailed": "资产查询失败",
-        "refundQueryFailed": "退款查询失败"
-      },
-      "links": {
-        "openBankConsole": "管理流动性"
-      },
-      "context": {
-        "title": "钱包连接",
-        "session": "钱包",
-        "readOnly": "只读",
-        "writable": "已连接",
-        "network": "当前网络",
-        "digest": "摘要",
-        "disconnected": "未连接"
-      },
-      "identity": {
-        "eyebrow": "钱包",
-        "title": "钱包身份",
-        "playerLabel": "显示名称",
-        "placeholder": "添加名称",
-        "saved": "已保存到本地",
-        "saving": "正在保存到本地",
-        "walletAddress": "钱包地址",
-        "copyWalletAddress": "复制钱包地址"
-      },
-      "positions": {
-        "eyebrow": "资产",
-        "title": "钱包资产",
-        "loading": "正在加载余额。",
-        "columns": {
-          "asset": "资产",
-          "wallet": "钱包",
-          "bankPosition": "金库价值",
-          "allowance": "Vault 授权"
-        },
-        "nftCount": "{count} 个存款 NFT",
-        "incomplete": "完整资产请到 Earn 查看"
-      },
-      "refund": {
-        "title": "退款余额",
-        "connectWallet": "连接钱包后查看并领取可退回余额。",
-        "readOnly": "只读模式 —— 切换网络才能操作。",
-        "claiming": "领取中",
-        "claim": "领取退款",
-        "flow": {
-          "preflight": "检查余额",
-          "submit": "提交领取",
-          "confirm": "链上确认",
-          "preflightDetail": "确认当前可退回余额。",
-          "submitDetail": "提交退款领取交易。",
-          "confirmDetail": "等待链上确认。"
-        }
-      },
-      "trace": {
-        "waiting": "等待退款领取意图。",
-        "error": "交易错误",
-        "title": "退款领取状态",
-        "subtitle": "钱包签名、广播和链上确认状态。",
-        "status": "状态",
-        "viewExplorer": "查看浏览器",
-        "block": "区块 {blockNumber}",
-        "reset": "清除状态"
-      },
-      "journal": {
-        "eyebrow": "活动",
-        "title": "最近活动",
-        "columns": {
-          "action": "操作",
-          "status": "状态"
-        },
-        "empty": "当前浏览器会话暂无账户活动。"
-      },
-      "toast": {
-        "labelSaved": "玩家标签已保存到本地。",
-        "clipboardUnavailable": "当前浏览器不可用剪贴板。",
-        "walletCopied": "钱包地址已复制",
-        "walletCopyFailed": "复制钱包地址失败",
-        "refundClaimed": "退款已领取",
-        "refundClaimFailed": "退款领取失败"
-      },
-      "loading": "正在加载账户…"
+      "recent": {
+        "title": "最近的投注",
+        "all": "查看全部投注"
+      }
     },
-    "activity": {
-      "common": {
-        "pending": "待读取",
-        "unknownGame": "未知游戏",
-        "asset": "资产"
+    "bets": {
+      "title": "你的投注",
+      "lede": "这个钱包在 {chain} 上下过的每一注，最新的在最前。已结束的可以打开凭证。",
+      "connect": "连接钱包，查看它的投注。",
+      "filter": {
+        "label": "显示哪些投注",
+        "all": "全部",
+        "open": "未结算",
+        "openCount": "未结算（{count}）",
+        "won": "赢了",
+        "lost": "输了",
+        "returned": "已退回"
       },
-      "time": {
-        "justNow": "刚刚",
-        "minutesAgo": "{minutes} 分钟前",
-        "hoursAgo": "{hours} 小时前",
-        "daysAgo": "{days} 天前"
-      },
-      "hero": {
-        "eyebrow": "活动账本",
-        "title": "投注活动",
-        "description": "查看已索引下注、结算状态和资金结果，同时把详情操作留在详情页处理。",
-        "summary": "账本摘要",
-        "session": "浏览器会话索引"
-      },
-      "metrics": {
-        "indexed": {
-          "label": "已索引下注",
-          "connected": "合并共享缓存（{serverRows}）和本地重放（{localRows}）的记录。",
-          "disconnected": "连接钱包后加载账户范围内的下注。"
-        },
-        "open": {
-          "label": "未关闭下注",
-          "detail": "已下注或 VRF 已就绪、仍需关闭的下注。"
-        },
-        "settled": {
-          "label": "已结算结果",
-          "detail": "已结束的投注：赢、输、退款或作废。"
-        }
-      },
-      "filters": {
-        "all": {
-          "label": "全部",
-          "detail": "所有已索引下注。"
-        },
-        "open": {
-          "label": "未关闭",
-          "detail": "已下注或等待开奖。"
-        },
-        "won": {
-          "label": "获胜",
-          "detail": "正收益的已结算下注。"
-        },
-        "lost": {
-          "label": "未获胜",
-          "detail": "亏损、退款或失败状态。"
-        }
-      },
-      "ledger": {
-        "eyebrow": "下注",
-        "title": "赌场账本",
-        "loading": "正在同步账本。",
-        "empty": "当前筛选条件下没有下注。",
-        "view": "查看",
-        "columns": {
-          "ticket": "下注",
-          "module": "游戏",
-          "stake": "本金",
-          "settlement": "结算",
-          "status": "状态",
-          "action": "操作"
-        },
-        "mobile": {
-          "stake": "本金",
-          "settlement": "结算",
-          "updated": "更新"
-        },
-        "returned": "已退回 {amount}"
+      "columns": {
+        "bet": "投注",
+        "stake": "下注额",
+        "net": "净结果",
+        "status": "状态"
       },
       "status": {
-        "won": "获胜",
-        "closed": "已关闭",
+        "placed": "等待随机数",
+        "randomReady": "正在结算",
+        "won": "赢了",
+        "lost": "输了",
+        "even": "不赢不输",
         "settled": "已结算",
-        "open": "未关闭",
-        "refunded": "已退款",
+        "refunded": "已退回",
         "voided": "已作废"
       },
-      "detail": {
-        "common": {
-          "empty": "—",
-          "ticketDetail": "下注详情"
-        },
-        "state": {
-          "won": "获胜",
-          "lost": "未获胜",
-          "randomReady": "随机数已就绪",
-          "placed": "已下注",
-          "refunded": "退款已结算",
-          "pending": "待读取",
-          "refreshing": "刷新中",
-          "voided": "已作废"
-        },
-        "hero": {
-          "back": "返回账本",
-          "eyebrow": "回执档案",
-          "title": "{gameLabel} 回执。",
-          "description": "本金、生命周期证明、结算事实和可执行协议操作都归集在同一张可审计下注回执中。",
-          "ticketContext": "下注上下文",
-          "settlementState": "结算状态"
-        },
-        "flows": {
-          "preflight": "预检查",
-          "confirm": "链上确认",
-          "receipt": "等待回执和日志对账。",
-          "refund": {
-            "submit": "提交退款",
-            "preflight": "校验退款资格并模拟 GameHub 调用。",
-            "broadcast": "通过钱包客户端广播退款。"
-          },
-          "finalize": {
-            "submit": "提交结算",
-            "preflight": "校验结算资格并模拟 GameHub 调用。",
-            "broadcast": "通过钱包客户端广播 finalize。"
-          }
-        },
-        "toast": {
-          "refunded": "退款已完成结算，转账状态需另行核实。",
-          "refundFailed": "退款交易失败",
-          "finalized": "投注已成功结算",
-          "finalizeFailed": "结算交易失败"
-        },
-        "outcomes": {
-          "refunded": "退款已结算",
-          "netResult": "净结果",
-          "loss": "亏损",
-          "voided": "退回本金"
-        },
-        "metrics": {
-          "settlementState": {
-            "label": "结算状态",
-            "detail": "来自本地和链上来源的当前生命周期状态。"
-          },
-          "capitalAtRisk": {
-            "label": "风险本金",
-            "detail": "下注时锁定的原始本金。"
-          },
-          "settlement": {
-            "label": "结算",
-            "realized": "已在链上实现的结果。",
-            "pending": "结果尚未结算。"
-          },
-          "receiptId": {
-            "label": "回执 ID",
-            "detail": "运行时和索引器追踪共用的稳定标识。"
-          }
-        },
-        "facts": {
-          "room": "房间",
-          "ticketId": "下注 ID",
-          "stake": "本金",
-          "vrfFeePaid": "已付 VRF 费用",
-          "vrfFeeCharged": "已计费 VRF 费用",
-          "vrfRequestId": "VRF 请求 ID",
-          "randomHash": "随机哈希",
-          "payout": "结算金额",
-          "protocolFee": "协议费用",
-          "refund": "退款",
-          "placedAt": "下注时间",
-          "vrfRequestedAt": "VRF 请求时间",
-          "settledAt": "结算时间",
-          "primaryTx": "主交易",
-          "player": "玩家"
-        },
-        "factsSection": {
-          "eyebrow": "执行事实",
-          "title": "回执矩阵"
-        },
-        "copy": {
-          "title": "复制 {value}",
-          "copy": "复制",
-          "copied": "已复制",
-          "failed": "失败"
-        },
-        "lifecycle": {
-          "eyebrow": "生命周期证明",
-          "title": "GameHub 状态",
-          "stepperTitle": "下注生命周期",
-          "stepperSubtitle": "下注、随机数和结算都保持可独立检查。",
-          "releaseDigest": "版本",
-          "asset": "资产",
-          "latestIndexedEvent": "最新索引事件",
-          "steps": {
-            "placed": {
-              "title": "已下注",
-              "description": "GameHub 接受下注并锁定本金。"
-            },
-            "randomReady": {
-              "title": "随机数已就绪",
-              "description": "VRF 已交付用于结算的随机数。"
-            },
-            "finalized": {
-              "title": "已结算",
-              "description": "GameHub 已结算赔付或亏损。"
-            },
-            "refunded": {
-              "title": "退款已结算",
-              "description": "退款路径已完成结算；转账状态需另行核实。"
-            },
-            "voided": {
-              "title": "本金已退回",
-              "description": "开奖结果无法结算，本金已作为可领取余额退回。"
-            }
-          }
-        },
-        "actions": {
-          "eyebrow": "协议操作",
-          "refundSurface": "退款入口",
-          "finalizeSurface": "结算入口",
-          "description": "只有 GameHub 状态允许时才显示操作。执行追踪始终附着在这张回执上。",
-          "finalizing": "结算中...",
-          "finalizeTicket": "结算下注",
-          "refunding": "退款中...",
-          "refundStake": "退回本金",
-          "transactionError": "交易错误",
-          "refundTrace": "退款追踪",
-          "finalizeTrace": "结算追踪",
-          "traceSubtitle": "钱包签名、广播和回执状态。",
-          "status": "状态",
-          "viewExplorer": "查看浏览器",
-          "block": "区块 {blockNumber}",
-          "resetTrace": "重置追踪"
-        },
-        "timeline": {
-          "eyebrow": "时间线",
-          "title": "已索引生命周期事件",
-          "columns": {
-            "timeTx": "时间 / 交易",
-            "event": "事件",
-            "block": "区块",
-            "status": "状态"
-          },
-          "mobile": {
-            "time": "时间"
-          },
-          "empty": "还没有已索引生命周期事件。"
-        },
-        "void": {
-          "eyebrow": "作废并退回本金",
-          "voidedTitle": "你的本金已退回",
-          "voidedBody": "已收到开奖结果，但无法完成结算，因此你的本金已作为可领取余额退回给你。VRF 费用不退还。",
-          "returnedStake": "退回本金",
-          "stuckTitle": "开奖结果已到达，但这笔投注尚未结算",
-          "notYet": "如果结算一直失败，这笔投注可在 {time} 起作废，本金将退回给你。",
-          "eligible": "这笔投注现在可以作废。作废时会先再尝试结算一次；只有仍然失败时，本金才会作为可领取余额退回给你。VRF 费用不退还。",
-          "action": "作废并退回本金",
-          "voiding": "作废中…",
-          "keeperNote": "运营方的 keeper 也会作废符合条件的投注，等待也没关系。部分智能合约钱包无法发出这笔交易，因为它需要约 1,100 万 Gas。",
-          "toast": {
-            "voided": "投注已作废，本金已成为可领取余额。",
-            "settled": "作废尝试中，这笔投注已正常结算。",
-            "sent": "交易已确认，正在刷新投注。"
-          },
-          "connect": "连接钱包以作废这笔投注"
-        }
+      "bet": "第 {id} 注，{time}",
+      "aGame": "赌场投注",
+      "empty": "这个钱包在这里还没有投注。",
+      "play": "去赌场",
+      "emptyFilter": "没有这样的投注。",
+      "loading": "正在读取你的投注…",
+      "failed": "暂时读不到完整的投注列表，这里可能有缺漏。投注都在链上，没有任何变化。",
+      "more": "显示更多",
+      "newest": "这是你最近的 {count} 注。"
+    },
+    "bet": {
+      "title": "第 {id} 注",
+      "noRelease": "当前链上暂不可用。",
+      "loading": "正在读取 {chain} 上的这一注…",
+      "missing": {
+        "title": "无法显示第 {id} 注",
+        "lede": "可能 {chain} 上没有这一注，也可能现在读不到链上数据。请检查编号，或过一分钟再试。"
       },
-      "loading": "正在加载记录…"
+      "lede": {
+        "placed": "{chain} 上的一注{game}，正在等待随机数。它会自动结算，你不用做什么。",
+        "randomReady": "{chain} 上的一注{game}。随机数已到，正在结算。",
+        "finalized": "{chain} 上的一注{game}，已结算。",
+        "refunded": "{chain} 上的一注{game}。随机数没有按时到达，下注额已退回。",
+        "voided": "{chain} 上的一注{game}。结果无法结算，下注额已还给玩家。"
+      },
+      "receipt": "打开凭证",
+      "returned": "返还给你",
+      "steps": {
+        "title": "经过",
+        "placed": "已下注",
+        "randomReady": "收到随机数",
+        "finalized": "已结算",
+        "refunded": "下注额已退回",
+        "voided": "投注已作废",
+        "done": "已完成",
+        "waiting": "还没有",
+        "view": "查看交易"
+      },
+      "facts": {
+        "title": "链上记录",
+        "feePaid": "随机数费用预付",
+        "copy": "复制",
+        "copied": "已复制",
+        "failed": "复制失败",
+        "copyLabel": "复制：{label}"
+      },
+      "refund": {
+        "ready": "随机数没有按时到达，你可以取回下注额。",
+        "action": "退回下注额",
+        "busy": "退回中…"
+      },
+      "settle": {
+        "note": "投注会自动结算。如果等了很久，你也可以自己结算。",
+        "action": "结算这一注",
+        "busy": "结算中…"
+      },
+      "toast": {
+        "refunded": "退回已确认，下注额已回到钱包。",
+        "settled": "这一注已结算。"
+      },
+      "void": {
+        "title": "开奖结果已到达，但这笔投注尚未结算",
+        "notYet": "如果结算一直失败，这笔投注可在 {time} 起作废，本金将退回给你。",
+        "eligible": "这笔投注现在可以作废。作废时会先再尝试结算一次；只有仍然失败时，本金才会作为可领取余额退回给你。随机数费用不退还。",
+        "action": "作废并退回本金",
+        "busy": "作废中…",
+        "keeper": "运营方的 keeper 也会作废符合条件的投注，等待也没关系。部分智能合约钱包无法发出这笔交易，因为它需要约 1,100 万 Gas。",
+        "toast": {
+          "voided": "投注已作废，本金已成为可领取余额。",
+          "settled": "作废尝试中，这笔投注已正常结算。",
+          "sent": "交易已确认，正在刷新投注。"
+        }
+      }
     },
     "claims": {
-      "common": {
-        "pending": "待读取",
-        "walletRequired": "需要连接钱包"
+      "title": "领取",
+      "lede": "派彩在结算时就打到你的钱包了。这里是其余的：退回的下注额、奖励和退还的费用。",
+      "connect": "连接钱包，查看可领取的款项。",
+      "noRelease": "当前链上暂不可用。",
+      "slip": {
+        "label": "领取单",
+        "claim": "领取",
+        "unavailable": "没能读取",
+        "checking": "正在查询…",
+        "pooled": "{label}（{symbol}，池 {id}）",
+        "network": "你的钱包在另一个网络上。切换到 {chain} 才能领取。",
+        "readOnly": "现在不能从本站发起领取。属于你的款项不受影响。",
+        "later": "还不能领取",
+        "release": "将 {amount} 转为可领取"
       },
-      "state": {
-        "noRelease": {
-          "title": "领取",
-          "description": "当前链上不可用。"
-        }
-      },
-      "errors": {
-        "walletUnavailable": "钱包不可用",
-        "poolUnavailable": "资金池不可用",
-        "bankUnavailable": "Bank 不可用",
-        "positiveAmount": "金额必须大于 0。"
-      },
-      "hero": {
-        "eyebrow": "领取金库",
-        "title": "奖励与协议领取",
-        "description": "查看可领取奖励、同步暂留状态，并执行领取交易，不用营销化余额遮住待处理负债。",
-        "connectedPayee": "已连接收款方"
-      },
-      "metrics": {
-        "accrued": {
-          "label": "已累积",
-          "detail": "可直接领取的 XP。"
+      "kinds": {
+        "title": "每一项是什么",
+        "payable": {
+          "title": "可领取余额",
+          "detail": "被作废投注的下注额，或结算时没能发出的派彩。一次领取会全部打到你的钱包。"
         },
-        "holdback": {
-          "label": "Holdback",
-          "detail": "待结算暂留。"
+        "rewards": {
+          "title": "奖励",
+          "detail": "你自己投注的返利，以及你推荐的玩家带来的奖励。"
         },
-        "protocolFees": {
-          "label": "协议费用",
-          "detail": "治理领取入口。"
-        }
-      },
-      "buckets": {
-        "title": "奖励账本",
-        "syncing": "同步中",
-        "readModel": "读取模型",
-        "cards": {
-          "accrued": {
-            "label": "已累积",
-            "detail": "当前计入收款方、可领取的 XP。"
-          },
-          "locked": {
-            "label": "已锁定",
-            "detail": "提取前需要满足解锁条件的 XP。"
-          },
-          "holdback": {
-            "label": "Holdback",
-            "detail": "等待 holdback 同步的缓冲区。"
-          },
-          "releasable": {
-            "label": "可释放",
-            "detail": "按协议规则当前可释放的 holdback 数量。"
-          },
-          "protocolFees": {
-            "label": "协议费用",
-            "detail": "外部应付款 {externalPayables}"
-          },
-          "bank": {
-            "label": "Bank 引用",
-            "detail": "已预留 {reserved} · 资产 {assets}"
-          }
-        }
-      },
-      "actions": {
-        "eyebrow": "执行",
-        "title": "领取交易控制台",
-        "connectWallet": "连接钱包后才能执行领取操作。",
-        "readOnly": "只读模式 —— 切换网络才能操作。",
-        "max": "最大 {amount}",
-        "holdbackPending": "待同步 Holdback",
-        "holdbackDetail": "同步会基于当前链上 holdback 状态更新 XP 账本。",
-        "tabs": {
-          "claim": {
-            "label": "领取 XP",
-            "detail": "将已累积 XP 提取到你的钱包。"
-          },
-          "sync": {
-            "label": "同步",
-            "detail": "把可释放 holdback 移入当前 XP 账本。"
-          },
-          "fees": {
-            "label": "费用",
-            "detail": "仅治理可用的协议费用领取入口。"
-          }
+        "fee": {
+          "title": "随机数费用退款",
+          "detail": "随机数费用没用完的部分会立刻以 ETH 退回你的钱包。只有钱包没能收下时，才会留在这里。"
         },
-        "amounts": {
-          "claim": "领取金额",
-          "fees": "费用金额"
+        "vesting": {
+          "title": "分期释放的奖励",
+          "detail": "逐步变为可领取的奖励。有一部分到期后，领取单上会出现按钮，把它转入你的奖励。"
         },
-        "submit": {
-          "executing": "执行中",
-          "claim": "领取 XP",
-          "sync": "同步 holdback",
-          "fees": "领取协议费用"
-        },
-        "trace": {
-          "claim": "领取追踪",
-          "sync": "Holdback 同步追踪",
-          "fees": "费用领取追踪"
-        }
-      },
-      "flows": {
-        "preflight": "预检查",
-        "submitClaim": "提交领取",
-        "submitSync": "提交同步",
-        "confirm": "链上确认",
-        "receipt": "等待交易回执。",
-        "claim": {
-          "preflight": "模拟领取调用。",
-          "submit": "广播 claimXPAccrued。"
-        },
-        "sync": {
-          "preflight": "校验同步操作。",
-          "submit": "广播 syncXPHoldback。"
-        },
-        "fees": {
-          "preflight": "校验治理调用。",
-          "submit": "广播 claimProtocolFees。"
-        }
-      },
-      "trace": {
-        "waiting": "等待领取意图。",
-        "error": "交易错误",
-        "subtitle": "钱包签名、广播和回执状态。",
-        "status": "状态",
-        "viewExplorer": "查看浏览器",
-        "block": "区块 {blockNumber}",
-        "reset": "重置追踪"
-      },
-      "journal": {
-        "eyebrow": "日志",
-        "title": "本次会话领取活动",
-        "columns": {
-          "hash": "哈希",
-          "action": "操作",
-          "amount": "金额",
-          "status": "状态"
-        },
-        "empty": "当前浏览器会话还没有领取交易。",
-        "actions": {
-          "claimXP": "领取 XP",
-          "syncHoldback": "同步 holdback",
-          "claimFees": "领取费用"
+        "locked": {
+          "title": "锁定的奖励",
+          "detail": "你推荐的玩家投注量还没达标，这部分奖励暂时锁定。"
         }
       },
       "toast": {
-        "claimedXP": "已领取 {amount} {symbol}",
-        "xpClaimFailed": "XP 领取失败",
-        "holdbackSynced": "Holdback 已同步",
-        "syncHoldbackFailed": "Holdback 同步失败",
-        "claimedFees": "已领取 {amount} {symbol} 协议费用",
-        "protocolFeeFailed": "协议费用领取失败"
+        "claimed": "已领取 {amount}，已到你的钱包。",
+        "released": "到期的奖励现在可以领取了。"
       },
-      "loading": "正在加载领取…",
       "payable": {
         "claimable": "待领取：{amount}",
         "claim": "领取 {amount}",
         "claiming": "领取中…",
         "connect": "连接钱包以领取",
         "claimed": "已领取 {amount}，款项已付至玩家钱包。",
-        "note": "领取会把该资金池欠玩家的全部余额一次付清，且始终付到玩家本人的钱包。任何人都可以发起领取。",
-        "nothing": "该资金池目前没有待领取的余额。退回的余额通常会自动支付到玩家钱包。",
+        "note": "领取会把该庄池欠玩家的全部余额一次付清，且始终付到玩家本人的钱包。任何人都可以发起领取。",
+        "nothing": "该庄池目前没有待领取的余额。退回的余额通常会自动支付到玩家钱包。",
         "unavailable": "无法读取可领取余额，不会默认为零。",
         "openClaims": "前往领取页面领取"
-      },
-      "player": {
-        "eyebrow": "玩家余额",
-        "title": "退回的本金与未付赔款",
-        "description": "作废投注退回的本金，以及结算时未能转出的赔款，都会在这里等待领取。领取总是付到你的钱包，资金池暂停时也可以领取。运营方的 keeper 通常会自动发放这些款项。",
-        "connect": "连接钱包，查看各资金池欠你多少。",
-        "checking": "正在查询各资金池欠你的金额…",
-        "empty": "没有可领取的款项。目前没有任何资金池欠这个钱包款项。",
-        "unavailable": "无法读取资金池 #{poolId}（{symbol}）的余额，不会默认为零。",
-        "pool": "{symbol} · 资金池 #{poolId}",
-        "claim": "领取"
       }
     },
     "referral": {

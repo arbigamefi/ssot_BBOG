@@ -4,8 +4,8 @@ import { embeddedChainIds } from "@ssot/ssot/release";
 const hasRelease = embeddedChainIds.length > 0;
 
 export const coreRoutes = [
-  { path: "/portfolio", heading: hasRelease ? "Wallet profile." : "Portfolio" },
-  { path: "/portfolio/activity", heading: "Betting activity." },
+  { path: "/portfolio", heading: "Portfolio" },
+  { path: "/portfolio/activity", heading: "Your bets" },
   { path: "/liquidity", heading: "Fund the house pool" },
   { path: "/ops", heading: "Release and worker pulse." },
   { path: "/legal/privacy", heading: "Privacy Policy" }

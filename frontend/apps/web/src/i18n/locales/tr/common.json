@@ -240,19 +240,19 @@
       },
       "portfolio": {
         "title": "Portföy",
-        "description": "Cüzdan kimliğini, varlık pozisyonlarını, iade kredilerini ve son protokol etkinliğini inceleyin."
+        "description": "Cüzdanınızda, açık bahislerde ve casino havuzunda ne olduğunu ve neleri alabileceğinizi görün."
       },
       "portfolioActivity": {
-        "title": "Etkinlik",
-        "description": "Ağ farkında ödeme durumuyla indekslenmiş casino etkinliğini inceleyin."
+        "title": "Bahisleriniz",
+        "description": "Cüzdanınızın tüm bahisleri, sonucu ve fişiyle."
       },
       "portfolioBetDetail": {
         "title": "Bahis {betId}",
-        "description": "Bahis {betId}'i yaşam döngüsü, ödeme, rastgelelik ve ödeme kanıtı ayrıntılarıyla inceleyin."
+        "description": "{betId} numaralı bahsin durumu, ödemesi ve zincirdeki kanıtı."
       },
       "portfolioClaims": {
         "title": "Talepler",
-        "description": "Talep edilebilir XP'yi, protokol ücretlerini, geri tutma kovalarını ve talep işlemi hazırlığını inceleyin."
+        "description": "Geri dönen bahis tutarlarını, ödülleri ve rastgelelik ücreti iadelerini alın."
       },
       "portfolioReferral": {
         "title": "Referans",
@@ -1833,127 +1833,198 @@
   },
   "portfolio": {
     "overview": {
-      "common": {
-        "asset": "Varlık",
-        "pending": "Beklemede",
-        "walletRequired": "Cüzdan gerekli",
-        "unknown": "Bilinmiyor",
-        "unconnected": "Bağlı değil",
-        "unlimited": "Sınırsız",
-        "connectWalletInspect": "Hesap durumunu incelemek için bir cüzdan bağlayın."
+      "title": "Portföy",
+      "lede": "{wallet} cüzdanının burada neyi var, ne kadarı oyunda ve onu ne bekliyor.",
+      "connect": "Parasını, bahislerini ve alabileceklerini görmek için bir cüzdan bağlayın.",
+      "noRelease": "Bu ağda kullanılamıyor.",
+      "claims": {
+        "title": "Sizi bekleyenler",
+        "nothing": "Alınacak bir şey yok. Kazançlar, bahis sonuçlanınca cüzdanınıza ödenir.",
+        "failed": "Bazı bakiyeler okunamadı; alınacak daha fazlası olabilir.",
+        "open": "Talepleri aç"
       },
-      "state": {
-        "noRelease": {
-          "title": "Portföy",
-          "description": "Bu ağda kullanılamıyor."
+      "money": {
+        "title": "Paranız",
+        "lede": "Az önce {chain} ağından okundu.",
+        "loading": "{chain} üzerindeki bakiyeleriniz okunuyor",
+        "manage": "Likiditenizi yönetin",
+        "wallet": {
+          "title": "Cüzdanınızda",
+          "detail": "Bahis yapabilir, yatırabilir veya tutabilirsiniz."
+        },
+        "pool": {
+          "title": "Casino havuzunda",
+          "detail": "{count, plural, =0 {Yatırımınız yok.} one {Yatırımınızın şu anki değeri. Havuzla birlikte değişir.} other {# yatırımınızın şu anki değeri. Havuzla birlikte değişir.}}",
+          "incomplete": "Burada okunabilenden fazla yatırım var; bu yüzden toplam gösterilmiyor."
+        },
+        "bets": {
+          "title": "Açık bahislerde",
+          "detail": "{count, plural, =0 {Sonuç bekleyen bahis yok.} other {# bahis sonuç bekliyor.}}",
+          "unknown": "Bahisleriniz okununca belli olur."
         }
       },
-      "hero": {
-        "eyebrow": "Hesap özeti",
-        "title": "Cüzdan profili.",
-        "description": "Bakiyeniz, açık bahisleriniz, iadeler ve yerel tur geçmişiniz — hepsi tek görünümde.",
-        "connectedAccount": "Bağlı hesap"
+      "recent": {
+        "title": "Son bahisler",
+        "all": "Tüm bahisleri gör"
+      }
+    },
+    "bets": {
+      "title": "Bahisleriniz",
+      "lede": "Bu cüzdanın {chain} üzerindeki tüm bahisleri, en yenisi başta. Biten bahis fişini açar.",
+      "connect": "Bahislerini görmek için bir cüzdan bağlayın.",
+      "filter": {
+        "label": "Hangi bahisler gösterilsin",
+        "all": "Tümü",
+        "open": "Açık",
+        "openCount": "Açık ({count})",
+        "won": "Kazanılan",
+        "lost": "Kaybedilen",
+        "returned": "İade edilen"
       },
-      "metrics": {
-        "walletBalance": {
-          "label": "Cüzdan bakiyesi",
-          "detail": "Aktif oyun varlıklarındaki serbest bakiyeniz."
-        },
-        "bankPosition": {
-          "label": "Kasa değeri",
-          "detail": "Likidite NFT’lerinin güncel değeri; yalnızca bir sayfadaki kayıtlar hiçbir zaman toplam pozisyon olarak gösterilmez."
-        },
-        "refundCredit": {
-          "label": "İade bakiyesi",
-          "detail": "Cüzdanınıza geri alabileceğiniz tutar."
-        }
+      "columns": {
+        "bet": "Bahis",
+        "stake": "Bahis tutarı",
+        "net": "Net sonuç",
+        "status": "Durum"
       },
-      "alerts": {
-        "readOnly": {
-          "title": "İşlem kullanılamıyor",
-          "message": "İşlem göndermek için aktif ağa geçin."
-        },
-        "assetQueryFailed": "Varlık sorgusu başarısız",
-        "refundQueryFailed": "İade sorgusu başarısız"
+      "status": {
+        "placed": "Rastgele sayı bekliyor",
+        "randomReady": "Sonuçlandırılıyor",
+        "won": "Kazandı",
+        "lost": "Kaybetti",
+        "even": "Başa baş",
+        "settled": "Sonuçlandı",
+        "refunded": "İade edildi",
+        "voided": "Geçersiz"
       },
-      "links": {
-        "openBankConsole": "Likiditeyi yönet"
+      "bet": "Bahis {id}, {time}",
+      "aGame": "Casino bahsi",
+      "empty": "Bu cüzdanın burada henüz bahsi yok.",
+      "play": "Casinoya git",
+      "emptyFilter": "Böyle bir bahis yok.",
+      "loading": "Bahisleriniz okunuyor…",
+      "failed": "Bahis listenizin tamamı şu anda okunamıyor; bazıları burada eksik olabilir. Bahisler zincirde ve hiçbir şeyleri değişmedi.",
+      "more": "Daha fazla göster",
+      "newest": "Bunlar en yeni {count} bahsiniz."
+    },
+    "bet": {
+      "title": "Bahis {id}",
+      "noRelease": "Bu ağda kullanılamıyor.",
+      "loading": "Bahis {chain} üzerinde okunuyor…",
+      "missing": {
+        "title": "Bahis {id} gösterilemiyor",
+        "lede": "Ya {chain} üzerinde böyle bir bahis yok ya da zincir şu anda okunamıyor. Numarayı kontrol edin veya bir dakika sonra yeniden deneyin."
       },
-      "context": {
-        "title": "Cüzdan erişimi",
-        "session": "Cüzdan",
-        "readOnly": "Salt okunur",
-        "writable": "Bağlı",
-        "network": "Aktif ağ",
-        "digest": "Özet",
-        "disconnected": "Bağlı değil"
+      "lede": {
+        "placed": "{chain} üzerinde rastgele sayısını bekleyen bir {game} bahsi. Kendiliğinden sonuçlanır; bir şey yapmanız gerekmez.",
+        "randomReady": "{chain} üzerinde bir {game} bahsi. Rastgele sayısı geldi, bahis sonuçlandırılıyor.",
+        "finalized": "{chain} üzerinde sonuçlanmış bir {game} bahsi.",
+        "refunded": "{chain} üzerinde bir {game} bahsi. Rastgele sayı zamanında gelmedi; bahis tutarı iade edildi.",
+        "voided": "{chain} üzerinde bir {game} bahsi. Sonucu işlenemedi; bahis tutarı oyuncuya geri verildi."
       },
-      "identity": {
-        "eyebrow": "Cüzdan",
-        "title": "Cüzdan kimliği",
-        "playerLabel": "Görünen ad",
-        "placeholder": "Ad ekle",
-        "saved": "Yerel olarak kaydedildi",
-        "saving": "Yerel olarak kaydediliyor",
-        "walletAddress": "Cüzdan adresi",
-        "copyWalletAddress": "Cüzdan adresini kopyala"
+      "receipt": "Fişi aç",
+      "returned": "Size dönen",
+      "steps": {
+        "title": "Ne oldu",
+        "placed": "Bahis yapıldı",
+        "randomReady": "Rastgele sayı alındı",
+        "finalized": "Bahis sonuçlandı",
+        "refunded": "Bahis tutarı iade edildi",
+        "voided": "Bahis geçersiz kılındı",
+        "done": "Tamamlandı",
+        "waiting": "Henüz değil",
+        "view": "İşlemi görüntüle"
       },
-      "positions": {
-        "eyebrow": "Varlıklar",
-        "title": "Cüzdan varlıkları",
-        "loading": "Bakiyeler yükleniyor.",
-        "columns": {
-          "asset": "Varlık",
-          "wallet": "Cüzdan",
-          "bankPosition": "Kasa değeri",
-          "allowance": "Vault harcama izni"
-        },
-        "nftCount": "{count} likidite NFT’si",
-        "incomplete": "Pozisyonun tamamını görmek için Earn’ü açın"
+      "facts": {
+        "title": "Zincirde",
+        "feePaid": "Gönderilen rastgelelik ücreti",
+        "copy": "Kopyala",
+        "copied": "Kopyalandı",
+        "failed": "Kopyalanamadı",
+        "copyLabel": "Kopyala: {label}"
       },
       "refund": {
-        "title": "İade bakiyesi",
-        "connectWallet": "İade edilebilir bakiyeleri görmek ve almak için cüzdan bağlayın.",
-        "readOnly": "Salt okunur mod — işlem yapmak için ağ değiştirin.",
-        "claiming": "Alınıyor",
-        "claim": "İadeyi al",
-        "flow": {
-          "preflight": "Bakiyeyi kontrol et",
-          "submit": "Talebi gönder",
-          "confirm": "Zincirde onayla",
-          "preflightDetail": "İade edilebilir bakiyeyi doğrula.",
-          "submitDetail": "İade talebi işlemini gönder.",
-          "confirmDetail": "Onayı bekle."
-        }
+        "ready": "Rastgele sayı zamanında gelmedi. Bahis tutarını iade alabilirsiniz.",
+        "action": "Bahis tutarını iade al",
+        "busy": "İade ediliyor…"
       },
-      "trace": {
-        "waiting": "İade talebi niyeti bekleniyor.",
-        "error": "İşlem hatası",
-        "title": "İade talebi durumu",
-        "subtitle": "Cüzdan imzası, yayın ve onay.",
-        "status": "Durum",
-        "viewExplorer": "Gezgini aç",
-        "block": "Blok {blockNumber}",
-        "reset": "Durumu temizle"
-      },
-      "journal": {
-        "eyebrow": "Aktivite",
-        "title": "Son aktivite",
-        "columns": {
-          "action": "Eylem",
-          "status": "Durum"
-        },
-        "empty": "Bu tarayıcı oturumunda hesap aktivitesi yok."
+      "settle": {
+        "note": "Bahisler kendiliğinden sonuçlanır. Bu uzun sürüyorsa kendiniz sonuçlandırabilirsiniz.",
+        "action": "Bahsi sonuçlandır",
+        "busy": "Sonuçlandırılıyor…"
       },
       "toast": {
-        "labelSaved": "Oyuncu etiketi yerel olarak kaydedildi.",
-        "clipboardUnavailable": "Bu tarayıcıda pano kullanılamıyor.",
-        "walletCopied": "Cüzdan adresi kopyalandı",
-        "walletCopyFailed": "Cüzdan adresi kopyalanamadı",
-        "refundClaimed": "İade alındı",
-        "refundClaimFailed": "İade talebi başarısız"
+        "refunded": "İade onaylandı. Bahis tutarı cüzdana döndü.",
+        "settled": "Bahis sonuçlandı."
       },
-      "loading": "Portföy yükleniyor…"
+      "void": {
+        "title": "Sonuç geldi ancak bu bahis sonuçlandırılmadı",
+        "notYet": "Sonuçlandırma başarısız olmaya devam ederse bu bahis {time} itibarıyla geçersiz kılınabilir ve bahis tutarınız iade edilir.",
+        "eligible": "Bu bahis artık geçersiz kılınabilir. İşlem önce bahsi bir kez daha sonuçlandırmayı dener; bu da başarısız olursa bahis tutarınız talep edilebilir bakiye olarak iade edilir. Rastgelelik ücreti iade edilmez.",
+        "action": "Geçersiz kıl ve iade et",
+        "busy": "Geçersiz kılınıyor…",
+        "keeper": "Operatörün keeper'ı da uygun bahisleri geçersiz kılar; beklemek sorun değil. Bazı akıllı sözleşme cüzdanları bu işlemi gönderemez, çünkü yaklaşık 11 milyon gas gerekir.",
+        "toast": {
+          "voided": "Bahis geçersiz kılındı. Bahis tutarınız artık talep edilebilir bakiye.",
+          "settled": "Geçersiz kılma denemesi sırasında bahis normal şekilde sonuçlandırıldı.",
+          "sent": "İşlem onaylandı. Bahis yenileniyor."
+        }
+      }
+    },
+    "claims": {
+      "title": "Talepler",
+      "lede": "Kazançlar, bahis sonuçlanınca cüzdanınıza gider. Burada kalanlar: geri dönen bahis tutarları, ödüller ve iade edilen ücretler.",
+      "connect": "Neler alabileceğini görmek için bir cüzdan bağlayın.",
+      "noRelease": "Bu ağda kullanılamıyor.",
+      "slip": {
+        "label": "Talep fişi",
+        "claim": "Al",
+        "unavailable": "Okunamadı",
+        "checking": "Kontrol ediliyor…",
+        "pooled": "{label} ({symbol}, havuz {id})",
+        "network": "Cüzdanınız başka bir ağda. Almak için {chain} ağına geçin.",
+        "readOnly": "Şu anda bu siteden talep gönderilemiyor. Size ait olan sizde kalır.",
+        "later": "Henüz alınamaz",
+        "release": "{amount} tutarını alınabilir yap"
+      },
+      "kinds": {
+        "title": "Her satır ne demek",
+        "payable": {
+          "title": "Talep edilebilir bakiye",
+          "detail": "Geçersiz kılınan bir bahsin tutarı veya bahis sonuçlanırken gönderilemeyen bir ödeme. Talep, tamamını cüzdanınıza öder."
+        },
+        "rewards": {
+          "title": "Ödüller",
+          "detail": "Kendi bahislerinizin iadeleri ve davet ettiğiniz oyuncular için ödüller."
+        },
+        "fee": {
+          "title": "Rastgelelik ücreti iadesi",
+          "detail": "Rastgelelik ücretinden artan, ETH olarak hemen cüzdanınıza döner. Yalnızca cüzdanınız kabul etmediyse burada bekler."
+        },
+        "vesting": {
+          "title": "Kademeli açılan ödüller",
+          "detail": "Azar azar alınabilir hale gelen ödüller. Bir kısmı hazır olunca talep fişinde onu ödüllerinize taşıyan bir düğme çıkar."
+        },
+        "locked": {
+          "title": "Kilitli ödüller",
+          "detail": "Henüz yeterince bahis yapmamış davet ettiğiniz oyuncular için ödüller."
+        }
+      },
+      "toast": {
+        "claimed": "{amount} alındı. Tutar cüzdanınızda.",
+        "released": "Açılan ödüller artık alınabilir."
+      },
+      "payable": {
+        "claimable": "Talep edilebilir: {amount}",
+        "claim": "{amount} al",
+        "claiming": "Alınıyor…",
+        "connect": "Almak için cüzdan bağlayın",
+        "claimed": "{amount} alındı. Tutar oyuncunun cüzdanına ödendi.",
+        "note": "Talep, bu havuzun oyuncuya olan borcunun tamamını her zaman oyuncunun cüzdanına öder. Herkes gönderebilir.",
+        "nothing": "Bu havuzda talep edilecek bir şey yok. İade edilen bakiyeler genellikle oyuncunun cüzdanına otomatik olarak ödenir.",
+        "unavailable": "Talep edilebilir bakiye okunamadı. Sıfır kabul edilmez.",
+        "openClaims": "Talepler sayfasından alın"
+      }
     },
     "referral": {
       "common": {
@@ -2027,449 +2098,6 @@
         "bindFailed": "Referansçı bağlanamadı"
       },
       "loading": "Referanslar yükleniyor…"
-    },
-    "claims": {
-      "common": {
-        "pending": "Beklemede",
-        "walletRequired": "Cüzdan gerekli"
-      },
-      "state": {
-        "noRelease": {
-          "title": "Talepler",
-          "description": "Bu ağda kullanılamıyor."
-        }
-      },
-      "errors": {
-        "walletUnavailable": "Cüzdan kullanılamıyor",
-        "poolUnavailable": "Havuz kullanılamıyor",
-        "bankUnavailable": "Banka kullanılamıyor",
-        "positiveAmount": "Tutar pozitif olmalı."
-      },
-      "hero": {
-        "eyebrow": "Talep kasası",
-        "title": "Ödüller ve protokol talepleri.",
-        "description": "Talep edilebilir ödülleri inceleyin, bekletme durumunu senkronize edin ve bekleyen yükümlülükleri promosyon bakiyelerinin arkasına gizlemeden talep işlemlerini yürütün.",
-        "connectedPayee": "Bağlı alıcı"
-      },
-      "metrics": {
-        "accrued": {
-          "label": "Birikmiş",
-          "detail": "XP talebine hazır."
-        },
-        "holdback": {
-          "label": "Geri tutma",
-          "detail": "Ödeme beklenirken tutuluyor."
-        },
-        "protocolFees": {
-          "label": "Protokol ücretleri",
-          "detail": "Yönetişim talep alanı."
-        }
-      },
-      "buckets": {
-        "title": "Ödül defteri",
-        "syncing": "senkronize ediliyor",
-        "readModel": "okuma modeli",
-        "cards": {
-          "accrued": {
-            "label": "Birikmiş",
-            "detail": "Alıcıya yatırılan, talep edilebilir XP."
-          },
-          "locked": {
-            "label": "Kilitli",
-            "detail": "Çıkarmadan önce kilit açma koşulları gereken XP."
-          },
-          "holdback": {
-            "label": "Geri tutma",
-            "detail": "Geri tutma senkronizasyonunu bekleyen tampon."
-          },
-          "releasable": {
-            "label": "Serbest bırakılabilir",
-            "detail": "Protokol kurallarınca şu anda serbest bırakılabilir geri tutma tutarı."
-          },
-          "protocolFees": {
-            "label": "Protokol ücretleri",
-            "detail": "Dış ödenecekler {externalPayables}"
-          },
-          "bank": {
-            "label": "Banka referansı",
-            "detail": "Rezerve {reserved} · Varlıklar {assets}"
-          }
-        }
-      },
-      "actions": {
-        "eyebrow": "Yürütme",
-        "title": "Talep işlem konsolu",
-        "connectWallet": "Talep eylemlerini yürütmek için bir cüzdan bağlayın.",
-        "readOnly": "Salt okunur mod — işlem yapmak için ağ değiştirin.",
-        "max": "Maks {amount}",
-        "holdbackPending": "Geri tutma beklemede",
-        "holdbackDetail": "Senkronizasyon, XP defterini güncel zincir üstü geri tutma durumuna göre günceller.",
-        "tabs": {
-          "claim": {
-            "label": "XP talep et",
-            "detail": "Birikmiş XP'yi cüzdanınıza çıkarın."
-          },
-          "sync": {
-            "label": "Senkronize et",
-            "detail": "Serbest bırakılabilir geri tutmayı mevcut XP defterine taşıyın."
-          },
-          "fees": {
-            "label": "Ücretler",
-            "detail": "Yalnızca yönetişim için protokol ücreti talep alanı."
-          }
-        },
-        "amounts": {
-          "claim": "Talep tutarı",
-          "fees": "Ücret tutarı"
-        },
-        "submit": {
-          "executing": "Yürütülüyor",
-          "claim": "XP talep et",
-          "sync": "Geri tutmayı senkronize et",
-          "fees": "Protokol ücretlerini talep et"
-        },
-        "trace": {
-          "claim": "Talep izi",
-          "sync": "Geri tutma senkronizasyon izi",
-          "fees": "Ücret talebi izi"
-        }
-      },
-      "flows": {
-        "preflight": "Ön kontrol",
-        "submitClaim": "Talebi gönder",
-        "submitSync": "Senkronizasyonu gönder",
-        "confirm": "Zincir üstünde onayla",
-        "receipt": "Makbuzu bekle.",
-        "claim": {
-          "preflight": "Talep çağrısını simüle et.",
-          "submit": "claimXPAccrued yayınla."
-        },
-        "sync": {
-          "preflight": "Senkronizasyon eylemini doğrula.",
-          "submit": "syncXPHoldback yayınla."
-        },
-        "fees": {
-          "preflight": "Yönetişim çağrısını doğrula.",
-          "submit": "claimProtocolFees yayınla."
-        }
-      },
-      "trace": {
-        "waiting": "Talep niyeti bekleniyor.",
-        "error": "İşlem hatası",
-        "subtitle": "Cüzdan imzası, yayın ve makbuz durumu.",
-        "status": "Durum",
-        "viewExplorer": "Gezgini aç",
-        "block": "Blok {blockNumber}",
-        "reset": "İzi sıfırla"
-      },
-      "journal": {
-        "eyebrow": "Günlük",
-        "title": "Oturum talep etkinliği",
-        "columns": {
-          "hash": "Hash",
-          "action": "Eylem",
-          "amount": "Tutar",
-          "status": "Durum"
-        },
-        "empty": "Bu tarayıcı oturumunda talep işlemi yok.",
-        "actions": {
-          "claimXP": "XP talep et",
-          "syncHoldback": "Geri tutmayı senkronize et",
-          "claimFees": "Ücretleri talep et"
-        }
-      },
-      "toast": {
-        "claimedXP": "{amount} {symbol} talep edildi",
-        "xpClaimFailed": "XP talebi başarısız",
-        "holdbackSynced": "Geri tutma senkronize edildi",
-        "syncHoldbackFailed": "Geri tutma senkronizasyonu başarısız",
-        "claimedFees": "{amount} {symbol} protokol ücreti talep edildi",
-        "protocolFeeFailed": "Protokol ücreti talebi başarısız"
-      },
-      "loading": "Talepler yükleniyor…",
-      "payable": {
-        "claimable": "Talep edilebilir: {amount}",
-        "claim": "{amount} al",
-        "claiming": "Alınıyor…",
-        "connect": "Almak için cüzdan bağlayın",
-        "claimed": "{amount} alındı. Tutar oyuncunun cüzdanına ödendi.",
-        "note": "Talep, bu havuzun oyuncuya olan borcunun tamamını her zaman oyuncunun cüzdanına öder. Herkes gönderebilir.",
-        "nothing": "Bu havuzda talep edilecek bir şey yok. İade edilen bakiyeler genellikle oyuncunun cüzdanına otomatik olarak ödenir.",
-        "unavailable": "Talep edilebilir bakiye okunamadı. Sıfır kabul edilmez.",
-        "openClaims": "Talepler sayfasından alın"
-      },
-      "player": {
-        "eyebrow": "Oyuncu bakiyesi",
-        "title": "İade edilen bahisler ve ödenmemiş kazançlar",
-        "description": "Geçersiz kılınan bahislerden iade edilen tutarlar ve sonuçlandırmada transfer edilemeyen kazançlar burada bekler. Talep her zaman cüzdanınıza öder, havuz duraklatılmışken de. Operatörün keeper'ı bunları genellikle otomatik gönderir.",
-        "connect": "Havuzların size ne borçlu olduğunu görmek için cüzdan bağlayın.",
-        "checking": "Havuzların size borcu kontrol ediliyor…",
-        "empty": "Talep edilecek bir şey yok. Şu anda hiçbir havuzun bu cüzdana borcu yok.",
-        "unavailable": "#{poolId} havuzundaki ({symbol}) bakiye okunamadı. Sıfır kabul edilmez.",
-        "pool": "{symbol} · Havuz #{poolId}",
-        "claim": "Al"
-      }
-    },
-    "activity": {
-      "common": {
-        "pending": "Beklemede",
-        "unknownGame": "Bilinmeyen oyun",
-        "asset": "Varlık"
-      },
-      "time": {
-        "justNow": "az önce",
-        "minutesAgo": "{minutes}dk önce",
-        "hoursAgo": "{hours}sa önce",
-        "daysAgo": "{days}g önce"
-      },
-      "hero": {
-        "eyebrow": "Etkinlik defteri",
-        "title": "Bahis etkinliği.",
-        "description": "İndekslenmiş bahisleri, ödeme durumunu ve sermaye sonuçlarını, detay eylemlerini etkinlik yüzeyine karıştırmadan inceleyin.",
-        "summary": "Defter özeti",
-        "session": "İndekslenmiş tarayıcı oturumu"
-      },
-      "metrics": {
-        "indexed": {
-          "label": "İndekslenmiş bahisler",
-          "connected": "Paylaşılan önbellekten ({serverRows}) ve yerel tekrardan ({localRows}) birleştirilen satırlar.",
-          "disconnected": "Hesaba özel bahisleri yüklemek için bir cüzdan bağlayın."
-        },
-        "open": {
-          "label": "Açık bahisler",
-          "detail": "Hâlâ kapanması gereken, yapılmış veya VRF'e hazır bahisler."
-        },
-        "settled": {
-          "label": "Ödenen sonuçlar",
-          "detail": "Kazanç, kayıp, iade veya geçersiz kılmayla biten bahisler."
-        }
-      },
-      "filters": {
-        "all": {
-          "label": "Tümü",
-          "detail": "Tüm indekslenmiş bahisler."
-        },
-        "open": {
-          "label": "Açık",
-          "detail": "Yapıldı veya VRF bekliyor."
-        },
-        "won": {
-          "label": "Kazanan",
-          "detail": "Pozitif ödenen bahisler."
-        },
-        "lost": {
-          "label": "Kaybeden",
-          "detail": "Kayıp, iade veya hata durumları."
-        }
-      },
-      "ledger": {
-        "eyebrow": "Bahisler",
-        "title": "Casino defteri",
-        "loading": "Defter senkronize ediliyor.",
-        "empty": "Mevcut filtreyle eşleşen bahis yok.",
-        "view": "Gör",
-        "columns": {
-          "ticket": "Bahis",
-          "module": "Oyun",
-          "stake": "Bahis",
-          "settlement": "Ödeme",
-          "status": "Durum",
-          "action": "Eylem"
-        },
-        "mobile": {
-          "stake": "Bahis",
-          "settlement": "Ödeme",
-          "updated": "Güncellendi"
-        },
-        "returned": "{amount} iade edildi"
-      },
-      "status": {
-        "won": "Kazandı",
-        "closed": "Kapandı",
-        "settled": "Ödendi",
-        "open": "Açık",
-        "refunded": "İade edildi",
-        "voided": "Geçersiz kılındı"
-      },
-      "detail": {
-        "common": {
-          "empty": "—",
-          "ticketDetail": "Bahis detayı"
-        },
-        "state": {
-          "won": "Kazandı",
-          "lost": "Kaybetti",
-          "randomReady": "Rastgele hazır",
-          "placed": "Yapıldı",
-          "refunded": "İade edildi",
-          "pending": "Beklemede",
-          "refreshing": "Yenileniyor",
-          "voided": "Geçersiz kılındı"
-        },
-        "hero": {
-          "back": "Deftere dön",
-          "eyebrow": "Makbuz dosyası",
-          "title": "{gameLabel} makbuzu.",
-          "description": "Bahis, yaşam döngüsü kanıtı, ödeme bilgileri ve uygun protokol eylemleri tek bir denetlenebilir bahis makbuzuna bağlı kalır.",
-          "ticketContext": "Bahis bağlamı",
-          "settlementState": "Ödeme durumu"
-        },
-        "flows": {
-          "preflight": "Ön kontrol",
-          "confirm": "Zincir üstünde onayla",
-          "receipt": "Makbuzu ve günlük mutabakatını bekle.",
-          "refund": {
-            "submit": "İade gönder",
-            "preflight": "İade uygunluğunu doğrula ve GameHub çağrısını simüle et.",
-            "broadcast": "İadeyi cüzdan istemcisinden yayınla."
-          },
-          "finalize": {
-            "submit": "Finalize gönder",
-            "preflight": "Finalize uygunluğunu doğrula ve GameHub çağrısını simüle et.",
-            "broadcast": "Finalize'i cüzdan istemcisinden yayınla."
-          }
-        },
-        "toast": {
-          "refunded": "Bahis başarıyla iade edildi",
-          "refundFailed": "İade işlemi başarısız",
-          "finalized": "Bahis başarıyla finalize edildi",
-          "finalizeFailed": "Finalize işlemi başarısız"
-        },
-        "outcomes": {
-          "refunded": "İade edildi",
-          "netResult": "Net sonuç",
-          "loss": "Kayıp",
-          "voided": "İade edilen bahis tutarı"
-        },
-        "metrics": {
-          "settlementState": {
-            "label": "Ödeme durumu",
-            "detail": "Yerel ve zincir üstü kaynaklardan mevcut yaşam döngüsü durumu."
-          },
-          "capitalAtRisk": {
-            "label": "Risk altındaki sermaye",
-            "detail": "Bahis yapıldığında taahhüt edilen orijinal tutar."
-          },
-          "settlement": {
-            "label": "Ödeme",
-            "realized": "Zincir üstünde gerçekleşen sonuç.",
-            "pending": "Sonuç henüz ödenmedi."
-          },
-          "receiptId": {
-            "label": "Makbuz kimliği",
-            "detail": "Çalışma zamanı ve indeksleyici izlerinde kullanılan kararlı tanımlayıcı."
-          }
-        },
-        "facts": {
-          "room": "Oda",
-          "ticketId": "Bahis kimliği",
-          "stake": "Bahis",
-          "vrfFeePaid": "Ödenen VRF ücreti",
-          "vrfFeeCharged": "Tahsil edilen VRF ücreti",
-          "vrfRequestId": "VRF istek kimliği",
-          "randomHash": "Rastgele hash",
-          "payout": "Toplam iade edilen",
-          "protocolFee": "Protokol ücreti",
-          "refund": "İade",
-          "placedAt": "Yapıldığı zaman",
-          "vrfRequestedAt": "VRF istendiği zaman",
-          "settledAt": "Ödendiği zaman",
-          "primaryTx": "Birincil işlem",
-          "player": "Oyuncu"
-        },
-        "factsSection": {
-          "eyebrow": "Yürütme bilgileri",
-          "title": "Makbuz matrisi"
-        },
-        "copy": {
-          "title": "{value} kopyala",
-          "copy": "Kopyala",
-          "copied": "Kopyalandı",
-          "failed": "Başarısız"
-        },
-        "lifecycle": {
-          "eyebrow": "Yaşam döngüsü kanıtı",
-          "title": "GameHub durumu",
-          "stepperTitle": "Bahis yaşam döngüsü",
-          "stepperSubtitle": "Yerleştirme, rastgelelik ve ödeme bağımsız olarak incelenebilir kalır.",
-          "releaseDigest": "Sürüm",
-          "asset": "Varlık",
-          "latestIndexedEvent": "Son indekslenmiş olay",
-          "steps": {
-            "placed": {
-              "title": "Yapıldı",
-              "description": "GameHub bahsi kabul etti ve tutarı kilitledi."
-            },
-            "randomReady": {
-              "title": "Rastgele hazır",
-              "description": "VRF ödeme için rastgeleliği teslim etti."
-            },
-            "finalized": {
-              "title": "Finalize edildi",
-              "description": "GameHub ödemeyi veya kaybı sonuçlandırdı."
-            },
-            "refunded": {
-              "title": "İade edildi",
-              "description": "Bahis oyuncuya iade edildi."
-            },
-            "voided": {
-              "title": "Bahis tutarı iade edildi",
-              "description": "Sonuç sonuçlandırılamadı; bahis tutarı talep edilebilir bakiye olarak iade edildi."
-            }
-          }
-        },
-        "actions": {
-          "eyebrow": "Protokol eylemi",
-          "refundSurface": "İade yüzeyi",
-          "finalizeSurface": "Finalize yüzeyi",
-          "description": "Eylemler yalnızca GameHub durumu izin verdiğinde görünür. Yürütme izi bu makbuza bağlı kalır.",
-          "finalizing": "Finalize ediliyor...",
-          "finalizeTicket": "Bahsi finalize et",
-          "refunding": "İade ediliyor...",
-          "refundStake": "Bahsi iade et",
-          "transactionError": "İşlem hatası",
-          "refundTrace": "İade izi",
-          "finalizeTrace": "Finalize izi",
-          "traceSubtitle": "Cüzdan imzası, yayın ve makbuz durumu.",
-          "status": "Durum",
-          "viewExplorer": "Gezgini aç",
-          "block": "Blok {blockNumber}",
-          "resetTrace": "İzi sıfırla"
-        },
-        "timeline": {
-          "eyebrow": "Zaman çizelgesi",
-          "title": "İndekslenmiş yaşam döngüsü olayları",
-          "columns": {
-            "timeTx": "Zaman / tx",
-            "event": "Olay",
-            "block": "Blok",
-            "status": "Durum"
-          },
-          "mobile": {
-            "time": "Zaman"
-          },
-          "empty": "Henüz indekslenmiş yaşam döngüsü olayı yok."
-        },
-        "void": {
-          "eyebrow": "Geçersiz kılma ve iade",
-          "voidedTitle": "Bahis tutarınız iade edildi",
-          "voidedBody": "Sonuç alındı ancak bahis sonuçlandırılamadı; bu yüzden bahis tutarınız size talep edilebilir bakiye olarak iade edildi. VRF ücreti iade edilmez.",
-          "returnedStake": "İade edilen bahis tutarı",
-          "stuckTitle": "Sonuç geldi ancak bu bahis sonuçlandırılmadı",
-          "notYet": "Sonuçlandırma başarısız olmaya devam ederse bu bahis {time} itibarıyla geçersiz kılınabilir ve bahis tutarınız iade edilir.",
-          "eligible": "Bu bahis artık geçersiz kılınabilir. İşlem önce bahsi bir kez daha sonuçlandırmayı dener; bu da başarısız olursa bahis tutarınız talep edilebilir bakiye olarak iade edilir. VRF ücreti iade edilmez.",
-          "action": "Geçersiz kıl ve iade et",
-          "voiding": "Geçersiz kılınıyor…",
-          "keeperNote": "Operatörün keeper'ı da uygun bahisleri geçersiz kılar; beklemek sorun değil. Bazı akıllı sözleşme cüzdanları bu işlemi gönderemez, çünkü yaklaşık 11 milyon gas gerekir.",
-          "toast": {
-            "voided": "Bahis geçersiz kılındı. Bahis tutarınız artık talep edilebilir bakiye.",
-            "settled": "Geçersiz kılma denemesi sırasında bahis normal şekilde sonuçlandırıldı.",
-            "sent": "İşlem onaylandı. Bahis yenileniyor."
-          },
-          "connect": "Bu bahsi geçersiz kılmak için cüzdan bağlayın"
-        }
-      },
-      "loading": "Etkinlik yükleniyor…"
     }
   },
   "statusPage": {

@@ -4,6 +4,7 @@ import * as React from "react";
 
 import type { SignedAmount } from "../receipt/receipt";
 import { getCatalogRooms } from "./catalog";
+import { gameKey } from "./game-key";
 import { ticketMultiplier } from "./game-multipliers";
 import { isCasinoModuleSlug, type CasinoModuleSlug } from "./modules";
 import { TicketStub } from "./ticket-stub";
@@ -17,11 +18,6 @@ export type GameStub = {
   multiplier: SignedAmount;
   fixed: boolean;
 };
-
-/** i18n key of a game, from its module slug. */
-export function gameKey(slug: string) {
-  return slug.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
-}
 
 /**
  * One stub per game the release ships and GameHub has not disabled, in catalog order, each with

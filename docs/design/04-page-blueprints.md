@@ -347,27 +347,34 @@ Purpose: the player's own overview, reached from the wallet menu.
 
 Must show:
 
-- wallet-scoped balances and claimable balance;
-- recent activity, each linking to its receipt;
-- deposit NFTs, if any;
-- links to full activity and claims.
+- what waits to be claimed, on a paper slip beside the title, with the way to the claims page;
+- where the money is, per asset: in the wallet, in the house pool, in open bets;
+- the newest bets as stubs, and the way to all of them.
+
+A total that could not be read in full is left out, never shown as zero. Without a wallet the page
+asks for one and shows nothing else.
 
 ## 7. `/portfolio/activity`
 
 Purpose: the player's ledger.
 
-Must show player-scoped history, the chain/index fallback state, each bet's lifecycle and
-transaction links, and the release and chain context.
+Must show every bet with its stake, net result and status, filtered by open, won, lost and returned.
+A refund and a void return the stake, so neither is a loss; a finished bet whose amounts are unknown
+is neither won nor lost. A finished bet opens its receipt.
+
+`/portfolio/activity/[betId]` is one bet: where it stands and what can be done about it (refund,
+settle, void, claim) on paper, then what happened and its proof on chain.
 
 ## 8. `/portfolio/claims`
 
-Purpose: claim rewards and refund credit.
+Purpose: claim returned stakes, rewards and randomness fee refunds.
 
 Must show:
 
-- accrued, locked and claimable amounts in USDC;
-- disabled state with reason;
-- transaction result.
+- each claimable amount with its own button, which claims all of it;
+- rewards that are not claimable yet, apart from those that are;
+- why nothing can be sent, when the wallet or the site cannot;
+- what each kind of claim is, with or without a wallet.
 
 ## 9. `/liquidity`
 

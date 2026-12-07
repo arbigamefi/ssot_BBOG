@@ -240,19 +240,19 @@
       },
       "portfolio": {
         "title": "Portfólio",
-        "description": "Veja identidade da carteira, posições de ativos, créditos de reembolso e atividade recente do protocolo."
+        "description": "Veja o que sua carteira tem, o que está em apostas abertas e no pool da casa, e o que você pode resgatar."
       },
       "portfolioActivity": {
-        "title": "Atividade",
-        "description": "Veja a atividade indexada de cassino com estado de liquidação ciente da rede."
+        "title": "Suas apostas",
+        "description": "Todas as apostas da sua carteira, com resultado e recibo."
       },
       "portfolioBetDetail": {
         "title": "Aposta {betId}",
-        "description": "Inspecione a aposta {betId} com ciclo de vida, pagamento, aleatoriedade e detalhes da prova de liquidação."
+        "description": "A situação da aposta {betId}, o que ela pagou e a prova na rede."
       },
       "portfolioClaims": {
         "title": "Resgates",
-        "description": "Inspecione XP resgatável, taxas de protocolo, baldes de retenção e prontidão das transações de resgate."
+        "description": "Resgate apostas devolvidas, recompensas e reembolsos da taxa de aleatoriedade."
       },
       "portfolioReferral": {
         "title": "Indicação",
@@ -1833,127 +1833,198 @@
   },
   "portfolio": {
     "overview": {
-      "common": {
-        "asset": "Ativo",
-        "pending": "Pendente",
-        "walletRequired": "Carteira necessária",
-        "unknown": "Desconhecido",
-        "unconnected": "Não conectado",
-        "unlimited": "Ilimitado",
-        "connectWalletInspect": "Conecte uma carteira para inspecionar o estado da conta."
+      "title": "Portfólio",
+      "lede": "O que a carteira {wallet} tem aqui, o que está em jogo e o que espera por ela.",
+      "connect": "Conecte uma carteira para ver seu dinheiro, suas apostas e o que ela pode resgatar.",
+      "noRelease": "Indisponível nesta rede.",
+      "claims": {
+        "title": "Esperando por você",
+        "nothing": "Nada a resgatar. Os ganhos são pagos na sua carteira quando a aposta é liquidada.",
+        "failed": "Alguns saldos não puderam ser lidos, então pode haver mais a resgatar.",
+        "open": "Abrir resgates"
       },
-      "state": {
-        "noRelease": {
-          "title": "Portfólio",
-          "description": "Indisponível nesta rede."
+      "money": {
+        "title": "Seu dinheiro",
+        "lede": "Lido agora na {chain}.",
+        "loading": "Lendo seus saldos na {chain}",
+        "manage": "Gerenciar sua liquidez",
+        "wallet": {
+          "title": "Na sua carteira",
+          "detail": "Para apostar, depositar ou guardar."
+        },
+        "pool": {
+          "title": "No pool da casa",
+          "detail": "{count, plural, =0 {Você não tem depósitos.} one {Quanto vale seu depósito agora. O valor acompanha o pool.} other {Quanto valem seus # depósitos agora. O valor acompanha o pool.}}",
+          "incomplete": "Há mais depósitos do que foi possível ler aqui, então nenhum total é mostrado."
+        },
+        "bets": {
+          "title": "Em apostas abertas",
+          "detail": "{count, plural, =0 {Nenhuma aposta espera resultado.} one {# aposta espera o resultado.} other {# apostas esperam o resultado.}}",
+          "unknown": "Só se sabe depois de ler suas apostas."
         }
       },
-      "hero": {
-        "eyebrow": "Visão da conta",
-        "title": "Perfil da carteira.",
-        "description": "Saldos, apostas em aberto, reembolsos e histórico recente — tudo em uma visão.",
-        "connectedAccount": "Conta conectada"
+      "recent": {
+        "title": "Últimas apostas",
+        "all": "Ver todas as apostas"
+      }
+    },
+    "bets": {
+      "title": "Suas apostas",
+      "lede": "Todas as apostas desta carteira na {chain}, da mais nova à mais antiga. Uma aposta encerrada abre seu recibo.",
+      "connect": "Conecte uma carteira para ver suas apostas.",
+      "filter": {
+        "label": "Quais apostas mostrar",
+        "all": "Todas",
+        "open": "Abertas",
+        "openCount": "Abertas ({count})",
+        "won": "Ganhas",
+        "lost": "Perdidas",
+        "returned": "Devolvidas"
       },
-      "metrics": {
-        "walletBalance": {
-          "label": "Saldo da carteira",
-          "detail": "Seu saldo livre nos ativos de jogo ativos."
-        },
-        "bankPosition": {
-          "label": "Valor no cofre",
-          "detail": "Valor atual dos NFTs de depósito; uma página parcial nunca é exibida como se fosse a posição completa."
-        },
-        "refundCredit": {
-          "label": "Saldo de reembolso",
-          "detail": "Fundos disponíveis para voltar à sua carteira."
-        }
+      "columns": {
+        "bet": "Aposta",
+        "stake": "Valor apostado",
+        "net": "Resultado líquido",
+        "status": "Situação"
       },
-      "alerts": {
-        "readOnly": {
-          "title": "Ação indisponível",
-          "message": "Troque para a rede ativa para enviar transações."
-        },
-        "assetQueryFailed": "Falha na consulta de ativos",
-        "refundQueryFailed": "Falha na consulta de reembolso"
+      "status": {
+        "placed": "Aguardando aleatoriedade",
+        "randomReady": "Liquidando",
+        "won": "Ganha",
+        "lost": "Perdida",
+        "even": "Empatada",
+        "settled": "Liquidada",
+        "refunded": "Reembolsada",
+        "voided": "Anulada"
       },
-      "links": {
-        "openBankConsole": "Gerenciar liquidez"
+      "bet": "Aposta {id}, {time}",
+      "aGame": "Aposta de cassino",
+      "empty": "Esta carteira ainda não tem apostas aqui.",
+      "play": "Ir ao cassino",
+      "emptyFilter": "Nenhuma aposta assim.",
+      "loading": "Lendo suas apostas…",
+      "failed": "Sua lista completa de apostas não pode ser lida agora, então algumas podem faltar aqui. As apostas estão na rede e nada nelas mudou.",
+      "more": "Mostrar mais",
+      "newest": "Estas são suas {count} apostas mais recentes."
+    },
+    "bet": {
+      "title": "Aposta {id}",
+      "noRelease": "Indisponível nesta rede.",
+      "loading": "Lendo a aposta na {chain}…",
+      "missing": {
+        "title": "A aposta {id} não pode ser mostrada",
+        "lede": "Ou essa aposta não existe na {chain}, ou a rede não pode ser lida agora. Confira o número ou tente de novo em um minuto."
       },
-      "context": {
-        "title": "Acesso da carteira",
-        "session": "Carteira",
-        "readOnly": "Somente leitura",
-        "writable": "Conectada",
-        "network": "Rede ativa",
-        "digest": "Digest",
-        "disconnected": "Não conectada"
+      "lede": {
+        "placed": "Uma aposta de {game} na {chain}, aguardando seu número aleatório. Ela é liquidada sozinha; você não precisa fazer nada.",
+        "randomReady": "Uma aposta de {game} na {chain}. O número aleatório chegou e a aposta está sendo liquidada.",
+        "finalized": "Uma aposta de {game} na {chain}, liquidada.",
+        "refunded": "Uma aposta de {game} na {chain}. O número aleatório não chegou a tempo, então o valor apostado foi reembolsado.",
+        "voided": "Uma aposta de {game} na {chain}. O resultado não pôde ser liquidado, então o valor apostado voltou ao jogador."
       },
-      "identity": {
-        "eyebrow": "Carteira",
-        "title": "Identidade da carteira",
-        "playerLabel": "Nome exibido",
-        "placeholder": "Adicionar nome",
-        "saved": "Salvo localmente",
-        "saving": "Salvando localmente",
-        "walletAddress": "Endereço da carteira",
-        "copyWalletAddress": "Copiar endereço da carteira"
+      "receipt": "Abrir o recibo",
+      "returned": "Devolvido a você",
+      "steps": {
+        "title": "O que aconteceu",
+        "placed": "Aposta feita",
+        "randomReady": "Número aleatório recebido",
+        "finalized": "Aposta liquidada",
+        "refunded": "Valor apostado reembolsado",
+        "voided": "Aposta anulada",
+        "done": "Concluído",
+        "waiting": "Ainda não",
+        "view": "Ver transação"
       },
-      "positions": {
-        "eyebrow": "Ativos",
-        "title": "Ativos da carteira",
-        "loading": "Carregando saldos.",
-        "columns": {
-          "asset": "Ativo",
-          "wallet": "Carteira",
-          "bankPosition": "Valor no cofre",
-          "allowance": "Valor autorizado ao Vault"
-        },
-        "nftCount": "{count} NFTs de depósito",
-        "incomplete": "Abra a página de liquidez para ver a posição completa"
+      "facts": {
+        "title": "Na rede",
+        "feePaid": "Taxa de aleatoriedade enviada",
+        "copy": "Copiar",
+        "copied": "Copiado",
+        "failed": "Falha ao copiar",
+        "copyLabel": "Copiar: {label}"
       },
       "refund": {
-        "title": "Saldo de reembolso",
-        "connectWallet": "Conecte uma carteira para ver e resgatar saldos reembolsáveis.",
-        "readOnly": "Modo somente leitura — troque de rede para executar ações.",
-        "claiming": "Resgatando",
-        "claim": "Resgatar reembolso",
-        "flow": {
-          "preflight": "Verificar saldo",
-          "submit": "Enviar resgate",
-          "confirm": "Confirmar on-chain",
-          "preflightDetail": "Validar saldo reembolsável.",
-          "submitDetail": "Enviar a transação de reembolso.",
-          "confirmDetail": "Aguardar confirmação."
-        }
+        "ready": "O número aleatório não chegou a tempo. Você pode pedir o reembolso do valor apostado.",
+        "action": "Reembolsar o valor apostado",
+        "busy": "Reembolsando…"
       },
-      "trace": {
-        "waiting": "Aguardando intenção de resgate de reembolso.",
-        "error": "Erro na transação",
-        "title": "Status do resgate de reembolso",
-        "subtitle": "Assinatura da carteira, transmissão e confirmação.",
-        "status": "Status",
-        "viewExplorer": "Ver explorador",
-        "block": "Bloco {blockNumber}",
-        "reset": "Limpar status"
-      },
-      "journal": {
-        "eyebrow": "Atividade",
-        "title": "Atividade recente",
-        "columns": {
-          "action": "Ação",
-          "status": "Status"
-        },
-        "empty": "Nenhuma atividade da conta nesta sessão do navegador."
+      "settle": {
+        "note": "As apostas são liquidadas sozinhas. Se esta estiver demorando, você mesmo pode liquidá-la.",
+        "action": "Liquidar a aposta",
+        "busy": "Liquidando…"
       },
       "toast": {
-        "labelSaved": "Rótulo do jogador salvo localmente.",
-        "clipboardUnavailable": "A área de transferência não está disponível neste navegador.",
-        "walletCopied": "Endereço da carteira copiado",
-        "walletCopyFailed": "Falha ao copiar o endereço da carteira",
-        "refundClaimed": "Reembolso resgatado",
-        "refundClaimFailed": "Falha no resgate do reembolso"
+        "refunded": "Reembolso confirmado. O valor apostado voltou à carteira.",
+        "settled": "A aposta foi liquidada."
       },
-      "loading": "Carregando portfólio…"
+      "void": {
+        "title": "O resultado chegou, mas esta aposta não foi liquidada",
+        "notYet": "Se a liquidação continuar falhando, esta aposta pode ser anulada e sua aposta devolvida a partir de {time}.",
+        "eligible": "Esta aposta já pode ser anulada. A anulação primeiro tenta liquidá-la mais uma vez; só se isso falhar sua aposta é devolvida como saldo a resgatar. A taxa de aleatoriedade não é reembolsada.",
+        "action": "Anular e reembolsar",
+        "busy": "Anulando…",
+        "keeper": "O keeper do operador também anula apostas elegíveis, então esperar não tem problema. Algumas carteiras de contrato inteligente não conseguem enviar esta transação porque ela precisa de cerca de 11 milhões de gas.",
+        "toast": {
+          "voided": "Aposta anulada. Sua aposta agora é saldo a resgatar.",
+          "settled": "A aposta foi liquidada normalmente durante a tentativa de anulação.",
+          "sent": "Transação confirmada. Atualizando a aposta."
+        }
+      }
+    },
+    "claims": {
+      "title": "Resgates",
+      "lede": "Os ganhos vão para a sua carteira quando a aposta é liquidada. Aqui fica o resto: apostas devolvidas, recompensas e taxas reembolsadas.",
+      "connect": "Conecte uma carteira para ver o que ela pode resgatar.",
+      "noRelease": "Indisponível nesta rede.",
+      "slip": {
+        "label": "Comprovante de resgate",
+        "claim": "Resgatar",
+        "unavailable": "Não foi possível ler",
+        "checking": "Verificando…",
+        "pooled": "{label} ({symbol}, pool {id})",
+        "network": "Sua carteira está em outra rede. Mude para {chain} para resgatar.",
+        "readOnly": "Não é possível enviar resgates por este site agora. O que é seu continua seu.",
+        "later": "Ainda não resgatável",
+        "release": "Tornar {amount} resgatável"
+      },
+      "kinds": {
+        "title": "O que cada linha significa",
+        "payable": {
+          "title": "Saldo a resgatar",
+          "detail": "O valor de uma aposta que precisou ser anulada, ou um pagamento que não pôde ser enviado na liquidação. O resgate paga tudo na sua carteira."
+        },
+        "rewards": {
+          "title": "Recompensas",
+          "detail": "Cashback das suas próprias apostas e recompensas pelos jogadores que você indicou."
+        },
+        "fee": {
+          "title": "Reembolso da taxa de aleatoriedade",
+          "detail": "O que sobra da taxa de aleatoriedade volta na hora para a sua carteira, em ETH. Só espera aqui se a carteira não aceitou."
+        },
+        "vesting": {
+          "title": "Recompensas em liberação",
+          "detail": "Recompensas que se tornam resgatáveis aos poucos. Quando uma parte está pronta, o comprovante mostra um botão para movê-la às suas recompensas."
+        },
+        "locked": {
+          "title": "Recompensas bloqueadas",
+          "detail": "Recompensas por jogadores indicados que ainda não apostaram o suficiente para contar."
+        }
+      },
+      "toast": {
+        "claimed": "{amount} resgatados. O valor está na sua carteira.",
+        "released": "As recompensas liberadas já podem ser resgatadas."
+      },
+      "payable": {
+        "claimable": "A resgatar: {amount}",
+        "claim": "Resgatar {amount}",
+        "claiming": "Resgatando…",
+        "connect": "Conecte uma carteira para resgatar",
+        "claimed": "{amount} resgatados. O valor foi pago para a carteira do jogador.",
+        "note": "O resgate paga todo o saldo que este pool deve ao jogador, sempre para a carteira do jogador. Qualquer pessoa pode enviá-lo.",
+        "nothing": "Não há nada a resgatar neste pool. Saldos devolvidos costumam ser pagos automaticamente para a carteira do jogador.",
+        "unavailable": "Não foi possível ler o saldo a resgatar. Ele não é considerado zero.",
+        "openClaims": "Resgate na página Resgates"
+      }
     },
     "referral": {
       "common": {
@@ -2027,449 +2098,6 @@
         "bindFailed": "Falha ao vincular indicador"
       },
       "loading": "Carregando indicações…"
-    },
-    "claims": {
-      "common": {
-        "pending": "Pendente",
-        "walletRequired": "Carteira necessária"
-      },
-      "state": {
-        "noRelease": {
-          "title": "Resgates",
-          "description": "Indisponível nesta rede."
-        }
-      },
-      "errors": {
-        "walletUnavailable": "Carteira indisponível",
-        "poolUnavailable": "Pool indisponível",
-        "bankUnavailable": "Banco indisponível",
-        "positiveAmount": "O valor deve ser positivo."
-      },
-      "hero": {
-        "eyebrow": "Cofre de resgates",
-        "title": "Recompensas e resgates do protocolo.",
-        "description": "Veja recompensas resgatáveis, sincronize o estado de retenção e execute transações de resgate sem esconder passivos pendentes atrás de saldos promocionais.",
-        "connectedPayee": "Beneficiário conectado"
-      },
-      "metrics": {
-        "accrued": {
-          "label": "Acumulado",
-          "detail": "Pronto para resgate de XP."
-        },
-        "holdback": {
-          "label": "Retenção",
-          "detail": "Retido aguardando liquidação."
-        },
-        "protocolFees": {
-          "label": "Taxas do protocolo",
-          "detail": "Superfície de resgate da governança."
-        }
-      },
-      "buckets": {
-        "title": "Livro de recompensas",
-        "syncing": "sincronizando",
-        "readModel": "modelo de leitura",
-        "cards": {
-          "accrued": {
-            "label": "Acumulado",
-            "detail": "XP resgatável atualmente creditado ao beneficiário."
-          },
-          "locked": {
-            "label": "Bloqueado",
-            "detail": "XP que requer condições de desbloqueio antes da extração."
-          },
-          "holdback": {
-            "label": "Retenção",
-            "detail": "Reserva pendente aguardando uma sincronização de retenção."
-          },
-          "releasable": {
-            "label": "Liberável",
-            "detail": "Valor de retenção atualmente liberável pelas regras do protocolo."
-          },
-          "protocolFees": {
-            "label": "Taxas do protocolo",
-            "detail": "Pagáveis externos {externalPayables}"
-          },
-          "bank": {
-            "label": "Referência do banco",
-            "detail": "Reservado {reserved} · Ativos {assets}"
-          }
-        }
-      },
-      "actions": {
-        "eyebrow": "Execução",
-        "title": "Console de transações de resgate",
-        "connectWallet": "Conecte uma carteira para executar ações de resgate.",
-        "readOnly": "Modo somente leitura — troque de rede para executar ações.",
-        "max": "Máx {amount}",
-        "holdbackPending": "Retenção pendente",
-        "holdbackDetail": "A sincronização atualiza o livro de XP com base no estado atual de retenção on-chain.",
-        "tabs": {
-          "claim": {
-            "label": "Resgatar XP",
-            "detail": "Extraia o XP acumulado para sua carteira."
-          },
-          "sync": {
-            "label": "Sincronizar",
-            "detail": "Mova a retenção liberável para o livro de XP atual."
-          },
-          "fees": {
-            "label": "Taxas",
-            "detail": "Superfície de resgate de taxas do protocolo, só para governança."
-          }
-        },
-        "amounts": {
-          "claim": "Valor do resgate",
-          "fees": "Valor da taxa"
-        },
-        "submit": {
-          "executing": "Executando",
-          "claim": "Resgatar XP",
-          "sync": "Sincronizar retenção",
-          "fees": "Resgatar taxas do protocolo"
-        },
-        "trace": {
-          "claim": "Rastro do resgate",
-          "sync": "Rastro da sincronização de retenção",
-          "fees": "Rastro do resgate de taxas"
-        }
-      },
-      "flows": {
-        "preflight": "Pré-verificação",
-        "submitClaim": "Enviar resgate",
-        "submitSync": "Enviar sincronização",
-        "confirm": "Confirmar on-chain",
-        "receipt": "Aguardar o recibo.",
-        "claim": {
-          "preflight": "Simular chamada de resgate.",
-          "submit": "Transmitir claimXPAccrued."
-        },
-        "sync": {
-          "preflight": "Validar ação de sincronização.",
-          "submit": "Transmitir syncXPHoldback."
-        },
-        "fees": {
-          "preflight": "Validar chamada de governança.",
-          "submit": "Transmitir claimProtocolFees."
-        }
-      },
-      "trace": {
-        "waiting": "Aguardando intenção de resgate.",
-        "error": "Erro na transação",
-        "subtitle": "Assinatura da carteira, transmissão e estado do recibo.",
-        "status": "Status",
-        "viewExplorer": "Ver explorador",
-        "block": "Bloco {blockNumber}",
-        "reset": "Limpar rastro"
-      },
-      "journal": {
-        "eyebrow": "Diário",
-        "title": "Atividade de resgate da sessão",
-        "columns": {
-          "hash": "Hash",
-          "action": "Ação",
-          "amount": "Valor",
-          "status": "Status"
-        },
-        "empty": "Nenhuma transação de resgate nesta sessão do navegador.",
-        "actions": {
-          "claimXP": "Resgatar XP",
-          "syncHoldback": "Sincronizar retenção",
-          "claimFees": "Resgatar taxas"
-        }
-      },
-      "toast": {
-        "claimedXP": "Resgatou {amount} {symbol}",
-        "xpClaimFailed": "Falha no resgate de XP",
-        "holdbackSynced": "Retenção sincronizada",
-        "syncHoldbackFailed": "Falha na sincronização de retenção",
-        "claimedFees": "Resgatou {amount} {symbol} em taxas do protocolo",
-        "protocolFeeFailed": "Falha no resgate de taxas do protocolo"
-      },
-      "loading": "Carregando resgates…",
-      "payable": {
-        "claimable": "A resgatar: {amount}",
-        "claim": "Resgatar {amount}",
-        "claiming": "Resgatando…",
-        "connect": "Conecte uma carteira para resgatar",
-        "claimed": "{amount} resgatados. O valor foi pago para a carteira do jogador.",
-        "note": "O resgate paga todo o saldo que este pool deve ao jogador, sempre para a carteira do jogador. Qualquer pessoa pode enviá-lo.",
-        "nothing": "Não há nada a resgatar neste pool. Saldos devolvidos costumam ser pagos automaticamente para a carteira do jogador.",
-        "unavailable": "Não foi possível ler o saldo a resgatar. Ele não é considerado zero.",
-        "openClaims": "Resgate na página Resgates"
-      },
-      "player": {
-        "eyebrow": "Saldo do jogador",
-        "title": "Apostas devolvidas e pagamentos pendentes",
-        "description": "Apostas devolvidas de apostas anuladas e pagamentos que não puderam ser transferidos na liquidação ficam aqui. O resgate sempre paga a sua carteira, inclusive com o pool pausado. O keeper do operador costuma enviá-los automaticamente.",
-        "connect": "Conecte uma carteira para ver o que os pools devem a você.",
-        "checking": "Verificando o que os pools devem a você…",
-        "empty": "Nada a resgatar. Nenhum pool deve nada a esta carteira agora.",
-        "unavailable": "Não foi possível ler o saldo no pool #{poolId} ({symbol}). Ele não é considerado zero.",
-        "pool": "{symbol} · Pool #{poolId}",
-        "claim": "Resgatar"
-      }
-    },
-    "activity": {
-      "common": {
-        "pending": "Pendente",
-        "unknownGame": "Jogo desconhecido",
-        "asset": "Ativo"
-      },
-      "time": {
-        "justNow": "agora mesmo",
-        "minutesAgo": "há {minutes}min",
-        "hoursAgo": "há {hours}h",
-        "daysAgo": "há {days}d"
-      },
-      "hero": {
-        "eyebrow": "Livro de atividade",
-        "title": "Atividade de apostas.",
-        "description": "Revise as apostas indexadas, o estado de liquidação e os resultados de capital sem misturar ações de detalhe na superfície de atividade.",
-        "summary": "Resumo do livro",
-        "session": "Sessão de navegador indexada"
-      },
-      "metrics": {
-        "indexed": {
-          "label": "Apostas indexadas",
-          "connected": "Linhas mescladas do cache compartilhado ({serverRows}) e do replay local ({localRows}).",
-          "disconnected": "Conecte uma carteira para carregar as apostas da conta."
-        },
-        "open": {
-          "label": "Apostas em aberto",
-          "detail": "Apostas feitas ou prontas para VRF que ainda precisam de fechamento."
-        },
-        "settled": {
-          "label": "Resultados liquidados",
-          "detail": "Apostas encerradas com ganho, perda, reembolso ou anulação."
-        }
-      },
-      "filters": {
-        "all": {
-          "label": "Todos",
-          "detail": "Todas as apostas indexadas."
-        },
-        "open": {
-          "label": "Em aberto",
-          "detail": "Apostados ou aguardando o VRF."
-        },
-        "won": {
-          "label": "Ganhos",
-          "detail": "Apostas liquidadas positivas."
-        },
-        "lost": {
-          "label": "Perdidos",
-          "detail": "Estados de perda, reembolso ou falha."
-        }
-      },
-      "ledger": {
-        "eyebrow": "Apostas",
-        "title": "Livro do cassino",
-        "loading": "Sincronizando o livro.",
-        "empty": "Nenhuma aposta corresponde ao filtro atual.",
-        "view": "Ver",
-        "columns": {
-          "ticket": "Aposta",
-          "module": "Jogo",
-          "stake": "Aposta",
-          "settlement": "Liquidação",
-          "status": "Status",
-          "action": "Ação"
-        },
-        "mobile": {
-          "stake": "Aposta",
-          "settlement": "Liquidação",
-          "updated": "Atualizado"
-        },
-        "returned": "{amount} devolvidos"
-      },
-      "status": {
-        "won": "Ganho",
-        "closed": "Fechado",
-        "settled": "Liquidado",
-        "open": "Em aberto",
-        "refunded": "Reembolsado",
-        "voided": "Anulado"
-      },
-      "detail": {
-        "common": {
-          "empty": "—",
-          "ticketDetail": "Detalhe da aposta"
-        },
-        "state": {
-          "won": "Ganho",
-          "lost": "Perdido",
-          "randomReady": "Aleatório pronto",
-          "placed": "Apostado",
-          "refunded": "Reembolsado",
-          "pending": "Pendente",
-          "refreshing": "Atualizando",
-          "voided": "Anulado"
-        },
-        "hero": {
-          "back": "Voltar ao livro",
-          "eyebrow": "Dossiê do recibo",
-          "title": "Recibo de {gameLabel}.",
-          "description": "Aposta, prova do ciclo de vida, fatos de liquidação e ações de protocolo elegíveis permanecem anexados a um recibo de aposta auditável.",
-          "ticketContext": "Contexto da aposta",
-          "settlementState": "Estado da liquidação"
-        },
-        "flows": {
-          "preflight": "Pré-verificação",
-          "confirm": "Confirmar on-chain",
-          "receipt": "Aguardar o recibo e a reconciliação do diário.",
-          "refund": {
-            "submit": "Enviar reembolso",
-            "preflight": "Validar elegibilidade do reembolso e simular a chamada do GameHub.",
-            "broadcast": "Transmitir o reembolso pela carteira."
-          },
-          "finalize": {
-            "submit": "Enviar finalização",
-            "preflight": "Validar elegibilidade da finalização e simular a chamada do GameHub.",
-            "broadcast": "Transmitir a finalização pela carteira."
-          }
-        },
-        "toast": {
-          "refunded": "Aposta reembolsada com sucesso",
-          "refundFailed": "A transação de reembolso falhou",
-          "finalized": "Aposta finalizada com sucesso",
-          "finalizeFailed": "A transação de finalização falhou"
-        },
-        "outcomes": {
-          "refunded": "Reembolsado",
-          "netResult": "Resultado líquido",
-          "loss": "Perda",
-          "voided": "Aposta devolvida"
-        },
-        "metrics": {
-          "settlementState": {
-            "label": "Estado da liquidação",
-            "detail": "Estado atual do ciclo de vida das fontes locais e on-chain."
-          },
-          "capitalAtRisk": {
-            "label": "Capital em risco",
-            "detail": "Aposta original comprometida quando a aposta foi feita."
-          },
-          "settlement": {
-            "label": "Liquidação",
-            "realized": "Resultado realizado on-chain.",
-            "pending": "Resultado ainda não liquidado."
-          },
-          "receiptId": {
-            "label": "ID do recibo",
-            "detail": "Identificador estável usado nos rastros de runtime e do indexador."
-          }
-        },
-        "facts": {
-          "room": "Sala",
-          "ticketId": "ID da aposta",
-          "stake": "Aposta",
-          "vrfFeePaid": "Taxa VRF paga",
-          "vrfFeeCharged": "Taxa VRF cobrada",
-          "vrfRequestId": "ID do pedido VRF",
-          "randomHash": "Hash aleatório",
-          "payout": "Total devolvido",
-          "protocolFee": "Taxa do protocolo",
-          "refund": "Reembolso",
-          "placedAt": "Apostado em",
-          "vrfRequestedAt": "VRF pedido em",
-          "settledAt": "Liquidado em",
-          "primaryTx": "Tx principal",
-          "player": "Jogador"
-        },
-        "factsSection": {
-          "eyebrow": "Fatos de execução",
-          "title": "Matriz do recibo"
-        },
-        "copy": {
-          "title": "Copiar {value}",
-          "copy": "Copiar",
-          "copied": "Copiado",
-          "failed": "Falhou"
-        },
-        "lifecycle": {
-          "eyebrow": "Prova do ciclo de vida",
-          "title": "Estado do GameHub",
-          "stepperTitle": "Ciclo de vida da aposta",
-          "stepperSubtitle": "Colocação, aleatoriedade e liquidação permanecem inspecionáveis de forma independente.",
-          "releaseDigest": "Build",
-          "asset": "Ativo",
-          "latestIndexedEvent": "Último evento indexado",
-          "steps": {
-            "placed": {
-              "title": "Apostado",
-              "description": "O GameHub aceitou a aposta e travou a aposta."
-            },
-            "randomReady": {
-              "title": "Aleatório pronto",
-              "description": "O VRF entregou a aleatoriedade para a liquidação."
-            },
-            "finalized": {
-              "title": "Finalizado",
-              "description": "O GameHub liquidou o pagamento ou a perda."
-            },
-            "refunded": {
-              "title": "Reembolsado",
-              "description": "Aposta devolvida ao jogador."
-            },
-            "voided": {
-              "title": "Aposta devolvida",
-              "description": "O resultado não pôde ser liquidado, então a aposta foi devolvida como saldo a resgatar."
-            }
-          }
-        },
-        "actions": {
-          "eyebrow": "Ação do protocolo",
-          "refundSurface": "Superfície de reembolso",
-          "finalizeSurface": "Superfície de finalização",
-          "description": "As ações só aparecem quando o estado do GameHub as permite. O rastro de execução permanece anexado a este recibo.",
-          "finalizing": "Finalizando...",
-          "finalizeTicket": "Finalizar aposta",
-          "refunding": "Reembolsando...",
-          "refundStake": "Reembolsar aposta",
-          "transactionError": "Erro na transação",
-          "refundTrace": "Rastro do reembolso",
-          "finalizeTrace": "Rastro da finalização",
-          "traceSubtitle": "Assinatura da carteira, transmissão e estado do recibo.",
-          "status": "Status",
-          "viewExplorer": "Ver explorador",
-          "block": "Bloco {blockNumber}",
-          "resetTrace": "Limpar rastro"
-        },
-        "timeline": {
-          "eyebrow": "Linha do tempo",
-          "title": "Eventos indexados do ciclo de vida",
-          "columns": {
-            "timeTx": "Hora / tx",
-            "event": "Evento",
-            "block": "Bloco",
-            "status": "Status"
-          },
-          "mobile": {
-            "time": "Hora"
-          },
-          "empty": "Nenhum evento de ciclo de vida indexado ainda."
-        },
-        "void": {
-          "eyebrow": "Anular e reembolsar",
-          "voidedTitle": "Sua aposta foi devolvida",
-          "voidedBody": "O resultado foi recebido, mas não pôde ser liquidado, então sua aposta foi devolvida a você como saldo a resgatar. A taxa de VRF não é reembolsada.",
-          "returnedStake": "Aposta devolvida",
-          "stuckTitle": "O resultado chegou, mas esta aposta não foi liquidada",
-          "notYet": "Se a liquidação continuar falhando, esta aposta pode ser anulada e sua aposta devolvida a partir de {time}.",
-          "eligible": "Esta aposta já pode ser anulada. A anulação primeiro tenta liquidá-la mais uma vez; só se isso falhar sua aposta é devolvida como saldo a resgatar. A taxa de VRF não é reembolsada.",
-          "action": "Anular e reembolsar",
-          "voiding": "Anulando…",
-          "keeperNote": "O keeper do operador também anula apostas elegíveis, então esperar não tem problema. Algumas carteiras de contrato inteligente não conseguem enviar esta transação porque ela precisa de cerca de 11 milhões de gas.",
-          "toast": {
-            "voided": "Aposta anulada. Sua aposta agora é saldo a resgatar.",
-            "settled": "A aposta foi liquidada normalmente durante a tentativa de anulação.",
-            "sent": "Transação confirmada. Atualizando a aposta."
-          },
-          "connect": "Conecte uma carteira para anular esta aposta"
-        }
-      },
-      "loading": "Carregando atividade…"
     }
   },
   "statusPage": {

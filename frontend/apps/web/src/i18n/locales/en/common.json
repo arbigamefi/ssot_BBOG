@@ -129,19 +129,19 @@
       },
       "portfolio": {
         "title": "Portfolio",
-        "description": "Review wallet identity, asset positions, refund credits, and recent protocol activity."
+        "description": "See what your wallet holds, what is in open bets and the house pool, and what you can claim."
       },
       "portfolioActivity": {
-        "title": "Activity",
-        "description": "Review indexed casino activity with chain-aware settlement state."
+        "title": "Your bets",
+        "description": "Every bet your wallet has placed, with its result and receipt."
       },
       "portfolioBetDetail": {
         "title": "Bet {betId}",
-        "description": "Inspect bet {betId} with lifecycle, payout, randomness, and settlement proof details."
+        "description": "Where bet {betId} stands, what it paid, and its proof on chain."
       },
       "portfolioClaims": {
         "title": "Claims",
-        "description": "Inspect claimable XP, protocol fees, holdback buckets, and claim transaction readiness."
+        "description": "Claim returned stakes, rewards and randomness fee refunds."
       },
       "portfolioReferral": {
         "title": "Referral",
@@ -1171,549 +1171,187 @@
   },
   "portfolio": {
     "overview": {
-      "common": {
-        "asset": "Asset",
-        "pending": "Pending",
-        "walletRequired": "Wallet required",
-        "valueUnavailable": "—",
-        "unknown": "Unknown",
-        "unconnected": "Unconnected",
-        "unlimited": "Unlimited",
-        "connectWalletInspect": "Connect a wallet to inspect account state."
+      "title": "Portfolio",
+      "lede": "What wallet {wallet} holds here, what it has at stake, and what is waiting for it.",
+      "connect": "Connect a wallet to see its money, its bets and what it can claim.",
+      "noRelease": "Unavailable on this chain.",
+      "claims": {
+        "title": "Waiting for you",
+        "nothing": "Nothing to claim. Winnings are paid to your wallet when a bet settles.",
+        "failed": "Some balances could not be read, so there may be more to claim.",
+        "open": "Open claims"
       },
-      "state": {
-        "noRelease": {
-          "title": "Portfolio",
-          "description": "Not available on this chain."
+      "money": {
+        "title": "Your money",
+        "lede": "Read from {chain} just now.",
+        "loading": "Reading your balances on {chain}",
+        "manage": "Manage your liquidity",
+        "wallet": {
+          "title": "In your wallet",
+          "detail": "Yours to bet, deposit or keep."
+        },
+        "pool": {
+          "title": "In the house pool",
+          "detail": "{count, plural, =0 {You have no deposits.} one {What your deposit is worth now. It moves with the pool.} other {What your # deposits are worth now. They move with the pool.}}",
+          "incomplete": "There are more deposits than could be read here, so no total is shown."
+        },
+        "bets": {
+          "title": "In open bets",
+          "detail": "{count, plural, =0 {No bet is waiting for a result.} one {# bet is waiting for its result.} other {# bets are waiting for their results.}}",
+          "unknown": "Not known until your bets have been read."
         }
       },
-      "hero": {
-        "eyebrow": "Account overview",
-        "title": "Wallet profile.",
-        "description": "Your balances, open bets, refunds, and recent play history — all in one view.",
-        "connectedAccount": "Connected account"
-      },
-      "metrics": {
-        "walletBalance": {
-          "label": "Wallet balance",
-          "detail": "Your free balance across active game assets."
-        },
-        "bankPosition": {
-          "label": "Vault value",
-          "detail": "Current value of deposit NFTs; a partial page is never shown as the full position."
-        },
-        "refundCredit": {
-          "label": "Refund balance",
-          "detail": "Funds available to claim back to your wallet."
-        }
-      },
-      "alerts": {
-        "readOnly": {
-          "title": "Wallet action unavailable",
-          "message": "Switch to the active network to submit transactions."
-        },
-        "assetQueryFailed": "Asset query failed",
-        "refundQueryFailed": "Refund query failed"
-      },
-      "links": {
-        "openBankConsole": "Manage liquidity"
-      },
-      "context": {
-        "title": "Wallet access",
-        "session": "Wallet",
-        "readOnly": "Read-only",
-        "writable": "Connected",
-        "network": "Active network",
-        "digest": "Digest",
-        "disconnected": "Not connected"
-      },
-      "identity": {
-        "eyebrow": "Wallet",
-        "title": "Wallet identity",
-        "playerLabel": "Display label",
-        "placeholder": "Add a label",
-        "saved": "Saved locally",
-        "saving": "Saving locally",
-        "walletAddress": "Wallet address",
-        "copyWalletAddress": "Copy wallet address"
-      },
-      "positions": {
-        "eyebrow": "Assets",
-        "title": "Wallet assets",
-        "loading": "Loading balances.",
-        "columns": {
-          "asset": "Asset",
-          "wallet": "Wallet",
-          "bankPosition": "Vault value",
-          "allowance": "Vault allowance"
-        },
-        "nftCount": "{count} deposit NFTs",
-        "incomplete": "Open Earn for the complete position"
-      },
-      "refund": {
-        "title": "Refund balance",
-        "connectWallet": "Connect a wallet to inspect and claim recoverable refund balances.",
-        "readOnly": "Read-only mode — switch chains to take actions.",
-        "claiming": "Claiming",
-        "claim": "Claim refund",
-        "flow": {
-          "preflight": "Check balance",
-          "submit": "Submit claim",
-          "confirm": "Confirm on-chain",
-          "preflightDetail": "Validate recoverable refund balance.",
-          "submitDetail": "Broadcast the refund claim.",
-          "confirmDetail": "Wait for confirmation."
-        }
-      },
-      "trace": {
-        "waiting": "Waiting for refund claim intent.",
-        "error": "Transaction error",
-        "title": "Refund claim status",
-        "subtitle": "Wallet signature, broadcast, and confirmation.",
-        "status": "Status",
-        "viewExplorer": "View explorer",
-        "block": "Block {blockNumber}",
-        "reset": "Clear status"
-      },
-      "journal": {
-        "eyebrow": "Activity",
-        "title": "Recent activity",
-        "columns": {
-          "action": "Action",
-          "status": "Status"
-        },
-        "empty": "No account activity in this browser session."
-      },
-      "toast": {
-        "labelSaved": "Player label saved locally.",
-        "clipboardUnavailable": "Clipboard is unavailable in this browser.",
-        "walletCopied": "Wallet address copied",
-        "walletCopyFailed": "Failed to copy wallet address",
-        "refundClaimed": "Refund claimed",
-        "refundClaimFailed": "Refund claim failed"
-      },
-      "loading": "Loading portfolio…"
+      "recent": {
+        "title": "Latest bets",
+        "all": "See all bets"
+      }
     },
-    "activity": {
-      "common": {
-        "pending": "Pending",
-        "unknownGame": "Unknown game",
-        "asset": "Asset"
+    "bets": {
+      "title": "Your bets",
+      "lede": "Every bet this wallet has placed on {chain}, newest first. A finished bet opens its receipt.",
+      "connect": "Connect a wallet to see its bets.",
+      "filter": {
+        "label": "Which bets to show",
+        "all": "All",
+        "open": "Open",
+        "openCount": "Open ({count})",
+        "won": "Won",
+        "lost": "Lost",
+        "returned": "Returned"
       },
-      "time": {
-        "justNow": "just now",
-        "minutesAgo": "{minutes}m ago",
-        "hoursAgo": "{hours}h ago",
-        "daysAgo": "{days}d ago"
-      },
-      "hero": {
-        "eyebrow": "Activity ledger",
-        "title": "Betting activity.",
-        "description": "Review indexed bets, settlement state, and capital outcomes without mixing detail actions into the activity surface.",
-        "summary": "Ledger summary",
-        "session": "Indexed browser session"
-      },
-      "metrics": {
-        "indexed": {
-          "label": "Indexed bets",
-          "connected": "Rows merged from shared cache ({serverRows}) and local replay ({localRows}).",
-          "disconnected": "Connect a wallet to load account-scoped bets."
-        },
-        "open": {
-          "label": "Open bets",
-          "detail": "Placed or VRF-ready bets that still need closure."
-        },
-        "settled": {
-          "label": "Settled outcomes",
-          "detail": "Bets that ended in a win, loss, refund or void."
-        }
-      },
-      "filters": {
-        "all": {
-          "label": "All",
-          "detail": "Every indexed bet."
-        },
-        "open": {
-          "label": "Open",
-          "detail": "Placed or waiting for VRF."
-        },
-        "won": {
-          "label": "Won",
-          "detail": "Positive settled bets."
-        },
-        "lost": {
-          "label": "Lost",
-          "detail": "Loss, refund, or failure states."
-        }
-      },
-      "ledger": {
-        "eyebrow": "Bets",
-        "title": "Casino ledger",
-        "loading": "Synchronizing ledger.",
-        "empty": "No bets align with the current filter.",
-        "view": "View",
-        "columns": {
-          "ticket": "Bet",
-          "module": "Game",
-          "stake": "Stake",
-          "settlement": "Settlement",
-          "status": "Status",
-          "action": "Action"
-        },
-        "mobile": {
-          "stake": "Stake",
-          "settlement": "Settlement",
-          "updated": "Updated"
-        },
-        "returned": "{amount} returned"
+      "columns": {
+        "bet": "Bet",
+        "stake": "Stake",
+        "net": "Net result",
+        "status": "Status"
       },
       "status": {
+        "placed": "Waiting for randomness",
+        "randomReady": "Settling",
         "won": "Won",
-        "closed": "Closed",
+        "lost": "Lost",
+        "even": "Broke even",
         "settled": "Settled",
-        "open": "Open",
         "refunded": "Refunded",
         "voided": "Voided"
       },
-      "detail": {
-        "common": {
-          "empty": "—",
-          "ticketDetail": "Bet detail"
-        },
-        "state": {
-          "won": "Won",
-          "lost": "Lost",
-          "randomReady": "Random ready",
-          "placed": "Placed",
-          "refunded": "Refund settled",
-          "pending": "Pending",
-          "refreshing": "Refreshing",
-          "voided": "Voided"
-        },
-        "hero": {
-          "back": "Back to ledger",
-          "eyebrow": "Receipt dossier",
-          "title": "{gameLabel} receipt.",
-          "description": "Stake, lifecycle proof, settlement facts, and eligible protocol actions stay attached to one auditable bet receipt.",
-          "ticketContext": "Bet context",
-          "settlementState": "Settlement state"
-        },
-        "flows": {
-          "preflight": "Preflight",
-          "confirm": "Confirm on-chain",
-          "receipt": "Wait for receipt and journal reconciliation.",
-          "refund": {
-            "submit": "Submit refund",
-            "preflight": "Validate refund eligibility and simulate the GameHub call.",
-            "broadcast": "Broadcast refund through the wallet client."
-          },
-          "finalize": {
-            "submit": "Submit finalize",
-            "preflight": "Validate finalize eligibility and simulate the GameHub call.",
-            "broadcast": "Broadcast finalize through the wallet client."
-          }
-        },
-        "toast": {
-          "refunded": "Refund settlement completed. Verify the wallet transfer separately.",
-          "refundFailed": "Refund transaction failed",
-          "finalized": "Bet finalized successfully",
-          "finalizeFailed": "Finalize transaction failed"
-        },
-        "outcomes": {
-          "refunded": "Refund settled",
-          "netResult": "Net result",
-          "loss": "Loss",
-          "voided": "Returned stake"
-        },
-        "metrics": {
-          "settlementState": {
-            "label": "Settlement state",
-            "detail": "Current lifecycle state from local and on-chain sources."
-          },
-          "capitalAtRisk": {
-            "label": "Capital at risk",
-            "detail": "Original stake committed when the bet was placed."
-          },
-          "settlement": {
-            "label": "Settlement",
-            "realized": "Realized on-chain result.",
-            "pending": "Outcome not settled yet."
-          },
-          "receiptId": {
-            "label": "Receipt id",
-            "detail": "Stable identifier used across runtime and indexer traces."
-          }
-        },
-        "facts": {
-          "room": "Room",
-          "ticketId": "Bet id",
-          "stake": "Stake",
-          "vrfFeePaid": "VRF fee paid",
-          "vrfFeeCharged": "VRF fee charged",
-          "vrfRequestId": "VRF request id",
-          "randomHash": "Random hash",
-          "payout": "Settlement amount",
-          "protocolFee": "Protocol fee",
-          "refund": "Refund",
-          "placedAt": "Placed at",
-          "vrfRequestedAt": "VRF requested at",
-          "settledAt": "Settled at",
-          "primaryTx": "Primary tx",
-          "player": "Player"
-        },
-        "factsSection": {
-          "eyebrow": "Execution facts",
-          "title": "Receipt matrix"
-        },
-        "copy": {
-          "title": "Copy {value}",
-          "copy": "Copy",
-          "copied": "Copied",
-          "failed": "Failed"
-        },
-        "lifecycle": {
-          "eyebrow": "Lifecycle proof",
-          "title": "GameHub state",
-          "stepperTitle": "Bet lifecycle",
-          "stepperSubtitle": "Placement, randomness, and settlement remain independently inspectable.",
-          "releaseDigest": "Build",
-          "asset": "Asset",
-          "latestIndexedEvent": "Latest indexed event",
-          "steps": {
-            "placed": {
-              "title": "Placed",
-              "description": "GameHub accepted the bet and locked stake."
-            },
-            "randomReady": {
-              "title": "Random ready",
-              "description": "VRF delivered randomness for settlement."
-            },
-            "finalized": {
-              "title": "Finalized",
-              "description": "GameHub settled payout or loss."
-            },
-            "refunded": {
-              "title": "Refund settled",
-              "description": "The refund path settled; the wallet transfer must be verified separately."
-            },
-            "voided": {
-              "title": "Stake returned",
-              "description": "The result could not be settled, so the stake was returned as a claimable balance."
-            }
-          }
-        },
-        "actions": {
-          "eyebrow": "Protocol action",
-          "refundSurface": "Refund surface",
-          "finalizeSurface": "Finalize surface",
-          "description": "Actions only appear when GameHub state allows them. The execution trace remains attached to this receipt.",
-          "finalizing": "Finalizing...",
-          "finalizeTicket": "Finalize bet",
-          "refunding": "Refunding...",
-          "refundStake": "Refund stake",
-          "transactionError": "Transaction error",
-          "refundTrace": "Refund trace",
-          "finalizeTrace": "Finalize trace",
-          "traceSubtitle": "Wallet signature, broadcast, and receipt state.",
-          "status": "Status",
-          "viewExplorer": "View explorer",
-          "block": "Block {blockNumber}",
-          "resetTrace": "Reset trace"
-        },
-        "timeline": {
-          "eyebrow": "Timeline",
-          "title": "Indexed lifecycle events",
-          "columns": {
-            "timeTx": "Time / tx",
-            "event": "Event",
-            "block": "Block",
-            "status": "Status"
-          },
-          "mobile": {
-            "time": "Time"
-          },
-          "empty": "No indexed lifecycle events yet."
-        },
-        "void": {
-          "eyebrow": "Void and refund",
-          "voidedTitle": "Your stake was returned",
-          "voidedBody": "The result was received but could not be settled, so your stake was returned to you as a claimable balance. The VRF fee is not refunded.",
-          "returnedStake": "Returned stake",
-          "stuckTitle": "The result arrived, but this bet is not settled",
-          "notYet": "If settlement keeps failing, this bet can be voided and your stake returned from {time}.",
-          "eligible": "This bet can now be voided. The void first tries to settle it once more; only if that fails is your stake returned as a claimable balance. The VRF fee is not refunded.",
-          "action": "Void and refund",
-          "voiding": "Voiding…",
-          "keeperNote": "The operator's keeper voids eligible bets too, so waiting is fine. Some smart-contract wallets cannot send this transaction because it needs about 11 million gas.",
-          "toast": {
-            "voided": "Bet voided. Your stake is now a claimable balance.",
-            "settled": "The bet settled normally during the void attempt.",
-            "sent": "Transaction confirmed. Refreshing the bet."
-          },
-          "connect": "Connect a wallet to void this bet"
-        }
+      "bet": "Bet {id}, {time}",
+      "aGame": "Casino bet",
+      "empty": "This wallet has no bets here yet.",
+      "play": "Go to the casino",
+      "emptyFilter": "No bets like that.",
+      "loading": "Reading your bets…",
+      "failed": "Your full list of bets cannot be read right now, so some may be missing here. The bets themselves are on chain and nothing about them has changed.",
+      "more": "Show more",
+      "newest": "These are your newest {count} bets."
+    },
+    "bet": {
+      "title": "Bet {id}",
+      "noRelease": "Unavailable on this chain.",
+      "loading": "Reading the bet on {chain}…",
+      "missing": {
+        "title": "Bet {id} cannot be shown",
+        "lede": "Either there is no such bet on {chain}, or the chain cannot be read right now. Check the number, or try again in a minute."
       },
-      "loading": "Loading activity…"
+      "lede": {
+        "placed": "A {game} bet on {chain}, waiting for its random number. It settles on its own; there is nothing you need to do.",
+        "randomReady": "A {game} bet on {chain}. Its random number has arrived and the bet is being settled.",
+        "finalized": "A {game} bet on {chain}, settled.",
+        "refunded": "A {game} bet on {chain}. No random number came in time, so the stake was refunded.",
+        "voided": "A {game} bet on {chain}. Its result could not be settled, so the stake went back to the player."
+      },
+      "receipt": "Open the receipt",
+      "returned": "Returned to you",
+      "steps": {
+        "title": "What happened",
+        "placed": "Bet placed",
+        "randomReady": "Random number received",
+        "finalized": "Bet settled",
+        "refunded": "Stake refunded",
+        "voided": "Bet voided",
+        "done": "Done",
+        "waiting": "Not yet",
+        "view": "View transaction"
+      },
+      "facts": {
+        "title": "On chain",
+        "feePaid": "Randomness fee sent",
+        "copy": "Copy",
+        "copied": "Copied",
+        "failed": "Copy failed",
+        "copyLabel": "Copy: {label}"
+      },
+      "refund": {
+        "ready": "No random number came in time. You can have the stake refunded.",
+        "action": "Refund the stake",
+        "busy": "Refunding…"
+      },
+      "settle": {
+        "note": "Bets settle on their own. If this one is taking long, you can settle it yourself.",
+        "action": "Settle the bet",
+        "busy": "Settling…"
+      },
+      "toast": {
+        "refunded": "Refund confirmed. The stake is back in the wallet.",
+        "settled": "The bet is settled."
+      },
+      "void": {
+        "title": "The result arrived, but this bet is not settled",
+        "notYet": "If settlement keeps failing, this bet can be voided and your stake returned from {time}.",
+        "eligible": "This bet can now be voided. The void first tries to settle it once more; only if that fails is your stake returned as a claimable balance. The randomness fee is not refunded.",
+        "action": "Void and refund",
+        "busy": "Voiding…",
+        "keeper": "The operator's keeper voids eligible bets too, so waiting is fine. Some smart-contract wallets cannot send this transaction because it needs about 11 million gas.",
+        "toast": {
+          "voided": "Bet voided. Your stake is now a claimable balance.",
+          "settled": "The bet settled normally during the void attempt.",
+          "sent": "Transaction confirmed. Refreshing the bet."
+        }
+      }
     },
     "claims": {
-      "common": {
-        "pending": "Pending",
-        "walletRequired": "Wallet required"
+      "title": "Claims",
+      "lede": "Winnings go to your wallet when a bet settles. What is left here is the rest: returned stakes, rewards and fee refunds.",
+      "connect": "Connect a wallet to see what it can claim.",
+      "noRelease": "Unavailable on this chain.",
+      "slip": {
+        "label": "Claim slip",
+        "claim": "Claim",
+        "unavailable": "Could not be read",
+        "checking": "Checking…",
+        "pooled": "{label} ({symbol}, pool {id})",
+        "network": "Your wallet is on another network. Switch it to {chain} to claim.",
+        "readOnly": "Claims cannot be sent from this site right now. What is yours stays yours.",
+        "later": "Not claimable yet",
+        "release": "Make {amount} claimable"
       },
-      "state": {
-        "noRelease": {
-          "title": "Claims",
-          "description": "Not available on this chain."
-        }
-      },
-      "errors": {
-        "walletUnavailable": "Wallet unavailable",
-        "poolUnavailable": "Pool unavailable",
-        "bankUnavailable": "Bank unavailable",
-        "positiveAmount": "Amount must be positive."
-      },
-      "hero": {
-        "eyebrow": "Claims vault",
-        "title": "Rewards and protocol claims.",
-        "description": "Inspect claimable rewards, synchronize holdback state, and execute claim transactions without hiding pending liabilities behind promotional balances.",
-        "connectedPayee": "Connected payee"
-      },
-      "metrics": {
-        "accrued": {
-          "label": "Accrued",
-          "detail": "Ready for XP claim."
+      "kinds": {
+        "title": "What each line means",
+        "payable": {
+          "title": "Claimable balance",
+          "detail": "The stake of a bet that had to be voided, or a payout that could not be sent when the bet settled. A claim pays all of it to your wallet."
         },
-        "holdback": {
-          "label": "Holdback",
-          "detail": "Held pending settlement."
+        "rewards": {
+          "title": "Rewards",
+          "detail": "Rebates on your own bets and rewards for the players you referred."
         },
-        "protocolFees": {
-          "label": "Protocol fees",
-          "detail": "Governance claim surface."
-        }
-      },
-      "buckets": {
-        "title": "Reward ledger",
-        "syncing": "syncing",
-        "readModel": "read model",
-        "cards": {
-          "accrued": {
-            "label": "Accrued",
-            "detail": "Claimable XP currently credited to the payee."
-          },
-          "locked": {
-            "label": "Locked",
-            "detail": "XP that requires unlock conditions before extraction."
-          },
-          "holdback": {
-            "label": "Holdback",
-            "detail": "Pending buffer awaiting a holdback sync."
-          },
-          "releasable": {
-            "label": "Releasable",
-            "detail": "Holdback amount currently releasable by protocol rules."
-          },
-          "protocolFees": {
-            "label": "Protocol fees",
-            "detail": "External payables {externalPayables}"
-          },
-          "bank": {
-            "label": "Bank reference",
-            "detail": "Reserved {reserved} · Assets {assets}"
-          }
-        }
-      },
-      "actions": {
-        "eyebrow": "Execution",
-        "title": "Claims transaction console",
-        "connectWallet": "Connect a wallet to run claim actions.",
-        "readOnly": "Read-only mode — switch chains to take actions.",
-        "max": "Max {amount}",
-        "holdbackPending": "Holdback pending",
-        "holdbackDetail": "Syncing updates the XP ledger based on the current on-chain holdback state.",
-        "tabs": {
-          "claim": {
-            "label": "Claim XP",
-            "detail": "Extract accrued XP to your wallet."
-          },
-          "sync": {
-            "label": "Sync",
-            "detail": "Move releasable holdback into the current XP ledger."
-          },
-          "fees": {
-            "label": "Fees",
-            "detail": "Governance-only protocol fee claim surface."
-          }
+        "fee": {
+          "title": "Randomness fee refund",
+          "detail": "What is left of a randomness fee comes back to your wallet at once, in ETH. It waits here only if your wallet did not accept it."
         },
-        "amounts": {
-          "claim": "Claim amount",
-          "fees": "Fee amount"
+        "vesting": {
+          "title": "Vesting rewards",
+          "detail": "Rewards that become claimable little by little. When a part is ready, the claim slip has a button to move it into your rewards."
         },
-        "submit": {
-          "executing": "Executing",
-          "claim": "Claim XP",
-          "sync": "Sync holdback",
-          "fees": "Claim protocol fees"
-        },
-        "trace": {
-          "claim": "Claim trace",
-          "sync": "Holdback sync trace",
-          "fees": "Fee claim trace"
-        }
-      },
-      "flows": {
-        "preflight": "Preflight",
-        "submitClaim": "Submit claim",
-        "submitSync": "Submit sync",
-        "confirm": "Confirm on-chain",
-        "receipt": "Wait for receipt.",
-        "claim": {
-          "preflight": "Simulate claim call.",
-          "submit": "Broadcast claimXPAccrued."
-        },
-        "sync": {
-          "preflight": "Validate sync action.",
-          "submit": "Broadcast syncXPHoldback."
-        },
-        "fees": {
-          "preflight": "Validate governance call.",
-          "submit": "Broadcast claimProtocolFees."
-        }
-      },
-      "trace": {
-        "waiting": "Waiting for claim intent.",
-        "error": "Transaction error",
-        "subtitle": "Wallet signature, broadcast, and receipt state.",
-        "status": "Status",
-        "viewExplorer": "View explorer",
-        "block": "Block {blockNumber}",
-        "reset": "Reset trace"
-      },
-      "journal": {
-        "eyebrow": "Journal",
-        "title": "Session claim activity",
-        "columns": {
-          "hash": "Hash",
-          "action": "Action",
-          "amount": "Amount",
-          "status": "Status"
-        },
-        "empty": "No claim transactions in this browser session.",
-        "actions": {
-          "claimXP": "Claim XP",
-          "syncHoldback": "Sync holdback",
-          "claimFees": "Claim fees"
+        "locked": {
+          "title": "Locked rewards",
+          "detail": "Rewards for referred players who have not bet enough yet to count."
         }
       },
       "toast": {
-        "claimedXP": "Claimed {amount} {symbol}",
-        "xpClaimFailed": "XP claim failed",
-        "holdbackSynced": "Holdback synced",
-        "syncHoldbackFailed": "Sync holdback failed",
-        "claimedFees": "Claimed {amount} {symbol} protocol fees",
-        "protocolFeeFailed": "Protocol fee claim failed"
+        "claimed": "Claimed {amount}. It is in your wallet.",
+        "released": "The vested rewards can now be claimed."
       },
-      "loading": "Loading claims…",
       "payable": {
         "claimable": "Waiting to be claimed: {amount}",
         "claim": "Claim {amount}",
@@ -1724,17 +1362,6 @@
         "nothing": "Nothing is waiting to be claimed in this pool. Returned balances are usually paid to the player's wallet automatically.",
         "unavailable": "The claimable balance could not be read. It is not assumed to be zero.",
         "openClaims": "Claim it on the Claims page"
-      },
-      "player": {
-        "eyebrow": "Player balance",
-        "title": "Returned stakes and unpaid payouts",
-        "description": "Stakes returned from voided bets and payouts that could not be transferred when a bet settled wait here. A claim always pays your wallet, also while a pool is paused. The operator's keeper usually sends these automatically.",
-        "connect": "Connect a wallet to see what the pools owe you.",
-        "checking": "Checking what the pools owe you…",
-        "empty": "Nothing to claim. No pool owes this wallet anything right now.",
-        "unavailable": "The balance in pool #{poolId} ({symbol}) could not be read. It is not assumed to be zero.",
-        "pool": "{symbol} · Pool #{poolId}",
-        "claim": "Claim"
       }
     },
     "referral": {

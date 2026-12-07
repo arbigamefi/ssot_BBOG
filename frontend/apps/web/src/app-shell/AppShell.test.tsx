@@ -228,13 +228,18 @@ describe("AppShell", () => {
       "/",
       "/casino",
       "/liquidity",
+      "/portfolio",
+      "/portfolio/activity",
+      "/portfolio/activity/42",
+      "/portfolio/claims",
       ...rooms.map((slug) => `/casino/${slug}`)
     ]) {
       expect(isCarbonCopyPage(pathname), pathname).toBe(true);
     }
     expect(isCarbonCopyPage("/casino/no-such-game")).toBe(false);
+    expect(isCarbonCopyPage("/portfolio/referral")).toBe(false);
 
-    state.pathname = "/portfolio";
+    state.pathname = "/affiliate";
     const { container } = renderShell();
     expect(container.firstElementChild?.className).toContain("theme-dark");
     expect(screen.getByRole("banner").className).toContain("bg-carbon");

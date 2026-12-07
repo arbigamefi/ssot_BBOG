@@ -7,10 +7,16 @@ import { useCasinoTimeseries } from "../casino/useCasinoStats";
 import { FOCUS_ON_PAPER } from "../casino/table-room/styles";
 import { PrintedFigure } from "../receipt/printed-figure";
 import { splitAmount } from "../receipt/receipt";
-import { formatHoldPercent, formatTokenAmount } from "./format";
+import { formatTokenAmount } from "../assets/format";
 import { ResultsChart, type ResultsDay } from "./results-chart";
-import { HEADING, SECTION_GRID } from "./styles";
+import { HEADING, SECTION_GRID } from "../../components/page-styles";
 import type { LiquidityPool } from "./useLiquidityPool";
+
+function formatHoldPercent(grossRevenue: bigint, turnover: bigint): string | null {
+  if (turnover === 0n) return null;
+  const bps = Number((grossRevenue * 10000n) / turnover) / 100;
+  return `${bps.toFixed(2)}%`;
+}
 
 const WINDOWS = [7, 30, 90] as const;
 

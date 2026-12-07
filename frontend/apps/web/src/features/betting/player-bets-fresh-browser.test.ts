@@ -31,7 +31,7 @@ vi.mock("@ssot/ssot/release", async (importOriginal) => {
 
 import { clearRecentBetsCache, queryPlayerBets } from "../../server/betting/recent-bets";
 import { mergeBetRows, readLocalPlayerBets } from "./usePlayerBets";
-import { formatOutcome, getBigIntField, mapBetState } from "../portfolio/activity/format";
+import { betLine } from "../portfolio/bet-line";
 
 const CHAIN_ID = 84532;
 const A = "0x00000000000000000000000000000000000000a1";
@@ -244,22 +244,16 @@ describe("an existing browser's missing-player rows (2026-11-03 review A1-R1)", 
           placedBlock: 60_000,
           refundDeadline: 15_600_000
         });
-        // These are the values the game filter and portfolio formatter consume, after server/local merging.
-        expect(release().gamesMeta!.find((game) => game.gameId === row.gameId)?.label).toBe("Dice");
-        const asset = release().assets.find((asset) => asset.address === row.asset)!;
-        const stake = getBigIntField(row, "stake")!;
-        const payout = getBigIntField(row, "payout")!;
-        expect(
-          formatOutcome({
-            status: mapBetState(row.state, payout, stake),
-            stake,
-            payout,
-            decimals: asset.decimals,
-            symbol: asset.symbol,
-            pendingLabel: "Pending",
-            returnedLabel: (amount) => `${amount} returned`
-          })
-        ).toBe("1 TEST returned");
+        // The player's list shows the returned stake, never a loss, after server/local merging.
+        const line = betLine(row, release());
+        expect(line.game?.label).toBe("Dice");
+        expect(line).toMatchObject({
+          status: "refunded",
+          symbol: "TEST",
+          decimals: 6,
+          stake: 1_000_000n,
+          net: 0n
+        });
         const theirs = await readLocalPlayerBets({ db, chainId: CHAIN_ID, player: B, limit: 50 });
         expect(theirs.map((row) => [row.betId, row.state])).toEqual([["8", "refunded"]]);
         await indexer.syncOnce();

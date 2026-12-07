@@ -1,148 +1,141 @@
+import "@testing-library/jest-dom/vitest";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
 import * as React from "react";
 
-const state = {
-  release: {
-    assets: [
-      { address: "0x0000000000000000000000000000000000000001", symbol: "USDC", decimals: 6 }
-    ],
-    gamesMeta: [
-      {
-        gameId: "0x1111111111111111111111111111111111111111111111111111111111111111",
-        label: "Dice"
-      }
-    ]
-  } as any,
-  bets: [] as any[],
-  loading: false
-};
+import en from "../../../../i18n/locales/en/common.json";
 
-vi.mock("next-intl", async () => {
-  const messages = (await import("../../../../i18n/locales/en/common.json")).default as Record<
-    string,
-    unknown
-  >;
+const USDC = "0x0000000000000000000000000000000000000001";
+const GAME_ID = `0x${"1".repeat(64)}`;
 
-  function resolveMessage(key: string) {
-    return key.split(".").reduce<unknown>((current, part) => {
-      if (current && typeof current === "object" && part in current) {
-        return (current as Record<string, unknown>)[part];
-      }
-      return undefined;
-    }, messages);
-  }
+const state = vi.hoisted(() => ({
+  account: undefined as string | undefined,
+  bets: { data: [] as any[], isLoading: false, error: null as unknown }
+}));
 
-  function translate(key: string, values?: Record<string, string | number>) {
-    const message = resolveMessage(key);
-    if (typeof message !== "string") return key;
-    return Object.entries(values ?? {}).reduce(
-      (text, [name, value]) => text.replaceAll(`{${name}}`, String(value)),
-      message
-    );
-  }
-
-  return {
-    useTranslations: () => translate
-  };
-});
-
+vi.mock("next/navigation", () => ({ usePathname: () => "/portfolio/activity" }));
 vi.mock("../../../../ssot/release/ReleaseProvider", () => ({
-  useRelease: () => ({ release: state.release })
-}));
-
-vi.mock("../../../../ssot/sdk", () => ({
-  useSSOTSDK: () => ({ sdk: { account: "0x1111111111111111111111111111111111111111" } })
-}));
-
-vi.mock("../../../../features/betting/usePlayerBets", () => ({
-  usePlayerBets: () => ({
-    data: state.bets,
-    isLoading: state.loading,
-    localRows: state.bets,
-    serverRows: []
+  useRelease: () => ({
+    chainId: 84532,
+    release: {
+      assets: [{ address: USDC, symbol: "USDC", decimals: 6 }],
+      gamesMeta: [{ gameId: GAME_ID, slug: "dice", label: "Dice" }]
+    }
   })
 }));
-
-vi.mock("../../../../components/PageTransition", () => ({
-  PageTransition: ({ children }: { children: React.ReactNode }) => <div>{children}</div>
+vi.mock("../../../../ssot/sdk", () => ({
+  useSSOTSDK: () => ({ sdk: { account: state.account } })
 }));
-
-vi.mock("next/link", () => ({
-  default: ({ href, children, ...props }: any) => (
-    <a href={href} {...props}>
-      {children}
-    </a>
-  )
-}));
+vi.mock("../../../../features/betting/usePlayerBets", () => ({ usePlayerBets: () => state.bets }));
 
 import { PortfolioActivityPageClient } from "./pageClient";
+
+function bet(betId: string, overrides: Record<string, unknown> = {}) {
+  return {
+    id: `84532:${betId}`,
+    chainId: 84532,
+    gameHub: "0x00000000000000000000000000000000000000bb",
+    betId,
+    state: "finalized",
+    gameId: GAME_ID,
+    asset: USDC,
+    stake: "1000000",
+    payout: "1960000",
+    refundAmount: "0",
+    updatedAt: 1_765_000_000_000,
+    ...overrides
+  };
+}
+
+function show(bets: any[], rest: Partial<typeof state.bets> = {}) {
+  state.account = "0x1111111111111111111111111111111111111111";
+  state.bets = { data: bets, isLoading: false, error: null, ...rest };
+  return page();
+}
+
+function page() {
+  return render(
+    <NextIntlClientProvider
+      locale="en"
+      messages={en}
+      timeZone="UTC"
+      onError={(error) => {
+        throw error;
+      }}
+    >
+      <PortfolioActivityPageClient />
+    </NextIntlClientProvider>
+  );
+}
+
+const rows = () => screen.queryAllByRole("link", { name: /Bet \d+/ });
 
 describe("PortfolioActivityPageClient", () => {
   afterEach(() => {
     cleanup();
-    state.bets = [];
-    state.loading = false;
+    state.account = undefined;
   });
 
-  it("frames bets as an activity ledger", () => {
-    render(<PortfolioActivityPageClient />);
-
-    expect(screen.getByRole("heading", { name: /Betting activity/i })).toBeDefined();
-    expect(screen.getByText("Ledger summary")).toBeDefined();
-    expect(screen.getByText("Casino ledger")).toBeDefined();
-    expect(screen.getAllByText("No bets align with the current filter.").length).toBeGreaterThan(0);
+  it("asks for a wallet", () => {
+    page();
+    expect(screen.getByRole("heading", { level: 1, name: "Your bets" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Connect wallet" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "All" })).toBeNull();
   });
 
-  it("renders indexed tickets with a detail link", () => {
-    state.bets = [
-      {
-        id: "84532:42",
-        chainId: 84532,
-        betId: "42",
-        state: "placed",
-        gameId: "0x1111111111111111111111111111111111111111111111111111111111111111",
-        asset: "0x0000000000000000000000000000000000000001",
-        updatedBlock: 10,
-        lastTxHash: "0x1234",
-        lastEventName: "BetPlaced",
-        updatedAt: Date.now(),
-        stake: "1000000"
-      }
-    ];
-
-    render(<PortfolioActivityPageClient />);
-
-    expect(screen.getAllByText("#42").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Dice").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("1 USDC").length).toBeGreaterThan(0);
-    expect(screen.getByText("View").closest("a")?.getAttribute("href")).toBe(
-      "/portfolio/activity/42"
-    );
+  it("lists each bet with its stake, net result and status", () => {
+    show([
+      bet("42"),
+      bet("41", { payout: "0" }),
+      bet("40", { state: "placed", payout: undefined, refundAmount: undefined })
+    ]);
+    const [won, lost, open] = rows();
+    expect(won).toHaveTextContent(/Dice.*1\.00 USDC.*\+0\.96 USDC.*Won/);
+    expect(won).toHaveAttribute("href", expect.stringContaining("/casino/receipt/84532/42"));
+    expect(lost).toHaveTextContent(/−1\.00 USDC.*Lost/);
+    expect(open).toHaveTextContent(/—.*Waiting for randomness/);
+    expect(open).toHaveAttribute("href", "/portfolio/activity/40?chainId=84532");
   });
+
   it("reads a timeout refund like a void: the returned stake, never a loss", () => {
-    const row = (betId: string, state: string) => ({
-      id: `84532:${betId}`,
-      chainId: 84532,
-      betId,
-      state,
-      gameId: "0x1111111111111111111111111111111111111111111111111111111111111111",
-      asset: "0x0000000000000000000000000000000000000001",
-      updatedBlock: 10,
-      lastTxHash: "0x1234",
-      lastEventName: state === "voided" ? "BetVoided" : "BetRefunded",
-      updatedAt: Date.now(),
-      stake: "1000000",
-      payout: "0",
-      refundAmount: "1000000"
-    });
-    state.bets = [row("42", "refunded"), row("43", "voided")];
+    show([
+      bet("42", { state: "refunded", payout: "0", refundAmount: "1000000" }),
+      bet("43", { state: "voided", payout: "0", refundAmount: "1000000" }),
+      bet("44", { payout: "0" })
+    ]);
+    fireEvent.click(screen.getByRole("button", { name: "Returned" }));
+    expect(rows()).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: "Lost" }));
+    expect(rows()).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Won" }));
+    expect(screen.getByText("No bets like that.")).toBeInTheDocument();
+  });
 
-    render(<PortfolioActivityPageClient />);
+  it("counts the open bets on their filter", () => {
+    show([bet("42", { state: "placed" }), bet("41")]);
+    fireEvent.click(screen.getByRole("button", { name: "Open (1)" }));
+    expect(rows()).toHaveLength(1);
+  });
 
-    expect(screen.getAllByText("1 USDC returned").length).toBeGreaterThanOrEqual(2);
-    expect(screen.getAllByText("Refunded").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Voided").length).toBeGreaterThan(0);
-    expect(screen.queryByText("Closed")).toBeNull();
+  it("shows fifty at a time", () => {
+    show(Array.from({ length: 60 }, (_, index) => bet(String(100 - index))));
+    expect(rows()).toHaveLength(50);
+    fireEvent.click(screen.getByRole("button", { name: "Show more" }));
+    expect(rows()).toHaveLength(60);
+    expect(screen.queryByRole("button", { name: "Show more" })).toBeNull();
+  });
+
+  it("tells loading, an empty wallet and a failed index apart", () => {
+    show([], { isLoading: true });
+    expect(screen.getByRole("status")).toHaveTextContent("Reading your bets…");
+    cleanup();
+    show([]);
+    expect(screen.getByText(/This wallet has no bets here yet/)).toBeInTheDocument();
+    cleanup();
+    show([], { error: new Error("provider text") });
+    expect(screen.getByRole("alert")).toHaveTextContent("cannot be read right now");
+    expect(screen.queryByText(/no bets here yet/)).toBeNull();
+    expect(screen.queryByText(/provider text/)).toBeNull();
   });
 });

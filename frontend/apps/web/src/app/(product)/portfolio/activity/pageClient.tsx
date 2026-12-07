@@ -1,202 +1,107 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
-import type { BetRow } from "@ssot/ssot/indexer";
 
-import { PageTransition } from "../../../../components/PageTransition";
-import { ActivityFilterTabs } from "../../../../features/portfolio/activity/activity-filter-tabs";
-import { ActivityHero } from "../../../../features/portfolio/activity/activity-hero";
-import { ActivityLedger } from "../../../../features/portfolio/activity/activity-ledger";
+import { SECTION_GRID } from "../../../../components/page-styles";
+import { FOCUS_ON_PAPER, LINK } from "../../../../features/casino/table-room/styles";
 import {
-  formatOutcome,
-  formatRelativeTime,
-  getBigIntField,
-  isLossStatus,
-  isOpenStatus,
-  mapBetState,
-  shortHex
-} from "../../../../features/portfolio/activity/format";
-import type {
-  BetMetric,
-  BetStatusFilter,
-  EnrichedBetRow
-} from "../../../../features/portfolio/activity/types";
-import { usePlayerBets } from "../../../../features/betting/usePlayerBets";
-import { useRelease } from "../../../../ssot/release/ReleaseProvider";
+  BET_FILTERS,
+  inBetFilter,
+  isOpenBet,
+  type BetFilter
+} from "../../../../features/portfolio/bet-line";
+import { BetList } from "../../../../features/portfolio/bet-list";
+import { PortfolioHead, useChainName } from "../../../../features/portfolio/portfolio-head";
+import { usePlayerBetLines } from "../../../../features/portfolio/usePlayerBetLines";
 import { useSSOTSDK } from "../../../../ssot/sdk";
 
+/** The most bets the index returns for one player. */
+const LIMIT = 500;
+const PAGE = 50;
+
+/** The player's ledger: every bet of the connected wallet on this chain. */
 export function PortfolioActivityPageClient() {
-  const t = useTranslations();
-  const { release } = useRelease();
+  const t = useTranslations("portfolio.bets");
+  const chain = useChainName();
   const { sdk } = useSSOTSDK();
-  const {
-    data: bets = [],
-    isLoading,
-    localRows,
-    serverRows
-  } = usePlayerBets({
-    errorMessage: t("app.errors.playerBetsFailed"),
-    limit: 500,
-    player: sdk?.account
-  });
-  const [statusFilter, setStatusFilter] = React.useState<BetStatusFilter>("all");
-
-  const gameLabelById = React.useMemo(() => {
-    const map = new Map<string, string>();
-    for (const game of release?.gamesMeta ?? []) {
-      map.set(game.gameId.toLowerCase(), game.label);
-    }
-    return map;
-  }, [release?.gamesMeta]);
-
-  const assetMaps = React.useMemo(() => {
-    const symbols = new Map<string, string>();
-    const decimals = new Map<string, number>();
-    for (const asset of release?.assets ?? []) {
-      symbols.set(asset.address.toLowerCase(), asset.symbol);
-      decimals.set(asset.address.toLowerCase(), asset.decimals);
-    }
-    return { symbols, decimals };
-  }, [release?.assets]);
-
-  const enrichedBets = React.useMemo<EnrichedBetRow[]>(
-    () =>
-      bets.map((row) =>
-        enrichBetRow({
-          row,
-          gameLabelById,
-          assetSymbols: assetMaps.symbols,
-          assetDecimals: assetMaps.decimals,
-          labels: {
-            pending: t("portfolio.activity.common.pending"),
-            returned: (amount) => t("portfolio.activity.ledger.returned", { amount }),
-            unknownGame: t("portfolio.activity.common.unknownGame"),
-            asset: t("portfolio.activity.common.asset"),
-            justNow: t("portfolio.activity.time.justNow"),
-            minutesAgo: (minutes) => t("portfolio.activity.time.minutesAgo", { minutes }),
-            hoursAgo: (hours) => t("portfolio.activity.time.hoursAgo", { hours }),
-            daysAgo: (days) => t("portfolio.activity.time.daysAgo", { days })
-          }
-        })
-      ),
-    [assetMaps.decimals, assetMaps.symbols, bets, gameLabelById, t]
-  );
-
-  const activityRows = React.useMemo<EnrichedBetRow[]>(
-    () =>
-      [...enrichedBets]
-        .sort((a, b) => {
-          if (b.updatedBlock !== a.updatedBlock) return b.updatedBlock - a.updatedBlock;
-          return b.id.localeCompare(a.id);
-        })
-        .slice(0, 500),
-    [enrichedBets]
-  );
-
-  const filteredBets = React.useMemo(() => {
-    return activityRows.filter((item) => {
-      if (statusFilter === "open") return isOpenStatus(item.status);
-      if (statusFilter === "won") return item.status === "won";
-      if (statusFilter === "lost") return isLossStatus(item.status);
-      return true;
-    });
-  }, [activityRows, statusFilter]);
-
-  const metrics = React.useMemo<BetMetric[]>(() => {
-    const open = activityRows.filter((item) => isOpenStatus(item.status)).length;
-    const won = activityRows.filter((item) => item.status === "won").length;
-    const closed = activityRows.filter((item) =>
-      ["lost", "refunded", "settled", "voided"].includes(item.status)
-    ).length;
-    return [
-      {
-        label: t("portfolio.activity.metrics.indexed.label"),
-        value: activityRows.length.toLocaleString("en-US"),
-        detail: sdk?.account
-          ? t("portfolio.activity.metrics.indexed.connected", {
-              serverRows: serverRows.length,
-              localRows: localRows.length
-            })
-          : t("portfolio.activity.metrics.indexed.disconnected")
-      },
-      {
-        label: t("portfolio.activity.metrics.open.label"),
-        value: open.toLocaleString("en-US"),
-        detail: t("portfolio.activity.metrics.open.detail")
-      },
-      {
-        label: t("portfolio.activity.metrics.settled.label"),
-        value: (won + closed).toLocaleString("en-US"),
-        detail: t("portfolio.activity.metrics.settled.detail")
-      }
-    ];
-  }, [activityRows, localRows.length, sdk?.account, serverRows.length, t]);
-
   return (
-    <PageTransition pageKey="portfolio-activity">
-      <div className="space-y-8">
-        <ActivityHero metrics={metrics} />
-        <ActivityFilterTabs active={statusFilter} onChange={setStatusFilter} />
-        <ActivityLedger rows={filteredBets} loading={isLoading} />
-      </div>
-    </PageTransition>
+    <div className={`font-text text-body ${sdk?.account ? "bg-paper text-carbon" : "bg-carbon"}`}>
+      <PortfolioHead title={t("title")} lede={t("lede", { chain })} connect={t("connect")} />
+      {sdk?.account ? <Ledger key={sdk.account} /> : null}
+    </div>
   );
 }
 
-function enrichBetRow({
-  row,
-  gameLabelById,
-  assetSymbols,
-  assetDecimals,
-  labels
-}: {
-  row: BetRow;
-  gameLabelById: ReadonlyMap<string, string>;
-  assetSymbols: ReadonlyMap<string, string>;
-  assetDecimals: ReadonlyMap<string, number>;
-  labels: {
-    pending: string;
-    returned: (amount: string) => string;
-    unknownGame: string;
-    asset: string;
-    justNow: string;
-    minutesAgo: (minutes: number) => string;
-    hoursAgo: (hours: number) => string;
-    daysAgo: (days: number) => string;
-  };
-}): EnrichedBetRow {
-  const stake = getBigIntField(row, "stake") ?? 0n;
-  const payout = getBigIntField(row, "payout");
-  const status = mapBetState(row.state, payout, stake);
-  const gameLabel = row.gameId
-    ? (gameLabelById.get(row.gameId.toLowerCase()) ?? shortHex(row.gameId, labels.pending))
-    : labels.unknownGame;
-  const assetSymbol = row.asset
-    ? (assetSymbols.get(row.asset.toLowerCase()) ?? shortHex(row.asset, labels.pending))
-    : labels.asset;
-  const decimals = row.asset ? (assetDecimals.get(row.asset.toLowerCase()) ?? 18) : 18;
+function Ledger() {
+  const t = useTranslations("portfolio.bets");
+  const { lines, loading, failed } = usePlayerBetLines(LIMIT);
+  const [filter, setFilter] = React.useState<BetFilter>("all");
+  const [shown, setShown] = React.useState(PAGE);
+  const filtered = lines.filter((line) => inBetFilter(line, filter));
+  const open = lines.filter(isOpenBet).length;
 
-  return {
-    id: row.id,
-    detailHref: `/portfolio/activity/${row.betId}`,
-    row,
-    status,
-    gameLabel,
-    assetSymbol,
-    decimals,
-    stake,
-    payout,
-    outcomeLabel: formatOutcome({
-      status,
-      stake,
-      payout,
-      decimals,
-      symbol: assetSymbol,
-      pendingLabel: labels.pending,
-      returnedLabel: labels.returned
-    }),
-    relativeTime: formatRelativeTime(row.updatedAt, labels),
-    updatedBlock: row.updatedBlock
-  };
+  return (
+    <section aria-label={t("title")} className="bg-paper py-section text-carbon">
+      <div className={SECTION_GRID}>
+        <div className="lg:col-span-12">
+          <div
+            role="group"
+            aria-label={t("filter.label")}
+            className="mb-8 flex w-fit max-w-full flex-wrap gap-1 rounded-sheet border border-ink p-1"
+          >
+            {BET_FILTERS.map((item) => (
+              <button
+                key={item}
+                type="button"
+                aria-pressed={filter === item}
+                onClick={() => {
+                  setFilter(item);
+                  setShown(PAGE);
+                }}
+                className="min-h-11 rounded-print px-3 font-semibold text-ink hover:not-aria-pressed:underline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ink aria-pressed:bg-ink aria-pressed:text-paper"
+              >
+                {item === "open" && open > 0
+                  ? t("filter.openCount", { count: open })
+                  : t(`filter.${item}`)}
+              </button>
+            ))}
+          </div>
+          {failed ? (
+            <p role="alert" className="mb-6 max-w-[46em] border-l-2 border-ink pl-4">
+              {t("failed")}
+            </p>
+          ) : null}
+          {filtered.length > 0 ? (
+            <BetList lines={filtered.slice(0, shown)} />
+          ) : loading ? (
+            <p role="status" className="text-faded">
+              {t("loading")}
+            </p>
+          ) : lines.length > 0 ? (
+            <p>{t("emptyFilter")}</p>
+          ) : failed ? null : (
+            <p>
+              {t("empty")}{" "}
+              <Link href="/casino" className={`text-ink ${LINK} ${FOCUS_ON_PAPER}`}>
+                {t("play")}
+              </Link>
+            </p>
+          )}
+          {filtered.length > shown ? (
+            <button
+              type="button"
+              onClick={() => setShown(shown + PAGE)}
+              className={`mt-6 text-ink ${LINK} ${FOCUS_ON_PAPER}`}
+            >
+              {t("more")}
+            </button>
+          ) : lines.length >= LIMIT ? (
+            <p className="mt-6 text-note text-faded">{t("newest", { count: LIMIT })}</p>
+          ) : null}
+        </div>
+      </div>
+    </section>
+  );
 }

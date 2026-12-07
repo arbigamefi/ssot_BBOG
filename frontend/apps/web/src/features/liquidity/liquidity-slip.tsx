@@ -11,7 +11,7 @@ import { formatUnits } from "../betting/model/units";
 import { DIVIDER, LINE_BUTTON, LINK, MAIN_BUTTON } from "../casino/table-room/styles";
 import { PrintedFigure } from "../receipt/printed-figure";
 import { splitAmount } from "../receipt/receipt";
-import { formatTokenAmount } from "./format";
+import { formatTokenAmount } from "../assets/format";
 import type { DepositBlock } from "./slip-model";
 import type { LiquidityPool, SlipMode } from "./useLiquidityPool";
 

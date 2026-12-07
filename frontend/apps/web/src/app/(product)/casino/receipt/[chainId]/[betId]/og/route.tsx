@@ -12,7 +12,7 @@ import {
   normalizeOptionalGameHubAddress,
   queryBetReceipt
 } from "../../../../../../../server/betting/recent-bets";
-import { formatTokenAmount } from "../../../../../../../features/portfolio/activity/detail/format";
+import { formatTokenAmount } from "../../../../../../../features/assets/format";
 import { getCasinoGamePresentation } from "../../../../../../../features/casino/game-presentation";
 import {
   mergeHeaders,
