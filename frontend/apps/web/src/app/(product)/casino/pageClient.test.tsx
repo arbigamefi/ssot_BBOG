@@ -87,10 +87,10 @@ describe("casino lobby", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "Pick a game." })).toBeVisible();
     expect(stubs()).toEqual(["coin-toss", "dice", "keno"]);
-    const coin = screen.getByRole("link", { name: /^Coin Toss\./ });
+    const coin = screen.getByRole("link", { name: /^Coin toss\./ });
     expect(coin).toHaveAttribute("href", "/casino/coin-toss");
     expect(coin).toHaveAccessibleName(
-      "Coin Toss. Call heads or tails. Win chance 50%. Pays 1.96 times the stake."
+      "Coin toss. Call heads or tails. Win chance 50%. Pays 1.96 times the stake."
     );
     expect(coin).toHaveTextContent("Win chance50%Pays1.96×");
     const dice = screen.getByRole("link", { name: /^Dice\./ });

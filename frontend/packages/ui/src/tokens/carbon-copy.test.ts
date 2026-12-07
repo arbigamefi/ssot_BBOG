@@ -143,3 +143,14 @@ describe("Carbon copy palette", () => {
     expect(css).not.toMatch(/--type-[a-z]+:[^;]*vw/);
   });
 });
+
+describe("shared utilities", () => {
+  // Tailwind merges two utilities of one name into one, so each would restyle the other's element.
+  it("gives every utility and keyframe its own name", () => {
+    const names = [...globals.matchAll(/^\s*@(?:utility|keyframes) ([\w-]+)/gm)].map((m) =>
+      m[0].trim()
+    );
+    expect(names.length).toBeGreaterThan(0);
+    expect(names.filter((name, i) => names.indexOf(name) !== i)).toEqual([]);
+  });
+});

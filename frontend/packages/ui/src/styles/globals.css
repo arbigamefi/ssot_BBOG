@@ -1609,7 +1609,7 @@
 
 /* A past result in a table's last results (a keno round's hits, a plinko ball's cup), brighter
    when it paid more than the stake (data-paid), ringed when it is the latest (data-latest). */
-@utility table-tile {
+@utility table-result {
   display: inline-grid;
   place-items: center;
   min-width: 38px;

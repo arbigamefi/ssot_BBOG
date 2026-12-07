@@ -84,6 +84,13 @@ export function joined(amount: SignedAmount) {
   return amount.fraction ? `${amount.whole}.${amount.fraction}` : amount.whole;
 }
 
+/** Two decimals, or every decimal of an amount that two would print as zero. */
+export function figureDigits(value: bigint, decimals: number) {
+  const two = Math.min(2, decimals);
+  const abs = value < 0n ? -value : value;
+  return abs < 10n ** BigInt(decimals - two) ? Math.max(two, fractionDigits(value, decimals)) : two;
+}
+
 /** An amount exactly, with at least two decimals: `0.000012345678901234` for a fee in wei. */
 export function exactAmount(value: bigint, decimals: number) {
   return joined(

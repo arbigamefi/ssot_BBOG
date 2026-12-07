@@ -134,7 +134,7 @@ with `data-open`; it holds the dish's and the dice's sizes), `sicbo-die` (a die 
 face in `data-n`), `table-layout` (the layout, its four rows as `data-row`), `table-area` (an
 area of the layout: your chip with `aria-pressed`, a true area with `data-hit`, a red chip with
 `data-won`, the paid chips on `data-pay`) and `table-dice-history` (the last rolls, a paid one
-with `data-paid`). `table-tile` is a result in a table's history, brighter with
+with `data-paid`). `table-result` is a result in a table's history, brighter with
 `data-paid`. Product UI uses these and the tokens, never hex.
 
 ## 4. Typography

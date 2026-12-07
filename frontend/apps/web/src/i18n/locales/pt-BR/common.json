@@ -277,7 +277,7 @@
       },
       "casinoReceipt": {
         "title": "Comprovante de aposta #{betId}",
-        "description": "Comprovante público de liquidação da aposta de cassino #{betId}, incluindo pagamento indexado, aleatoriedade, jogador e prova no explorer."
+        "description": "O comprovante público da aposta #{betId}: resultado, pagamento, aleatoriedade e links do explorador."
       },
       "portfolio": {
         "title": "Portfólio",
@@ -391,7 +391,7 @@
           "desc": "Defina uma linha e escolha um lado. Chance de ganhar de 2% a 97%."
         },
         "roulette": {
-          "name": "Roleta Europeia",
+          "name": "Roleta",
           "desc": "Uma roda com um único zero."
         },
         "baccarat": {
@@ -918,6 +918,7 @@
       "days": "{count} dias",
       "loading": "Lendo os resultados diários",
       "noChart": "Os resultados diários não podem ser lidos agora.",
+      "quiet": "Nenhuma aposta nesse período.",
       "note": "Apostas menos ganhos, antes de taxas e recompensas. Não é o que um depósito rendeu: os resultados são divididos pelas regras abaixo. Os dados diários podem atrasar. Nenhum retorno é prometido.",
       "day": "Dia",
       "dayTotal": "Resultado acumulado",
@@ -1018,7 +1019,7 @@
     "room": {
       "names": {
         "dice": "Dados",
-        "roulette": "Roleta Europeia",
+        "roulette": "Roleta",
         "coinToss": "Cara ou Coroa",
         "keno": "Keno",
         "plinko": "Plinko",

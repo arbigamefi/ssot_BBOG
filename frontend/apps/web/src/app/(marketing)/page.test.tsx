@@ -144,7 +144,7 @@ describe("home page", () => {
       screen.getByRole("heading", { level: 1, name: "Every bet prints a receipt." })
     ).toBeVisible();
     const win = screen.getByRole("article", { name: "Receipt for bet 1" });
-    expect(within(win).getByText("Coin Toss")).toBeVisible();
+    expect(within(win).getByText("Coin toss")).toBeVisible();
     expect(within(win).getByText("Base Sepolia, block 51,346,846")).toBeVisible();
     // The index holds no proof of the transfer, so the home page never says "paid to wallet".
     expect(within(win).getByText("Settled", { selector: "div" })).toBeInTheDocument();
@@ -263,7 +263,7 @@ describe("home page", () => {
     state.disabled = new Set(["0x03"]);
     renderHome();
     const games = screen.getByRole("region", { name: "Games and what they pay" });
-    const coin = within(games).getByRole("link", { name: /Coin Toss/ });
+    const coin = within(games).getByRole("link", { name: /Coin toss/ });
     expect(coin).toHaveAttribute("href", "/casino/coin-toss");
     expect(coin).toHaveTextContent("pays1.96×");
     expect(within(games).getByRole("link", { name: /Dice/ })).toHaveTextContent("up to49×");

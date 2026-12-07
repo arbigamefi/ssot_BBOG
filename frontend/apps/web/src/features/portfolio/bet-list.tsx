@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { FOCUS_ON_PAPER } from "../casino/table-room/styles";
 import { TicketStub } from "../casino/ticket-stub";
 import { useGameName } from "../casino/use-game-name";
-import { exactAmount, splitAmount } from "../receipt/receipt";
+import { exactAmount, figureDigits, splitAmount } from "../receipt/receipt";
 import { isOpenBet, type BetLine } from "./bet-line";
 import { useLocalTime } from "./portfolio-head";
 
@@ -82,8 +82,10 @@ export function BetStubs({ lines }: { lines: readonly BetLine[] }) {
     <ul className="grid grid-cols-1 gap-x-columns gap-y-5 lg:grid-cols-2">
       {lines.map((line) => {
         const figure = isOpenBet(line) ? line.stake : line.net;
-        const digits = Math.min(2, line.decimals);
-        const value = figure == null ? null : splitAmount(figure, line.decimals, digits);
+        const value =
+          figure == null
+            ? null
+            : splitAmount(figure, line.decimals, figureDigits(figure, line.decimals));
         return (
           <li key={line.key}>
             <TicketStub

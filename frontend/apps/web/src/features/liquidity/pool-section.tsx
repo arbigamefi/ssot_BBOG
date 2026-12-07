@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import { getExplorerAddressUrl } from "../../app-shell/chain-registry";
 import { FOCUS_ON_PAPER, LINK } from "../casino/table-room/styles";
@@ -15,6 +15,7 @@ import type { LiquidityPool } from "./useLiquidityPool";
 export function PoolSection({ pool }: { pool: LiquidityPool }) {
   const t = useTranslations("liquidity.pool");
   const common = useTranslations("liquidity");
+  const locale = useLocale();
   const { snapshot, decimals, symbol } = pool;
   const figures = [
     ["capital", snapshot?.L],
@@ -53,7 +54,7 @@ export function PoolSection({ pool }: { pool: LiquidityPool }) {
             {pool.snapshotFailed
               ? common("notice.unavailable")
               : snapshot
-                ? t("lede", { block: snapshot.updatedAtBlock.toString() })
+                ? t("lede", { block: snapshot.updatedAtBlock.toLocaleString(locale) })
                 : common("loading")}
           </p>
         </div>

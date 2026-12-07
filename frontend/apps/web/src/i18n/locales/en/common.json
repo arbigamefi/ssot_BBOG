@@ -125,8 +125,8 @@
         "description": "Play {game} with verifiable randomness, visible VRF status, and a chain-derived result receipt."
       },
       "casinoReceipt": {
-        "title": "Casino receipt #{betId}",
-        "description": "Public settlement receipt for casino bet #{betId}, including indexed payout, randomness, player, and explorer proof."
+        "title": "Receipt for bet #{betId}",
+        "description": "The public receipt for bet #{betId}: result, payout, randomness and explorer links."
       },
       "portfolio": {
         "title": "Portfolio",
@@ -177,13 +177,13 @@
       },
       "names": {
         "dice": "Dice",
-        "roulette": "European Roulette",
-        "coinToss": "Coin Toss",
+        "roulette": "Roulette",
+        "coinToss": "Coin toss",
         "keno": "Keno",
         "plinko": "Plinko",
         "slots": "Slots",
         "baccarat": "Baccarat",
-        "sicBo": "Sic Bo"
+        "sicBo": "Sic bo"
       },
       "errors": {
         "quoteFailed": "Unable to estimate VRF fee.",
@@ -1494,6 +1494,7 @@
       "days": "{count} days",
       "loading": "Reading the daily results",
       "noChart": "The daily results cannot be read right now.",
+      "quiet": "No bets in these days.",
       "note": "Stakes minus winnings, before fees and rewards. It is not what any one deposit earned: results are shared by the rules below. Daily figures can lag. No return is promised.",
       "day": "Day",
       "dayTotal": "Running result",
@@ -1822,7 +1823,7 @@
       "note": "One transaction can play up to {rounds} rounds. The quote you sign shows the stake, the multiplier, your win chance and the fees.",
       "items": {
         "coinToss": {
-          "name": "Coin Toss",
+          "name": "Coin toss",
           "desc": "Heads or tails."
         },
         "dice": {
@@ -1830,7 +1831,7 @@
           "desc": "Set a line and pick a side. Win chance from 2% to 97%."
         },
         "roulette": {
-          "name": "European Roulette",
+          "name": "Roulette",
           "desc": "A single-zero wheel."
         },
         "baccarat": {
@@ -1838,7 +1839,7 @@
           "desc": "Back the player, the banker or a tie."
         },
         "sicBo": {
-          "name": "Sic Bo",
+          "name": "Sic bo",
           "desc": "Bet on the roll of three dice."
         },
         "slots": {
