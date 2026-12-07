@@ -37,29 +37,21 @@ test("connected wallet LP cash flow and casino approval-to-callback accounting",
   const evm = createTestClient({ chain, transport: http(rpc!), mode: "anvil" });
   const wallet = createWalletClient({ chain, transport: http(rpc!) });
   const ensureConnected = async () => {
-    const connect = page.getByRole("button", { name: "Connect Wallet", exact: true }).first();
+    const connect = page.getByRole("button", { name: "Connect wallet", exact: true }).first();
     const connected = page.getByRole("button", {
       name: new RegExp(`${state.owner.slice(0, 6)}…${state.owner.slice(-4)}`, "i")
     });
     const choice = page.getByRole("button", { name: "Browser Wallet", exact: true });
-    const tour = page.getByRole("dialog", { name: "Getting started tour" });
-    const skipTour = async () => {
-      // The tour overlay intercepts pointer events on everything behind it; dismiss it before clicking.
-      if (await tour.isVisible())
-        await tour.getByRole("button", { name: "Skip", exact: true }).click();
-    };
-    await skipTour();
     if (await connect.isVisible()) {
       await connect.click();
       // SSR may show Connect while injected-wallet rehydration completes. The
-      // click can therefore reveal the tour rather than a connection chooser.
+      // click can therefore find the wallet already connected.
       await expect
         .poll(async () => (await choice.isVisible()) || (await connected.isVisible()))
         .toBe(true);
       if (await choice.isVisible()) await choice.click();
     }
     await expect(connected).toBeVisible();
-    await skipTour();
   };
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
@@ -168,7 +160,7 @@ test("connected wallet LP cash flow and casino approval-to-callback accounting",
   );
   await context.addCookies([{ name: "arbi-locale", value: "en", url: baseURL! }]);
   await page.goto("/earn?chainId=84532");
-  await page.getByRole("button", { name: "Connect Wallet", exact: true }).first().click();
+  await page.getByRole("button", { name: "Connect wallet", exact: true }).first().click();
   await page.getByRole("button", { name: "Browser Wallet", exact: true }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   // Hold the already-issued approval response, then switch the connected account.
@@ -303,17 +295,17 @@ test("connected wallet LP cash flow and casino approval-to-callback accounting",
   // screen, SDK and wallet pipeline against the remaining 60 LOCAL, b=6000.
   await page.goto("/casino/coin-toss?chainId=84532");
   await ensureConnected();
-  const amount = page.getByRole("textbox", { name: "Bet amount", exact: true }).first();
-  const rolls = page.getByRole("textbox", { name: "Roll count", exact: true });
+  const slip = page.getByRole("article", { name: "Bet slip", exact: true });
+  const rounds = slip.getByRole("textbox", { name: "Rounds", exact: true });
+  const amount = slip.getByRole("textbox", { name: /^Stake/ });
+  const place = slip.getByRole("button", { name: /place bet/i });
   await expect(amount).toBeVisible();
-  await rolls.fill("25");
-  await page.getByRole("button", { name: "Max", exact: true }).click();
-  await expect(amount).toHaveValue("0.6");
-  await expect(
-    page.getByRole("definition").filter({ hasText: "0.6 LOCAL per round · 15 LOCAL total" })
-  ).toBeVisible();
+  await rounds.fill("25");
+  await slip.getByRole("button", { name: "Max 0.60", exact: true }).click();
+  await expect(amount).toHaveValue("0.60");
+  await expect(slip.getByText("15.00 LOCAL", { exact: true })).toBeVisible();
   await amount.fill("0.01");
-  await expect(page.getByText("Total: 0.25 LOCAL", { exact: true })).toBeVisible();
+  await expect(slip.getByText("0.25 LOCAL", { exact: true })).toBeVisible();
 
   // A real delayed governance change while the approval response is held must
   // not turn the old displayed 200-bps intent into a 250-bps stake transaction.
@@ -338,9 +330,9 @@ test("connected wallet LP cash flow and casino approval-to-callback accounting",
       abi: SettlementRouterAbi,
       functionName: "nextPositionId"
     });
-  await expect(page.getByRole("button", { name: "PLACE BET", exact: true })).toBeEnabled();
+  await expect(place).toBeEnabled();
   await page.evaluate(() => (window as any).bankTestWallet.holdNextSend());
-  await page.getByRole("button", { name: "PLACE BET", exact: true }).click();
+  await place.click();
   await expect
     .poll(() => page.evaluate(() => (window as any).bankTestWallet.isSendHeld()))
     .toBe(true);
@@ -354,7 +346,7 @@ test("connected wallet LP cash flow and casino approval-to-callback accounting",
     .poll(() => page.evaluate(() => (window as any).bankTestWallet.isSendHeld()))
     .toBe(false);
   await expect(
-    page.getByRole("button", { name: "Check settings and continue", exact: true })
+    slip.getByText(/^(The house edge changed|The bet wasn't placed)\./).first()
   ).toBeVisible();
   expect(await nextPositionId()).toBe(1n);
   const approvalOnly = await page.evaluate(() => (window as any).bankTestWallet.calls.slice(-1)[0]);
@@ -365,10 +357,10 @@ test("connected wallet LP cash flow and casino approval-to-callback accounting",
   // places 25 x .01, and is completed by one authenticated wrapper callback.
   await page.reload();
   await ensureConnected();
-  await page.getByRole("textbox", { name: "Roll count", exact: true }).fill("25");
+  await rounds.fill("25");
   await amount.fill("0.01");
-  await expect(page.getByRole("button", { name: "PLACE BET", exact: true })).toBeEnabled();
-  await page.getByRole("button", { name: "PLACE BET", exact: true }).click();
+  await expect(place).toBeEnabled();
+  await place.click();
   await expect.poll(nextPositionId, { timeout: 40_000 }).toBe(2n);
   const bet = (await readHub("getBet", [1n])) as any;
   expect(bet.stake).toBe(250_000n);
@@ -419,15 +411,14 @@ test("connected wallet LP cash flow and casino approval-to-callback accounting",
   });
   expect(terminals).toHaveLength(1);
   expect(terminals[0].transactionHash).toBe(delivered.transactionHash);
-  const result = page.getByRole("dialog", { name: "Bet details", exact: true });
-  await expect(
-    result.getByText("The round settled on-chain. See the transfer status below.", {
-      exact: true
-    })
-  ).toBeVisible({ timeout: 40_000 });
+  const result = page.getByRole("article", { name: "Receipt for bet 1", exact: true });
+  await expect(result.getByText("Paid to wallet", { exact: true }).first()).toBeVisible({
+    timeout: 40_000
+  });
   await page.screenshot({ path: testInfo.outputPath("casino-terminal-desktop.png") });
-  await result.getByRole("button", { name: "Close", exact: true }).last().click();
+  await result.getByRole("button", { name: "Change bet", exact: true }).click();
   await expect(result).toHaveCount(0);
+  await expect(slip).toBeVisible();
   expect(await nextPositionId()).toBe(2n);
   await page.goto("/earn?chainId=84532");
   await page.getByRole("button", { name: "Withdraw", exact: true }).click();
