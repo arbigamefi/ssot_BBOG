@@ -99,6 +99,6 @@ implementation acceptance criteria, not a claim of deployment or database verifi
 
 ## 9. References
 
-- [Store and schema implementation](../../../frontend/packages/bet-index/src/index.ts)
+- [Store and schema implementation](../../../frontend/packages/bet-index/src/postgres-store.ts)
 - [Schema coverage](../../../frontend/packages/bet-index/src/schema.test.ts)
 - [Concurrent initialization coverage](../../../frontend/packages/bet-index/src/recovery.postgres.test.ts)

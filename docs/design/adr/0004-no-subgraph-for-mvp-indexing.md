@@ -89,4 +89,4 @@ Neutral:
 
 - [Shared bet lists](../../../frontend/apps/web/src/server/betting/bet-lists.ts)
 - [Receipts from the chain](../../../frontend/apps/web/src/server/betting/receipt-chain.ts)
-- [Durable store implementation](../../../frontend/packages/bet-index/src/index.ts)
+- [Durable store implementation](../../../frontend/packages/bet-index/src/postgres-store.ts)

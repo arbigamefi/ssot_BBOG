@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { BetIndexStore, VaultProviderLedgerRow } from "@ssot/bet-index";
+import { vaultProviderLedgerId } from "@ssot/bet-index/vault-ledger";
 import { createSSOTSDK, type Address } from "@ssot/ssot/sdk";
 import type { VaultProviderLedgerEntry } from "@ssot/ssot/sdk";
 import { loadEmbeddedRelease } from "@ssot/ssot/release";
@@ -92,7 +93,7 @@ function toVaultProviderLedgerRow({
     chainId,
     vault,
     depositId: entry.depositId.toString(),
-    id: `${chainId}:vault-provider:${entry.txHash.toLowerCase()}:${entry.logIndex}`,
+    id: vaultProviderLedgerId(chainId, entry.txHash, entry.logIndex),
     logIndex: entry.logIndex,
     owner: (entry.action === "transfer" ? entry.from! : entry.owner!).toLowerCase() as Address,
     poolId: String(poolId),

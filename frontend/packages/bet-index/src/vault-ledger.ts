@@ -84,7 +84,7 @@ export function decodeVaultProviderEvent(
 }
 
 export function vaultProviderLedgerId(chainId: number, txHash: Hex, logIndex: number) {
-  return `${chainId}:bank-provider:${txHash.toLowerCase()}:${logIndex}`;
+  return `${chainId}:vault-provider:${txHash.toLowerCase()}:${logIndex}`;
 }
 
 export function normalizeVaultProviderLedgerAction(value: unknown): VaultProviderLedgerAction {

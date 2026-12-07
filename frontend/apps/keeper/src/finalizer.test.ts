@@ -181,7 +181,7 @@ describe("PendingVRF terminalization", () => {
     return {
       readRequest: vi.fn(async () => canonical("awaiting")),
       readBet: vi.fn().mockResolvedValue(pending()),
-      readRefundClock: vi.fn().mockResolvedValue({ timestamp: 199n }),
+      readChainTime: vi.fn().mockResolvedValue(199n),
       simulateRefund: vi.fn().mockResolvedValue(undefined),
       writeRefund: vi.fn().mockResolvedValue("0xabc"),
       simulateFinalize: vi.fn().mockResolvedValue(undefined),
@@ -195,19 +195,19 @@ describe("PendingVRF terminalization", () => {
     async (timestamp) => {
       const d = deps();
       d.readRequest.mockResolvedValue(canonical("received"));
-      d.readRefundClock.mockResolvedValue({ timestamp });
+      d.readChainTime.mockResolvedValue(timestamp);
       d.readBet.mockResolvedValueOnce(pending()).mockResolvedValueOnce(bet("settled"));
       expect(await finalizeIfReady(baseEvent, d)).toMatchObject({
         kind: "settled",
         txHash: "0xdef"
       });
-      expect(d.readRefundClock).not.toHaveBeenCalled();
+      expect(d.readChainTime).not.toHaveBeenCalled();
       expect(d.writeRefund).not.toHaveBeenCalled();
     }
   );
   it("fails closed when canonical state is unreadable even after the refund deadline", async () => {
     const d = deps();
-    d.readRefundClock.mockResolvedValue({ timestamp: 100_000n });
+    d.readChainTime.mockResolvedValue(100_000n);
     d.readRequest.mockRejectedValue(new Error("canonical RPC unavailable"));
     expect(await finalizeIfReady(baseEvent, d)).toMatchObject({ kind: "failed", retryable: true });
     expect(d.writeRefund).not.toHaveBeenCalled();
@@ -228,7 +228,7 @@ describe("PendingVRF terminalization", () => {
       retryAfterMs: 1000
     });
     expect(d.writeRefund).not.toHaveBeenCalled();
-    d.readRefundClock.mockResolvedValue({ timestamp: 200n });
+    d.readChainTime.mockResolvedValue(200n);
     d.readBet.mockResolvedValueOnce(pending()).mockResolvedValueOnce(bet("refunded"));
     expect(await finalizeIfReady(baseEvent, d)).toMatchObject({ kind: "settled", txHash: "0xabc" });
     expect(d.simulateRefund).toHaveBeenCalledWith(12n);
@@ -245,12 +245,12 @@ describe("PendingVRF terminalization", () => {
     d.readRequest.mockResolvedValue(canonical("received"));
     d.readBet.mockResolvedValueOnce(bet("randomReady")).mockResolvedValueOnce(bet("settled"));
     expect(await finalizeIfReady(baseEvent, d)).toMatchObject({ kind: "settled", txHash: "0xdef" });
-    expect(d.readRefundClock).not.toHaveBeenCalled();
+    expect(d.readChainTime).not.toHaveBeenCalled();
     expect(d.writeRefund).not.toHaveBeenCalled();
   });
   it("reconciles another caller's successful refund as a race", async () => {
     const d = deps();
-    d.readRefundClock.mockResolvedValue({ timestamp: 200n });
+    d.readChainTime.mockResolvedValue(200n);
     d.readBet.mockResolvedValueOnce(pending()).mockResolvedValueOnce(bet("refunded"));
     d.simulateRefund.mockRejectedValue(new Error("BadState"));
     expect(await finalizeIfReady(baseEvent, d)).toEqual({ kind: "raced", state: "refunded" });
@@ -258,7 +258,7 @@ describe("PendingVRF terminalization", () => {
   });
   it("retries a callback racing the refund, then finalizes its actual result", async () => {
     const d = deps();
-    d.readRefundClock.mockResolvedValue({ timestamp: 200n });
+    d.readChainTime.mockResolvedValue(200n);
     d.readBet.mockResolvedValueOnce(pending()).mockResolvedValueOnce(bet("randomReady"));
     d.simulateRefund.mockRejectedValue(new Error("BadState"));
     expect(await finalizeIfReady(baseEvent, d)).toMatchObject({ kind: "failed", retryable: true });

@@ -19,7 +19,6 @@ export type KeeperEvent = {
   source: KeeperEventSource;
   betId: bigint;
   requestId?: bigint;
-  randomHash?: Hex;
   blockNumber?: bigint;
   /**
    * Block of the canonical `ResultReceived` or the bet's `BetRandomReady`, when the event that queued

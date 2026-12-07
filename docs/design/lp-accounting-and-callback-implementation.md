@@ -334,7 +334,7 @@ Base Sepolia 此前读取的 coordinator 上限为 2,500,000 gas，wrapper 还�
 | 文件范围                                              | 改动                                                                                           |
 | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `frontend/packages/ssot/src/domain/bank.ts`、sdk 类型 | NFT position 与 Bank/Vault 汇总；删除所有 ERC20 LP/4626 quote、batch、recovery 类型            |
-| `sdk/create.ts`、交易流水线                           | LP spender=Vault；按 NFT id/percent 提款；同区块读 L/K/G/P/R，下注仍用 G                       |
+| `sdk/`、交易流水线                                    | LP spender=Vault；按 NFT id/percent 提款；同区块读 L/K/G/P/R，下注仍用 G                       |
 | `sdk/bankRedemption.ts`、`bankRecovery.ts`            | 删除旧实现，不保留兼容 wrapper                                                                 |
 | Earn 页面与 hooks/panels                              | 按笔列金额、入金时间、withdrawAfter、当前owner、可提额和原因；新增资金新 NFT                   |
 | 钱包和游戏页面                                        | NFT 数量不作余额，删除 share price；提款成功后按收据区块刷新 L/G 与下注上限                    |
