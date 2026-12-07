@@ -42,7 +42,7 @@ export function RouletteRoom({ room }: { room: GameRoom }) {
   return (
     <div className="bg-carbon font-text text-body text-paper">
       <RoomStrip access={access} chainName={chainName} symbol={room.assetSymbol} />
-      <div className="mx-auto box-content grid max-w-page grid-cols-[minmax(0,1fr)_minmax(360px,400px)] grid-rows-[auto_1fr] gap-x-[clamp(24px,3vw,48px)] px-gutter pt-4 pb-section max-[1080px]:grid-cols-1 max-[1080px]:gap-y-6 max-[720px]:gap-y-4 max-[720px]:pb-[220px]">
+      <div className="mx-auto box-content grid max-w-page grid-cols-[minmax(0,1fr)_minmax(360px,400px)] grid-rows-[auto_1fr] gap-x-[clamp(24px,3vw,48px)] px-gutter pt-4 pb-section max-[1080px]:grid-cols-1 max-[1080px]:gap-y-6 max-[720px]:gap-y-4">
         <div className="col-start-1 row-start-1 pb-7 max-[1080px]:row-start-auto max-[1080px]:pb-0">
           <Link
             href="/casino"
