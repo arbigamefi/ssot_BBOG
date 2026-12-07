@@ -9,6 +9,7 @@ import { requestWalletConnect } from "../../lib/wallet-connect-events";
 import { formatLocalDateTime } from "../../i18n/format";
 import { formatUnits } from "../../lib/units";
 import { DIVIDER, LINE_BUTTON, LINK, MAIN_BUTTON } from "../../components/styles";
+import { FinePrint } from "../../components/fold";
 import { PrintedFigure } from "../../components/printed-figure";
 import { splitAmount } from "../../lib/amount";
 import { formatTokenAmount } from "../../lib/format";
@@ -260,10 +261,10 @@ function DepositPanel({ pool }: { pool: LiquidityPool }) {
           )}
         </FieldRow>
       </div>
-      <p className="mt-4 text-note text-faded">{t("depositTerms")}</p>
-      <p id="liquidity-ordering" className="mt-2 text-note text-faded">
-        {t("ordering")}
-      </p>
+      <FinePrint title={t("depositMore")}>
+        <p>{t("depositTerms")}</p>
+        <p id="liquidity-ordering">{t("ordering")}</p>
+      </FinePrint>
     </>
   );
 }
@@ -294,7 +295,6 @@ function WithdrawPanel({ pool }: { pool: LiquidityPool }) {
   return (
     <>
       <p className="mt-4 text-lede font-semibold">{t("slip.withdrawTitle", { symbol })}</p>
-      <p className="mt-1 text-note">{t("slip.withdrawTerms")}</p>
       <hr className={DIVIDER} />
       {pool.readOnly ? (
         <Notice>{t("notice.readOnly")}</Notice>
@@ -314,7 +314,6 @@ function WithdrawPanel({ pool }: { pool: LiquidityPool }) {
       {connected && !withdraw.loading && !withdraw.failed && items.length === 0 ? (
         <p>{t("slip.empty")}</p>
       ) : null}
-      {!connected && !busy ? <p className="mb-4">{t("slip.connectHint")}</p> : null}
       {items.length > 0 ? (
         <fieldset disabled={busy} className="grid gap-2">
           <legend className="mb-2 font-semibold">{t("slip.deposits")}</legend>
@@ -415,10 +414,10 @@ function WithdrawPanel({ pool }: { pool: LiquidityPool }) {
         ) : null}
       </div>
       {selected ? (
-        <>
-          <p className="mt-4 text-note text-faded">{t("slip.partial")}</p>
-          <p className="mt-2 text-note text-faded">{t("slip.shared")}</p>
-        </>
+        <FinePrint title={t("slip.withdrawMore")}>
+          <p>{t("slip.partial")}</p>
+          <p>{t("slip.shared")}</p>
+        </FinePrint>
       ) : null}
     </>
   );

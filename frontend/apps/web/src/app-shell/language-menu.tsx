@@ -12,9 +12,9 @@ import {
   localeShortLabels,
   type AppLocale
 } from "../i18n/config";
+import { usePopover } from "../components/overlay";
 import { FOCUS_ON_CARBON } from "../components/styles";
 import { MENU_PANEL, MENU_ROW } from "./menu-styles";
-import { useHeaderMenu } from "./use-header-menu";
 
 /** Stores the reader's language in the locale cookie and renders the page again in it. */
 function useSelectLocale() {
@@ -61,7 +61,7 @@ export function LanguageList({ onSelect }: { onSelect?: () => void }) {
 export function LanguageMenu() {
   const t = useTranslations("locale");
   const locale = useLocale() as AppLocale;
-  const menu = useHeaderMenu();
+  const menu = usePopover();
   return (
     <div ref={menu.rootRef} onBlur={menu.onBlur} className="relative">
       <button

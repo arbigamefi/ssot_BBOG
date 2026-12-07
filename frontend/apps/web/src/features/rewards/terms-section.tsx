@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
+import { Fold, Folds } from "../../components/fold";
 import { DIVIDER, HEADING, SECTION_GRID } from "../../components/styles";
 import { useRelease } from "../../ssot/release/release-provider";
 import { exactAmount } from "../../lib/amount";
@@ -56,14 +57,13 @@ export function TermsSection() {
         <div className="w-full max-w-[420px] lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 lg:justify-self-end">
           <ExampleSheet />
         </div>
-        <dl className="border-b border-rule-carbon lg:col-span-7 lg:row-start-2">
+        <Folds on="carbon" className="self-start lg:col-span-7 lg:row-start-2">
           {TERMS.map((key) => (
-            <div key={key} className="border-t border-rule-carbon py-5">
-              <dt className="text-lede font-semibold">{t(`items.${key}.title`)}</dt>
-              <dd className="mt-1 max-w-[40em] text-on-carbon-muted">{t(`items.${key}.detail`)}</dd>
-            </div>
+            <Fold key={key} on="carbon" title={t(`items.${key}.title`)}>
+              <p>{t(`items.${key}.detail`)}</p>
+            </Fold>
           ))}
-        </dl>
+        </Folds>
       </div>
     </section>
   );

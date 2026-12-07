@@ -3,13 +3,12 @@
 import * as React from "react";
 
 /**
- * A header control that opens a panel of links or buttons (the disclosure pattern):
- * a click outside, Escape or moving focus away closes it, and Escape returns focus to
- * the trigger.
+ * A control that opens a small panel over the page (the disclosure pattern): a click outside,
+ * Escape or moving focus away closes it, and Escape returns focus to the control.
  */
-export function useHeaderMenu() {
+export function usePopover<T extends HTMLElement = HTMLDivElement>() {
   const [open, setOpen] = React.useState(false);
-  const rootRef = React.useRef<HTMLDivElement | null>(null);
+  const rootRef = React.useRef<T | null>(null);
   const triggerRef = React.useRef<HTMLButtonElement | null>(null);
   const panelId = React.useId();
 
@@ -31,7 +30,7 @@ export function useHeaderMenu() {
     };
   }, [open]);
 
-  const onBlur = React.useCallback((event: React.FocusEvent<HTMLDivElement>) => {
+  const onBlur = React.useCallback((event: React.FocusEvent<T>) => {
     if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
   }, []);
 

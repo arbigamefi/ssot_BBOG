@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 
 import { getCasinoAccess, isBettingClosed } from "../../config/casino-access";
 import { getAppChain } from "../../config/chain-registry";
+import { Fold, Folds } from "../../components/fold";
 import { useCompliance } from "../compliance";
 import {
   FOCUS_ON_CARBON,
@@ -53,8 +54,8 @@ const LINKS: Partial<Record<SupportItem, ReadonlyArray<{ key: string; href: stri
 };
 
 /**
- * Help in Carbon copy: every answer in the open, so the page can be searched and linked to, then the
- * support address and the official channels.
+ * Help in Carbon copy: the questions, each answer folded under its own, then the support address and
+ * the official channels.
  */
 export function SupportPage() {
   const t = useTranslations("support");
@@ -96,7 +97,7 @@ export function SupportPage() {
         </div>
       </header>
 
-      <div className="grid gap-section py-section">
+      <div className="grid gap-16 py-section">
         {SUPPORT_GROUPS.map((group) => (
           <section
             key={group.key}
@@ -105,41 +106,32 @@ export function SupportPage() {
             className="scroll-mt-6"
           >
             <div className={SECTION_GRID}>
-              <h2 id={`support-${group.key}`} className={`mb-head lg:col-span-8 ${HEADING}`}>
+              <h2 id={`support-${group.key}`} className={`mb-head lg:col-span-4 ${HEADING}`}>
                 {t(`groups.${group.key}`)}
               </h2>
-              <div className="border-b border-thermal lg:col-span-12">
+              <Folds on="paper" className="lg:col-span-8">
                 {group.items
                   .filter((item) => item !== "funds" || access === "testnet")
                   .map((item) => (
-                    <div
-                      key={item}
-                      id={item}
-                      className="grid scroll-mt-6 grid-cols-1 gap-x-columns gap-y-2 border-t border-thermal py-6 lg:grid-cols-12"
-                    >
-                      <h3 className="text-lede font-semibold text-balance lg:col-span-4">
-                        {t(`items.${item}.q`, { chain })}
-                      </h3>
-                      <div className="max-w-[46em] lg:col-span-8">
-                        <p className="text-faded">
-                          {item === "start" && closed
-                            ? t("items.start.closed")
-                            : t(`items.${item}.a`, { chain, symbol })}
-                        </p>
-                        <Answers links={linksFor(item)} />
-                        {item === "limits" ? (
-                          <button
-                            type="button"
-                            onClick={openRgDialog}
-                            className={`mt-3 text-ink ${LINK} ${FOCUS_ON_PAPER}`}
-                          >
-                            {t("links.limits")}
-                          </button>
-                        ) : null}
-                      </div>
-                    </div>
+                    <Fold key={item} on="paper" id={item} title={t(`items.${item}.q`, { chain })}>
+                      <p>
+                        {item === "start" && closed
+                          ? t("items.start.closed")
+                          : t(`items.${item}.a`, { chain, symbol })}
+                      </p>
+                      <Answers links={linksFor(item)} />
+                      {item === "limits" ? (
+                        <button
+                          type="button"
+                          onClick={openRgDialog}
+                          className={`mt-3 text-ink ${LINK} ${FOCUS_ON_PAPER}`}
+                        >
+                          {t("links.limits")}
+                        </button>
+                      ) : null}
+                    </Fold>
                   ))}
-              </div>
+              </Folds>
             </div>
           </section>
         ))}

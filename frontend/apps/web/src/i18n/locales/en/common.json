@@ -102,7 +102,8 @@
       "unknown": "The transaction could not be completed. Check your wallet activity before trying again."
     },
     "asset": "Asset",
-    "closeMessage": "Close message"
+    "closeMessage": "Close message",
+    "tip": "What {term} means"
   },
   "metadata": {
     "siteTitle": "ArbiGameFi",
@@ -237,6 +238,7 @@
         "total": "Total stake",
         "fee": "Randomness fee",
         "feeUpTo": "up to {fee}",
+        "feeTip": "Pays Chainlink for the random number. One fee covers every round, and what isn't used goes back to your wallet.",
         "rounds": "Rounds",
         "fewer": "One round fewer",
         "more": "One more round",
@@ -247,7 +249,6 @@
         "max": "Max {amount}",
         "maxUnknown": "Max",
         "balance": "Balance {amount} {symbol}.",
-        "connectHint": "Connect a wallet to see your balance here.",
         "gameRounds": "{game}, {rounds} rounds"
       },
       "action": {
@@ -1213,7 +1214,6 @@
         "release": "Make {amount} claimable"
       },
       "kinds": {
-        "title": "What each line means",
         "payable": {
           "title": "Claimable balance",
           "detail": "The stake of a bet that had to be voided, or a payout that could not be sent when the bet settled. A claim pays all of it to your wallet."
@@ -1282,14 +1282,14 @@
         "pays": "Pays your wallet about",
         "stays": "Stays, locked 24 more hours"
       },
+      "depositMore": "Deposit terms",
       "depositTerms": "Each deposit is its own NFT with its own 24-hour lock, and takes part in game results from the start. Transferring the NFT keeps its deadline.",
       "ordering": "Once its lock expires, available capital may be withdrawn before a bet's result is recorded on-chain. Capital that remains or arrives later may share gains or absorb losses from earlier bets. The 24-hour lock does not remove this transaction-ordering risk.",
       "withdrawTitle": "Withdraw from the {symbol} house pool",
-      "withdrawTerms": "Choose a deposit and how much of it to take out. The money goes straight to your wallet.",
-      "connectHint": "Connect a wallet to deposit or withdraw.",
       "deposits": "Your deposit NFTs",
       "empty": "This wallet has no deposits in this pool.",
       "percent": "Share to withdraw",
+      "withdrawMore": "Withdrawal terms",
       "partial": "A partial withdrawal locks the remaining deposit for another 24 hours. A full withdrawal closes the NFT. The amount is an estimate; your transaction signs a percentage and is checked again against current chain state.",
       "shared": "All deposits share the pool's free capital. Bets and other withdrawals can change the amount, and no date for a full payout is guaranteed.",
       "stubLabel": "Deposit NFT {id}, worth {amount}",
@@ -1983,31 +1983,31 @@
       "title": "How rewards are paid",
       "items": {
         "cost": {
-          "title": "The house pays",
+          "title": "Rewards come from the house",
           "detail": "Rewards come out of the operator’s half of the house edge. The house pool keeps its half, and the player’s odds and payouts stay the same."
         },
         "result": {
-          "title": "Win or lose",
+          "title": "Wins and losses earn the same",
           "detail": "The house edge is worked out on the stake, so a winning bet and a losing bet pay the same reward. A refunded or voided bet pays none."
         },
         "rebate": {
-          "title": "Your own bets",
+          "title": "Money back on your own bets",
           "detail": "If someone referred you, part of the house edge on your own bets comes back to you. Without a referrer there is no rebate."
         },
         "second": {
-          "title": "One level further",
+          "title": "Players your players refer",
           "detail": "When a player you referred refers someone else, you get a smaller share of that person’s bets. It ends there."
         },
         "vesting": {
-          "title": "Vesting",
+          "title": "Part of a reward vests",
           "detail": "Part of every referral reward becomes claimable little by little. Rebates on your own bets never wait."
         },
         "locked": {
-          "title": "New players",
+          "title": "Rewards from new players start locked",
           "detail": "Until a player you referred has bet enough, the rest of the reward from their bets is locked. After that you can unlock it on this page."
         },
         "rates": {
-          "title": "The rates",
+          "title": "Where the rates come from",
           "detail": "These rates are read from the contracts. Governance can change them, and a bet keeps the rates it was placed at."
         }
       },

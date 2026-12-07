@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { Tip } from "../../../components/tip";
 import type { ReceiptGame } from "./room-receipt";
 
 /** What a round pays at a house edge. */
@@ -37,10 +38,13 @@ export function SlipHeader({ right }: { right: string }) {
   );
 }
 
-export function QuoteLine({ label, value }: { label: string; value: string }) {
+export function QuoteLine({ label, value, tip }: { label: string; value: string; tip?: string }) {
   return (
-    <li className="flex items-baseline gap-2 py-1">
-      <span>{label}</span>
+    <li className="relative flex items-baseline gap-2 py-1">
+      <span>
+        {label}
+        {tip ? <Tip term={label}>{tip}</Tip> : null}
+      </span>
       <span aria-hidden="true" className="print-leader" />
       <span className="font-semibold">{value}</span>
     </li>

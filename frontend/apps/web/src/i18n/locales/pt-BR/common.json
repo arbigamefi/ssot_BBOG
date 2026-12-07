@@ -102,7 +102,8 @@
       "retryOpen": "Abrir a carteira de novo",
       "downloadWallet": "Baixar a carteira"
     },
-    "closeMessage": "Fechar mensagem"
+    "closeMessage": "Fechar mensagem",
+    "tip": "O que é {term}"
   },
   "locale": {
     "label": "Idioma"
@@ -736,31 +737,31 @@
       "title": "Como as recompensas são pagas",
       "items": {
         "cost": {
-          "title": "A casa paga",
+          "title": "A casa paga as recompensas",
           "detail": "As recompensas saem da metade da vantagem da casa que cabe ao operador. O pool da casa mantém a metade dele, e as chances e os pagamentos do jogador não mudam."
         },
         "result": {
-          "title": "Ganhando ou perdendo",
+          "title": "Ganhar ou perder rende igual",
           "detail": "A vantagem da casa é calculada sobre o valor apostado, então uma aposta ganha e uma perdida geram a mesma recompensa. Uma aposta reembolsada ou anulada não gera nenhuma."
         },
         "rebate": {
-          "title": "Suas próprias apostas",
+          "title": "Parte de volta nas suas apostas",
           "detail": "Se alguém indicou você, parte da vantagem da casa nas suas apostas volta para você. Sem indicação não há cashback."
         },
         "second": {
-          "title": "Um nível adiante",
+          "title": "Quem seus indicados indicam",
           "detail": "Quando um jogador que você indicou indica outra pessoa, você recebe uma parte menor das apostas dela. Para por aí."
         },
         "vesting": {
-          "title": "Liberação",
+          "title": "Parte da recompensa é liberada aos poucos",
           "detail": "Uma parte de cada recompensa de indicação se torna resgatável aos poucos. O cashback das suas apostas nunca espera."
         },
         "locked": {
-          "title": "Jogadores novos",
+          "title": "Recompensas de jogadores novos começam bloqueadas",
           "detail": "Até que um jogador indicado aposte o suficiente, o restante da recompensa das apostas dele fica bloqueado. Depois, você pode desbloqueá-lo nesta página."
         },
         "rates": {
-          "title": "As taxas",
+          "title": "De onde vêm as taxas",
           "detail": "Estas taxas são lidas dos contratos. A governança pode mudá-las, e cada aposta mantém as taxas de quando foi feita."
         }
       },
@@ -809,14 +810,14 @@
         "pays": "Pagamento estimado",
         "stays": "Fica, bloqueado por mais 24 horas"
       },
-      "depositTerms": "Cada depósito cria um NFT separado e inicia seu próprio bloqueio de saque de 24 horas. Durante esse período, o capital participa dos resultados dos jogos. Transferir um NFT mantém seu prazo original.",
+      "depositMore": "Regras do depósito",
+      "depositTerms": "Cada depósito é um NFT separado, com seu próprio bloqueio de 24 horas, e participa dos resultados dos jogos desde o início. Transferir o NFT mantém o prazo.",
       "ordering": "Após o fim do bloqueio, o capital disponível pode ser sacado antes de o resultado de uma aposta ser registrado na blockchain. O capital que permanece ou entra depois pode receber ganhos ou absorver perdas de apostas anteriores. O bloqueio de 24 horas não elimina o risco causado pela ordem das transações.",
       "withdrawTitle": "Sacar do pool da casa em {symbol}",
-      "withdrawTerms": "Selecione um NFT de depósito e uma porcentagem do seu valor atual. Um saque bem-sucedido paga imediatamente ao proprietário atual. Não é necessário fazer uma solicitação de saque nem resgatar o valor depois.",
-      "connectHint": "Conecte uma carteira para executar ações do banco.",
       "deposits": "Seus NFTs de depósito",
       "empty": "Esta carteira não tem depósitos neste pool.",
       "percent": "Parte a sacar",
+      "withdrawMore": "Regras do saque",
       "partial": "Um saque parcial bloqueia o depósito restante por mais 24 horas. Um saque total encerra o NFT. O valor é uma estimativa; sua transação assina uma porcentagem e passa por uma nova verificação do estado atual da rede.",
       "shared": "Todos os NFTs compartilham o capital disponível do pool. As cotações podem mudar quando apostas ou outros saques são executados; não há prazo garantido para pagamento integral.",
       "stubLabel": "NFT de depósito {id}, vale {amount}",
@@ -1045,6 +1046,7 @@
         "total": "Aposta total",
         "fee": "Taxa de aleatoriedade",
         "feeUpTo": "até {fee}",
+        "feeTip": "Paga à Chainlink pelo número aleatório. Uma taxa cobre todas as rodadas, e o que sobrar volta para sua carteira.",
         "rounds": "Rodadas",
         "fewer": "Uma rodada a menos",
         "more": "Uma rodada a mais",
@@ -1055,7 +1057,6 @@
         "max": "Máx. {amount}",
         "maxUnknown": "Máx.",
         "balance": "Saldo {amount} {symbol}.",
-        "connectHint": "Conecte uma carteira para ver seu saldo aqui.",
         "gameRounds": "{game}, {rounds} rodadas"
       },
       "action": {
@@ -2021,7 +2022,6 @@
         "release": "Tornar {amount} resgatável"
       },
       "kinds": {
-        "title": "O que cada linha significa",
         "payable": {
           "title": "Saldo a resgatar",
           "detail": "O valor de uma aposta que precisou ser anulada, ou um pagamento que não pôde ser enviado na liquidação. O resgate paga tudo na sua carteira."

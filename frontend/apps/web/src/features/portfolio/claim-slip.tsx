@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { useRelease } from "../../ssot/release/release-provider";
 import { useSSOTSDK } from "../../ssot/sdk";
+import { Tip } from "../../components/tip";
 import { DIVIDER, LINE_BUTTON, MAIN_BUTTON } from "../../components/styles";
 import { exactAmount } from "../../lib/amount";
 import { useChainName } from "./portfolio-head";
@@ -30,12 +31,15 @@ function Sheet({ children }: { children: React.ReactNode }) {
 
 function ClaimLine({
   label,
+  tip,
   amount,
   symbol,
   decimals,
   action
 }: {
   label: string;
+  /** What the line is. */
+  tip: string;
   amount: ClaimAmount;
   symbol: string;
   decimals: number;
@@ -46,7 +50,10 @@ function ClaimLine({
     amount.value == null ? "" : `${exactAmount(amount.value, decimals)} ${symbol}`;
   return (
     <li className="py-3">
-      <p className="text-note text-faded">{label}</p>
+      <p className="relative text-note text-faded">
+        {label}
+        <Tip term={label}>{tip}</Tip>
+      </p>
       <div className="mt-1 flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-2">
         {amount.failed ? (
           <p role="alert">{t("unavailable")}</p>
@@ -113,6 +120,7 @@ export function ClaimSlip({ claims }: { claims: Claims }) {
           <ClaimLine
             key={`rewards-${pool.poolId}`}
             label={poolLabel(t("kinds.rewards.title"), pool)}
+            tip={t("kinds.rewards.detail")}
             amount={pool.rewards}
             symbol={pool.symbol}
             decimals={pool.decimals}
@@ -133,6 +141,7 @@ export function ClaimSlip({ claims }: { claims: Claims }) {
         ))}
         <ClaimLine
           label={t("kinds.fee.title")}
+          tip={t("kinds.fee.detail")}
           amount={claims.fee}
           symbol="ETH"
           decimals={18}
@@ -193,6 +202,7 @@ function PayableLine({
   return (
     <ClaimLine
       label={label}
+      tip={t("kinds.payable.detail")}
       amount={pool.payable}
       symbol={pool.symbol}
       decimals={pool.decimals}
@@ -233,8 +243,11 @@ function LaterLines({
     <>
       {rows.map(([key, value]) =>
         value ? (
-          <li key={key} className="flex items-baseline gap-2 py-1">
-            <span>{label(t(`kinds.${key}.title`), pool)}</span>
+          <li key={key} className="relative flex items-baseline gap-2 py-1">
+            <span>
+              {label(t(`kinds.${key}.title`), pool)}
+              <Tip term={t(`kinds.${key}.title`)}>{t(`kinds.${key}.detail`)}</Tip>
+            </span>
             <span aria-hidden="true" className="print-leader" />
             <span className="text-right font-semibold whitespace-nowrap tabular-nums">
               {money(value)}

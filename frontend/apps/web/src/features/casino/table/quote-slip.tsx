@@ -119,6 +119,7 @@ export function QuoteSlip({
           <QuoteLine
             label={t("slip.fee")}
             value={t("slip.feeUpTo", { fee: formatFee(room.fee) })}
+            tip={t("slip.feeTip")}
           />
         </ul>
         <hr className={DIVIDER} />
@@ -245,15 +246,11 @@ export function QuoteSlip({
         </div>
       </div>
 
-      {isBettingClosed(access) ? null : (
+      {!isBettingClosed(access) && hasAccount && balance != null ? (
         <p className={`mt-4 text-note text-faded ${SHEET_FULL}`}>
-          {hasAccount
-            ? balance != null
-              ? t("slip.balance", { amount: amount(balance), symbol })
-              : null
-            : t("slip.connectHint")}
+          {t("slip.balance", { amount: amount(balance), symbol })}
         </p>
-      )}
+      ) : null}
     </article>
   );
 }

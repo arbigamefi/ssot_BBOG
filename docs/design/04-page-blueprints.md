@@ -368,7 +368,7 @@ Must show:
 - each claimable amount with its own button, which claims all of it;
 - rewards that are not claimable yet, apart from those that are;
 - why nothing can be sent, when the wallet or the site cannot;
-- what each kind of claim is, with or without a wallet.
+- what each line is, behind the tip beside it.
 
 ## 9. `/liquidity`
 
@@ -422,8 +422,8 @@ paused pool is not a fault: pausing is how betting is kept closed. Contract addr
 Static pages: a simple text layout, no wallet requirement, no marketing claims the protocol does
 not support.
 
-- `/support` groups its questions by the moment a player asks them and shows every answer in the
-  open. How to start follows the site state; the faucets appear on a test network only. Its only
+- `/support` groups its questions by the moment a player asks them, each answer folded under its
+  question. How to start follows the site state; the faucets appear on a test network only. Its only
   contacts are the support address and the official channels.
 - `/legal/*` sets the key points on carbon beside the title and the full text on paper. The date
   under the title is `TERMS_VERSION` (`config/legal.ts`); moving it asks every player to accept the
@@ -436,6 +436,10 @@ not support.
 - Product copy is localized.
 - Chain/release facts come from release artifacts or SDK reads, not guesses.
 - Error states tell the user what to do next.
+- Explanations are folded: a term's behind its tip (`components/tip.tsx`), a rule's or an answer's
+  under its heading, a slip's small print under its name (`components/fold.tsx`). Never folded,
+  because the player signs on it: that a deposit can fall to zero, the 24-hour lock, and the most
+  the randomness fee can be.
 
 The entry gate opens on `/casino` and the pages under it, not on the rest of the site. It asks for
 age, location and the terms, and opens again for a player who accepted an earlier `TERMS_VERSION`.

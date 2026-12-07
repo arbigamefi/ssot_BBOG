@@ -155,7 +155,6 @@ describe("DiceSlip", () => {
     renderSlip(makeRoom({ account: undefined, balance: null }));
     fireEvent.click(slip().getByRole("button", { name: "Connect wallet" }));
     expect(requestWalletConnect).toHaveBeenCalledTimes(1);
-    expect(slip().getByText("Connect a wallet to see your balance here.")).toBeDefined();
   });
 
   it("switches a wallet on another network", () => {
