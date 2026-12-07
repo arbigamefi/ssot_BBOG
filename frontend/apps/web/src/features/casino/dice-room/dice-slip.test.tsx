@@ -122,6 +122,18 @@ describe("DiceSlip", () => {
     );
   });
 
+  it("keeps rounds typed before the chain's limit is read, up to the release's", () => {
+    const room = makeRoom({
+      game: { maxBetCount: 25 } as GameRoom["game"],
+      casinoRound: { maxBetCount: undefined, availability: "loading" }
+    });
+    renderSlip(room);
+    fireEvent.change(slip().getByLabelText("Rounds"), { target: { value: "26" } });
+    expect(room.setBetCount).not.toHaveBeenCalled();
+    fireEvent.change(slip().getByLabelText("Rounds"), { target: { value: "25" } });
+    expect(room.setBetCount).toHaveBeenCalledWith(25);
+  });
+
   it("asks a preview visitor to join Telegram and locks the slip", () => {
     renderSlip(makeRoom({ sdk: undefined }), "preview");
     expect(slip().getByText("Betting isn't open yet.")).toBeDefined();

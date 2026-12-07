@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildShareIntentUrl, buildShareSummary, buildShareUrl } from "./share-link";
+import { buildShareIntentUrl, buildShareUrl } from "./share-link";
 
 describe("share-link", () => {
   const referrer = "0x1111111111111111111111111111111111111111";
@@ -28,12 +28,6 @@ describe("share-link", () => {
     );
   });
 
-  it("builds short share summaries", () => {
-    expect(buildShareSummary({ text: "Won +10 USDC", url: "https://app.example/r" })).toBe(
-      "Won +10 USDC · https://app.example/r"
-    );
-  });
-
   it("builds social share intents", () => {
     const args = { text: "Won +10 USDC", url: "https://app.example/r?ref=0xabc" };
 
@@ -46,6 +40,5 @@ describe("share-link", () => {
     expect(buildShareIntentUrl({ ...args, platform: "telegram" })).toContain(
       "https://t.me/share/url"
     );
-    expect(buildShareIntentUrl({ ...args, platform: "whatsapp" })).toContain("https://wa.me/");
   });
 });

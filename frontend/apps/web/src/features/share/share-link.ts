@@ -1,6 +1,6 @@
 import { normalizeReferralAddress } from "../referral/referral-link";
 
-export type SharePlatform = "telegram" | "whatsapp" | "x";
+export type SharePlatform = "telegram" | "x";
 
 const DEFAULT_ORIGIN = "https://arbigamefi.invalid";
 
@@ -17,14 +17,6 @@ export function buildShareUrl({ href, referrer }: { href: string; referrer?: str
   }
 }
 
-export function buildShareSummary({ text, url }: { text: string; url: string }) {
-  const trimmedText = text.trim();
-  const trimmedUrl = url.trim();
-  if (!trimmedText) return trimmedUrl;
-  if (!trimmedUrl) return trimmedText;
-  return `${trimmedText} · ${trimmedUrl}`;
-}
-
 export function buildShareIntentUrl({
   platform,
   text,
@@ -34,18 +26,10 @@ export function buildShareIntentUrl({
   text: string;
   url: string;
 }) {
-  const summary = buildShareSummary({ text, url });
-
   if (platform === "telegram") {
     const intent = new URL("https://t.me/share/url");
     intent.searchParams.set("url", url);
     intent.searchParams.set("text", text);
-    return intent.toString();
-  }
-
-  if (platform === "whatsapp") {
-    const intent = new URL("https://wa.me/");
-    intent.searchParams.set("text", summary);
     return intent.toString();
   }
 

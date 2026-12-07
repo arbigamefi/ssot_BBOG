@@ -7,6 +7,7 @@ export const coreRoutes = [
   { path: "/portfolio", heading: "Portfolio" },
   { path: "/portfolio/activity", heading: "Your bets" },
   { path: "/liquidity", heading: "Fund the house pool" },
+  { path: "/rewards", heading: "Refer players, share the house edge" },
   { path: "/ops", heading: "Release and worker pulse." },
   { path: "/legal/privacy", heading: "Privacy Policy" }
 ] as const;

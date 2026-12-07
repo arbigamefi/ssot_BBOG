@@ -111,7 +111,7 @@ describe("AppShell", () => {
     expect(linksIn(screen.getByRole("navigation", { name: "Main" }))).toEqual([
       ["Casino", "/casino"],
       ["Liquidity", "/liquidity"],
-      ["Rewards", "/affiliate"],
+      ["Rewards", "/rewards"],
       ["Help", "/support"]
     ]);
     expect(within(header).getByRole("button", { name: "Language: English" })).toBeDefined();
@@ -149,7 +149,7 @@ describe("AppShell", () => {
     expect(linksIn(within(menu).getByRole("navigation", { name: "Main" }))).toEqual([
       ["Casino", "/casino"],
       ["Liquidity", "/liquidity"],
-      ["Rewards", "/affiliate"],
+      ["Rewards", "/rewards"],
       ["Help", "/support"]
     ]);
     expect(within(menu).getByRole("button", { name: "简体中文" }).getAttribute("lang")).toBe(
@@ -228,6 +228,7 @@ describe("AppShell", () => {
       "/",
       "/casino",
       "/liquidity",
+      "/rewards",
       "/portfolio",
       "/portfolio/activity",
       "/portfolio/activity/42",
@@ -237,9 +238,8 @@ describe("AppShell", () => {
       expect(isCarbonCopyPage(pathname), pathname).toBe(true);
     }
     expect(isCarbonCopyPage("/casino/no-such-game")).toBe(false);
-    expect(isCarbonCopyPage("/portfolio/referral")).toBe(false);
 
-    state.pathname = "/affiliate";
+    state.pathname = "/support";
     const { container } = renderShell();
     expect(container.firstElementChild?.className).toContain("theme-dark");
     expect(screen.getByRole("banner").className).toContain("bg-carbon");

@@ -77,29 +77,14 @@ describe("GET /api/bets/affiliate/[address]", () => {
     expect(queryAffiliateBetsMock).not.toHaveBeenCalled();
   });
 
-  it("returns an empty best-effort ledger when aggregation is unavailable", async () => {
+  it("says so when the index cannot be read, instead of answering with no bets", async () => {
     queryAffiliateBetsMock.mockRejectedValueOnce(new Error("database unavailable"));
     const { GET } = await import("./route");
     const response = await GET(request(`/api/bets/affiliate/${affiliate}?chainId=84532&limit=12`), {
       params: Promise.resolve({ address: affiliate })
     });
-    const body = await json(response);
 
-    expect(response.status).toBe(200);
-    expect(body).toMatchObject({
-      affiliate,
-      cached: false,
-      chainId: 84532,
-      fromBlock: 0,
-      rows: [],
-      schemaVersion: 1,
-      source: "rpc-window",
-      stats: {
-        affiliate,
-        betCount: 0,
-        turnover: "0"
-      },
-      toBlock: 0
-    });
+    expect(response.status).toBe(503);
+    expect((await json(response)).error.code).toBe("AFFILIATE_BETS_UNAVAILABLE");
   });
 });

@@ -15,6 +15,9 @@ export type {
   DomainDepositPage,
   DepositCursor,
   LPStatus,
+  DomainLockedReward,
+  DomainReferralRates,
+  DomainRewardRules,
   DomainXPBuckets
 } from "./domain";
 

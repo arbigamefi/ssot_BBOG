@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1.0, changeFrequency: "daily" as const },
     { path: "casino", priority: 0.9, changeFrequency: "daily" as const },
     { path: "liquidity", priority: 0.7, changeFrequency: "weekly" as const },
-    { path: "affiliate", priority: 0.6, changeFrequency: "weekly" as const },
+    { path: "rewards", priority: 0.6, changeFrequency: "weekly" as const },
     { path: "support", priority: 0.5, changeFrequency: "monthly" as const },
     { path: "status", priority: 0.3, changeFrequency: "weekly" as const },
     { path: "legal/terms", priority: 0.3, changeFrequency: "yearly" as const },

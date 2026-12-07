@@ -20,37 +20,6 @@ function jsonError(message: string, status = 400, code = "BAD_REQUEST") {
   return NextResponse.json({ error: { code, message } }, { status });
 }
 
-function emptyAffiliateBetsResponse({
-  affiliate,
-  asset,
-  chainId
-}: {
-  affiliate: string;
-  asset?: string;
-  chainId: number;
-}) {
-  return {
-    schemaVersion: 1 as const,
-    affiliate,
-    asset,
-    cached: false,
-    chainId,
-    fromBlock: 0,
-    generatedAt: Date.now(),
-    rows: [],
-    source: "rpc-window" as const,
-    stats: {
-      affiliate,
-      betCount: 0,
-      payout: "0",
-      payoutGross: "0",
-      settledCount: 0,
-      turnover: "0"
-    },
-    toBlock: 0
-  };
-}
-
 export async function GET(request: Request, context: { params: Promise<{ address: string }> }) {
   const url = new URL(request.url);
   const chainId = parseRequestChainId(url.searchParams.get("chainId"));
@@ -83,16 +52,10 @@ export async function GET(request: Request, context: { params: Promise<{ address
       return jsonError(message, 400, "AFFILIATE_BETS_FAILED");
     }
 
-    const params = await context.params;
+    // Not an empty ledger: the reader would take it for "no referred bets".
     return NextResponse.json(
-      emptyAffiliateBetsResponse({
-        affiliate: params.address,
-        asset: url.searchParams.get("asset") ?? undefined,
-        chainId
-      }),
-      {
-        headers: mergeHeaders(noStoreHeaders(), quota.headers)
-      }
+      { error: { code: "AFFILIATE_BETS_UNAVAILABLE", message: "Referred bets are unavailable." } },
+      { status: 503, headers: mergeHeaders(noStoreHeaders(), quota.headers) }
     );
   }
 }

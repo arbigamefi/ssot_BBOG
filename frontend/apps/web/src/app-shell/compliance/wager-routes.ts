@@ -3,7 +3,7 @@
  * can actually place a bet. Both the age/terms entry gate and the
  * self-exclusion gate key off this, so the two stay in lockstep.
  *
- * Deliberately NOT gated: marketing (`/`, `/affiliate`), legal (`/legal/*`),
+ * Deliberately NOT gated: marketing (`/`, `/rewards`), legal (`/legal/*`),
  * support (`/support`), status (`/status`), and read-only account surfaces
  * (`/portfolio/*`). Gating those would (a) block visitors from reading the
  * very Terms they must accept — a catch-22 — and (b) hurt SEO/conversion on

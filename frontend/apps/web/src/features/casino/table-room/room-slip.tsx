@@ -185,7 +185,8 @@ function QuoteSlip({
   const { state } = casinoRound;
   const status = state.status;
   const signing = status === "planning" || status === "submitting";
-  const maxRounds = Math.max(1, casinoRound.maxBetCount ?? 1);
+  // Until the game's limit is read from the chain the release's stands in, so rounds typed then count.
+  const maxRounds = Math.max(1, casinoRound.maxBetCount ?? room.game?.maxBetCount ?? 1);
   const rounds = room.betCount;
   const perRound = betAmountInputToRaw(room.betAmount, decimals);
   const total = perRound * BigInt(Math.max(1, rounds));

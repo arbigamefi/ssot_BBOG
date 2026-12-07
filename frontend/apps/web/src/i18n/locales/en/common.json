@@ -143,13 +143,9 @@
         "title": "Claims",
         "description": "Claim returned stakes, rewards and randomness fee refunds."
       },
-      "portfolioReferral": {
-        "title": "Referral",
-        "description": "Create a referral link, track referred play, and inspect claimable affiliate rewards."
-      },
-      "affiliate": {
-        "title": "Affiliates",
-        "description": "Share casino rooms with your referral link and track rewards from referred play."
+      "rewards": {
+        "title": "Rewards",
+        "description": "Share your referral link: what referred bets pay, what you have earned and how you claim it."
       },
       "liquidity": {
         "title": "Liquidity",
@@ -210,15 +206,6 @@
           "shareToTelegram": "Share to Telegram",
           "shareToWhatsApp": "Share to WhatsApp",
           "linkCopied": "Link copied"
-        }
-      },
-      "receipt": {
-        "status": {
-          "placed": "Placed",
-          "randomReady": "Random ready",
-          "finalized": "Finalized",
-          "refunded": "Refunded",
-          "voided": "Voided"
         }
       },
       "feedback": {
@@ -1333,7 +1320,7 @@
         },
         "rewards": {
           "title": "Rewards",
-          "detail": "Rebates on your own bets and rewards for the players you referred."
+          "detail": "Rebates on your own bets, if someone referred you, and rewards for the players you referred."
         },
         "fee": {
           "title": "Randomness fee refund",
@@ -1363,79 +1350,6 @@
         "unavailable": "The claimable balance could not be read. It is not assumed to be zero.",
         "openClaims": "Claim it on the Claims page"
       }
-    },
-    "referral": {
-      "common": {
-        "pending": "Pending",
-        "notConnected": "Not connected"
-      },
-      "state": {
-        "noRelease": {
-          "title": "Referral",
-          "description": "Not available on this chain."
-        }
-      },
-      "errors": {
-        "walletUnavailable": "Wallet unavailable",
-        "poolUnavailable": "Pool unavailable",
-        "rejected": "This referrer cannot be linked. Your wallet may already have a referrer, or the link would refer you to yourself or create a loop."
-      },
-      "hero": {
-        "eyebrow": "Affiliate account",
-        "title": "Referral rewards.",
-        "description": "Create a casino link, review your immutable first-touch attribution, and inspect rewards paid by the active vault ledger.",
-        "connected": "Wallet"
-      },
-      "link": {
-        "title": "Your referral link",
-        "description": "Share this link with players. When they place a casino bet, the contract records the referral relationship for attribution and rewards.",
-        "learn": "Model",
-        "connect": "Connect a wallet to generate a referral link.",
-        "copy": "Copy link",
-        "copied": "Copied"
-      },
-      "metrics": {
-        "accrued": {
-          "label": "Accrued",
-          "detail": "Referral rewards currently claimable from the vault ledger."
-        },
-        "locked": {
-          "label": "Locked",
-          "detail": "XP awaiting unlock conditions before extraction."
-        },
-        "holdback": {
-          "label": "Holdback",
-          "detail": "Reward buffer that can become releasable after sync."
-        }
-      },
-      "activity": {
-        "title": "Referred play",
-        "description": "Track bets that recorded you as the direct (L1) referrer when accepted. L2 referrals are not included in these activity totals.",
-        "loading": "Loading referred bets...",
-        "empty": "No referred casino bets indexed yet.",
-        "stats": {
-          "bets": "Bets",
-          "turnover": "Turnover",
-          "settled": "Settled"
-        }
-      },
-      "binding": {
-        "eyebrow": "First touch",
-        "title": "Binding state",
-        "description": "A player can bind only once. If this page has a valid ref parameter and no referrer is bound yet, the wallet can bind it explicitly.",
-        "current": "Current",
-        "pending": "Pending",
-        "none": "None",
-        "noPending": "No pending ref",
-        "bind": "Bind referrer",
-        "binding": "Binding",
-        "claims": "Open claims"
-      },
-      "toast": {
-        "bound": "Referrer bound",
-        "bindFailed": "Failed to bind referrer"
-      },
-      "loading": "Loading referrals…"
     }
   },
   "liquidity": {
@@ -2122,100 +2036,128 @@
       }
     }
   },
-  "affiliate": {
-    "hero": {
-      "eyebrow": "Affiliate growth",
-      "title": "Send players. Track every bet.",
-      "description": "Create a wallet-native referral link, share it with your audience, then track referred players and rewards from the referral console.",
-      "primary": "Generate link",
-      "secondary": "Referral console"
-    },
-    "linkCard": {
-      "eyebrow": "Referral link",
-      "title": "One link to the room",
-      "connect": "Connect a wallet to generate your referral link.",
+  "rewards": {
+    "title": "Refer players, share the house edge",
+    "lede": "Send someone your link. Every bet they settle pays you part of the house edge in {symbol}, and pays them part of it back.",
+    "closed": "Betting is not open yet, so nothing earns rewards for now.",
+    "noRelease": "Not available on this chain.",
+    "slip": {
+      "label": "Referral link",
+      "connect": "Connect a wallet to get your link.",
+      "address": "The link contains your wallet address.",
       "copy": "Copy link",
-      "copied": "Copied",
-      "share": "Share link",
-      "shareText": "Join ArbiGameFi through my referral link for on-chain casino rounds, wallet-native payouts, and public receipts.",
-      "wallet": "Wallet {wallet}",
-      "walletPending": "Wallet not connected"
+      "copied": "Link copied.",
+      "copyFailed": "The link could not be copied. Select it above and copy it yourself.",
+      "telegram": "Telegram",
+      "x": "X",
+      "shareText": "Casino games on Base. Every bet prints a receipt that anyone can check.",
+      "referrer": "Your referrer",
+      "none": "None",
+      "checking": "Checking…",
+      "unavailable": "Could not be read",
+      "invited": "You came through the link of {wallet}. Your first bet makes them your referrer for good, or you can do it now.",
+      "bind": "Set as my referrer",
+      "binding": "Setting…",
+      "bound": "Your referrer is recorded on-chain.",
+      "rejected": "This wallet cannot be your referrer. You may already have one, or it would make you refer yourself or close a loop."
     },
-    "proof": {
-      "eyebrow": "Tracking proof",
-      "title": "The link is measurable.",
-      "body": "When referred players place casino bets, the indexed ledger starts showing activity for your wallet. No off-platform spreadsheet is required.",
-      "pendingSource": "pending",
-      "ledgerValue": "{source} · chain {chainId}",
-      "status": {
-        "connect": "Connect",
-        "loading": "Syncing",
-        "unavailable": "Unavailable",
-        "ready": "Ready",
-        "active": "Active"
+    "earned": {
+      "title": "Your rewards",
+      "claim": "Claim your rewards",
+      "claimable": {
+        "title": "Claimable now",
+        "detail": "Rebates on your own bets and your share of referred bets."
       },
-      "metrics": {
-        "status": "Tracking",
-        "bets": "Referred bets",
-        "ledger": "Ledger source"
+      "vesting": {
+        "title": "Vesting",
+        "detail": "Becomes claimable little by little.",
+        "ready": "{amount} of it is ready. Make it claimable on the Claims page."
+      },
+      "locked": {
+        "title": "Locked",
+        "detail": "From players you referred who had not bet enough yet."
+      },
+      "players": {
+        "title": "Locked rewards by player",
+        "loading": "Reading your locked rewards…",
+        "bet": "Bet {amount} so far",
+        "progress": "Bet {amount} of the {needed} needed",
+        "unlock": "Unlock",
+        "unlocking": "Unlocking…",
+        "unlockAmount": "Unlock {amount}",
+        "unlocked": "Unlocked {amount}. You can claim it now.",
+        "rest": "{amount} comes from players who are not in your newest referred bets."
       }
     },
-    "kit": {
-      "eyebrow": "Campaign kit",
-      "title": "Copy-ready posts for the channels that matter.",
-      "body": "Start with a room link, then tune the copy for your community. Every shared URL carries the ref parameter.",
-      "copy": "Copy post",
-      "copied": "Copied",
-      "pendingLink": "your referral link",
-      "channels": {
-        "x": {
-          "title": "X / Twitter",
-          "text": "On-chain casino rounds, wallet-native payouts, and public receipts. Play here: {link}",
-          "pending": "On-chain casino rounds, wallet-native payouts, and public receipts. Play here: {link}"
+    "referred": {
+      "title": "Bets you referred",
+      "lede": "Bets by players whose referrer is your wallet. Players they referred in turn are not listed.",
+      "bets": "Referred bets",
+      "turnover": "Staked in total",
+      "player": "Player",
+      "loading": "Reading referred bets…",
+      "empty": "No referred bets yet. They appear here once someone bets through your link.",
+      "failed": "Referred bets cannot be read right now. Your rewards are on-chain and nothing about them has changed."
+    },
+    "how": {
+      "title": "How it works",
+      "share": {
+        "title": "Share your link",
+        "detail": "It works for anyone who does not have a referrer yet."
+      },
+      "bet": {
+        "title": "They place a bet",
+        "detail": "Their first bet records you as their referrer, for good. Until then their browser remembers your link for 30 days."
+      },
+      "claim": {
+        "title": "You claim",
+        "detail": "Every settled bet adds to your rewards. They are paid in {symbol} when you claim."
+      }
+    },
+    "terms": {
+      "title": "How rewards are paid",
+      "items": {
+        "cost": {
+          "title": "The house pays",
+          "detail": "Rewards come out of the operator’s half of the house edge. The house pool keeps its half, and the player’s odds and payouts stay the same."
         },
-        "telegram": {
-          "title": "Telegram",
-          "text": "I am sharing ArbiGameFi for verified casino rooms: non-custodial bets, Chainlink VRF randomness, and receipts you can inspect. {link}",
-          "pending": "I am sharing ArbiGameFi for verified casino rooms: non-custodial bets, Chainlink VRF randomness, and receipts you can inspect. {link}"
+        "result": {
+          "title": "Win or lose",
+          "detail": "The house edge is worked out on the stake, so a winning bet and a losing bet pay the same reward. A refunded or voided bet pays none."
         },
-        "whatsapp": {
-          "title": "WhatsApp",
-          "text": "Try ArbiGameFi through my link. Every round has a public receipt and payouts go back to your wallet: {link}",
-          "pending": "Try ArbiGameFi through my link. Every round has a public receipt and payouts go back to your wallet: {link}"
+        "rebate": {
+          "title": "Your own bets",
+          "detail": "If someone referred you, part of the house edge on your own bets comes back to you. Without a referrer there is no rebate."
+        },
+        "second": {
+          "title": "One level further",
+          "detail": "When a player you referred refers someone else, you get a smaller share of that person’s bets. It ends there."
+        },
+        "vesting": {
+          "title": "Vesting",
+          "detail": "Part of every referral reward becomes claimable little by little. Rebates on your own bets never wait."
+        },
+        "locked": {
+          "title": "New players",
+          "detail": "Until a player you referred has bet enough, the rest of the reward from their bets is locked. After that you can unlock it on this page."
+        },
+        "rates": {
+          "title": "The rates",
+          "detail": "These rates are read from the contracts. Governance can change them, and a bet keeps the rates it was placed at."
         }
-      }
-    },
-    "pillars": {
-      "firstTouch": {
-        "title": "One-link tracking",
-        "body": "A valid referral link travels with casino bets. Once a player is connected to your link, future referred play stays trackable."
       },
-      "xp": {
-        "title": "Reward status",
-        "body": "Track claimable, pending, and held rewards from the referral console."
-      },
-      "chain": {
-        "title": "Auditable settlement",
-        "body": "Referral value is tied to on-chain play, payout, and claim state rather than off-platform reporting."
-      }
-    },
-    "flow": {
-      "eyebrow": "How it works",
-      "title": "Built for affiliate growth.",
-      "body": "The growth loop stays simple: share a room, track referred play, then claim available rewards.",
-      "steps": {
-        "0": {
-          "title": "Share",
-          "body": "Generate a casino link from your wallet and send players directly to a room."
-        },
-        "1": {
-          "title": "Track",
-          "body": "When a player opens your link and places a bet, the referral is attached automatically."
-        },
-        "2": {
-          "title": "Claim",
-          "body": "Review referral rewards and claim available balances from the portfolio surface."
-        }
+      "sheet": {
+        "label": "Example",
+        "bet": "Bet",
+        "edge": "House edge, {percent}",
+        "of": "Of that",
+        "you": "You, {percent}",
+        "player": "The player, {percent}",
+        "second": "Whoever referred you, {percent}",
+        "vesting": "Part of your reward that vests",
+        "over": "Vests within",
+        "unlock": "New players count after betting",
+        "loading": "Reading the rates…"
       }
     }
   },

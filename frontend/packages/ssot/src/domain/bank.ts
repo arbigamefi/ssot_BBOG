@@ -117,3 +117,23 @@ export interface DomainXPBuckets {
   holdback: bigint;
   holdbackReleasable: bigint;
 }
+
+/** Referral rates in bps of the house edge; `holdbackBps` is the part of a referrer's reward that vests. */
+export interface DomainReferralRates {
+  playerBps: number;
+  referrerBps: number;
+  secondReferrerBps: number;
+  holdbackBps: number;
+}
+
+export interface DomainRewardRules {
+  /** What a referred player has to bet before rewards from their bets are no longer locked. */
+  unlockTurnover: bigint;
+  vestingSeconds: bigint;
+}
+
+export interface DomainLockedReward {
+  player: `0x${string}`;
+  locked: bigint;
+  turnover: bigint;
+}

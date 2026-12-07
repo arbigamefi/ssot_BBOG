@@ -16,14 +16,19 @@ export function useSendTx() {
   const [sending, setSending] = React.useState(false);
   const inFlight = React.useRef(false);
   const send = React.useCallback(
-    async <R extends TxResult>(run: () => Promise<R>, success: (result: R) => string) => {
+    async <R extends TxResult>(
+      run: () => Promise<R>,
+      success: (result: R) => string,
+      /** Keys of page-specific copy for some error codes. */
+      errors?: Readonly<Record<string, string>>
+    ) => {
       if (inFlight.current) return;
       inFlight.current = true;
       setSending(true);
       try {
         const result = await run();
         if (result.ok) toast.success(success(result));
-        else toast.error(txErrorMessage(t, result.error));
+        else toast.error(txErrorMessage(t, result.error, errors));
       } catch {
         toast.error(t("app.txErrors.unknown"));
       } finally {

@@ -41,6 +41,8 @@ const budgets = [
     maxKb: 161
   },
   { route: "/(product)/portfolio/claims/page", publicPath: "/portfolio/claims", maxKb: 165 },
+  // 2026-12-07: the rewards page measured 165.9 kB locally.
+  { route: "/(product)/rewards/page", publicPath: "/rewards", maxKb: 169 },
   { route: "/(legal)/legal/privacy/page", publicPath: "/legal/privacy", maxKb: 140 }
 ];
 

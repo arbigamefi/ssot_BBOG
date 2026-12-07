@@ -143,13 +143,9 @@
         "title": "领取",
         "description": "领取退回的下注额、奖励和随机数费用退款。"
       },
-      "portfolioReferral": {
-        "title": "推广",
-        "description": "生成推广链接、追踪推荐下注，并查看可领取推广奖励。"
-      },
-      "affiliate": {
-        "title": "推广计划",
-        "description": "分享赌场房间推广链接，并追踪推荐玩家带来的奖励。"
+      "rewards": {
+        "title": "奖励",
+        "description": "分享你的推荐链接：推荐的投注能带来多少奖励、你已获得多少、怎么领取。"
       },
       "liquidity": {
         "title": "流动性",
@@ -210,15 +206,6 @@
           "shareToTelegram": "分享到 Telegram",
           "shareToWhatsApp": "分享到 WhatsApp",
           "linkCopied": "链接已复制"
-        }
-      },
-      "receipt": {
-        "status": {
-          "placed": "已下注",
-          "randomReady": "随机数就绪",
-          "finalized": "已结算",
-          "refunded": "已退款",
-          "voided": "已作废"
         }
       },
       "feedback": {
@@ -1236,9 +1223,9 @@
         "voided": "已作废"
       },
       "bet": "第 {id} 注，{time}",
-      "aGame": "赌场投注",
+      "aGame": "游戏投注",
       "empty": "这个钱包在这里还没有投注。",
-      "play": "去赌场",
+      "play": "去玩游戏",
       "emptyFilter": "没有这样的投注。",
       "loading": "正在读取你的投注…",
       "failed": "暂时读不到完整的投注列表，这里可能有缺漏。投注都在链上，没有任何变化。",
@@ -1333,7 +1320,7 @@
         },
         "rewards": {
           "title": "奖励",
-          "detail": "你自己投注的返利，以及你推荐的玩家带来的奖励。"
+          "detail": "你推荐的玩家带来的奖励；如果有人推荐了你，还有你自己投注的返利。"
         },
         "fee": {
           "title": "随机数费用退款",
@@ -1363,79 +1350,6 @@
         "unavailable": "无法读取可领取余额，不会默认为零。",
         "openClaims": "前往领取页面领取"
       }
-    },
-    "referral": {
-      "common": {
-        "pending": "待处理",
-        "notConnected": "未连接"
-      },
-      "state": {
-        "noRelease": {
-          "title": "推广",
-          "description": "当前链上不可用。"
-        }
-      },
-      "errors": {
-        "walletUnavailable": "钱包不可用",
-        "poolUnavailable": "资金池不可用",
-        "rejected": "无法绑定该推荐人：你的钱包可能已有推荐人，或者这个链接会让你推荐自己或形成循环。"
-      },
-      "hero": {
-        "eyebrow": "推广账户",
-        "title": "推广奖励",
-        "description": "生成赌场推广链接，查看不可变的首次归因，并检查由金库账本结算的推广奖励。",
-        "connected": "钱包"
-      },
-      "link": {
-        "title": "你的推广链接",
-        "description": "分享这个链接给玩家。玩家下注时，合约会记录推荐关系，用于归因和奖励结算。",
-        "learn": "模型",
-        "connect": "连接钱包以生成推广链接。",
-        "copy": "复制链接",
-        "copied": "已复制"
-      },
-      "metrics": {
-        "accrued": {
-          "label": "已累积",
-          "detail": "当前可从金库账本领取的推广奖励。"
-        },
-        "locked": {
-          "label": "锁定",
-          "detail": "满足解锁条件前不能提取的 XP。"
-        },
-        "holdback": {
-          "label": "Holdback",
-          "detail": "同步后可能变为可释放的奖励缓冲。"
-        }
-      },
-      "activity": {
-        "title": "推广投注",
-        "description": "按下注时固定的一级推荐关系统计投注；此处的活动数据不计入二级推荐投注。",
-        "loading": "正在加载推广投注...",
-        "empty": "还没有索引到推广投注。",
-        "stats": {
-          "bets": "投注数",
-          "turnover": "流水",
-          "settled": "已结算"
-        }
-      },
-      "binding": {
-        "eyebrow": "First touch",
-        "title": "绑定状态",
-        "description": "玩家只能绑定一次。如果当前页面带有有效 ref 参数，且尚未绑定 referrer，钱包可以显式完成绑定。",
-        "current": "当前",
-        "pending": "待绑定",
-        "none": "未绑定",
-        "noPending": "无待绑定 ref",
-        "bind": "绑定 referrer",
-        "binding": "绑定中",
-        "claims": "打开领取"
-      },
-      "toast": {
-        "bound": "Referrer 已绑定",
-        "bindFailed": "Referrer 绑定失败"
-      },
-      "loading": "正在加载推荐…"
     }
   },
   "liquidity": {
@@ -2122,100 +2036,128 @@
       }
     }
   },
-  "affiliate": {
-    "hero": {
-      "eyebrow": "推广增长",
-      "title": "带来玩家，追踪每一笔下注",
-      "description": "生成钱包原生推广链接，发给你的受众，再到推广控制台追踪推荐玩家和奖励。",
-      "primary": "生成推广链接",
-      "secondary": "推广控制台"
-    },
-    "linkCard": {
-      "eyebrow": "推广链接",
-      "title": "一个链接进入房间",
-      "connect": "连接钱包以生成你的推广链接。",
+  "rewards": {
+    "title": "推荐玩家，分享庄家优势",
+    "lede": "把链接发给朋友。对方每结算一注，你都能分到一部分庄家优势，以 {symbol} 支付；对方也能拿回一部分。",
+    "closed": "下注尚未开放，目前不会产生奖励。",
+    "noRelease": "当前链上暂不可用。",
+    "slip": {
+      "label": "推荐链接",
+      "connect": "连接钱包，获取你的链接。",
+      "address": "链接里包含你的钱包地址。",
       "copy": "复制链接",
-      "copied": "已复制",
-      "share": "分享链接",
-      "shareText": "通过我的推广链接加入 ArbiGameFi，体验链上赌场回合、钱包原生赔付和公开收据。",
-      "wallet": "钱包 {wallet}",
-      "walletPending": "钱包未连接"
+      "copied": "链接已复制。",
+      "copyFailed": "没能复制链接。请选中上面的链接自行复制。",
+      "telegram": "Telegram",
+      "x": "X",
+      "shareText": "Base 上的链上游戏，每一注都有任何人可查的凭证。",
+      "referrer": "你的推荐人",
+      "none": "无",
+      "checking": "正在查询…",
+      "unavailable": "没能读取",
+      "invited": "你是通过 {wallet} 的链接来的。你下第一注后，对方就会成为你的推荐人，不能更改；也可以现在就设定。",
+      "bind": "设为我的推荐人",
+      "binding": "正在设定…",
+      "bound": "推荐人已记录在链上。",
+      "rejected": "不能把这个钱包设为推荐人：你可能已有推荐人，或者这样会让你推荐自己或形成循环。"
     },
-    "proof": {
-      "eyebrow": "追踪凭证",
-      "title": "链接可以被追踪。",
-      "body": "推荐玩家通过你的链接下注后，索引账本会开始显示该钱包带来的活动。不需要站外表格。",
-      "pendingSource": "等待数据",
-      "ledgerValue": "{source} · chain {chainId}",
-      "status": {
-        "connect": "连接钱包",
-        "loading": "同步中",
-        "unavailable": "暂不可用",
-        "ready": "已就绪",
-        "active": "追踪中"
+    "earned": {
+      "title": "你的奖励",
+      "claim": "领取奖励",
+      "claimable": {
+        "title": "现在可领取",
+        "detail": "你自己投注的返利，以及你推荐的投注带来的奖励。"
       },
-      "metrics": {
-        "status": "追踪状态",
-        "bets": "推荐下注",
-        "ledger": "账本来源"
+      "vesting": {
+        "title": "分期释放",
+        "detail": "逐步变为可领取。",
+        "ready": "其中 {amount} 已到期，可在领取页转为可领取。"
+      },
+      "locked": {
+        "title": "锁定",
+        "detail": "来自你推荐的玩家，当时他们的投注量还没达标。"
+      },
+      "players": {
+        "title": "按玩家查看锁定的奖励",
+        "loading": "正在读取锁定的奖励…",
+        "bet": "已下注 {amount}",
+        "progress": "已下注 {amount}，需达到 {needed}",
+        "unlock": "解锁",
+        "unlocking": "正在解锁…",
+        "unlockAmount": "解锁 {amount}",
+        "unlocked": "已解锁 {amount}，现在可以领取。",
+        "rest": "另有 {amount} 来自不在最近推荐投注里的玩家。"
       }
     },
-    "kit": {
-      "eyebrow": "推广素材",
-      "title": "主流渠道可直接复制的话术",
-      "body": "先生成房间链接，再按你的社群语气调整。每条分享链接都会带上 ref 参数。",
-      "copy": "复制文案",
-      "copied": "已复制",
-      "pendingLink": "你的推广链接",
-      "channels": {
-        "x": {
-          "title": "X / Twitter",
-          "text": "链上赌场回合、钱包原生赔付、公开收据。通过这里开始玩：{link}",
-          "pending": "链上赌场回合、钱包原生赔付、公开收据。通过这里开始玩：{link}"
+    "referred": {
+      "title": "你推荐的投注",
+      "lede": "以你的钱包为推荐人的玩家所下的注。他们再推荐的玩家不在此列。",
+      "bets": "推荐投注数",
+      "turnover": "累计下注额",
+      "player": "玩家",
+      "loading": "正在读取推荐投注…",
+      "empty": "还没有推荐投注。有人通过你的链接下注后，会显示在这里。",
+      "failed": "暂时读不到推荐投注。你的奖励都在链上，没有任何变化。"
+    },
+    "how": {
+      "title": "怎么运作",
+      "share": {
+        "title": "分享链接",
+        "detail": "对还没有推荐人的玩家有效。"
+      },
+      "bet": {
+        "title": "对方下注",
+        "detail": "对方的第一注会把你记为推荐人，不能更改。在那之前，对方的浏览器会记住你的链接 30 天。"
+      },
+      "claim": {
+        "title": "你来领取",
+        "detail": "每结算一注，你的奖励就多一点。领取时以 {symbol} 支付。"
+      }
+    },
+    "terms": {
+      "title": "奖励规则",
+      "items": {
+        "cost": {
+          "title": "由庄家出",
+          "detail": "奖励出自运营方所得的那一半庄家优势。庄池的一半不受影响，玩家的赔率和派彩也不变。"
         },
-        "telegram": {
-          "title": "Telegram",
-          "text": "我在分享 ArbiGameFi 的可验证赌场房间：非托管投注、Chainlink VRF 随机数、可检查的公开收据。{link}",
-          "pending": "我在分享 ArbiGameFi 的可验证赌场房间：非托管投注、Chainlink VRF 随机数、可检查的公开收据。{link}"
+        "result": {
+          "title": "输赢都算",
+          "detail": "庄家优势按下注额计算，所以赢和输带来的奖励一样。退回或作废的投注没有奖励。"
         },
-        "whatsapp": {
-          "title": "WhatsApp",
-          "text": "用我的链接试试 ArbiGameFi。每一局都有公开收据，赔付直接回到你的钱包：{link}",
-          "pending": "用我的链接试试 ArbiGameFi。每一局都有公开收据，赔付直接回到你的钱包：{link}"
+        "rebate": {
+          "title": "你自己的投注",
+          "detail": "如果有人推荐了你，你自己投注的庄家优势会返还一部分。没有推荐人就没有返利。"
+        },
+        "second": {
+          "title": "再往下一层",
+          "detail": "你推荐的玩家又推荐了别人时，那个人的投注你也能分到较小的一份。到此为止。"
+        },
+        "vesting": {
+          "title": "分期释放",
+          "detail": "每笔推荐奖励有一部分会逐步变为可领取。你自己投注的返利不用等。"
+        },
+        "locked": {
+          "title": "新玩家",
+          "detail": "你推荐的玩家投注量达标之前，他的投注带来的其余奖励会锁定。达标后，你可以在本页解锁。"
+        },
+        "rates": {
+          "title": "比例",
+          "detail": "这些比例直接读自合约。治理可以调整，但每一注都按下注时的比例计算。"
         }
-      }
-    },
-    "pillars": {
-      "firstTouch": {
-        "title": "一条链接追踪",
-        "body": "有效推广链接会随赌场下注记录。玩家通过你的链接进入后，后续推荐投注都能持续追踪。"
       },
-      "xp": {
-        "title": "奖励状态",
-        "body": "在推广控制台查看可领取、待解锁和暂留奖励。"
-      },
-      "chain": {
-        "title": "可审计结算",
-        "body": "推广价值绑定链上玩法、赔付和领取状态，而不是站外报表。"
-      }
-    },
-    "flow": {
-      "eyebrow": "工作方式",
-      "title": "面向推广增长。",
-      "body": "推广流程保持简单：分享房间、追踪推荐下注，然后领取可用奖励。",
-      "steps": {
-        "0": {
-          "title": "分享",
-          "body": "用你的钱包生成赌场链接，直接把玩家带到游戏房间。"
-        },
-        "1": {
-          "title": "追踪",
-          "body": "玩家打开你的链接并下注后，推荐关系会自动附着到这笔投注。"
-        },
-        "2": {
-          "title": "领取",
-          "body": "在账户组合中查看推广奖励，并领取可用余额。"
-        }
+      "sheet": {
+        "label": "示例",
+        "bet": "下注",
+        "edge": "庄家优势，{percent}",
+        "of": "其中",
+        "you": "你，{percent}",
+        "player": "玩家，{percent}",
+        "second": "推荐你的人，{percent}",
+        "vesting": "你的奖励中分期释放的部分",
+        "over": "释放期限",
+        "unlock": "新玩家达标所需投注量",
+        "loading": "正在读取比例…"
       }
     }
   },

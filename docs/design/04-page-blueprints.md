@@ -395,8 +395,19 @@ connected wallet's history. Phones read the answers before the slip, and nothing
 
 ## 10. `/rewards`
 
-Purpose: referral and rebate rewards, paid in USDC. Shows how attribution works, the player's
-referral link and what they have earned, and links to claims.
+Purpose: referral and rebate rewards, paid in USDC.
+
+Must show:
+
+- the wallet's referral link, to copy or share, and who referred the wallet;
+- the live rates and one worked example, read from the contracts and never written into copy;
+- where a reward's money comes from, that a rebate needs a referrer, and that a referrer is final;
+- with a wallet: what is claimable, vesting and locked, with the action that unlocks it, and the bets
+  it referred, without who won them;
+- the way to claims, which is where everything is claimed.
+
+Order: the offer and the link slip on carbon; the wallet's rewards and referred bets; the three
+steps; the terms beside the example sheet on carbon.
 
 ## 11. `/status` and `/ops`
 
