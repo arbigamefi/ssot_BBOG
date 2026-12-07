@@ -32,7 +32,7 @@ VRFHub directly consumes the wrapper, stores canonical randomness and attempts G
 
 | Component                     | Responsibility                                                                      |
 | ----------------------------- | ----------------------------------------------------------------------------------- |
-| `frontend/packages/ssot`      | Current contract ABI, release validation, SDK, parameter encoding and browser index |
+| `frontend/packages/ssot`      | Current contract ABI, release validation, SDK, parameter encoding and bet reducer   |
 | `frontend/apps/keeper`        | Exception finalization, eligible refunds, payables, WS events and HTTP catch-up     |
 | `frontend/packages/bet-index` | Shared durable read model and receipt evidence                                      |
 | Web application               | Wallet actions, understandable game and LP states, receipts and recovery            |

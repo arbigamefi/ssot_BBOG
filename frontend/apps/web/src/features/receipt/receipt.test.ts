@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { BetRow } from "@ssot/ssot/indexer";
+import type { BetRow } from "@ssot/ssot/bets";
 
-import type { CasinoTerminalRoundResult } from "../casino/room/resolution";
+import type { CasinoRoundResult } from "../casino/room/resolution";
 import {
   exactAmount,
   figureDigits,
@@ -155,13 +155,12 @@ describe("receiptFromResult", () => {
     betId: 5n,
     requestId: 1782n,
     randomHash: "0xf106000000000000000000000000000000000000000000000000000000e846" as const,
-    player: "0x1111111111111111111111111111111111111111" as const,
     stake: 800_000n
   };
   const room = { chainId: 84532, decimals: 6, gameHub: HUB };
 
   it("prints a win exactly, stamped paid to wallet", () => {
-    const result: CasinoTerminalRoundResult = {
+    const result: CasinoRoundResult = {
       ...proof,
       kind: "settled",
       settlement: {
@@ -220,7 +219,7 @@ describe("receiptFromResult", () => {
   });
 
   it("prints a refund and a voided bet with what came back", () => {
-    const refund = { refundAmount: 800_000n, txHash: "0xabc" };
+    const refund = { refundAmount: 800_000n, txHash: "0xabc" as const };
     const refunded = receiptFromResult({ ...proof, kind: "refunded", refund }, null, room);
     expect(refunded.stamp).toBe("refunded");
     expect(refunded.net).toEqual({ sign: "", whole: "0", fraction: "00" });

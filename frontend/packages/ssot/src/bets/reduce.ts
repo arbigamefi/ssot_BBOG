@@ -1,5 +1,5 @@
 import type { Address, Hex } from "viem";
-import type { BetLifecycleState, BetRow } from "./store";
+import type { BetLifecycleState, BetRow } from "./row";
 
 export type GameHubEventName =
   | "BetPlaced"

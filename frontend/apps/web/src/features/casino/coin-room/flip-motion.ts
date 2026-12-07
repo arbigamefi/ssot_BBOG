@@ -70,10 +70,6 @@ export const showsTails = (angle: number) => {
 const easeOut = (s: number) => 1 - (1 - s) * (1 - s);
 
 type Timer = ReturnType<typeof setTimeout>;
-export type Timers = {
-  setTimeout: (run: () => void, ms: number) => Timer;
-  clearTimeout: (timer: Timer) => void;
-};
 
 export type FlipEvents = {
   /** The coin leaves the felt: the toss for a bet, or again for a later flip. */
@@ -88,15 +84,7 @@ type Mode = "rest" | "rise" | "spin" | "land" | "rattle" | "toss";
 
 export type FlipMotion = ReturnType<typeof createFlipMotion>;
 
-export function createFlipMotion({
-  timers,
-  reduced,
-  events
-}: {
-  timers: Timers;
-  reduced: boolean;
-  events: FlipEvents;
-}) {
+export function createFlipMotion({ reduced, events }: { reduced: boolean; events: FlipEvents }) {
   let angle = 0;
   let height = 0;
   let wobble = 0;
@@ -116,7 +104,7 @@ export function createFlipMotion({
   let last = 0;
 
   const clear = () => {
-    if (deadline) timers.clearTimeout(deadline);
+    if (deadline) clearTimeout(deadline);
     deadline = null;
   };
 
@@ -174,7 +162,7 @@ export function createFlipMotion({
       return wobble;
     },
     /** Tossed and waiting for the random number. */
-    get spinning() {
+    get waiting() {
       return mode === "rise" || mode === "spin";
     },
     /** True while the coin moves and needs frames. */
@@ -204,7 +192,7 @@ export function createFlipMotion({
         finish();
         return;
       }
-      deadline = timers.setTimeout(finishNow, deadlineMs(flips.length));
+      deadline = setTimeout(finishNow, deadlineMs(flips.length));
       startDown(0);
     },
     /** Lay the coin on the last side at once, for a result shown before the table mounted. */

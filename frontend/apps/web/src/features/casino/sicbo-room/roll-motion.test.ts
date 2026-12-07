@@ -5,10 +5,6 @@ import { aimAt, createRollMotion, deadlineMs, FACE_UP, faceUp, HOLD, paceOf } fr
 import type { Dice } from "./sicbo-model";
 
 const FRAME = 1000 / 60;
-const timers = {
-  setTimeout: (run: () => void, ms: number) => setTimeout(run, ms),
-  clearTimeout: (timer: ReturnType<typeof setTimeout>) => clearTimeout(timer)
-};
 
 /** A small fixed-seed generator, so a failure can be replayed. */
 function seeded(seed: number) {
@@ -29,7 +25,6 @@ function setup({ reduced = false, random = seeded(1) } = {}) {
   let rattles = 0;
   let now = 1000;
   const motion = createRollMotion({
-    timers,
     reduced,
     random,
     events: {
@@ -85,7 +80,7 @@ describe("the sic bo dice", () => {
       // Never through the glass.
       for (const die of motion.dice) expect(Math.hypot(die.x, die.y)).toBeLessThanOrEqual(1.7001);
     });
-    expect(motion.shaking).toBe(true);
+    expect(motion.waiting).toBe(true);
     expect(motion.open).toBe(false);
     expect(new Set(xs.map((x) => x.toFixed(3))).size).toBeGreaterThan(100);
     expect(motion.dice.every((die) => die.lift > 0.3)).toBe(true);

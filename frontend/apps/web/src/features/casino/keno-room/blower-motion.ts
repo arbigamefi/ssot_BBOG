@@ -111,10 +111,6 @@ export type Ball = {
 };
 
 type Timer = ReturnType<typeof setTimeout>;
-export type Timers = {
-  setTimeout: (run: () => void, ms: number) => Timer;
-  clearTimeout: (timer: Timer) => void;
-};
 
 export type BlowerEvents = {
   /** Round `round`'s draw starts: the rack is empty and the balls are back in the globe. */
@@ -132,12 +128,10 @@ export type BlowerEvents = {
 export type BlowerMotion = ReturnType<typeof createBlowerMotion>;
 
 export function createBlowerMotion({
-  timers,
   reduced,
   events,
   random = Math.random
 }: {
-  timers: Timers;
   reduced: boolean;
   events: BlowerEvents;
   random?: () => number;
@@ -171,13 +165,13 @@ export function createBlowerMotion({
   let pending: Timer[] = [];
 
   const clear = () => {
-    if (deadline) timers.clearTimeout(deadline);
+    if (deadline) clearTimeout(deadline);
     deadline = null;
-    pending.forEach((timer) => timers.clearTimeout(timer));
+    pending.forEach((timer) => clearTimeout(timer));
     pending = [];
   };
   const later = (ms: number, run: () => void) => {
-    const timer = timers.setTimeout(() => {
+    const timer = setTimeout(() => {
       pending = pending.filter((t) => t !== timer);
       run();
     }, ms);
@@ -294,7 +288,7 @@ export function createBlowerMotion({
   };
 
   const roundDone = () => {
-    if (deadline) timers.clearTimeout(deadline);
+    if (deadline) clearTimeout(deadline);
     deadline = null;
     const done = round;
     events.onRoundDone?.(done);
@@ -337,7 +331,7 @@ export function createBlowerMotion({
       numbers.forEach((n) => land(byN(n), last, false));
       return;
     }
-    deadline = timers.setTimeout(finishNow, deadlineMs(pace));
+    deadline = setTimeout(finishNow, deadlineMs(pace));
     numbers.forEach((n, k) =>
       later(k * pace.gap * 1000, () => {
         const b = byN(n);
@@ -401,7 +395,8 @@ export function createBlowerMotion({
 
   return {
     balls,
-    get mixing() {
+    /** The air is on, for a bet that waits for its number or is being drawn. */
+    get waiting() {
       return mixing;
     },
     /** True while anything on the blower moves and needs frames. */

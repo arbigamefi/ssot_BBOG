@@ -2,12 +2,12 @@ import { encodeSicBoParams } from "@ssot/ssot/encoding";
 import type { DomainBet } from "@ssot/ssot";
 import { describe, expect, it } from "vitest";
 
+import { figureText } from "../../receipt/receipt";
 import { deriveCasinoOutcome } from "../room/outcome";
 import {
   areaChance,
   areaMultiplier,
   factorOf,
-  multiplierText,
   payoutFor,
   ROWS,
   type Area,
@@ -39,7 +39,7 @@ const bet: DomainBet = {
 };
 
 const AREAS = ROWS.flatMap((row) => row.areas);
-const pays = (area: Area, dice = 1) => multiplierText(areaMultiplier(area, 200, dice));
+const pays = (area: Area, dice = 1) => figureText(areaMultiplier(area, 200, dice));
 const ALL_DICE: Dice[] = [];
 for (let a = 1; a <= 6; a++)
   for (let b = 1; b <= 6; b++) for (let c = 1; c <= 6; c++) ALL_DICE.push([a, b, c]);

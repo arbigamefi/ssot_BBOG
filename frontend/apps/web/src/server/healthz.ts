@@ -1,6 +1,7 @@
 import { loadEmbeddedRelease } from "@ssot/ssot/release";
 
-import { queryRecentBets } from "./betting/recent-bets";
+import { getServerBetIndexStore } from "./bet-index-store";
+import { queryRecentBets } from "./betting/bet-lists";
 import { parseRequestChainId } from "./chain";
 import { readKeeperHealthSnapshot } from "./ops/keeper-health";
 
@@ -38,15 +39,6 @@ export type HealthzSnapshot = {
   };
 };
 
-function cleanEnv(value: string | undefined) {
-  const trimmed = value?.trim();
-  return trimmed && trimmed.length > 0 ? trimmed : undefined;
-}
-
-function isFalsey(value: string | undefined) {
-  return /^(0|false|no|off)$/i.test(value?.trim() ?? "");
-}
-
 function isTruthy(value: string | undefined) {
   return /^(1|true|yes|on)$/i.test(value?.trim() ?? "");
 }
@@ -60,13 +52,6 @@ function ageMs(isoDate: string) {
   const parsed = Date.parse(isoDate);
   if (!Number.isFinite(parsed)) return null;
   return Math.max(0, Date.now() - parsed);
-}
-
-function durableBetIndexConfigured() {
-  return (
-    Boolean(cleanEnv(process.env.BET_INDEX_DATABASE_URL)) &&
-    !isFalsey(process.env.BET_INDEX_READ_ENABLED)
-  );
 }
 
 function durableBetIndexRequired(chainId: number) {
@@ -127,32 +112,28 @@ export async function getHealthzSnapshot({
           .join("; ")
   };
 
-  const durableConfigured = durableBetIndexConfigured();
+  const durableConfigured = getServerBetIndexStore() != null;
   const durableRequired = durableBetIndexRequired(chainId);
   let betIndexCheck: HealthzSnapshot["checks"]["betIndex"];
   try {
-    const recent = await queryRecentBets({ chainId, limit: 1 });
-    const source = recent.source;
-    const durableOk = !durableRequired || (durableConfigured && source === "postgres");
+    const { rows } = await queryRecentBets({ chainId, limit: 1 });
     betIndexCheck = {
-      status: durableOk ? "ok" : "degraded",
-      source,
-      rows: recent.rows.length,
+      status: "ok",
+      source: "postgres",
+      rows: rows.length,
       durableRequired,
-      durableConfigured,
-      message: durableOk
-        ? undefined
-        : "durable Postgres bet index is required for this chain but is not serving reads"
+      durableConfigured
     };
   } catch {
-    // The cause can name a database or RPC URL, and this snapshot is public.
+    // The cause can name a database URL, and this snapshot is public.
+    const needed = durableRequired || durableConfigured;
     betIndexCheck = {
-      status: "degraded",
+      status: needed ? "degraded" : "ok",
       source: "unavailable",
       rows: 0,
       durableRequired,
       durableConfigured,
-      message: "Failed to query bet index"
+      message: needed ? "The bet index is not serving reads" : undefined
     };
   }
 

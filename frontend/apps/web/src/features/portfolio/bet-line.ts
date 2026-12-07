@@ -1,6 +1,6 @@
 import { getCasinoFinancials } from "@ssot/bet-index/financials";
 import type { SSOTRelease } from "@ssot/ssot/release";
-import type { BetRow } from "@ssot/ssot/indexer";
+import type { BetRow } from "@ssot/ssot/bets";
 
 import { isTerminalBetState } from "../betting/bet-state";
 import { buildReceiptPath } from "../receipt/receipt-path";

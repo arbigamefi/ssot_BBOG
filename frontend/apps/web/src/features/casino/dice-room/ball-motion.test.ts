@@ -11,18 +11,12 @@ import {
 import { celebrate, printerState } from "../table-room/table-model";
 
 const FRAME = 1000 / 60;
-// Called as methods of this object, as the controller calls them.
-const timers = {
-  setTimeout: (run: () => void, ms: number) => setTimeout(run, ms),
-  clearTimeout: (timer: ReturnType<typeof setTimeout>) => clearTimeout(timer)
-};
 
 function setup(reduced = false) {
   const landed: Array<[number, number]> = [];
   const done = vi.fn();
   const bounce = vi.fn();
   const ball = createBallMotion({
-    timers,
     reduced,
     events: {
       onBounce: bounce,
@@ -116,7 +110,7 @@ describe("the dice ball", () => {
     expect(landed).toEqual([[0, 10]]);
     // It only rests a moment: the table keeps drawing.
     expect(ball.mode).toBe("rest");
-    expect(ball.playing).toBe(true);
+    expect(ball.active).toBe(true);
     vi.advanceTimersByTime(ROUND_GAP_MS);
     expect(ball.mode).toBe("roll");
     let rolled = 0;
@@ -134,7 +128,7 @@ describe("the dice ball", () => {
       if (ball.mode === "roll") rolled += FRAME;
     });
     expect(rolled / 1000).toBeGreaterThanOrEqual(1);
-    expect(ball.playing).toBe(false);
+    expect(ball.active).toBe(false);
     expect(landed.at(-1)).toEqual([2, 45]);
     expect(done).toHaveBeenCalledTimes(1);
   });

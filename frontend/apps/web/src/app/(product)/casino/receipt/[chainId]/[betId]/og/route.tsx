@@ -7,11 +7,8 @@ import {
   renderReceiptCard
 } from "../../../../../../og/render";
 import { parseStrictRequestChainId } from "../../../../../../../server/chain";
-import {
-  normalizeBetId,
-  normalizeOptionalGameHubAddress,
-  queryBetReceipt
-} from "../../../../../../../server/betting/recent-bets";
+import { queryBetReceipt } from "../../../../../../../server/betting/bet-receipt";
+import { parseBetId, parseReceiptHub } from "../../../../../../../server/params";
 import { formatTokenAmount } from "../../../../../../../features/assets/format";
 import {
   mergeHeaders,
@@ -46,9 +43,9 @@ export async function GET(
   }
 
   const { betId: rawBetId, chainId: rawChainId } = await params;
-  const betId = safeNormalizeBetId(rawBetId);
+  const betId = parseBetId(rawBetId);
   const chainId = parseStrictRequestChainId(rawChainId);
-  const gameHub = safeNormalizeGameHub(new URL(request.url).searchParams.getAll("hub"));
+  const gameHub = parseReceiptHub(new URL(request.url).searchParams.getAll("hub"));
   if (!betId || !chainId || gameHub === null) {
     return new Response("Not a receipt", {
       headers: mergeHeaders(OG_NO_STORE_HEADERS, quota.headers),
@@ -109,25 +106,6 @@ export async function GET(
     network: release?.name ?? String(chainId),
     headers: mergeHeaders(OG_IMMUTABLE_CACHE_HEADERS, quota.headers)
   });
-}
-
-/** The `hub` parameter: undefined when absent, null when it is not one address. */
-function safeNormalizeGameHub(values: string[]) {
-  if (values.length === 0) return undefined;
-  if (values.length > 1) return null;
-  try {
-    return normalizeOptionalGameHubAddress(values[0]);
-  } catch {
-    return null;
-  }
-}
-
-function safeNormalizeBetId(value: string) {
-  try {
-    return normalizeBetId(value);
-  } catch {
-    return undefined;
-  }
 }
 
 function bigintFromString(value?: string) {

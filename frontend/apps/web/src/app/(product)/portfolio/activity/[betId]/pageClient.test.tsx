@@ -19,7 +19,7 @@ const state = vi.hoisted(() => ({
   wrongNetwork: false,
   readOnly: false,
   bet: null as any,
-  events: [] as any[],
+  proof: null as any,
   voidStatus: null as any,
   payable: 0n
 }));
@@ -33,13 +33,6 @@ const calls = vi.hoisted(() => ({
 const toastMock = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/portfolio/activity/42" }));
-vi.mock("../../../../../ssot/runtime", () => {
-  const db = {
-    bets: { get: async () => undefined },
-    gameHubEvents: { where: () => ({ equals: () => ({ toArray: async () => state.events }) }) }
-  };
-  return { useSSOTRuntime: () => ({ db }) };
-});
 vi.mock("../../../../../ssot/sdk", () => ({
   useSSOTSDK: () => ({
     sdk: {
@@ -50,6 +43,7 @@ vi.mock("../../../../../ssot/sdk", () => ({
           if (!state.bet) throw new Error("provider text");
           return state.bet;
         },
+        getTerminalProof: async () => state.proof,
         getVoidStatus: async () => {
           if (!state.voidStatus) throw new Error("no void status");
           return state.voidStatus;
@@ -103,18 +97,6 @@ function seed(overrides: Record<string, unknown> = {}) {
   };
 }
 
-function event(eventName: string, args: Record<string, unknown> = {}, blockNumber = 100) {
-  return {
-    chainId: 84532,
-    gameHub: HUB,
-    blockNumber,
-    txHash: TX,
-    logIndex: 0,
-    eventName,
-    argsJson: JSON.stringify({ positionId: "42", ...args })
-  };
-}
-
 function voidStatus(overrides: Record<string, unknown> = {}) {
   return {
     betId: 42n,
@@ -154,7 +136,7 @@ describe("BetDetailPageClient", () => {
     state.wrongNetwork = false;
     state.readOnly = false;
     state.bet = null;
-    state.events = [event("BetPlaced")];
+    state.proof = null;
     state.voidStatus = voidStatus();
     state.payable = 0n;
     for (const call of Object.values(calls)) {
@@ -180,7 +162,7 @@ describe("BetDetailPageClient", () => {
     expect(paper.queryByRole("button")).toBeNull();
     expect(screen.queryByRole("link", { name: "Open the receipt" })).toBeNull();
     const steps = screen.getAllByRole("listitem").map((item) => item.textContent);
-    expect(steps.some((text) => /Bet placed.*View transaction/.test(text ?? ""))).toBe(true);
+    expect(steps.some((text) => /Bet placed.*2025/.test(text ?? ""))).toBe(true);
     expect(steps.some((text) => /Bet settled.*Not yet/.test(text ?? ""))).toBe(true);
   });
 
@@ -193,11 +175,18 @@ describe("BetDetailPageClient", () => {
       randomHash: "0xc1dd6522ffc33603f07c9f43cc35e6ad9f0fd8228b7715f072787026f04f5894",
       resolvedAt: 1_765_000_120
     });
-    state.events.push(event("BetFinalized", { payoutNet: "1780000", refundAmount: "0" }, 120));
+    state.proof = {
+      kind: "settled",
+      settlement: { payoutNet: 1_780_000n, refundAmount: 0n, txHash: TX }
+    };
     show();
     const paper = await sheet();
     expect(await paper.findByText("1.78 USDC")).toBeInTheDocument();
     expect(paper.getByText("+0.78 USDC")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "View transaction" })).toHaveAttribute(
+      "href",
+      expect.stringContaining(TX)
+    );
     expect(screen.getByText("0.0000731696000017 ETH")).toBeInTheDocument();
     expect(screen.getByText("0xc1dd…5894")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Open the receipt" })).toHaveAttribute(
@@ -345,7 +334,7 @@ describe("BetDetailPageClient", () => {
     it("returned the stake, which is claimed on the spot", async () => {
       state.payable = 1_000_000n;
       seed({ state: "voided", requestId: 7n });
-      state.events.push(event("BetVoided", { stake: "1000000" }, 130));
+      state.proof = { kind: "voided", refund: { refundAmount: 1_000_000n } };
       show();
       const paper = await sheet();
       expect(paper.getByText("Returned to you")).toBeInTheDocument();

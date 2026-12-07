@@ -109,10 +109,6 @@ export function areaMultiplier(area: Area, houseEdgeBps: number, dice = 1): Sign
   return { ...splitAmount(payoutFor(1_000_000n, factor, houseEdgeBps), 6, 2), sign: "" };
 }
 
-/** A multiplier as text: "2.01". */
-export const multiplierText = (value: SignedAmount) =>
-  value.fraction ? `${value.whole}.${value.fraction}` : value.whole;
-
 /**
  * An area's win chance in percent, as printed: one decimal, two under 1% (a chosen triple is
  * 0.46%).

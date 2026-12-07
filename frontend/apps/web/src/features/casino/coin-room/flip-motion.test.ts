@@ -12,10 +12,6 @@ import {
 } from "./flip-motion";
 
 const FRAME = 1000 / 60;
-const timers = {
-  setTimeout: (run: () => void, ms: number) => setTimeout(run, ms),
-  clearTimeout: (timer: ReturnType<typeof setTimeout>) => clearTimeout(timer)
-};
 
 /** A small fixed-seed generator, so a failure can be replayed. */
 function seeded(seed: number) {
@@ -32,7 +28,6 @@ function setup({ reduced = false } = {}) {
   const done = vi.fn();
   let now = 1000;
   const motion = createFlipMotion({
-    timers,
     reduced,
     events: {
       onToss: () => tosses.push(now),
@@ -75,7 +70,7 @@ describe("the coin flip", () => {
     expect(tosses).toHaveLength(1);
     const angles: number[] = [];
     frames(120, () => angles.push(motion.angle));
-    expect(motion.spinning).toBe(true);
+    expect(motion.waiting).toBe(true);
     expect(motion.height).toBeGreaterThan(0.9);
     // Always turning, never settling while it waits.
     for (let k = 1; k < angles.length; k++) expect(angles[k]!).toBeGreaterThan(angles[k - 1]!);

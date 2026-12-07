@@ -43,8 +43,6 @@
       "boundaryTitle": "页面没能打开。",
       "unexpected": "请重试。如果一直这样，请把错误编号告诉我们。页面出错不影响你的投注和资金，它们都在区块链上。",
       "transactionFailed": "交易失败",
-      "recentBetsFailed": "最近投注读取失败",
-      "playerBetsFailed": "玩家投注读取失败",
       "errorId": "错误编号",
       "tryAgain": "重试",
       "getHelp": "获取帮助",

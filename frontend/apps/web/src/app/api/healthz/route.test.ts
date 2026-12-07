@@ -10,7 +10,9 @@ import { __resetRateLimitBucketsForTests } from "../../../server/http/rate-limit
 const queryRecentBetsMock = vi.hoisted(() => vi.fn());
 const readKeeperHealthSnapshotMock = vi.hoisted(() => vi.fn());
 
-vi.mock("../../../server/betting/recent-bets", () => ({
+const index = vi.hoisted(() => ({ store: null as unknown }));
+vi.mock("../../../server/bet-index-store", () => ({ getServerBetIndexStore: () => index.store }));
+vi.mock("../../../server/betting/bet-lists", () => ({
   queryRecentBets: queryRecentBetsMock
 }));
 
@@ -32,17 +34,9 @@ describe("GET /api/healthz", () => {
       NEXT_PUBLIC_CHAIN_ID: "84532",
       HEALTHZ_KEEPER_MAX_AGE_MS: "300000"
     };
+    index.store = {};
     queryRecentBetsMock.mockReset();
-    queryRecentBetsMock.mockResolvedValue({
-      schemaVersion: 1,
-      cached: false,
-      chainId: 84532,
-      fromBlock: 1,
-      generatedAt: 1,
-      rows: [],
-      source: "rpc-window",
-      toBlock: 2
-    });
+    queryRecentBetsMock.mockResolvedValue({ rows: [] });
     readKeeperHealthSnapshotMock.mockReset();
     readKeeperHealthSnapshotMock.mockResolvedValue({
       schemaVersion: 1,
@@ -76,7 +70,7 @@ describe("GET /api/healthz", () => {
         betIndex: {
           status: "ok",
           durableRequired: false,
-          source: "rpc-window"
+          source: "postgres"
         }
       }
     });
@@ -85,16 +79,7 @@ describe("GET /api/healthz", () => {
   });
 
   it("honors the chainId query parameter", async () => {
-    queryRecentBetsMock.mockResolvedValueOnce({
-      schemaVersion: 1,
-      cached: false,
-      chainId: 8453,
-      fromBlock: 1,
-      generatedAt: 1,
-      rows: [],
-      source: "postgres",
-      toBlock: 2
-    });
+    queryRecentBetsMock.mockResolvedValueOnce({ rows: [] });
     readKeeperHealthSnapshotMock.mockResolvedValueOnce({
       schemaVersion: 1,
       status: "running",
@@ -120,17 +105,8 @@ describe("GET /api/healthz", () => {
 
   it("degrades Base mainnet when keeper and durable index are not ready", async () => {
     process.env.NEXT_PUBLIC_CHAIN_ID = "8453";
-    process.env.BET_INDEX_DATABASE_URL = "";
-    queryRecentBetsMock.mockResolvedValueOnce({
-      schemaVersion: 1,
-      cached: false,
-      chainId: 8453,
-      fromBlock: 0,
-      generatedAt: 1,
-      rows: [],
-      source: "rpc-window",
-      toBlock: 0
-    });
+    index.store = null;
+    queryRecentBetsMock.mockRejectedValueOnce(new Error("unavailable"));
     readKeeperHealthSnapshotMock.mockResolvedValueOnce({
       schemaVersion: 1,
       status: "stopped",
@@ -157,6 +133,15 @@ describe("GET /api/healthz", () => {
       durableRequired: true,
       durableConfigured: false
     });
+  });
+
+  it("degrades when a configured index cannot be read, and not when there is none to read", async () => {
+    const { GET } = await import("./route");
+    const betIndex = async () => ((await (await GET(request())).json()) as any).checks.betIndex;
+    queryRecentBetsMock.mockRejectedValue(new Error("postgres://secret@host"));
+    expect(await betIndex()).toMatchObject({ status: "degraded", source: "unavailable" });
+    index.store = null;
+    expect(await betIndex()).toMatchObject({ status: "ok", source: "unavailable" });
   });
 
   it("degrades stale keeper snapshots", async () => {

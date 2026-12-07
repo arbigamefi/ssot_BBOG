@@ -2,7 +2,7 @@
 
 import type { GameRoom } from "../room/use-game-room";
 import type { SlipGame } from "../table-room/room-slip";
-import { useCoinCopy, type Flip } from "./coin-copy";
+import { flipsOf, useCoinCopy } from "./coin-copy";
 import { COIN_CHANCE, coinPayout, sideKey } from "./coin-model";
 
 /** The coin toss bet as the slip and the receipt print it: the call, and what a match pays. */
@@ -10,8 +10,7 @@ export function useCoinSlipGame(room: GameRoom): SlipGame {
   const copy = useCoinCopy();
   const { t } = copy;
   const outcome = room.casinoOutcome?.kind === "coin-toss" ? room.casinoOutcome : null;
-  const flips: Flip[] =
-    outcome?.rolls.map((roll) => ({ tails: roll.value === "TAILS", match: roll.won })) ?? [];
+  const flips = outcome ? flipsOf(outcome) : [];
 
   return {
     id: "coin",

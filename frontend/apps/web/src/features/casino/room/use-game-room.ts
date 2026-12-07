@@ -4,14 +4,13 @@ import * as React from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { DomainBet } from "@ssot/ssot";
+import type { BetRow } from "@ssot/ssot/bets";
 
 import { requestWalletConnect } from "../../../app-shell/wallet-connect-events";
 import { useCasinoPoolAssetSelection } from "../../assets/useCasinoPoolAssetSelection";
-import type { RecentBetRow } from "../../betting/recent-bets";
 import { useRecentBets } from "../../betting/useRecentBets";
 import { useReferralAffiliate } from "../../referral/useReferralAffiliate";
 import { useRelease } from "../../../ssot/release/ReleaseProvider";
-import { useSSOTRuntime } from "../../../ssot/runtime";
 import { useSSOTSDK } from "../../../ssot/sdk";
 import { useGameWalletBalance, usePlayerOpenHolds, usePoolSnapshot } from "./hooks";
 import { toGameMeta } from "./model";
@@ -36,7 +35,7 @@ import { useStageReveal } from "./use-stage-reveal";
 /** How often, and how many times, the room reads a bet's number before it gives up revealing it. */
 const OUTCOME_RETRY_MS = 1_500;
 const OUTCOME_READS = 5;
-const NO_BETS: RecentBetRow[] = [];
+const NO_BETS: BetRow[] = [];
 
 /** Splits the room's wallet-transaction lock from the stage's waiting animation. */
 export function getCasinoRoomPendingStates({
@@ -82,7 +81,6 @@ export function useGameRoom(slug: string) {
 
   const recentBetsQuery = useRecentBets({
     enabled: Boolean(game?.gameId),
-    errorMessage: t("app.errors.recentBetsFailed"),
     gameId: game?.gameId,
     limit: 12
   });
@@ -104,7 +102,13 @@ export function useGameRoom(slug: string) {
   // The bet the table has begun to reveal, and the last one it has shown (or could not show). Bet
   // ids are never reused, so neither is cleared.
   const revealStartedRef = React.useRef<bigint | null>(null);
-  const [revealedBetId, setRevealedBetId] = React.useState<bigint | null>(null);
+  const [lastRevealedBetId, setRevealedBetId] = React.useState<bigint | null>(null);
+  // Read off the reveal itself while it stands: a render later, the lights would go down again.
+  const shownBetId = stageReveal?.phase === "revealed" ? stageReveal.betId : null;
+  const revealedBetId = shownBetId ?? lastRevealedBetId;
+  React.useEffect(() => {
+    if (shownBetId != null) setRevealedBetId(shownBetId);
+  }, [shownBetId]);
   const outcomeReadKeyRef = React.useRef<string | null>(null);
 
   React.useEffect(
@@ -154,7 +158,6 @@ export function useGameRoom(slug: string) {
   });
 
   const openConnectModal = React.useCallback(() => requestWalletConnect(), []);
-  const { db } = useSSOTRuntime();
   const handleRoundTerminal = React.useCallback(
     (bet: DomainBet) => {
       setIsPending(false);
@@ -297,8 +300,6 @@ export function useGameRoom(slug: string) {
   useGameResolutionEffect({
     terminalBet,
     hold: terminalBet != null && terminalBet.betId !== revealedBetId,
-    recentBets: indexedBets,
-    db,
     gameHub: sdk?.gameHub,
     setIsPending,
     setShowResult,
@@ -351,11 +352,6 @@ export function useGameRoom(slug: string) {
     };
     void read(1);
   }, [casinoRound.activeBet, game, sdk?.gameHub, startStageReveal, terminalBet]);
-
-  const shownBetId = stageReveal?.phase === "revealed" ? stageReveal.betId : null;
-  React.useEffect(() => {
-    if (shownBetId != null) setRevealedBetId(shownBetId);
-  }, [shownBetId]);
 
   const houseEdgeBps = casinoRound.houseEdgeBps;
   const assetDecimals = casinoPoolAsset?.asset.decimals ?? 0;

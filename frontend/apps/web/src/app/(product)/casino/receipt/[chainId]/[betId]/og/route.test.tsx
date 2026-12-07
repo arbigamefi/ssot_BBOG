@@ -20,15 +20,9 @@ vi.mock("../../../../../../og/render", () => ({
   renderReceiptCard: renderReceiptCardMock
 }));
 
-vi.mock("../../../../../../../server/betting/recent-bets", async () => {
-  const actual = await vi.importActual<
-    typeof import("../../../../../../../server/betting/recent-bets")
-  >("../../../../../../../server/betting/recent-bets");
-  return {
-    ...actual,
-    queryBetReceipt: queryBetReceiptMock
-  };
-});
+vi.mock("../../../../../../../server/betting/bet-receipt", () => ({
+  queryBetReceipt: queryBetReceiptMock
+}));
 
 vi.mock("@ssot/ssot/release", async () => {
   const actual = await vi.importActual<typeof import("@ssot/ssot/release")>("@ssot/ssot/release");
@@ -50,13 +44,8 @@ describe("casino receipt OG route", () => {
 
   it("returns a short-lived cached 503 while the receipt is not durable yet", async () => {
     queryBetReceiptMock.mockResolvedValue({
-      betId: "286",
-      cached: false,
-      chainId: 84532,
-      generatedAt: Date.now(),
       row: null,
-      schemaVersion: 1,
-      source: "postgres"
+      source: "index"
     });
 
     const { GET } = await import("./route");
@@ -84,13 +73,8 @@ describe("casino receipt OG route", () => {
   it("rate-limits receipt OG probes before querying receipt data", async () => {
     process.env.BETS_RECEIPT_OG_RATE_LIMIT_PER_MINUTE = "1";
     queryBetReceiptMock.mockResolvedValue({
-      betId: "286",
-      cached: false,
-      chainId: 84532,
-      generatedAt: Date.now(),
       row: null,
-      schemaVersion: 1,
-      source: "postgres"
+      source: "index"
     });
 
     const { GET } = await import("./route");
@@ -112,10 +96,6 @@ describe("casino receipt OG route", () => {
 
   it("caches a terminal receipt image under the stable route", async () => {
     queryBetReceiptMock.mockResolvedValue({
-      betId: "286",
-      cached: false,
-      chainId: 84532,
-      generatedAt: Date.now(),
       row: {
         asset: "0x0000000000000000000000000000000000000001",
         betId: "286",
@@ -129,8 +109,7 @@ describe("casino receipt OG route", () => {
         state: "finalized",
         updatedAt: Date.now()
       },
-      schemaVersion: 1,
-      source: "postgres"
+      source: "index"
     });
 
     const { GET } = await import("./route");
@@ -150,9 +129,7 @@ describe("casino receipt OG route", () => {
     "does not cache an incorrect OG amount for refund %s",
     async (refundAmount) => {
       queryBetReceiptMock.mockResolvedValue({
-        betId: "286",
-        chainId: 84532,
-        source: "postgres",
+        source: "index",
         row: {
           asset: "0x0000000000000000000000000000000000000001",
           betId: "286",
@@ -182,9 +159,7 @@ describe("casino receipt OG route", () => {
 
   it("labels a voided bet with its returned stake", async () => {
     queryBetReceiptMock.mockResolvedValue({
-      betId: "286",
-      chainId: 84532,
-      source: "postgres",
+      source: "index",
       row: {
         asset: "0x0000000000000000000000000000000000000001",
         betId: "286",

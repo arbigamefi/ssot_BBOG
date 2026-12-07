@@ -44,7 +44,7 @@ export function HomePageClient() {
   }).format(houseEdgeBps / 10_000);
 
   // Unsettled bets are skipped, so read more rows than the printer shows.
-  const recentBets = useRecentBets({ errorMessage: t("receipt.error"), limit: 20 });
+  const recentBets = useRecentBets({ limit: 20 });
   const receipts = React.useMemo<PrintableReceipt[]>(() => {
     if (!release) return [];
     const slugById = new Map(release.gamesMeta.map((game) => [game.gameId, game.slug]));

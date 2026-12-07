@@ -3,11 +3,24 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
+import type { CasinoOutcome } from "../room/outcome";
+import { paysMore } from "./keno-model";
+
 /** Stands in for the balls in a sentence, so the sentence can be split around them. */
 const BALLS = "⁣";
 
 /** A round as the table and the paper show it: the five numbers drawn and the player's picks. */
 export type Draw = { numbers: readonly number[]; hits: number; paid: boolean };
+
+export const drawsOf = (
+  outcome: Extract<CasinoOutcome, { kind: "keno" }>,
+  houseEdgeBps: number
+): Draw[] =>
+  outcome.draws.map(({ numbers, hits }) => ({
+    numbers,
+    hits,
+    paid: paysMore(outcome.pickedNumbers.length, hits, houseEdgeBps)
+  }));
 
 /**
  * The drawn numbers as small balls, the player's in red. Screen readers hear the numbers when

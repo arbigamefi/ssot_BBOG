@@ -37,10 +37,6 @@ export function sideMultiplier(side: BaccaratSide, houseEdgeBps: number): Signed
   return { ...splitAmount(baccaratPayout(1_000_000n, side, houseEdgeBps), 6, 2), sign: "" };
 }
 
-/** A multiplier as text: "2.19". */
-export const multiplierText = (value: SignedAmount) =>
-  value.fraction ? `${value.whole}.${value.fraction}` : value.whole;
-
 /** A rank's points: ace 1, 2 to 9 at face value, 10 and pictures 0. */
 export const points = (rank: number) => (rank <= 8 ? rank + 1 : 0);
 

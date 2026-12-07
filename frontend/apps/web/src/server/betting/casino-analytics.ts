@@ -1,17 +1,15 @@
 import { getAddress, type Address, type Hex } from "viem";
-import { createPostgresBetIndexStore, type BetIndexStore } from "@ssot/bet-index";
 import { loadEmbeddedRelease } from "@ssot/ssot/release";
 import {
   getCasinoPoolAssetContexts,
   getDefaultCasinoPoolAssetContext
 } from "../../features/assets/pool-asset";
+import { getServerBetIndexStore } from "../bet-index-store";
 
 const DEFAULT_TIMESERIES_DAYS = 7;
 const MAX_TIMESERIES_DAYS = 90;
 /** Allowed analytics time windows, in days. 24h = 1. */
 export const CASINO_WINDOW_DAYS = [1, 7, 30] as const;
-
-let durableBetIndexStore: BetIndexStore | null | undefined;
 
 type PrimaryAsset = {
   address: Address;
@@ -77,41 +75,6 @@ export type CasinoTimeseriesResponse = {
     payoutGross: string;
   }>;
 };
-
-function cleanEnvValue(value: string | undefined) {
-  const trimmed = value?.trim();
-  return trimmed ? trimmed : undefined;
-}
-
-function isTruthyEnv(value: string | undefined) {
-  return ["1", "true", "yes", "on"].includes(
-    String(value ?? "")
-      .trim()
-      .toLowerCase()
-  );
-}
-
-function isFalseyEnv(value: string | undefined) {
-  return ["0", "false", "no", "off"].includes(
-    String(value ?? "")
-      .trim()
-      .toLowerCase()
-  );
-}
-
-function getDurableBetIndexStore() {
-  if (durableBetIndexStore !== undefined) return durableBetIndexStore;
-  const connectionString = cleanEnvValue(process.env.BET_INDEX_DATABASE_URL);
-  if (!connectionString || isFalseyEnv(process.env.BET_INDEX_READ_ENABLED)) {
-    durableBetIndexStore = null;
-    return durableBetIndexStore;
-  }
-  durableBetIndexStore = createPostgresBetIndexStore({
-    connectionString,
-    ssl: isTruthyEnv(process.env.BET_INDEX_SSL)
-  });
-  return durableBetIndexStore;
-}
 
 function resolveAnalyticsAsset(
   chainId: number,
@@ -229,7 +192,7 @@ export async function queryCasinoStats({
   const generatedAt = now();
   const window = clampCasinoWindowDays(windowDays);
   const since = windowSince(window, now);
-  const store = getDurableBetIndexStore();
+  const store = getServerBetIndexStore();
   if (!store) {
     return emptyStatsResponse({
       asset,
@@ -316,7 +279,7 @@ export async function queryCasinoTimeseries({
   const generatedAt = now();
   const boundedDays = clampCasinoTimeseriesDays(days);
   const normalizedGameId = (gameId?.toLowerCase() as Hex | undefined) ?? null;
-  const store = getDurableBetIndexStore();
+  const store = getServerBetIndexStore();
   if (!store) {
     return {
       asset,

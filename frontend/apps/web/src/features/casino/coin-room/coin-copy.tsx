@@ -3,12 +3,16 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
+import type { CasinoOutcome } from "../room/outcome";
 import type { CoinSide } from "../room/params";
 import { CoinMark } from "./coin-face";
 import { sideKey } from "./coin-model";
 
 /** A flip as the table and the paper show it: the side that came up, and whether it matched. */
 export type Flip = { tails: boolean; match: boolean };
+
+export const flipsOf = (outcome: Extract<CasinoOutcome, { kind: "coin-toss" }>): Flip[] =>
+  outcome.rolls.map((roll) => ({ tails: roll.value === "TAILS", match: roll.won }));
 
 /**
  * The coin toss words: a side ("Heads"), and a result as a sentence ("Landed Heads. You called

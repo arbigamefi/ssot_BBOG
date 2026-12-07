@@ -2,8 +2,8 @@
 
 import type { GameRoom } from "../room/use-game-room";
 import type { SlipGame } from "../table-room/room-slip";
-import { useKenoCopy, type Draw } from "./keno-copy";
-import { kenoChance, kenoPayout, paysMore } from "./keno-model";
+import { drawsOf, useKenoCopy } from "./keno-copy";
+import { kenoChance, kenoPayout } from "./keno-model";
 
 /** The keno bet as the slip and the receipt print it: the numbers picked and what all hit pays. */
 export function useKenoSlipGame(room: GameRoom): SlipGame {
@@ -14,12 +14,7 @@ export function useKenoSlipGame(room: GameRoom): SlipGame {
   const bps = room.houseEdgeBps ?? room.release?.defaultHouseEdgeBps ?? 0;
   const outcome = room.casinoOutcome?.kind === "keno" ? room.casinoOutcome : null;
   const settled = outcome?.pickedNumbers ?? [];
-  const draws: Draw[] =
-    outcome?.draws.map((draw) => ({
-      numbers: draw.numbers,
-      hits: draw.hits,
-      paid: paysMore(settled.length, draw.hits, bps)
-    })) ?? [];
+  const draws = outcome ? drawsOf(outcome, bps) : [];
   const line = (numbers: readonly number[]) =>
     numbers.length === 0 ? t("slip.none") : t("slip.game", { numbers: copy.list(numbers) });
   const allHit = (perRound: bigint, houseEdgeBps: number) =>

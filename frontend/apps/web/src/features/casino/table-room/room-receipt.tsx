@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { PrintedFigure } from "../../receipt/printed-figure";
 import { PrintedReceipt } from "../../receipt/printed-receipt";
 import { joined, receiptFromResult } from "../../receipt/receipt";
-import type { CasinoTerminalRoundResult } from "../room/resolution";
+import type { CasinoRoundResult } from "../room/resolution";
 import type { GameRoom } from "../room/use-game-room";
 import { SheetHead, type SlipSheet } from "./sheet-head";
 import { LINE_BUTTON, LINK, MAIN_BUTTON, SHEET_FULL, SHEET_PHONE } from "./styles";
@@ -44,7 +44,7 @@ export function RoomReceipt({
 }: {
   game: ReceiptGame;
   room: GameRoom;
-  result: CasinoTerminalRoundResult;
+  result: CasinoRoundResult;
   chainName: string;
   houseEdgeRate: string;
   /** Says the result once, in the room's live region. */

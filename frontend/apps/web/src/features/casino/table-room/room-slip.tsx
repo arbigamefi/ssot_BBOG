@@ -15,7 +15,6 @@ import {
 import { betAmountInputToRaw, normalizeBetAmountInput } from "../room/bet-amount";
 import { casinoVrfFeeBudget, formatNativeFee, toUnixMs } from "../room/casino-round";
 import { getBetErrorKind } from "../room/feedback";
-import { isCasinoTerminalRoundResult } from "../room/resolution";
 import type { GameRoom } from "../room/use-game-room";
 import { useNow } from "./printer";
 import { RoomReceipt, type ReceiptGame } from "./room-receipt";
@@ -88,10 +87,7 @@ export function RoomSlip({
   const { casinoRound } = room;
   const status = casinoRound.state.status;
   const signing = status === "planning" || status === "submitting";
-  const result =
-    room.showResult && !holdReceipt && isCasinoTerminalRoundResult(room.resultProof)
-      ? room.resultProof
-      : null;
+  const result = room.showResult && !holdReceipt ? room.resultProof : null;
   const printing = !result && !signing && room.isBetPanelPending;
   const phase = room.placeBetButtonPhase;
   const [receiptNews, setReceiptNews] = React.useState("");

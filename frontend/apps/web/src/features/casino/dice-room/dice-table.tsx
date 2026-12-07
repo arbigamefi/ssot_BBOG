@@ -3,21 +3,15 @@
 import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { splitAmount, fractionDigits } from "../../receipt/receipt";
+import { formatList } from "../../receipt/outcome";
 import { PrintedFigure } from "../../receipt/printed-figure";
+import { figureText } from "../../receipt/receipt";
 import type { CasinoOutcome } from "../room/outcome";
 import { diceTargetBounds, type DiceDirection } from "../room/payouts";
-import type { PlaceBetButtonPhase } from "../room/place-bet-phase";
+import { Felt, NetWin } from "../table-room/felt";
+import { reducedMotion, SoundButton, useTableSound } from "../table-room/table-controls";
+import { useTable, type TableProps } from "../table-room/use-table";
 import { at, createBallMotion, numberAt, type BallMotion } from "./ball-motion";
-import { formatList } from "../../receipt/outcome";
-import {
-  PaidChips,
-  reducedMotion,
-  SoundButton,
-  useTableSound,
-  TableLamp
-} from "../table-room/table-controls";
-import { awaitsNumber, celebrate, type Celebration } from "../table-room/table-model";
 import { diceMultiplier, diceWinRange, diceWins } from "./dice-model";
 
 type DiceOutcome = Extract<CasinoOutcome, { kind: "dice" }>;
@@ -31,51 +25,25 @@ const along = (fraction: number) => `calc(${INSET}px + ${fraction} * (100% - ${2
 
 /**
  * The dice table: indigo felt in a padded rail under one lamp, the layout printed on it, an ivory
- * ball in a carved lane. The ball follows the bet's chain state (ball-motion.ts); a net win is
- * paid on the felt. The slip beside it is the proof; the table never waits for it.
+ * ball in a carved lane. The ball rolls back and forth until the random number arrives, then rolls
+ * to it (ball-motion.ts). A net win is paid on the side you chose.
  */
 export function DiceTable({
   direction,
   line,
-  houseEdgeBps,
-  houseEdgeRate,
-  locked,
-  phase,
-  outcome,
-  revealing,
-  hushed = false,
-  decimals,
-  symbol,
   onDirectionChange,
   onLineChange,
-  onRolling,
-  onLanded
+  ...props
 }: {
   direction: DiceDirection;
   line: number;
-  houseEdgeBps: number | undefined;
-  houseEdgeRate: string;
-  locked: boolean;
-  phase: PlaceBetButtonPhase;
-  /** The bet's outcome, once the random number has been read. */
-  outcome: DiceOutcome | null;
-  /** The room waits for the table to show `outcome` before it prints the receipt. */
-  revealing: boolean;
-  /** The lights are down on all but the result: nothing is paid yet. */
-  hushed?: boolean;
-  decimals: number;
-  symbol: string;
   onDirectionChange: (direction: DiceDirection) => void;
   onLineChange: (line: number) => void;
-  /** The ball has started rolling to the result; the receipt waits for it. */
-  onRolling: () => void;
-  /** Every round has landed. */
-  onLanded: () => void;
-}) {
+} & TableProps<DiceOutcome>) {
+  const { houseEdgeBps, houseEdgeRate, locked } = props;
   const t = useTranslations("casino.dice");
   const tt = useTranslations("casino.table");
   const locale = useLocale();
-  const feltRef = React.useRef<HTMLElement>(null);
   const grooveRef = React.useRef<HTMLDivElement>(null);
   const ballRef = React.useRef<HTMLDivElement>(null);
   const markRef = React.useRef<HTMLElement>(null);
@@ -83,37 +51,29 @@ export function DiceTable({
   const spotlightRef = React.useRef<HTMLDivElement>(null);
   const numberRef = React.useRef<HTMLSpanElement>(null);
   const spotRef = React.useRef<HTMLSpanElement>(null);
-  const frameRef = React.useRef(0);
-  const motionRef = React.useRef<BallMotion | null>(null);
-  const playedRef = React.useRef<DiceOutcome | null>(null);
   const sound = useTableSound();
-  const soundEngine = sound.engine;
 
   const [pins, setPins] = React.useState<Pin[]>([]);
   const [landed, setLanded] = React.useState<number | null>(null);
-  const [round, setRound] = React.useState<{ k: number; n: number } | null>(null);
-  const [paid, setPaid] = React.useState<{ outcome: DiceOutcome; win: Celebration } | null>(null);
   const [shown, setShown] = React.useState(false);
-  const [done, setDone] = React.useState(false);
 
   const wins = diceWins(direction, line);
   const [from, to] = diceWinRange(direction, line);
   const [lo, hi] = diceTargetBounds(direction);
   const pays = houseEdgeBps == null ? null : diceMultiplier(wins, houseEdgeBps);
 
-  // Draw the ball and the number under it. Called every frame while the ball moves.
-  const render = React.useCallback(() => {
-    const motion = motionRef.current;
+  // Draw the ball and the number under it.
+  const draw = (motion: BallMotion) => {
     const groove = grooveRef.current;
     const ball = ballRef.current;
     const readout = readoutRef.current;
-    if (!motion || !groove || !ball || !readout) return;
+    if (!groove || !ball || !readout) return;
     const width = groove.clientWidth;
     const size = ball.offsetWidth;
     const centre = INSET + motion.x * (width - 2 * INSET);
     ball.style.transform = `translateX(${centre - size / 2}px)`;
     // The lamp follows the ball while it is all that is lit.
-    const felt = feltRef.current;
+    const felt = groove.closest("section");
     if (spotlightRef.current && felt) {
       const left = groove.getBoundingClientRect().left - felt.getBoundingClientRect().left;
       const x = left - felt.clientLeft + centre - felt.clientWidth / 2;
@@ -126,131 +86,49 @@ export function DiceTable({
     }
     const rw = readout.offsetWidth;
     readout.style.transform = `translateX(${Math.max(0, Math.min(width - rw, centre - rw / 2))}px)`;
-  }, []);
+  };
 
-  const loop = React.useCallback(() => {
-    cancelAnimationFrame(frameRef.current);
-    const step = (now: number) => {
-      const motion = motionRef.current;
-      if (!motion) return;
-      const speed = motion.tick(now);
-      soundEngine.current?.rolling(motion.mode === "rest" ? 0 : speed);
-      render();
-      if (motion.playing) frameRef.current = requestAnimationFrame(step);
-    };
-    frameRef.current = requestAnimationFrame(step);
-  }, [render, soundEngine]);
-
-  // The latest callbacks, for the ball's events.
-  const latest = React.useRef({ onLanded, onRolling });
-  latest.current = { onLanded, onRolling };
-
-  React.useEffect(() => {
-    const motion = createBallMotion({
-      // Wrapped: a browser's timer functions throw when called as another object's method.
-      timers: {
-        setTimeout: (run, ms) => setTimeout(run, ms),
-        clearTimeout: (timer) => clearTimeout(timer)
-      },
-      reduced: reducedMotion(),
-      events: {
-        onBounce: () => soundEngine.current?.bounce(),
-        onNext: () => setLanded(null),
-        onLand: (k, value) => {
-          const current = playedRef.current;
-          render();
-          soundEngine.current?.land();
-          setLanded(value);
-          setPins((list) => [...list, { value, won: current?.rolls[k]?.won ?? false }]);
-          if (current && k + 1 < current.rolls.length)
-            setRound({ k: k + 2, n: current.rolls.length });
-        },
-        onDone: () => {
-          const current = playedRef.current;
-          soundEngine.current?.rolling(0);
-          setRound(null);
-          setDone(true);
-          const win = current ? celebrate(current) : null;
-          if (current && win) setPaid({ outcome: current, win });
-          latest.current.onLanded();
+  const table = useTable<DiceOutcome, BallMotion>(props, {
+    rounds: (bet) => bet.rolls.length,
+    create: ({ reduced, current, landed, done }) =>
+      createBallMotion({
+        reduced,
+        events: {
+          onBounce: () => sound.engine.current?.bounce(),
+          onNext: () => setLanded(null),
+          onLand: (k, value) => {
+            sound.engine.current?.land();
+            setLanded(value);
+            setPins((list) => [...list, { value, won: current()?.rolls[k]?.won ?? false }]);
+            landed(k);
+          },
+          onDone: done
         }
-      }
-    });
-    motionRef.current = motion;
-    render();
-    const onResize = () => render();
-    window.addEventListener("resize", onResize);
-    return () => {
-      window.removeEventListener("resize", onResize);
-      cancelAnimationFrame(frameRef.current);
-      motion.dispose();
-      motionRef.current = null;
-    };
-  }, [render, soundEngine]);
-
-  // Waiting for the random number: the ball rolls back and forth. It stops for a refund, but
-  // rolls on when the number arrives, so it keeps its speed and heading.
-  const waiting = awaitsNumber(phase) && !outcome;
-  const hasOutcome = Boolean(outcome);
-  React.useEffect(() => {
-    const motion = motionRef.current;
-    if (!motion) return;
-    if (waiting) {
-      playedRef.current = null;
-      setPins([]);
-      setPaid(null);
+      }),
+    draw,
+    hum: (_, speed) => sound.engine.current?.rolling(speed),
+    clear: () => setPins([]),
+    wait: () => {
       setLanded(null);
-      setRound(null);
-      setDone(false);
       setShown(!reducedMotion());
-      motion.wait();
-      loop();
-    } else if (motion.mode === "wait" && !hasOutcome) {
-      motion.reset();
-      soundEngine.current?.rolling(0);
+    },
+    show: () => {
+      setLanded(null);
+      setShown(true);
+    },
+    play: (motion, bet) => motion.play(bet.rolls.map((roll) => roll.value)),
+    place: (motion, bet) => {
+      const last = bet.rolls.at(-1)!;
+      motion.place(last.value);
+      setLanded(last.value);
+      setPins(bet.rolls);
     }
-  }, [hasOutcome, loop, soundEngine, waiting]);
+  });
 
-  // The number is in: roll to each round's roll. A result shown before this table mounted is placed.
   React.useEffect(() => {
-    const motion = motionRef.current;
-    if (!motion) return;
-    if (!outcome) {
-      if (playedRef.current) {
-        playedRef.current = null;
-        motion.reset();
-        setPins([]);
-        setPaid(null);
-        setRound(null);
-        setDone(false);
-      }
-      return;
-    }
-    if (playedRef.current === outcome) return;
-    playedRef.current = outcome;
-    const values = outcome.rolls.map((roll) => roll.value);
-    setShown(true);
-    setPins([]);
-    setPaid(null);
-    setLanded(null);
-    setDone(false);
-    // The room waits for this result, or the ball was rolling for it: roll there.
-    if (revealing || motion.mode === "wait") {
-      setRound(values.length > 1 ? { k: 1, n: values.length } : null);
-      latest.current.onRolling();
-      motion.play(values);
-      loop();
-    } else {
-      motion.place(values.at(-1)!);
-      render();
-      setLanded(values.at(-1)!);
-      setPins(outcome.rolls.map((roll) => ({ value: roll.value, won: roll.won })));
-      setDone(true);
-      const win = celebrate(outcome);
-      if (win) setPaid({ outcome, win });
-    }
-    // `revealing` is read once per outcome.
-  }, [loop, outcome, render]);
+    window.addEventListener("resize", table.draw);
+    return () => window.removeEventListener("resize", table.draw);
+  }, [table.draw]);
 
   // Dragging the line along the lane.
   const dragging = React.useRef(false);
@@ -284,11 +162,11 @@ export function DiceTable({
     }
   };
 
-  const status = waiting
+  const status = table.waiting
     ? t("table.status.waiting")
-    : round
-      ? tt("round", { k: round.k, n: round.n })
-      : done && pins.length > 0
+    : table.round
+      ? tt("round", table.round)
+      : table.done && pins.length > 0
         ? pins.length > 1
           ? t("receipt.rolledRounds", {
               rolls: formatList(
@@ -302,28 +180,19 @@ export function DiceTable({
         : locked
           ? ""
           : t("table.status.ready");
-  const win = hushed ? undefined : paid?.win;
-  const net = win
-    ? splitAmount(win.net, decimals, Math.max(2, fractionDigits(win.net, decimals)))
-    : null;
 
   return (
-    <section
-      ref={feltRef}
-      aria-labelledby="dice-table-title"
-      className="table-felt @container/felt relative isolate overflow-hidden px-11 pt-9 pb-7 max-[720px]:px-[18px] max-[720px]:pt-[22px] max-[720px]:pb-[18px]"
+    <Felt
+      table={table}
+      sound={sound}
+      title={t("table.title")}
+      className="px-11 pt-9 pb-7 max-[720px]:px-[18px] max-[720px]:pt-[22px] max-[720px]:pb-[18px]"
+      hush="inset-y-0 left-[-100%] w-[300%] [--hush-at:50%_46%] [--hush-size:clamp(150px,24cqi,230px)_clamp(150px,46cqi,260px)]"
+      rule={t("table.rule", { rate: houseEdgeRate })}
+      paidRef={spotRef}
+      ruleClassName="mt-[22px] max-[720px]:mt-4"
+      hushRef={spotlightRef}
     >
-      <h2 id="dice-table-title" className="sr-only">
-        {t("table.title")}
-      </h2>
-      <TableLamp hushed={hushed} win={win ?? null} />
-      <div
-        ref={spotlightRef}
-        aria-hidden="true"
-        data-on={hushed || undefined}
-        className="table-hush absolute inset-y-0 left-[-100%] z-6 w-[300%] [--hush-at:50%_46%] [--hush-size:clamp(150px,24cqi,230px)_clamp(150px,46cqi,260px)]"
-      />
-
       <div className="flex items-start gap-x-14 gap-y-3 @max-[640px]/felt:flex-wrap @max-[640px]/felt:gap-x-8 @max-[640px]/felt:gap-y-2">
         <p className="grid gap-2">
           <span className="text-note leading-tight text-print-soft">{t("table.chance")}</span>
@@ -342,18 +211,7 @@ export function DiceTable({
             sound={sound}
             compact="@max-[640px]/felt:absolute @max-[640px]/felt:top-3.5 @max-[640px]/felt:right-3.5 @max-[640px]/felt:pr-2.5 @max-[640px]/felt:[&_[data-label]]:sr-only"
           />
-          {net && win ? (
-            <p
-              aria-hidden="true"
-              data-big={win.big || undefined}
-              className={`table-pay-glow text-[44px] leading-none whitespace-nowrap text-print @max-[640px]/felt:text-[32px] ${
-                win.big ? "motion-safe:animate-pay-pulse" : "motion-safe:animate-pay-in"
-              }`}
-            >
-              <PrintedFigure value={{ ...net, sign: "+" }} />
-              <small className="ml-1.5 font-text text-note font-semibold">{symbol}</small>
-            </p>
-          ) : null}
+          <NetWin table={table} className="text-[44px] @max-[640px]/felt:text-[32px]" />
           <p aria-hidden="true" className="min-h-[1.45em] text-note text-print-soft">
             {status}
           </p>
@@ -374,7 +232,7 @@ export function DiceTable({
             ref={numberRef}
             className={landed != null ? "motion-safe:animate-settle" : undefined}
           >
-            {landed ?? numberAt(motionRef.current?.x ?? at(1))}
+            {landed ?? numberAt(table.motionRef.current?.x ?? at(1))}
           </span>
         </div>
         <div
@@ -384,7 +242,7 @@ export function DiceTable({
         >
           <div
             aria-hidden="true"
-            className={`table-zone absolute inset-y-1.5 ${win ? "brightness-130 motion-safe:animate-print-glow" : ""}`}
+            className={`table-zone absolute inset-y-1.5 ${table.paid ? "brightness-130 motion-safe:animate-print-glow" : ""}`}
             style={
               direction === "under"
                 ? { left: INSET, width: `calc(${line / 100} * (100% - ${2 * INSET}px))` }
@@ -451,7 +309,7 @@ export function DiceTable({
             from,
             to,
             chance: wins,
-            pays: pays ? `${pays.whole}.${pays.fraction}` : "—"
+            pays: pays ? figureText(pays) : "—"
           })}
           onChange={(event) => setLine(Number(event.target.value))}
           className="sr-only"
@@ -498,18 +356,6 @@ export function DiceTable({
           );
         })}
       </fieldset>
-      <p className="mt-[22px] text-center text-note leading-snug text-print-soft max-[720px]:mt-4 max-[720px]:text-[12px]">
-        {t("table.rule", { rate: houseEdgeRate })}
-      </p>
-      {paid && win ? (
-        <PaidChips
-          key={paid.outcome.rolls.map((roll) => roll.value).join(",")}
-          count={win.chips}
-          feltRef={feltRef}
-          spotRef={spotRef}
-          sound={soundEngine}
-        />
-      ) : null}
-    </section>
+    </Felt>
   );
 }

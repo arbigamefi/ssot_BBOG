@@ -4,9 +4,9 @@ import * as React from "react";
 import { createSSOTSDK } from "@ssot/ssot/sdk";
 import { useAccount, useChainId, usePublicClient, useSwitchChain, useWalletClient } from "wagmi";
 
+import { recordTx } from "../features/tx/journal";
 import { useRelease } from "../ssot/release/ReleaseProvider";
 import { SDKContext, type SDKContextValue } from "../ssot/sdk";
-import { useSSOTRuntime } from "../ssot/runtime";
 
 export function SSOTSDKProvider({ children }: { children: React.ReactNode }) {
   const connectedChainId = useChainId();
@@ -15,7 +15,6 @@ export function SSOTSDKProvider({ children }: { children: React.ReactNode }) {
   const publicClient = usePublicClient({ chainId: releaseChainId });
   const { data: walletClient } = useWalletClient({ chainId: releaseChainId });
   const { address, chainId: walletChainId } = useAccount();
-  const runtime = useSSOTRuntime();
   const { switchChain } = useSwitchChain();
   const wrongNetwork = Boolean(
     address && walletChainId != null && walletChainId !== releaseChainId
@@ -46,7 +45,7 @@ export function SSOTSDKProvider({ children }: { children: React.ReactNode }) {
     if (!rel.release) return undefined;
     return createSSOTSDK({
       account: address as any,
-      journal: runtime.journal,
+      journal: recordTx,
       publicClient: publicClient as any,
       release: rel.release,
       walletClient: walletClient as any,
@@ -61,7 +60,7 @@ export function SSOTSDKProvider({ children }: { children: React.ReactNode }) {
         }
       }
     });
-  }, [rel.release, publicClient, walletClient, address, runtime.journal, signingContext]);
+  }, [rel.release, publicClient, walletClient, address, signingContext]);
 
   const value = React.useMemo<SDKContextValue>(
     // Reconnection restores the address before the signing client. Do not enable
