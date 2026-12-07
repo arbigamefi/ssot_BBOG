@@ -1,25 +1,19 @@
 import { OG_CONTENT_TYPE, OG_SIZE, renderOgCard } from "../../og/render";
 
-export const alt = "ArbiGameFi — support & help center";
+export const alt = "ArbiGameFi — help";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-// Support / help-center card.
 export default function OpengraphImage() {
   return renderOgCard({
-    eyebrow: "Help center",
-    title: "Help for wallets, bets, and proof.",
-    subtitle: "Find answers for settlement, withdrawals, receipts, and on-chain verification.",
+    eyebrow: "Help",
+    title: "Help with a bet, a wallet or a payout.",
+    subtitle: "What a bet costs, what to do when one is stuck, and how to check a result.",
     badge: "Help",
-    stat: "FAQ",
+    stat: "Help",
     tone: "muted",
     visualKind: "support",
     variant: "utility",
-    metrics: [
-      { label: "Wallets", value: "Guides" },
-      { label: "Settlement", value: "Explained" },
-      { label: "Bets", value: "Verify" }
-    ],
-    footerItems: ["Self-serve help", "Verify on-chain", "Non-custodial"]
+    footerItems: ["Official channels", "Public receipts", "Your own wallet"]
   });
 }

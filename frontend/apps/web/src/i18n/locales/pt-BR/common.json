@@ -160,66 +160,94 @@
     }
   },
   "support": {
-    "faq": {
-      "eyebrow": "Central de ajuda",
-      "title": "Ajuda e FAQ",
-      "description": "Tudo que você precisa para começar a jogar, verificar um resultado e manter o controle."
+    "title": "Ajuda",
+    "lede": "Respostas sobre como jogar, receber e conferir um resultado. Se a sua não estiver aqui, pergunte.",
+    "onPage": "Nesta página",
+    "groups": {
+      "play": "Antes de jogar",
+      "bet": "Suas apostas",
+      "money": "Dinheiro e regras",
+      "control": "No controle"
+    },
+    "items": {
+      "start": {
+        "q": "Como começo a jogar?",
+        "a": "Conecte uma carteira, escolha um jogo e defina o valor da aposta. Você precisa de {symbol} na {chain} para apostar e de um pouco de ETH para a taxa de aleatoriedade e o gas. Não há cadastro: um prêmio vai direto para a sua carteira.",
+        "closed": "As apostas ainda não abriram aqui. Até lá, você pode ler as regras e as chances de cada jogo, ou jogar com USDC de teste na Base Sepolia."
+      },
+      "funds": {
+        "q": "Como consigo fundos de teste na {chain}?",
+        "a": "Pegue {symbol} de teste grátis em um faucet para apostar e ETH de teste no outro para a taxa de aleatoriedade e o gas. Fundos de teste não têm valor."
+      },
+      "wallets": {
+        "q": "Quais carteiras funcionam?",
+        "a": "MetaMask, Coinbase Wallet, Trust, Rainbow, OKX e qualquer carteira compatível com WalletConnect. No computador, use a extensão da carteira ou escaneie o código do WalletConnect. No celular, abra este site no navegador da própria carteira."
+      },
+      "fees": {
+        "q": "Quanto custa uma aposta?",
+        "a": "Além do valor apostado, você paga uma taxa de aleatoriedade, que remunera a Chainlink pelo número aleatório, e o gas da rede. As duas são em ETH. O bilhete mostra o máximo da taxa de aleatoriedade; o que não for usado volta para a carteira, ou fica na página de resgates se ela não puder receber. A vantagem da casa sai de um prêmio e já está contada no pagamento exibido."
+      },
+      "waiting": {
+        "q": "Por que minha aposta ainda está esperando?",
+        "a": "Toda aposta espera um número aleatório da Chainlink, em geral por alguns segundos, e é liquidada quando ele chega. Você pode fechar a página; a aposta é liquidada mesmo assim."
+      },
+      "late": {
+        "q": "E se o número aleatório nunca chegar?",
+        "a": "Depois do horário de reembolso mostrado com a aposta, você mesmo pode reembolsar o valor na página dela. A taxa de aleatoriedade não é reembolsada. Em casos raros, como um congelamento pelo emissor do USDC, um pagamento pode demorar mais; os Termos explicam quando."
+      },
+      "another": {
+        "q": "Por que não consigo fazer outra aposta?",
+        "a": "Uma carteira pode ter duas apostas abertas por vez, e um pool da casa comporta 128 no total. Tente de novo quando uma for liquidada. O bilhete avisa quando o pool da casa não cobre o maior prêmio da sua aposta."
+      },
+      "verify": {
+        "q": "Como confiro se um resultado foi justo?",
+        "a": "Abra o recibo da aposta. Ele mostra o pedido e o hash do número aleatório e leva à transação que liquidou a aposta, para qualquer um conferir no explorador de blocos. Ninguém, nem nós, pode escolher ou refazer um resultado."
+      },
+      "find": {
+        "q": "Onde estão minhas apostas e o que tenho a receber?",
+        "a": "Conecte a carteira e abra o menu dela. Apostas lista cada aposta com seu recibo. Resgates mostra os valores devolvidos, as recompensas e os reembolsos da taxa de aleatoriedade que você pode resgatar."
+      },
+      "custody": {
+        "q": "Vocês guardam meu dinheiro?",
+        "a": "Não. Sua carteira continua sendo sua, e nenhuma conta nossa guarda seus fundos. Enquanto uma aposta está aberta, o valor fica no contrato público do pool da casa, e um prêmio é pago dali para a sua carteira."
+      },
+      "pool": {
+        "q": "O que paga os vencedores?",
+        "a": "O pool da casa: {symbol} que provedores de liquidez depositam em contratos públicos. Antes de uma aposta ser aceita, o maior prêmio possível dela é reservado ali."
+      },
+      "edge": {
+        "q": "O que é a vantagem da casa?",
+        "a": "A parte de um prêmio que fica com a casa. Ela já está contada em todo pagamento exibido, e cada recibo vencedor a mostra. Ao longo de muitas apostas, os jogadores em conjunto recebem menos do que apostam."
+      },
+      "changes": {
+        "q": "As regras podem mudar?",
+        "a": "Podem. Uma mudança espera pelo menos 72 horas em público antes de valer, e uma aposta já feita mantém as regras com que foi feita. Novas apostas podem ser pausadas, ou um jogo fechado, na hora; as apostas abertas ainda terminam."
+      },
+      "limits": {
+        "q": "Como defino um lembrete ou faço uma pausa?",
+        "a": "Defina um lembrete de quanto tempo você já jogou ou se autoexclua por até 180 dias. Os dois ficam salvos só neste navegador, então não valem em outro dispositivo. Você precisa ter pelo menos 18 anos e a idade legal onde mora."
+      }
+    },
+    "links": {
+      "games": "Ver os jogos",
+      "testnet": "Jogar na Base Sepolia",
+      "faucetUsdc": "Obter USDC de teste",
+      "faucetEth": "Obter ETH de teste",
+      "status": "Ver o status do sistema",
+      "terms": "Ler os Termos",
+      "bets": "Suas apostas",
+      "claims": "Seus resgates",
+      "liquidity": "Como a liquidez funciona",
+      "changes": "Ver mudanças agendadas",
+      "limits": "Jogo responsável"
     },
     "contact": {
       "title": "Ainda precisa de ajuda?",
-      "description": "Fale com a equipe ou veja o status do sistema em tempo real.",
-      "email": "Suporte por e-mail",
-      "status": "Status do sistema",
-      "docs": "Documentação",
-      "telegram": "Telegram",
-      "x": "X"
-    },
-    "items": [
-      {
-        "q": "Como começo a jogar?",
-        "a": "Conecte uma carteira no menu superior direito, confirme que está em uma rede compatível e escolha um jogo. Os prêmios vão direto para sua carteira — sem cadastro, sem conta de depósito, sem custódia."
-      },
-      {
-        "q": "Como consigo fundos de teste na Base Sepolia?",
-        "a": "A Base Sepolia é uma testnet. Pegue ETH de teste grátis em um faucet da Base Sepolia para o gas e depois use um faucet de USDC de teste para o saldo de jogo. Fundos de testnet não têm valor real."
-      },
-      {
-        "q": "O que é o bankroll / Bank?",
-        "a": "O Bank é o cofre on-chain que cobre cada pagamento. Antes de uma aposta ser aceita, o pagamento máximo dela é reservado ali; você pode conferir saldos e reservas na página Pools. Todo prêmio sai dele."
-      },
-      {
-        "q": "O que é a vantagem da casa?",
-        "a": "A vantagem da casa é a margem nos pagamentos dos jogos. No modelo atual v1.6, os LPs retêm 50% da vantagem teórica calculada sobre o volume efetivamente utilizado; taxas do protocolo e recompensas de indicação dividem a outra metade. Isso não garante retorno aos LPs. A taxa aplicável de cada jogo aparece em Info do jogo."
-      },
-      {
-        "q": "Por que minha aposta está pendente?",
-        "a": "As apostas são liquidadas com Chainlink VRF para aleatoriedade comprovadamente justa. Depois de apostar, o contrato solicita um número aleatório; quando ele chega, a rodada liquida automaticamente. Costuma levar alguns segundos."
-      },
-      {
-        "q": "E se o número aleatório nunca chegar?",
-        "a": "Depois do prazo de reembolso, você mesmo pode recuperar sua aposta; o botão de reembolso aparece no painel de status da rodada. A taxa de aleatoriedade não é reembolsada. Em casos raros, como um congelamento pelo emissor do USDC, um pagamento pode atrasar; veja os Termos."
-      },
-      {
-        "q": "Como verifico se uma aposta foi justa?",
-        "a": "Cada rodada liquidada expõe o ID da aposta, o ID da solicitação VRF, o hash aleatório e a transação de liquidação. Use \"Copiar comprovante de imparcialidade\" na tela de resultado para exportar um recibo JSON que qualquer um pode verificar on-chain."
-      },
-      {
-        "q": "Quais taxas eu pago?",
-        "a": "Duas coisas: a vantagem da casa do jogo, descontada de um prêmio e já refletida nos pagamentos exibidos, e uma taxa do Chainlink VRF em ETH pelo número aleatório. A sala mostra o máximo que sua carteira vai anexar; o ETH excedente é devolvido ou fica como crédito para resgate posterior. O gas da rede é cobrado à parte."
-      },
-      {
-        "q": "Quais carteiras são compatíveis?",
-        "a": "MetaMask, Coinbase Wallet, Trust, Rainbow, OKX e qualquer carteira compatível com WalletConnect. No desktop use uma extensão de navegador; no celular, abra o site no navegador interno da sua carteira ou escaneie o QR do WalletConnect."
-      },
-      {
-        "q": "Isto é custodial? Vocês guardam meus fundos?",
-        "a": "O ArbiGameFi nunca guarda seus fundos em uma conta controlada por nós. Enquanto uma aposta está aberta, o valor fica no contrato público Bank até ser liquidado, e os prêmios vão direto para sua carteira."
-      },
-      {
-        "q": "Como mantenho o controle do meu jogo?",
-        "a": "Abra Jogo Responsável no rodapé para definir um lembrete de sessão ou se autoexcluir por um período fixo. Os dois ficam salvos apenas neste navegador: a autoexclusão não vale para outros navegadores, dispositivos ou apps. Você precisa ter a idade legal na sua jurisdição para jogar."
-      }
-    ]
+      "lede": "Pergunte no Telegram ou no X. Se for sobre uma aposta, inclua o link do recibo.",
+      "telegram": "Perguntar no Telegram",
+      "x": "Perguntar no X",
+      "safety": "Estas são nossas únicas contas oficiais. Ninguém da ArbiGameFi vai pedir sua frase de recuperação ou chave privada."
+    }
   },
   "metadata": {
     "siteTitle": "ArbiGameFi",
@@ -265,6 +293,14 @@
       "ops": {
         "title": "Operações",
         "description": "Monitore a prova de release, a saúde do keeper, o estado do indexador e os recibos operacionais."
+      },
+      "support": {
+        "title": "Ajuda",
+        "description": "Como começar, quanto custa uma aposta, o que fazer quando uma trava e como conferir um resultado."
+      },
+      "status": {
+        "title": "Status do sistema",
+        "description": "Se a liquidação e os registros de apostas estão funcionando, cada contrato que o site usa e as mudanças de regras à espera."
       }
     }
   },
@@ -322,7 +358,7 @@
       },
       "status": {
         "title": "Status do sistema",
-        "detail": "Se a liquidação, a aleatoriedade e o índice de apostas estão funcionando agora.",
+        "detail": "Se a liquidação e os registros de apostas estão funcionando agora.",
         "action": "Abrir a página de status"
       }
     },
@@ -421,20 +457,19 @@
     },
     "pages": {
       "terms": {
-        "eyebrow": "Jurídico",
         "title": "Termos de Serviço",
         "description": "Estes termos regem o acesso ao frontend da ArbiGameFi e resumem as regras on-chain que se aplicam a apostas e a depósitos nos pools. Os contratos aplicam essas regras; quando esta página e um contrato divergirem, prevalece o contrato.",
         "highlights": {
           "0": "O frontend é uma interface para sistemas públicos on-chain; os contratos decidem cada aposta e cada saque.",
           "1": "Toda mudança em pools, jogos e parâmetros espera pelo menos 72 horas em um timelock de governança público e pode ser cancelada durante a espera.",
           "2": "Uma pausa só impede novas apostas e novos depósitos. Liquidação, reembolsos, resgates e saques continuam.",
-          "3": "Uma aposta cujo resultado chega mas não pode ser liquidada pode ser anulada: o valor apostado é devolvido, a taxa de VRF não.",
+          "3": "Uma aposta cujo resultado chega mas não pode ser liquidada pode ser anulada: o valor apostado é devolvido, a taxa de aleatoriedade não.",
           "4": "O usuário continua responsável pela custódia da carteira, pela revisão das transações, pelo gas e pela conformidade local."
         },
         "sections": {
           "0": {
             "title": "Uso do frontend",
-            "body": "O frontend da ArbiGameFi oferece acesso nativo por carteira a salas de jogo on-chain e a páginas de pools. Acessar o frontend não dispensa revisar o conteúdo da transação, as taxas cotadas, as condições da rede e os contratos chamados antes de assinar."
+            "body": "O frontend da ArbiGameFi oferece acesso nativo por carteira a jogos on-chain e ao pool da casa. Acessar o frontend não dispensa revisar o conteúdo da transação, as taxas cotadas, as condições da rede e os contratos chamados antes de assinar."
           },
           "1": {
             "title": "Carteiras e execução",
@@ -446,7 +481,7 @@
           },
           "3": {
             "title": "Resultados, reembolsos e anulações",
-            "body": "Cada aposta solicita um valor aleatório ao Chainlink VRF e normalmente é liquidada na transação que o entrega. Se nenhum valor aleatório chegar até o prazo de reembolso da aposta (uma hora por padrão, nunca mais de um dia), qualquer pessoa pode reembolsá-la. Depois que um valor aleatório chega, ele nunca é sorteado de novo: a aposta é liquidada com ele, e qualquer pessoa pode repetir uma liquidação que falhou. Se a liquidação continuar falhando, qualquer pessoa pode anular a aposta 24 horas após o pedido, quando uma janela de anulação a cobre, ou 7 dias após o pedido sem janela. A anulação primeiro tenta liquidar a aposta mais uma vez; só se isso falhar o valor apostado é devolvido como saldo a resgatar. A taxa de VRF não é reembolsada, e uma aposta anulada não paga prêmio, mesmo que seu resultado fosse vencedor."
+            "body": "Cada aposta solicita um valor aleatório ao Chainlink VRF e normalmente é liquidada na transação que o entrega. Se nenhum valor aleatório chegar até o prazo de reembolso da aposta (uma hora por padrão, nunca mais de um dia), qualquer pessoa pode reembolsá-la. Depois que um valor aleatório chega, ele nunca é sorteado de novo: a aposta é liquidada com ele, e qualquer pessoa pode repetir uma liquidação que falhou. Se a liquidação continuar falhando, qualquer pessoa pode anular a aposta 24 horas após o pedido, quando uma janela de anulação a cobre, ou 7 dias após o pedido sem janela. A anulação primeiro tenta liquidar a aposta mais uma vez; só se isso falhar o valor apostado é devolvido como saldo a resgatar. A taxa de aleatoriedade não é reembolsada, e uma aposta anulada não paga prêmio, mesmo que seu resultado fosse vencedor."
           },
           "4": {
             "title": "Quem decide sobre anulações",
@@ -465,8 +500,8 @@
             "body": "Cada depósito cria seu próprio NFT com bloqueio de saque de 24 horas. Um pool pode receber depósitos antes de as apostas começarem: as apostas só começam depois que uma ativação separada espera 72 horas no timelock. Passado o bloqueio, o dono do NFT pode sacar até o capital livre do pool. O capital de LP é a contraparte de cada aposta, e depósitos anteriores e posteriores podem compartilhar resultados; o aviso de risco explica como."
           },
           "8": {
-            "title": "Risco de protocolo e das salas",
-            "body": "As salas ao vivo dependem de contratos inteligentes, provedores de aleatoriedade ou de oráculos, indexadores, infraestrutura de RPC e provedores de carteira de terceiros. A disponibilidade do serviço e a visibilidade dos resultados podem ser afetadas por qualquer uma dessas camadas."
+            "title": "Risco de protocolo e dos jogos",
+            "body": "Os jogos dependem de contratos inteligentes, provedores de aleatoriedade ou de oráculos, indexadores, infraestrutura de RPC e provedores de carteira de terceiros. A disponibilidade do serviço e a visibilidade dos resultados podem ser afetadas por qualquer uma dessas camadas."
           },
           "9": {
             "title": "Disponibilidade não universal",
@@ -475,7 +510,6 @@
         }
       },
       "privacy": {
-        "eyebrow": "Jurídico",
         "title": "Política de Privacidade",
         "description": "A ArbiGameFi é construída em torno da execução em blockchain pública. Esta política explica os dados limitados que o frontend pode tratar além dos dados de carteira e de transações já visíveis on-chain.",
         "highlights": {
@@ -486,11 +520,11 @@
         "sections": {
           "0": {
             "title": "Dados públicos da blockchain",
-            "body": "Endereços de carteira, hashes de transação, estados de apostas, resultados de liquidação e atividade dos pools podem aparecer nos feeds públicos das salas porque já são visíveis on-chain."
+            "body": "Endereços de carteira, hashes de transação, estados de apostas, resultados de liquidação e atividade dos pools podem aparecer nas listas públicas de apostas porque já são visíveis on-chain."
           },
           "1": {
             "title": "Análises do frontend",
-            "body": "O frontend pode coletar análises de produto, métricas de desempenho e sinais de engajamento para melhorar o layout das salas, a integração de novos usuários, a visibilidade operacional e a qualidade dos lançamentos."
+            "body": "O frontend pode coletar análises de produto, métricas de desempenho e sinais de engajamento para melhorar o layout das páginas, a integração de novos usuários, a visibilidade operacional e a qualidade dos lançamentos."
           },
           "2": {
             "title": "Serviços de terceiros",
@@ -503,7 +537,6 @@
         }
       },
       "disclaimer": {
-        "eyebrow": "Riscos",
         "title": "Aviso de Risco",
         "description": "A ArbiGameFi oferece interfaces para jogos on-chain e depósitos em pools. Interagir com esses sistemas envolve riscos financeiros, jurídicos e técnicos. Esta página lista os riscos que o protocolo mantém por projeto.",
         "highlights": {
@@ -515,7 +548,7 @@
         "sections": {
           "0": {
             "title": "Risco de protocolo",
-            "body": "Falhas em contratos inteligentes, interrupções de oráculos, atraso de finalidade, defasagem de indexadores, falhas de clientes de carteira ou congestionamento da rede podem afetar a experiência do usuário ou a visibilidade temporária das salas."
+            "body": "Falhas em contratos inteligentes, interrupções de oráculos, atraso de finalidade, defasagem de indexadores, falhas de clientes de carteira ou congestionamento da rede podem afetar a experiência do usuário ou temporariamente o que o site mostra."
           },
           "1": {
             "title": "Liquidez e saques",
@@ -527,7 +560,7 @@
           },
           "3": {
             "title": "Saídas durante um incidente",
-            "body": "Em um incidente, os saques seguem a ordem de chegada: um LP que sai cedo pode sacar tudo enquanto houver capital livre, e os depósitos restantes carregam todas as apostas em aberto. Uma pausa impede novas apostas e depósitos, mas nunca saques ou resgates de XP, então também não pode conter um defeito nesses caminhos. O timelock de 72 horas só permite que os LPs saiam antes de uma mudança entrar em vigor se o pool for desativado cedo o bastante e nenhum resultado estiver pendente; com apostas em andamento, um depósito grande pode não sair por inteiro."
+            "body": "Em um incidente, os saques seguem a ordem de chegada: um LP que sai cedo pode sacar tudo enquanto houver capital livre, e os depósitos restantes carregam todas as apostas em aberto. Uma pausa impede novas apostas e depósitos, mas nunca saques ou resgates de recompensas, então também não pode conter um defeito nesses caminhos. O timelock de 72 horas só permite que os LPs saiam antes de uma mudança entrar em vigor se o pool for desativado cedo o bastante e nenhum resultado estiver pendente; com apostas em andamento, um depósito grande pode não sair por inteiro."
           },
           "4": {
             "title": "Governança e guardião",
@@ -535,7 +568,7 @@
           },
           "5": {
             "title": "Anulações",
-            "body": "Uma anulação devolve apenas o valor apostado: a taxa de VRF não é reembolsada, e uma aposta que seria vencedora não paga prêmio. Quem abre uma janela de anulação escolhe o momento, depois que os valores aleatórios já são públicos, e enquanto a falha durar a ordem de execução decide quais apostas são anuladas primeiro."
+            "body": "Uma anulação devolve apenas o valor apostado: a taxa de aleatoriedade não é reembolsada, e uma aposta que seria vencedora não paga prêmio. Quem abre uma janela de anulação escolhe o momento, depois que os valores aleatórios já são públicos, e enquanto a falha durar a ordem de execução decide quais apostas são anuladas primeiro."
           },
           "6": {
             "title": "Capacidade do pool",
@@ -543,7 +576,7 @@
           },
           "7": {
             "title": "Risco de resultado e liquidação",
-            "body": "As salas de cassino dependem do Chainlink VRF. A liquidação pode atrasar quando o provedor de aleatoriedade fica para trás ou a rede atrasa as transações; uma aposta cujo valor aleatório nunca chega é reembolsada após o prazo."
+            "body": "Os jogos dependem do Chainlink VRF. A liquidação pode atrasar quando o provedor de aleatoriedade fica para trás ou a rede atrasa as transações; uma aposta cujo valor aleatório nunca chega é reembolsada após o prazo."
           },
           "8": {
             "title": "Emissor do ativo",
@@ -551,7 +584,7 @@
           },
           "9": {
             "title": "Jurisdição e conformidade",
-            "body": "Cada usuário deve verificar por conta própria se o uso do frontend, a participação nas salas ou a atividade de LP são permitidos na sua jurisdição. Os contratos não exigem permissão: nem nas apostas nem nos depósitos de LP eles verificam onde o usuário está ou quem ele é. As restrições por país valem apenas para este frontend. A confirmação de entrada, a autoexclusão e os lembretes ficam salvos no navegador em que foram feitos e só valem nele. Nada disso se aplica a quem interage diretamente com os contratos."
+            "body": "Cada usuário deve verificar por conta própria se o uso do frontend, a participação nos jogos ou a atividade de LP são permitidos na sua jurisdição. Os contratos não exigem permissão: nem nas apostas nem nos depósitos de LP eles verificam onde o usuário está ou quem ele é. As restrições por país valem apenas para este frontend. A confirmação de entrada, a autoexclusão e os lembretes ficam salvos no navegador em que foram feitos e só valem nele. Nada disso se aplica a quem interage diretamente com os contratos."
           }
         }
       }
@@ -2042,50 +2075,65 @@
       }
     }
   },
-  "statusPage": {
-    "metadata": {
-      "title": "Status do sistema | ArbiGameFi",
-      "description": "Verificações por cadeia para release ativo, keeper e índice durável de apostas."
-    },
-    "eyebrow": "Status ArbiGameFi",
+  "status": {
     "title": "Status do sistema",
-    "description": "Verificações por cadeia para metadados de release, finalização do keeper do cassino e índice durável de apostas.",
-    "selectedJson": "JSON selecionado",
-    "json": "JSON",
-    "chainNav": "Status da cadeia",
-    "development": {
-      "title": "Diagnóstico de desenvolvimento.",
-      "body": "As verificações de keeper e bet-index refletem processos locais e arquivos de saúde por cadeia. Um keeper local parado aparece como degradado nessa cadeia; isso não é uma indisponibilidade de produção."
+    "lede": "Apostas e saldos ficam em contratos públicos. Estas verificações cobrem os serviços que este site mantém em volta deles.",
+    "verdict": {
+      "loading": "Verificando o sistema…",
+      "ok": "Tudo o que é verificado na {chain} está funcionando.",
+      "degraded": "Algo na {chain} não está funcionando como deveria. Os detalhes estão abaixo.",
+      "unreadable": "Não foi possível fazer a verificação. Apostas e saldos estão na blockchain de qualquer forma. Tente de novo em um minuto."
     },
     "state": {
-      "operational": "Operacional",
-      "degraded": "Degradado"
+      "ok": "Funcionando",
+      "degraded": "Problema",
+      "loading": "Verificando",
+      "unknown": "Desconhecido"
     },
-    "unknown": "Desconhecido",
-    "unavailable": "Indisponível",
-    "yes": "Sim",
-    "no": "Não",
-    "summary": {
-      "generated": "Gerado",
-      "keeperAge": "Idade do keeper",
-      "indexSource": "Fonte do índice"
+    "slip": {
+      "label": "Última verificação de status",
+      "checked": "Verificado em {time} UTC",
+      "notChecked": "Ainda não verificado",
+      "refresh": "Verificar de novo"
     },
-    "cards": {
-      "release": "Release",
-      "keeper": "Keeper",
-      "betIndex": "Índice de apostas"
+    "checks": {
+      "title": "O que é verificado",
+      "data": "Ver os dados brutos",
+      "keeper": {
+        "title": "Liquidação das apostas",
+        "about": "Uma aposta é liquidada quando seu número aleatório chega. Um serviço chamado keeper conclui as que não foram.",
+        "ok": "Uma aposta é liquidada quando seu número aleatório chega. O keeper, que conclui as que não foram, deu sinal {age}.",
+        "degraded": "O keeper, serviço que conclui apostas que não se liquidaram sozinhas, não está dando sinal. A maioria das apostas não precisa dele. Se a sua travou, abra a página dela: ali você pode liquidar ou reembolsar a aposta assim que for permitido."
+      },
+      "betIndex": {
+        "title": "Registros de apostas",
+        "about": "Este site lê suas listas de apostas e seus recibos de uma cópia da blockchain.",
+        "ok": "Este site lê suas listas de apostas e seus recibos de uma cópia da blockchain. Essa cópia está legível.",
+        "degraded": "Listas de apostas e recibos podem estar faltando ou atrasados. As apostas em si estão na blockchain, e nada nelas mudou."
+      },
+      "release": {
+        "title": "Lista de contratos",
+        "about": "O site usa uma lista fixa de contratos em cada rede.",
+        "ok": "O site usa os contratos listados abaixo.",
+        "degraded": "A lista de contratos do site não passou na verificação, então nada pode ser assinado aqui."
+      }
     },
-    "rows": {
-      "name": "Nome",
-      "warnings": "Avisos",
-      "role": "Função",
-      "status": "Status",
-      "snapshotAge": "Idade do snapshot",
-      "queueDepth": "Fila",
-      "source": "Fonte",
-      "rowsSampled": "Linhas amostradas",
-      "durableRequired": "Durável exigido",
-      "durableConfigured": "Durável configurado"
+    "contracts": {
+      "title": "Contratos",
+      "lede": "Cada endereço abre seu registro público no explorador de blocos.",
+      "digest": "Digest da versão",
+      "roles": {
+        "bank": "Guarda apostas em {symbol} e paga prêmios",
+        "vault": "Guarda depósitos de liquidez em {symbol}",
+        "gameHub": "Recebe apostas e executa os jogos",
+        "settlementRouter": "Autoriza cada liquidação",
+        "vrfHub": "Pede números aleatórios à Chainlink",
+        "poolRegistry": "Lista os pools da casa",
+        "refRegistry": "Registra quem indicou quem",
+        "refEngine": "Calcula as recompensas de indicação",
+        "governanceTimelock": "Segura mudanças de regras por pelo menos 72 horas",
+        "game": "Regras de {game}"
+      }
     }
   },
   "governance": {

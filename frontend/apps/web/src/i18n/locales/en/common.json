@@ -154,6 +154,14 @@
       "ops": {
         "title": "Ops",
         "description": "Monitor release proof, keeper health, indexer state, and operational receipts."
+      },
+      "support": {
+        "title": "Help",
+        "description": "How to start, what a bet costs, what to do when one is stuck, and how to check a result."
+      },
+      "status": {
+        "title": "System status",
+        "description": "Whether settlement and bet records are working, every contract the site uses, and the rule changes waiting to take effect."
       }
     }
   },
@@ -1801,7 +1809,7 @@
       },
       "status": {
         "title": "System status",
-        "detail": "Whether settlement, randomness and the bet index are working right now.",
+        "detail": "Whether settlement and bet records are working right now.",
         "action": "Open the status page"
       }
     },
@@ -1900,20 +1908,19 @@
     },
     "pages": {
       "terms": {
-        "eyebrow": "Legal",
         "title": "Terms of Service",
         "description": "These terms govern access to the ArbiGameFi frontend and summarize the on-chain rules that apply to bets and pool deposits. The contracts enforce these rules; where this page and a contract differ, the contract decides.",
         "highlights": {
           "0": "The frontend is an interface for public on-chain systems; the contracts decide every bet and withdrawal.",
           "1": "Every change to pools, games and parameters waits at least 72 hours in a public governance timelock and can be cancelled while it waits.",
           "2": "A pause stops new bets and new deposits only. Settlement, refunds, claims and withdrawals continue.",
-          "3": "A bet whose result arrives but cannot be settled can be voided: the stake is returned, the VRF fee is not.",
+          "3": "A bet whose result arrives but cannot be settled can be voided: the stake is returned, the randomness fee is not.",
           "4": "Users remain responsible for wallet custody, transaction review, gas, and local compliance."
         },
         "sections": {
           "0": {
             "title": "Use of the frontend",
-            "body": "The ArbiGameFi frontend presents wallet-native access to on-chain game rooms and bankroll surfaces. Access to the frontend does not remove the need to review transaction contents, quoted fees, network conditions, or the contracts being called before signing."
+            "body": "The ArbiGameFi frontend presents wallet-native access to on-chain games and the house pool. Access to the frontend does not remove the need to review transaction contents, quoted fees, network conditions, or the contracts being called before signing."
           },
           "1": {
             "title": "Wallets and execution",
@@ -1925,7 +1932,7 @@
           },
           "3": {
             "title": "Results, refunds and voids",
-            "body": "Each bet requests one random value from Chainlink VRF and normally settles in the transaction that delivers it. If no random value arrives by the bet's refund deadline (one hour by default, never more than one day), anyone can refund the bet. Once a random value has arrived it is never drawn again: the bet settles with it, and anyone can retry a settlement that failed. If settlement keeps failing, anyone can void the bet 24 hours after its request when a void window covers it, or 7 days after its request without one. A void first tries to settle the bet once more; only if that fails is the stake returned as a claimable balance. The VRF fee is not refunded, and a voided bet pays no winnings, even when its result would have won."
+            "body": "Each bet requests one random value from Chainlink VRF and normally settles in the transaction that delivers it. If no random value arrives by the bet's refund deadline (one hour by default, never more than one day), anyone can refund the bet. Once a random value has arrived it is never drawn again: the bet settles with it, and anyone can retry a settlement that failed. If settlement keeps failing, anyone can void the bet 24 hours after its request when a void window covers it, or 7 days after its request without one. A void first tries to settle the bet once more; only if that fails is the stake returned as a claimable balance. The randomness fee is not refunded, and a voided bet pays no winnings, even when its result would have won."
           },
           "4": {
             "title": "Who decides about voids",
@@ -1944,8 +1951,8 @@
             "body": "Each deposit creates its own NFT with a 24-hour withdrawal lock. A pool can take deposits before betting starts: betting begins only after a separate activation has waited 72 hours in the timelock. Once the lock has passed, the NFT's owner can withdraw up to the pool's free capital. LP capital takes the other side of every bet, and earlier and later deposits can share results; the risk disclaimer explains how."
           },
           "8": {
-            "title": "Protocol and room risk",
-            "body": "Live rooms depend on smart contracts, randomness or oracle providers, indexers, RPC infrastructure, and third-party wallet providers. Service availability and outcome visibility may be affected by any of these layers."
+            "title": "Protocol and game risk",
+            "body": "Games depend on smart contracts, randomness or oracle providers, indexers, RPC infrastructure, and third-party wallet providers. Service availability and outcome visibility may be affected by any of these layers."
           },
           "9": {
             "title": "No universal availability",
@@ -1954,7 +1961,6 @@
         }
       },
       "privacy": {
-        "eyebrow": "Legal",
         "title": "Privacy Policy",
         "description": "ArbiGameFi is built around public-chain execution. This policy explains the limited data the frontend may process in addition to wallet and transaction data already visible on-chain.",
         "highlights": {
@@ -1965,11 +1971,11 @@
         "sections": {
           "0": {
             "title": "Public blockchain data",
-            "body": "Wallet addresses, transaction hashes, bet states, settlement outcomes, and bankroll activity may be rendered in public room feeds because they are already visible on-chain."
+            "body": "Wallet addresses, transaction hashes, bet states, settlement outcomes, and house pool activity may be shown in public lists of bets because they are already visible on-chain."
           },
           "1": {
             "title": "Frontend analytics",
-            "body": "The frontend may collect product analytics, performance metrics, and engagement signals to improve room layouts, onboarding, operational visibility, and release quality."
+            "body": "The frontend may collect product analytics, performance metrics, and engagement signals to improve page layouts, onboarding, operational visibility, and release quality."
           },
           "2": {
             "title": "Third-party services",
@@ -1982,7 +1988,6 @@
         }
       },
       "disclaimer": {
-        "eyebrow": "Risk notice",
         "title": "Risk Disclaimer",
         "description": "ArbiGameFi presents interfaces for on-chain gaming and pool deposits. Interacting with these systems involves financial, legal and technical risks. This page lists the risks the protocol keeps by design.",
         "highlights": {
@@ -1994,7 +1999,7 @@
         "sections": {
           "0": {
             "title": "Protocol risk",
-            "body": "Smart contract bugs, oracle disruptions, delayed finality, indexer lag, wallet client failures, or network congestion can affect the user experience or temporarily affect room visibility."
+            "body": "Smart contract bugs, oracle disruptions, delayed finality, indexer lag, wallet client failures, or network congestion can affect the user experience or temporarily affect what the site shows."
           },
           "1": {
             "title": "Liquidity and withdrawals",
@@ -2006,7 +2011,7 @@
           },
           "3": {
             "title": "Exits during an incident",
-            "body": "In an incident, withdrawals are first come, first served: an early LP can withdraw in full while free capital lasts, and the remaining deposits carry every open bet. A pause stops new bets and deposits but never withdrawals or XP claims, so it cannot stop a defect in those paths either. The 72-hour timelock lets LPs leave before a change takes effect only if the pool is deactivated early enough and no result is waiting; while bets keep running, a large deposit may not exit in full."
+            "body": "In an incident, withdrawals are first come, first served: an early LP can withdraw in full while free capital lasts, and the remaining deposits carry every open bet. A pause stops new bets and deposits but never withdrawals or reward claims, so it cannot stop a defect in those paths either. The 72-hour timelock lets LPs leave before a change takes effect only if the pool is deactivated early enough and no result is waiting; while bets keep running, a large deposit may not exit in full."
           },
           "4": {
             "title": "Governance and the guardian",
@@ -2014,7 +2019,7 @@
           },
           "5": {
             "title": "Voids",
-            "body": "A void returns only the stake: the VRF fee is not refunded, and a bet that would have won pays no winnings. Whoever opens a void window chooses when, after the random values are public, and while a failure lasts the order of execution decides which bets are voided first."
+            "body": "A void returns only the stake: the randomness fee is not refunded, and a bet that would have won pays no winnings. Whoever opens a void window chooses when, after the random values are public, and while a failure lasts the order of execution decides which bets are voided first."
           },
           "6": {
             "title": "Pool capacity",
@@ -2022,7 +2027,7 @@
           },
           "7": {
             "title": "Outcome and settlement risk",
-            "body": "Casino rooms depend on Chainlink VRF. Settlement may be delayed when the randomness provider lags or the network delays transactions; a bet whose random value never arrives is refunded after its deadline."
+            "body": "Games depend on Chainlink VRF. Settlement may be delayed when the randomness provider lags or the network delays transactions; a bet whose random value never arrives is refunded after its deadline."
           },
           "8": {
             "title": "Asset issuer",
@@ -2030,7 +2035,7 @@
           },
           "9": {
             "title": "Jurisdiction and compliance",
-            "body": "Users must determine for themselves whether use of the frontend, room participation, or LP activity is lawful in their jurisdiction. The contracts are permissionless: for bets and for LP deposits alike, they do not check where a user is or who they are. Country restrictions apply only to this frontend. The entry confirmation, self-exclusion and reminders are stored in the browser where they were made and apply only there. None of them covers anyone who interacts with the contracts directly."
+            "body": "Users must determine for themselves whether use of the frontend, playing, or LP activity is lawful in their jurisdiction. The contracts are permissionless: for bets and for LP deposits alike, they do not check where a user is or who they are. Country restrictions apply only to this frontend. The entry confirmation, self-exclusion and reminders are stored in the browser where they were made and apply only there. None of them covers anyone who interacts with the contracts directly."
           }
         }
       }
@@ -2220,116 +2225,154 @@
     "casino": "Browse games"
   },
   "support": {
-    "faq": {
-      "eyebrow": "Help center",
-      "title": "Help & FAQ",
-      "description": "Everything you need to start playing, verify a result, and stay in control.",
-      "items": {
-        "0": {
-          "question": "Why is my bet still waiting?"
-        }
+    "title": "Help",
+    "lede": "Answers about playing, getting paid and checking a result. If yours is not here, ask us.",
+    "onPage": "On this page",
+    "groups": {
+      "play": "Before you play",
+      "bet": "Your bets",
+      "money": "Money and rules",
+      "control": "Staying in control"
+    },
+    "items": {
+      "start": {
+        "q": "How do I start playing?",
+        "a": "Connect a wallet, pick a game and set your stake. You need {symbol} on {chain} for the stake and a little ETH for the randomness fee and gas. There is no sign-up: a win is paid straight to your wallet.",
+        "closed": "Betting isn’t open here yet. Until it opens, you can read each game’s rules and odds, or play with test USDC on Base Sepolia."
+      },
+      "funds": {
+        "q": "How do I get test funds on {chain}?",
+        "a": "Take free test {symbol} from one faucet for your stakes, and test ETH from the other for the randomness fee and gas. Test funds have no value."
+      },
+      "wallets": {
+        "q": "Which wallets work?",
+        "a": "MetaMask, Coinbase Wallet, Trust, Rainbow, OKX and any wallet that supports WalletConnect. On a computer, use the wallet’s browser extension or scan the WalletConnect code. On a phone, open this site in your wallet’s own browser."
+      },
+      "fees": {
+        "q": "What does a bet cost?",
+        "a": "Besides your stake, you pay a randomness fee, which pays Chainlink for the random number, and network gas. Both are in ETH. The slip shows the most the randomness fee can be; what isn’t used comes back to your wallet, or waits on your claims page if the wallet can’t take it. The house edge is taken from a win and is already counted in the payout you see."
+      },
+      "waiting": {
+        "q": "Why is my bet still waiting?",
+        "a": "Every bet waits for a random number from Chainlink, usually for a few seconds, and settles when it arrives. You can close the page; the bet settles without it."
+      },
+      "late": {
+        "q": "What if the random number never arrives?",
+        "a": "Once the refund time shown with your bet has passed, you can refund the stake yourself from the bet’s page. The randomness fee is not refunded. In rare cases, such as a freeze by the USDC issuer, a payment can take longer; the Terms explain when."
+      },
+      "another": {
+        "q": "Why can’t I place another bet?",
+        "a": "A wallet can have two open bets at a time, and one house pool can hold 128 in all. Try again when one settles. The slip tells you when the house pool can’t cover the largest win of your bet."
+      },
+      "verify": {
+        "q": "How do I check that a result was fair?",
+        "a": "Open the bet’s receipt. It shows the random number’s request and hash, and links to the transaction that settled the bet, so anyone can check it on the block explorer. Nobody, including us, can choose or redraw a result."
+      },
+      "find": {
+        "q": "Where are my bets and what I am owed?",
+        "a": "Connect your wallet and open its menu. Bets lists every bet with its receipt. Claims shows the returned stakes, rewards and randomness fee refunds you can collect."
+      },
+      "custody": {
+        "q": "Do you hold my money?",
+        "a": "No. Your wallet stays yours, and no account of ours holds your funds. While a bet is open, its stake is in the public house pool contract, and a win is paid from there to your wallet."
+      },
+      "pool": {
+        "q": "What pays the winners?",
+        "a": "The house pool: {symbol} that liquidity providers deposit into public contracts. Before a bet is accepted, its largest possible win is set aside there."
+      },
+      "edge": {
+        "q": "What is the house edge?",
+        "a": "The share of a win the house keeps. It is already counted in every payout shown, and each winning receipt lists it. Over many bets it means players as a whole get back less than they stake."
+      },
+      "changes": {
+        "q": "Can the rules change?",
+        "a": "Yes. A change waits at least 72 hours in public before it takes effect, and a bet already placed keeps the rules it was placed with. New bets can be paused, or a game closed, at once; open bets still finish."
+      },
+      "limits": {
+        "q": "How do I set a reminder or take a break?",
+        "a": "Set a reminder of how long you have been playing, or exclude yourself for up to 180 days. Both are saved in this browser only, so they do not apply on another device. You must be at least 18, and of legal age where you live."
       }
+    },
+    "links": {
+      "games": "See the games",
+      "testnet": "Play on Base Sepolia",
+      "faucetUsdc": "Get test USDC",
+      "faucetEth": "Get test ETH",
+      "status": "Check system status",
+      "terms": "Read the Terms",
+      "bets": "Your bets",
+      "claims": "Your claims",
+      "liquidity": "How liquidity works",
+      "changes": "See scheduled changes",
+      "limits": "Responsible gambling"
     },
     "contact": {
       "title": "Still need help?",
-      "description": "Reach the team or check live system status.",
-      "email": "Email support",
-      "status": "System status",
-      "docs": "Docs",
-      "telegram": "Telegram",
-      "x": "X"
-    },
-    "items": [
-      {
-        "q": "How do I start playing?",
-        "a": "Connect a wallet from the top-right menu, make sure you're on a supported network, and pick a game. Wins pay straight to your wallet — there's no signup, deposit account, or custody."
-      },
-      {
-        "q": "How do I get test funds on Base Sepolia?",
-        "a": "Base Sepolia is a testnet. Get free test ETH from a Base Sepolia faucet for gas, then use a test USDC faucet for the play balance. Testnet funds have no real value."
-      },
-      {
-        "q": "What is the bankroll / Bank?",
-        "a": "The Bank is the on-chain vault that backs every payout. Before a bet is accepted, its maximum payout is reserved there, and you can inspect balances and reserves on the Pools page. Every win is paid from it."
-      },
-      {
-        "q": "What is house edge?",
-        "a": "House edge is the margin built into game payouts. In the current v1.6 design, LPs retain 50% of theoretical house edge calculated from used turnover; protocol fees and referral rewards share the other half. This is not a guaranteed LP return. Each game shows its applicable rate in Game Info."
-      },
-      {
-        "q": "Why is my bet pending?",
-        "a": "Bets settle using Chainlink VRF for provably fair randomness. After you place a bet, the contract requests a random number; once it arrives the round settles automatically. This usually takes a few seconds."
-      },
-      {
-        "q": "What if the random number never arrives?",
-        "a": "After the refund deadline you can take your stake back yourself; the refund button appears in the round status panel. The randomness fee is not refunded. In rare cases, such as a USDC issuer freeze, a payment can be delayed; see the Terms."
-      },
-      {
-        "q": "How do I verify a bet was fair?",
-        "a": "Every settled round exposes its bet ID, VRF request ID, random hash, and settlement transaction. Use \"Copy proof of fairness\" on the result screen to export a JSON receipt anyone can independently verify on-chain."
-      },
-      {
-        "q": "What fees do I pay?",
-        "a": "Two things: the game's house edge, taken from a win and already reflected in the payouts shown, and a Chainlink VRF fee in ETH for the random number. The room shows the most your wallet will attach; excess ETH is returned or credited for later claim. Network gas is extra."
-      },
-      {
-        "q": "Which wallets are supported?",
-        "a": "MetaMask, Coinbase Wallet, Trust, Rainbow, OKX, and any WalletConnect-compatible wallet. On desktop use a browser extension; on mobile, open the site inside your wallet's in-app browser or scan the WalletConnect QR."
-      },
-      {
-        "q": "Is this custodial? Do you hold my funds?",
-        "a": "ArbiGameFi never holds your funds in an account we control. While a bet is open, its stake sits in the public Bank contract until it settles, and winnings settle directly to your wallet."
-      },
-      {
-        "q": "How do I stay in control of my play?",
-        "a": "Open Responsible Gambling from the footer to set a session reminder or to self-exclude for a fixed period. Both are saved in this browser only: self-exclusion does not apply to other browsers, devices or apps. You must be of legal age in your jurisdiction to play."
-      }
-    ]
+      "lede": "Ask on Telegram or X. If it is about a bet, include the link to its receipt.",
+      "telegram": "Ask on Telegram",
+      "x": "Ask on X",
+      "safety": "These are our only official accounts. Nobody from ArbiGameFi will ever ask for your recovery phrase or private key."
+    }
   },
-  "statusPage": {
-    "metadata": {
-      "title": "System Status | ArbiGameFi",
-      "description": "Per-chain readiness checks for the active release, keeper, and durable bet index."
-    },
-    "eyebrow": "ArbiGameFi Status",
+  "status": {
     "title": "System status",
-    "description": "Per-chain readiness checks for release metadata, casino keeper finalization, and the durable bet index.",
-    "selectedJson": "Selected JSON",
-    "json": "JSON",
-    "chainNav": "Chain status",
-    "development": {
-      "title": "Development diagnostics.",
-      "body": "Keeper and bet-index checks reflect local processes and per-chain health files. A stopped local keeper is shown as degraded for that chain; it is not a production outage."
+    "lede": "Bets and balances are kept by public contracts. These checks cover the services this site runs around them.",
+    "verdict": {
+      "loading": "Checking the system…",
+      "ok": "Everything checked on {chain} is working.",
+      "degraded": "Something on {chain} isn’t working as it should. The details are below.",
+      "unreadable": "The check couldn’t be run. Bets and balances are on chain either way. Try again in a minute."
     },
     "state": {
-      "operational": "Operational",
-      "degraded": "Degraded"
+      "ok": "Working",
+      "degraded": "Problem",
+      "loading": "Checking",
+      "unknown": "Unknown"
     },
-    "unknown": "Unknown",
-    "unavailable": "Unavailable",
-    "yes": "Yes",
-    "no": "No",
-    "summary": {
-      "generated": "Generated",
-      "keeperAge": "Keeper age",
-      "indexSource": "Index source"
+    "slip": {
+      "label": "Latest status check",
+      "checked": "Checked {time} UTC",
+      "notChecked": "Not checked yet",
+      "refresh": "Check again"
     },
-    "cards": {
-      "release": "Release",
-      "keeper": "Keeper",
-      "betIndex": "Bet index"
+    "checks": {
+      "title": "What is checked",
+      "data": "See the raw data",
+      "keeper": {
+        "title": "Settling bets",
+        "about": "A bet settles when its random number arrives. A service called the keeper finishes any that didn’t.",
+        "ok": "A bet settles when its random number arrives. The keeper, which finishes any that didn’t, reported {age}.",
+        "degraded": "The keeper, the service that finishes bets that didn’t settle by themselves, isn’t reporting. Most bets don’t need it. If yours is stuck, open its page: it offers to settle or refund the bet once that is allowed."
+      },
+      "betIndex": {
+        "title": "Bet records",
+        "about": "This site reads its lists of bets and its receipts from a copy of the chain.",
+        "ok": "This site reads its lists of bets and its receipts from a copy of the chain. That copy can be read.",
+        "degraded": "Lists of bets and receipts may be missing or behind. The bets themselves are on chain, and nothing about them has changed."
+      },
+      "release": {
+        "title": "Contract list",
+        "about": "The site uses a fixed list of contracts on each network.",
+        "ok": "The site uses the contracts listed below.",
+        "degraded": "The site’s list of contracts didn’t pass its check, so nothing can be signed here."
+      }
     },
-    "rows": {
-      "name": "Name",
-      "warnings": "Warnings",
-      "role": "Role",
-      "status": "Status",
-      "snapshotAge": "Snapshot age",
-      "queueDepth": "Queue depth",
-      "source": "Source",
-      "rowsSampled": "Rows sampled",
-      "durableRequired": "Durable required",
-      "durableConfigured": "Durable configured"
+    "contracts": {
+      "title": "Contracts",
+      "lede": "Each address opens its public record on the block explorer.",
+      "digest": "Release digest",
+      "roles": {
+        "bank": "Holds {symbol} stakes and pays wins",
+        "vault": "Holds {symbol} liquidity deposits",
+        "gameHub": "Takes bets and runs the games",
+        "settlementRouter": "Authorizes each settlement",
+        "vrfHub": "Asks Chainlink for random numbers",
+        "poolRegistry": "Lists the house pools",
+        "refRegistry": "Records who referred whom",
+        "refEngine": "Works out referral rewards",
+        "governanceTimelock": "Holds rule changes for at least 72 hours",
+        "game": "{game} rules"
+      }
     }
   },
   "governance": {

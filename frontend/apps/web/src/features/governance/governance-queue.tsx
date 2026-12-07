@@ -4,6 +4,7 @@ import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { getExplorerTxUrl } from "../../app-shell/chain-registry";
+import { HEADING } from "../../components/page-styles";
 import { formatLocalDateTime } from "../../i18n/format";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
 import { formatUnits } from "../betting/model/units";
@@ -13,9 +14,10 @@ import { groupOperations, useGovernanceQueue } from "./useGovernance";
 
 /**
  * For liquidity providers: every change waiting in the 72-hour timelock or ready to execute, so one
- * who disagrees can withdraw an unlocked deposit first (ADR-0037 §2, §3). It sits on carbon.
+ * who disagrees can withdraw an unlocked deposit first (ADR-0037 §2, §3). It sits on carbon, under
+ * a section's heading or, with `heading="h2"`, as a section of its own.
  */
-export function GovernanceQueue() {
+export function GovernanceQueue({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {
   const t = useTranslations("governance.queue");
   const locale = useLocale();
   const { release, chainId } = useRelease();
@@ -27,10 +29,15 @@ export function GovernanceQueue() {
 
   return (
     <section aria-labelledby="governance-queue-title" data-testid="governance-queue">
-      <h3 id="governance-queue-title" className="text-lede font-semibold">
+      <Heading
+        id="governance-queue-title"
+        className={Heading === "h2" ? HEADING : "text-lede font-semibold"}
+      >
         {t("title")}
-      </h3>
-      <p className="mt-2 max-w-[46em] text-on-carbon-muted">{t("explainer")}</p>
+      </Heading>
+      <p className={`max-w-[46em] text-on-carbon-muted ${Heading === "h2" ? "mt-4" : "mt-2"}`}>
+        {t("explainer")}
+      </p>
       <div className="mt-6">
         {queue.isPending ? (
           <p role="status" className="text-on-carbon-muted">

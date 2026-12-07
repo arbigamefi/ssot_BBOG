@@ -24,9 +24,16 @@ export function buildPageMetadata(
   options: PageMetadataOptions = {}
 ): Metadata {
   const page = messages.metadata.pages[key];
-  const title = interpolate(page.title, values);
-  const description = interpolate(page.description, values);
+  return toMetadata(
+    { title: interpolate(page.title, values), description: interpolate(page.description, values) },
+    options
+  );
+}
 
+export function toMetadata(
+  { title, description }: { title: string; description: string },
+  options: PageMetadataOptions = {}
+): Metadata {
   const meta: Metadata = { title, description };
 
   if (options.path) {

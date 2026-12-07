@@ -160,66 +160,94 @@
     }
   },
   "support": {
-    "faq": {
-      "eyebrow": "Yardım merkezi",
-      "title": "Yardım ve SSS",
-      "description": "Oynamaya başlamak, bir sonucu doğrulamak ve kontrolü elinizde tutmak için ihtiyacınız olan her şey."
+    "title": "Yardım",
+    "lede": "Oynama, ödeme alma ve sonucu kontrol etme hakkında yanıtlar. Sizinki burada yoksa bize sorun.",
+    "onPage": "Bu sayfada",
+    "groups": {
+      "play": "Oynamadan önce",
+      "bet": "Bahisleriniz",
+      "money": "Para ve kurallar",
+      "control": "Kontrol sizde"
+    },
+    "items": {
+      "start": {
+        "q": "Oynamaya nasıl başlarım?",
+        "a": "Bir cüzdan bağlayın, bir oyun seçin ve bahis tutarınızı girin. Bahis için {chain} ağında {symbol}, rastgelelik ücreti ve gas için biraz ETH gerekir. Kayıt yok: kazanç doğrudan cüzdanınıza ödenir.",
+        "closed": "Burada bahisler henüz açılmadı. Açılana kadar her oyunun kurallarını ve şanslarını okuyabilir veya Base Sepolia’da test USDC ile oynayabilirsiniz."
+      },
+      "funds": {
+        "q": "{chain} ağında test parasını nasıl alırım?",
+        "a": "Bahisler için bir musluktan ücretsiz test {symbol}, rastgelelik ücreti ve gas için diğerinden test ETH alın. Test parasının değeri yoktur."
+      },
+      "wallets": {
+        "q": "Hangi cüzdanlar çalışır?",
+        "a": "MetaMask, Coinbase Wallet, Trust, Rainbow, OKX ve WalletConnect destekleyen her cüzdan. Bilgisayarda cüzdanın tarayıcı eklentisini kullanın veya WalletConnect kodunu tarayın. Telefonda bu siteyi cüzdanınızın kendi tarayıcısında açın."
+      },
+      "fees": {
+        "q": "Bir bahis neye mal olur?",
+        "a": "Bahis tutarınızın yanında, Chainlink’in rastgele sayısı için rastgelelik ücreti ve ağ gas ücreti ödersiniz. İkisi de ETH ile ödenir. Kupon, rastgelelik ücretinin en fazla ne olabileceğini gösterir; kullanılmayanı cüzdanınıza döner, cüzdan alamıyorsa talepler sayfanızda bekler. Casino avantajı kazançtan düşülür ve gördüğünüz ödemeye zaten yansıtılmıştır."
+      },
+      "waiting": {
+        "q": "Bahsim neden hâlâ bekliyor?",
+        "a": "Her bahis Chainlink’ten bir rastgele sayı bekler, genellikle birkaç saniye, ve sayı gelince sonuçlanır. Sayfayı kapatabilirsiniz; bahis yine sonuçlanır."
+      },
+      "late": {
+        "q": "Rastgele sayı hiç gelmezse ne olur?",
+        "a": "Bahsinizle birlikte gösterilen iade zamanı geçince, tutarı bahsin sayfasından kendiniz iade alabilirsiniz. Rastgelelik ücreti iade edilmez. USDC ihraççısının dondurması gibi nadir durumlarda ödeme daha uzun sürebilir; ne zaman olduğunu Koşullar açıklar."
+      },
+      "another": {
+        "q": "Neden bir bahis daha yapamıyorum?",
+        "a": "Bir cüzdanın aynı anda iki açık bahsi olabilir, bir casino havuzu ise toplam 128 bahis tutar. Biri sonuçlanınca yeniden deneyin. Casino havuzu bahsinizin en büyük kazancını karşılayamıyorsa kupon bunu söyler."
+      },
+      "verify": {
+        "q": "Bir sonucun adil olduğunu nasıl kontrol ederim?",
+        "a": "Bahsin fişini açın. Fiş, rastgele sayının isteğini ve hash’ini gösterir ve bahsi sonuçlandıran işleme bağlantı verir; herkes blok gezgininde kontrol edebilir. Biz dahil hiç kimse bir sonucu seçemez veya yeniden çekemez."
+      },
+      "find": {
+        "q": "Bahislerim ve alacaklarım nerede?",
+        "a": "Cüzdanınızı bağlayıp menüsünü açın. Bahisler, her bahsi fişiyle listeler. Talepler, alabileceğiniz geri dönen tutarları, ödülleri ve rastgelelik ücreti iadelerini gösterir."
+      },
+      "custody": {
+        "q": "Paramı siz mi tutuyorsunuz?",
+        "a": "Hayır. Cüzdanınız sizindir ve hiçbir hesabımız paranızı tutmaz. Bahis açıkken tutarı herkese açık casino havuzu sözleşmesindedir; kazanç oradan cüzdanınıza ödenir."
+      },
+      "pool": {
+        "q": "Kazananlara ödeme nereden gelir?",
+        "a": "Casino havuzundan: likidite sağlayıcılarının herkese açık sözleşmelere yatırdığı {symbol}. Bir bahis kabul edilmeden önce, en büyük olası kazancı orada ayrılır."
+      },
+      "edge": {
+        "q": "Casino avantajı nedir?",
+        "a": "Bir kazancın casinoda kalan payı. Gösterilen her ödemeye zaten yansıtılmıştır ve kazanan her fişte yazar. Çok sayıda bahiste oyuncular toplamda yatırdıklarından azını geri alır."
+      },
+      "changes": {
+        "q": "Kurallar değişebilir mi?",
+        "a": "Evet. Bir değişiklik yürürlüğe girmeden önce herkese açık olarak en az 72 saat bekler ve yapılmış bir bahis, yapıldığı andaki kuralları korur. Yeni bahisler hemen duraklatılabilir veya bir oyun hemen kapatılabilir; açık bahisler yine tamamlanır."
+      },
+      "limits": {
+        "q": "Nasıl hatırlatıcı kurar veya ara veririm?",
+        "a": "Ne kadar süredir oynadığınızı söyleyen bir hatırlatıcı kurun veya kendinizi 180 güne kadar hariç tutun. İkisi de yalnızca bu tarayıcıda saklanır, başka bir cihazda geçerli olmaz. En az 18 yaşında olmalı ve yaşadığınız yerde yasal yaşta olmalısınız."
+      }
+    },
+    "links": {
+      "games": "Oyunlara bak",
+      "testnet": "Base Sepolia’da oyna",
+      "faucetUsdc": "Test USDC al",
+      "faucetEth": "Test ETH al",
+      "status": "Sistem durumuna bak",
+      "terms": "Koşulları oku",
+      "bets": "Bahisleriniz",
+      "claims": "Talepleriniz",
+      "liquidity": "Likidite nasıl işler",
+      "changes": "Planlanmış değişikliklere bak",
+      "limits": "Sorumlu oyun"
     },
     "contact": {
-      "title": "Hâlâ yardım mı lazım?",
-      "description": "Ekibe ulaşın veya sistemin canlı durumunu kontrol edin.",
-      "email": "E-posta desteği",
-      "status": "Sistem durumu",
-      "docs": "Belgeler",
-      "telegram": "Telegram",
-      "x": "X"
-    },
-    "items": [
-      {
-        "q": "Oynamaya nasıl başlarım?",
-        "a": "Sağ üst menüden bir cüzdan bağlayın, desteklenen bir ağda olduğunuzdan emin olun ve bir oyun seçin. Kazançlar doğrudan cüzdanınıza gelir — kayıt, yatırma hesabı veya saklama yok."
-      },
-      {
-        "q": "Base Sepolia'da test fonlarını nasıl alırım?",
-        "a": "Base Sepolia bir test ağıdır. Gas için bir Base Sepolia faucet'inden ücretsiz test ETH alın, ardından oyun bakiyesi için bir test USDC faucet'i kullanın. Test ağı fonlarının gerçek değeri yoktur."
-      },
-      {
-        "q": "Bankroll / Bank nedir?",
-        "a": "Bank, her ödemeyi karşılayan zincir üstü kasadır. Bir bahis kabul edilmeden önce en yüksek ödemesi burada ayrılır; bakiyeleri ve rezervleri Pools sayfasında inceleyebilirsiniz. Her kazanç oradan ödenir."
-      },
-      {
-        "q": "Casino avantajı (house edge) nedir?",
-        "a": "Casino avantajı, oyun ödemelerindeki marjdır. Mevcut v1.6 tasarımında LP’ler, kullanılan bahis hacminden hesaplanan teorik casino avantajının %50’sini korur; protokol ücretleri ve yönlendirme ödülleri diğer yarıyı paylaşır. Bu, LP getirisi garantisi değildir. Her oyunun geçerli oranı Oyun Bilgisi bölümünde gösterilir."
-      },
-      {
-        "q": "Bahsim neden beklemede?",
-        "a": "Bahisler, kanıtlanabilir adil rastgelelik için Chainlink VRF ile sonuçlanır. Bahis yaptıktan sonra sözleşme bir rastgele sayı ister; sayı geldiğinde tur otomatik olarak sonuçlanır. Genellikle birkaç saniye sürer."
-      },
-      {
-        "q": "Rastgele sayı hiç gelmezse ne olur?",
-        "a": "İade süresi dolduktan sonra bahsinizi kendiniz geri alabilirsiniz; iade düğmesi tur durumu panelinde görünür. Rastgelelik ücreti iade edilmez. USDC ihraççısının dondurması gibi nadir durumlarda ödeme gecikebilir; Koşullar'a bakın."
-      },
-      {
-        "q": "Bir bahsin adil olduğunu nasıl doğrularım?",
-        "a": "Sonuçlanan her tur; bahis kimliğini, VRF istek kimliğini, rastgele hash'i ve ödeme işlemini açığa çıkarır. Sonuç ekranında \"Adalet kanıtını kopyala\"yı kullanarak herkesin zincir üstünde bağımsızca doğrulayabileceği bir JSON makbuzu dışa aktarın."
-      },
-      {
-        "q": "Hangi ücretleri öderim?",
-        "a": "İki şey: kazançtan düşülen ve gösterilen ödemelere zaten yansıtılmış olan oyunun kasa avantajı ve rastgele sayı için ETH cinsinden bir Chainlink VRF ücreti. Oda, cüzdanınızın ekleyeceği en yüksek tutarı gösterir; fazla ETH iade edilir veya daha sonra çekilmek üzere alacak kaydedilir. Ağ gas ücreti ayrıca ödenir."
-      },
-      {
-        "q": "Hangi cüzdanlar destekleniyor?",
-        "a": "MetaMask, Coinbase Wallet, Trust, Rainbow, OKX ve WalletConnect uyumlu her cüzdan. Masaüstünde bir tarayıcı uzantısı kullanın; mobilde siteyi cüzdanınızın uygulama içi tarayıcısında açın veya WalletConnect QR'ını tarayın."
-      },
-      {
-        "q": "Bu saklamalı mı? Fonlarımı siz mi tutuyorsunuz?",
-        "a": "ArbiGameFi fonlarınızı asla bizim kontrol ettiğimiz bir hesapta tutmaz. Bahis açıkken tutarı, sonuçlanana kadar herkese açık Bank sözleşmesinde durur ve kazançlar doğrudan cüzdanınıza gelir."
-      },
-      {
-        "q": "Oyunumun kontrolünü nasıl elimde tutarım?",
-        "a": "Oturum hatırlatıcısı belirlemek veya belirli bir süre kendinizi hariç tutmak için alt bilgiden Sorumlu Oyun'u açın. İkisi de yalnızca bu tarayıcıda saklanır: kendini hariç tutma diğer tarayıcılar, cihazlar veya uygulamalar için geçerli değildir. Oynamak için yargı bölgenizde yasal yaşta olmalısınız."
-      }
-    ]
+      "title": "Hâlâ yardım mı gerekiyor?",
+      "lede": "Telegram veya X’te sorun. Bir bahisle ilgiliyse fişinin bağlantısını ekleyin.",
+      "telegram": "Telegram’da sor",
+      "x": "X’te sor",
+      "safety": "Bunlar tek resmî hesaplarımızdır. ArbiGameFi’den hiç kimse kurtarma ifadenizi veya özel anahtarınızı istemez."
+    }
   },
   "metadata": {
     "siteTitle": "ArbiGameFi",
@@ -265,6 +293,14 @@
       "ops": {
         "title": "Operasyon",
         "description": "Sürüm kanıtını, keeper sağlığını, indeksleyici durumunu ve operasyonel makbuzları izleyin."
+      },
+      "support": {
+        "title": "Yardım",
+        "description": "Nasıl başlanır, bir bahis neye mal olur, takılırsa ne yapılır ve sonuç nasıl kontrol edilir."
+      },
+      "status": {
+        "title": "Sistem durumu",
+        "description": "Sonuçlandırma ve bahis kayıtları çalışıyor mu, sitenin kullandığı her sözleşme ve bekleyen kural değişiklikleri."
       }
     }
   },
@@ -322,7 +358,7 @@
       },
       "status": {
         "title": "Sistem durumu",
-        "detail": "Sonuçlandırma, rastgelelik ve bahis dizini şu anda çalışıyor mu.",
+        "detail": "Sonuçlandırma ve bahis kayıtları şu anda çalışıyor mu.",
         "action": "Durum sayfasını aç"
       }
     },
@@ -421,20 +457,19 @@
     },
     "pages": {
       "terms": {
-        "eyebrow": "Yasal",
         "title": "Hizmet Koşulları",
         "description": "Bu koşullar ArbiGameFi arayüzüne erişimi düzenler ve bahislere ve havuz yatırımlarına uygulanan zincir üstü kuralları özetler. Bu kuralları sözleşmeler uygular; bu sayfa ile bir sözleşme farklıysa sözleşme geçerlidir.",
         "highlights": {
           "0": "Arayüz, herkese açık zincir üstü sistemlere erişim sağlar; her bahsi ve her çekimi sözleşmeler belirler.",
           "1": "Havuzlarda, oyunlarda ve parametrelerde yapılan her değişiklik, herkese açık bir yönetişim zaman kilidinde en az 72 saat bekler ve beklerken iptal edilebilir.",
           "2": "Duraklatma yalnızca yeni bahisleri ve yeni yatırımları durdurur. Sonuçlandırma, iadeler, talepler ve çekimler devam eder.",
-          "3": "Sonucu gelen ama sonuçlandırılamayan bir bahis geçersiz kılınabilir: bahis tutarı iade edilir, VRF ücreti edilmez.",
+          "3": "Sonucu gelen ama sonuçlandırılamayan bir bahis geçersiz kılınabilir: bahis tutarı iade edilir, rastgelelik ücreti edilmez.",
           "4": "Cüzdan saklama, işlem kontrolü, gas ve yerel uyumluluk kullanıcının sorumluluğundadır."
         },
         "sections": {
           "0": {
             "title": "Arayüzün kullanımı",
-            "body": "ArbiGameFi arayüzü, zincir üstü oyun odalarına ve havuz sayfalarına cüzdanla erişim sağlar. Arayüze erişmek, imzalamadan önce işlem içeriğini, gösterilen ücretleri, ağ koşullarını ve çağrılan sözleşmeleri kontrol etme gerekliliğini ortadan kaldırmaz."
+            "body": "ArbiGameFi arayüzü, zincir üstü oyunlara ve casino havuzuna cüzdanla erişim sağlar. Arayüze erişmek, imzalamadan önce işlem içeriğini, gösterilen ücretleri, ağ koşullarını ve çağrılan sözleşmeleri kontrol etme gerekliliğini ortadan kaldırmaz."
           },
           "1": {
             "title": "Cüzdanlar ve yürütme",
@@ -446,7 +481,7 @@
           },
           "3": {
             "title": "Sonuçlar, iadeler ve geçersiz kılma",
-            "body": "Her bahis Chainlink VRF'ten bir rastgele değer ister ve normalde bu değeri getiren işlemde sonuçlandırılır. Bahsin iade süresine kadar (varsayılan bir saat, en fazla bir gün) rastgele değer gelmezse bahsi herkes iade edebilir. Gelen rastgele değer bir daha çekilmez: bahis onunla sonuçlandırılır ve başarısız olan bir sonuçlandırmayı herkes yeniden deneyebilir. Sonuçlandırma başarısız olmaya devam ederse, bir geçersiz kılma penceresi kapsıyorsa talepten 24 saat sonra, pencere yoksa talepten 7 gün sonra bahsi herkes geçersiz kılabilir. Geçersiz kılma önce bahsi bir kez daha sonuçlandırmayı dener; ancak bu da başarısız olursa bahis tutarı talep edilebilir bakiye olarak iade edilir. VRF ücreti iade edilmez ve geçersiz kılınan bir bahis, sonucu kazandıracak olsa bile kazanç ödemez."
+            "body": "Her bahis Chainlink VRF'ten bir rastgele değer ister ve normalde bu değeri getiren işlemde sonuçlandırılır. Bahsin iade süresine kadar (varsayılan bir saat, en fazla bir gün) rastgele değer gelmezse bahsi herkes iade edebilir. Gelen rastgele değer bir daha çekilmez: bahis onunla sonuçlandırılır ve başarısız olan bir sonuçlandırmayı herkes yeniden deneyebilir. Sonuçlandırma başarısız olmaya devam ederse, bir geçersiz kılma penceresi kapsıyorsa talepten 24 saat sonra, pencere yoksa talepten 7 gün sonra bahsi herkes geçersiz kılabilir. Geçersiz kılma önce bahsi bir kez daha sonuçlandırmayı dener; ancak bu da başarısız olursa bahis tutarı talep edilebilir bakiye olarak iade edilir. Rastgelelik ücreti iade edilmez ve geçersiz kılınan bir bahis, sonucu kazandıracak olsa bile kazanç ödemez."
           },
           "4": {
             "title": "Geçersiz kılmaya kim karar verir",
@@ -465,8 +500,8 @@
             "body": "Her yatırım, 24 saatlik çekim kilidi olan kendi NFT'sini oluşturur. Bir havuz bahisler başlamadan yatırım kabul edebilir: bahisler ancak ayrı bir etkinleştirme zaman kilidinde 72 saat bekledikten sonra başlar. Kilit süresi dolunca NFT sahibi havuzun serbest sermayesi kadar çekim yapabilir. LP sermayesi her bahsin karşı tarafıdır ve önceki ile sonraki yatırımlar sonuçları paylaşabilir; nasıl olduğunu risk bildirimi açıklar."
           },
           "8": {
-            "title": "Protokol ve oda riski",
-            "body": "Canlı odalar akıllı sözleşmelere, rastgelelik veya oracle sağlayıcılarına, indeksleyicilere, RPC altyapısına ve üçüncü taraf cüzdan sağlayıcılarına bağlıdır. Hizmetin erişilebilirliği ve sonuçların görünürlüğü bu katmanlardan herhangi birinden etkilenebilir."
+            "title": "Protokol ve oyun riski",
+            "body": "Oyunlar akıllı sözleşmelere, rastgelelik veya oracle sağlayıcılarına, indeksleyicilere, RPC altyapısına ve üçüncü taraf cüzdan sağlayıcılarına bağlıdır. Hizmetin erişilebilirliği ve sonuçların görünürlüğü bu katmanlardan herhangi birinden etkilenebilir."
           },
           "9": {
             "title": "Her yerde erişilebilir değil",
@@ -475,7 +510,6 @@
         }
       },
       "privacy": {
-        "eyebrow": "Yasal",
         "title": "Gizlilik Politikası",
         "description": "ArbiGameFi herkese açık blokzincirde yürütme üzerine kuruludur. Bu politika, arayüzün zincir üstünde zaten görünen cüzdan ve işlem verilerine ek olarak işleyebileceği sınırlı verileri açıklar.",
         "highlights": {
@@ -486,11 +520,11 @@
         "sections": {
           "0": {
             "title": "Herkese açık blokzincir verileri",
-            "body": "Cüzdan adresleri, işlem hash'leri, bahis durumları, sonuçlandırma sonuçları ve havuz hareketleri zincir üstünde zaten görünür olduğu için odaların herkese açık akışlarında gösterilebilir."
+            "body": "Cüzdan adresleri, işlem hash'leri, bahis durumları, sonuçlandırma sonuçları ve havuz hareketleri zincir üstünde zaten görünür olduğu için herkese açık bahis listelerinde gösterilebilir."
           },
           "1": {
             "title": "Arayüz analitiği",
-            "body": "Arayüz; oda düzenlerini, kullanıcıların sisteme alışmasını, operasyonel görünürlüğü ve sürüm kalitesini iyileştirmek için ürün analitiği, performans ölçümleri ve etkileşim sinyalleri toplayabilir."
+            "body": "Arayüz; sayfa düzenlerini, kullanıcıların sisteme alışmasını, operasyonel görünürlüğü ve sürüm kalitesini iyileştirmek için ürün analitiği, performans ölçümleri ve etkileşim sinyalleri toplayabilir."
           },
           "2": {
             "title": "Üçüncü taraf hizmetler",
@@ -503,7 +537,6 @@
         }
       },
       "disclaimer": {
-        "eyebrow": "Riskler",
         "title": "Risk Bildirimi",
         "description": "ArbiGameFi zincir üstü oyunlar ve havuz yatırımları için arayüzler sunar. Bu sistemlerle etkileşim finansal, hukuki ve teknik riskler içerir. Bu sayfa, protokolün tasarım gereği taşıdığı riskleri listeler.",
         "highlights": {
@@ -515,7 +548,7 @@
         "sections": {
           "0": {
             "title": "Protokol riski",
-            "body": "Akıllı sözleşme hataları, oracle kesintileri, geciken kesinlik, indeksleyici gecikmesi, cüzdan istemcisi arızaları veya ağ tıkanıklığı kullanıcı deneyimini ya da odaların görünürlüğünü geçici olarak etkileyebilir."
+            "body": "Akıllı sözleşme hataları, oracle kesintileri, geciken kesinlik, indeksleyici gecikmesi, cüzdan istemcisi arızaları veya ağ tıkanıklığı kullanıcı deneyimini ya da sitenin gösterdiklerini geçici olarak etkileyebilir."
           },
           "1": {
             "title": "Likidite ve çekimler",
@@ -527,7 +560,7 @@
           },
           "3": {
             "title": "Olay sırasında çıkışlar",
-            "body": "Bir olay sırasında çekimler ilk gelen ilk alır usulüyle yapılır: erken davranan bir LP, serbest sermaye yettiği sürece tamamını çekebilir ve kalan yatırımlar tüm açık bahisleri taşır. Duraklatma yeni bahisleri ve yatırımları durdurur ama çekimleri veya XP taleplerini hiçbir zaman durdurmaz; bu yüzden bu yollardaki bir kusuru da durduramaz. 72 saatlik zaman kilidi, LP'lerin bir değişiklik yürürlüğe girmeden ayrılmasına ancak havuz yeterince erken kapatılırsa ve bekleyen bir sonuç yoksa izin verir; bahisler sürerken büyük bir yatırım tamamen çıkamayabilir."
+            "body": "Bir olay sırasında çekimler ilk gelen ilk alır usulüyle yapılır: erken davranan bir LP, serbest sermaye yettiği sürece tamamını çekebilir ve kalan yatırımlar tüm açık bahisleri taşır. Duraklatma yeni bahisleri ve yatırımları durdurur ama çekimleri veya ödül taleplerini hiçbir zaman durdurmaz; bu yüzden bu yollardaki bir kusuru da durduramaz. 72 saatlik zaman kilidi, LP'lerin bir değişiklik yürürlüğe girmeden ayrılmasına ancak havuz yeterince erken kapatılırsa ve bekleyen bir sonuç yoksa izin verir; bahisler sürerken büyük bir yatırım tamamen çıkamayabilir."
           },
           "4": {
             "title": "Yönetişim ve koruyucu (guardian)",
@@ -535,7 +568,7 @@
           },
           "5": {
             "title": "Geçersiz kılma",
-            "body": "Geçersiz kılma yalnızca bahis tutarını iade eder: VRF ücreti iade edilmez ve kazanacak olan bir bahis kazanç ödemez. Geçersiz kılma penceresini açan, rastgele değerler herkese açık olduktan sonra zamanlamayı seçer; arıza sürdükçe yürütme sırası hangi bahislerin önce geçersiz kılınacağını belirler."
+            "body": "Geçersiz kılma yalnızca bahis tutarını iade eder: rastgelelik ücreti iade edilmez ve kazanacak olan bir bahis kazanç ödemez. Geçersiz kılma penceresini açan, rastgele değerler herkese açık olduktan sonra zamanlamayı seçer; arıza sürdükçe yürütme sırası hangi bahislerin önce geçersiz kılınacağını belirler."
           },
           "6": {
             "title": "Havuz kapasitesi",
@@ -543,7 +576,7 @@
           },
           "7": {
             "title": "Sonuç ve sonuçlandırma riski",
-            "body": "Kumarhane odaları Chainlink VRF'e bağlıdır. Rastgelelik sağlayıcısı geciktiğinde veya ağ işlemleri geciktirdiğinde sonuçlandırma gecikebilir; rastgele değeri hiç gelmeyen bir bahis, süresi dolduktan sonra iade edilir."
+            "body": "Oyunlar Chainlink VRF'e bağlıdır. Rastgelelik sağlayıcısı geciktiğinde veya ağ işlemleri geciktirdiğinde sonuçlandırma gecikebilir; rastgele değeri hiç gelmeyen bir bahis, süresi dolduktan sonra iade edilir."
           },
           "8": {
             "title": "Varlık ihraççısı",
@@ -551,7 +584,7 @@
           },
           "9": {
             "title": "Yargı bölgesi ve uyumluluk",
-            "body": "Kullanıcılar, arayüzün kullanımının, odalara katılımın veya LP faaliyetinin kendi yargı bölgelerinde yasal olup olmadığını kendileri belirlemelidir. Sözleşmeler izin gerektirmez: ne bahislerde ne de LP yatırımlarında kullanıcının nerede olduğunu veya kim olduğunu kontrol eder. Ülke kısıtlamaları yalnızca bu arayüz için geçerlidir. Giriş onayı, kendini dışlama ve hatırlatmalar yapıldıkları tarayıcıda saklanır ve yalnızca orada geçerlidir. Sözleşmelerle doğrudan etkileşime girenler bunların hiçbirinin kapsamında değildir."
+            "body": "Kullanıcılar, arayüzün kullanımının, oyunlara katılımın veya LP faaliyetinin kendi yargı bölgelerinde yasal olup olmadığını kendileri belirlemelidir. Sözleşmeler izin gerektirmez: ne bahislerde ne de LP yatırımlarında kullanıcının nerede olduğunu veya kim olduğunu kontrol eder. Ülke kısıtlamaları yalnızca bu arayüz için geçerlidir. Giriş onayı, kendini dışlama ve hatırlatmalar yapıldıkları tarayıcıda saklanır ve yalnızca orada geçerlidir. Sözleşmelerle doğrudan etkileşime girenler bunların hiçbirinin kapsamında değildir."
           }
         }
       }
@@ -2042,50 +2075,65 @@
       }
     }
   },
-  "statusPage": {
-    "metadata": {
-      "title": "Sistem durumu | ArbiGameFi",
-      "description": "Aktif release, keeper ve dayanıklı bahis indeksi için zincir bazlı kontroller."
-    },
-    "eyebrow": "ArbiGameFi durumu",
+  "status": {
     "title": "Sistem durumu",
-    "description": "Release metadatası, casino keeper finalizasyonu ve dayanıklı bahis indeksi için zincir bazlı kontroller.",
-    "selectedJson": "Seçili JSON",
-    "json": "JSON",
-    "chainNav": "Zincir durumu",
-    "development": {
-      "title": "Geliştirme tanıları.",
-      "body": "Keeper ve bet-index kontrolleri yerel süreçleri ve zincir bazlı sağlık dosyalarını yansıtır. Durmuş bir yerel keeper o zincirde degraded görünür; bu üretim kesintisi değildir."
+    "lede": "Bahisler ve bakiyeler herkese açık sözleşmelerde tutulur. Bu kontroller, sitenin onların çevresinde çalıştırdığı hizmetleri kapsar.",
+    "verdict": {
+      "loading": "Sistem kontrol ediliyor…",
+      "ok": "{chain} ağında kontrol edilen her şey çalışıyor.",
+      "degraded": "{chain} ağında bir şey olması gerektiği gibi çalışmıyor. Ayrıntılar aşağıda.",
+      "unreadable": "Kontrol yapılamadı. Bahisler ve bakiyeler her durumda zincir üzerinde. Bir dakika sonra yeniden deneyin."
     },
     "state": {
-      "operational": "Çalışıyor",
-      "degraded": "Zayıfladı"
+      "ok": "Çalışıyor",
+      "degraded": "Sorun var",
+      "loading": "Kontrol ediliyor",
+      "unknown": "Bilinmiyor"
     },
-    "unknown": "Bilinmiyor",
-    "unavailable": "Kullanılamaz",
-    "yes": "Evet",
-    "no": "Hayır",
-    "summary": {
-      "generated": "Oluşturuldu",
-      "keeperAge": "Keeper yaşı",
-      "indexSource": "İndeks kaynağı"
+    "slip": {
+      "label": "Son durum kontrolü",
+      "checked": "Kontrol: {time} UTC",
+      "notChecked": "Henüz kontrol edilmedi",
+      "refresh": "Yeniden kontrol et"
     },
-    "cards": {
-      "release": "Release",
-      "keeper": "Keeper",
-      "betIndex": "Bahis indeksi"
+    "checks": {
+      "title": "Neler kontrol ediliyor",
+      "data": "Ham verileri gör",
+      "keeper": {
+        "title": "Bahislerin sonuçlanması",
+        "about": "Bir bahis, rastgele sayısı gelince sonuçlanır. Sonuçlanmayanları keeper adlı bir hizmet tamamlar.",
+        "ok": "Bir bahis, rastgele sayısı gelince sonuçlanır. Sonuçlanmayanları tamamlayan keeper {age} bildirim gönderdi.",
+        "degraded": "Kendi kendine sonuçlanmayan bahisleri tamamlayan keeper hizmeti bildirim göndermiyor. Çoğu bahsin ona ihtiyacı yok. Sizinki takıldıysa sayfasını açın: izin verildiğinde oradan sonuçlandırabilir veya iade alabilirsiniz."
+      },
+      "betIndex": {
+        "title": "Bahis kayıtları",
+        "about": "Bu site bahis listelerini ve fişleri zincirin bir kopyasından okur.",
+        "ok": "Bu site bahis listelerini ve fişleri zincirin bir kopyasından okur. O kopya okunabiliyor.",
+        "degraded": "Bahis listeleri ve fişler eksik veya gecikmeli olabilir. Bahislerin kendisi zincir üzerinde ve hiçbir şeyi değişmedi."
+      },
+      "release": {
+        "title": "Sözleşme listesi",
+        "about": "Site her ağda sabit bir sözleşme listesi kullanır.",
+        "ok": "Site aşağıda listelenen sözleşmeleri kullanıyor.",
+        "degraded": "Sitenin sözleşme listesi kontrolden geçmedi, bu yüzden burada hiçbir şey imzalanamaz."
+      }
     },
-    "rows": {
-      "name": "Ad",
-      "warnings": "Uyarılar",
-      "role": "Rol",
-      "status": "Durum",
-      "snapshotAge": "Snapshot yaşı",
-      "queueDepth": "Kuyruk",
-      "source": "Kaynak",
-      "rowsSampled": "Örnek satırlar",
-      "durableRequired": "Durable gerekli",
-      "durableConfigured": "Durable yapılandırıldı"
+    "contracts": {
+      "title": "Sözleşmeler",
+      "lede": "Her adres, blok gezginindeki herkese açık kaydını açar.",
+      "digest": "Sürüm özeti",
+      "roles": {
+        "bank": "{symbol} bahislerini tutar ve kazançları öder",
+        "vault": "{symbol} likidite yatırımlarını tutar",
+        "gameHub": "Bahisleri alır ve oyunları yürütür",
+        "settlementRouter": "Her sonuçlandırmayı yetkilendirir",
+        "vrfHub": "Chainlink’ten rastgele sayı ister",
+        "poolRegistry": "Casino havuzlarını listeler",
+        "refRegistry": "Kimin kimi davet ettiğini kaydeder",
+        "refEngine": "Davet ödüllerini hesaplar",
+        "governanceTimelock": "Kural değişikliklerini en az 72 saat bekletir",
+        "game": "{game} kuralları"
+      }
     }
   },
   "governance": {
