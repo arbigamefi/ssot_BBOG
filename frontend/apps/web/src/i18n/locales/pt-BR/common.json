@@ -43,8 +43,6 @@
       "boundaryTitle": "A página não carregou.",
       "unexpected": "Tente novamente. Se continuar acontecendo, informe o ID do erro. Um erro de página não altera suas apostas nem seu dinheiro: eles estão na blockchain.",
       "transactionFailed": "Falha na transação",
-      "recentBetsFailed": "Falha ao carregar apostas recentes",
-      "playerBetsFailed": "Falha ao carregar suas apostas",
       "errorId": "ID do erro",
       "tryAgain": "Tentar novamente",
       "getHelp": "Obter ajuda",

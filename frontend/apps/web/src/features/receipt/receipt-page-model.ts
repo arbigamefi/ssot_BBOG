@@ -1,7 +1,7 @@
 import { getCasinoCashReturned } from "@ssot/bet-index/financials";
 import type { SSOTRelease } from "@ssot/ssot/release";
 
-import type { BetReceiptResponse } from "../betting/recent-bets";
+import type { BetReceiptResponse } from "../betting/responses";
 import { isZeroAddress } from "../referral/referral-link";
 import { exactAmount, receiptFromRow, type Receipt } from "./receipt";
 
@@ -150,7 +150,7 @@ export function buildReceiptPageView({
   if (!response) return { kind: "degraded", bet };
   if (!row)
     return {
-      kind: response.source === "postgres" || response.missing ? "missing" : "degraded",
+      kind: response.source === "index" || response.missing ? "missing" : "degraded",
       bet
     };
   if (row.state === "placed" || row.state === "randomReady") {
@@ -194,7 +194,7 @@ export function buildReceiptPageView({
     ...(row.placedBlock == null ? {} : { placedBlock: row.placedBlock }),
     lastEventName: row.lastEventName,
     indexedAt: row.updatedAt,
-    source: response.source === "postgres" ? "index" : "chain",
+    source: response.source,
     ...(allocation ? { allocation } : {})
   };
 }

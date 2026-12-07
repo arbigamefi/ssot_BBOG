@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useQueries } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
-import type { BetRow } from "@ssot/ssot/indexer";
+import type { BetRow } from "@ssot/ssot/bets";
 
 import { HEADING, SECTION_GRID } from "../../../components/page-styles";
 import { receiptFromRow } from "../../receipt/receipt";

@@ -4,7 +4,6 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 
 import { toUnixMs } from "../room/casino-round";
-import { isCasinoTerminalRoundResult } from "../room/resolution";
 import type { GameRoom } from "../room/use-game-room";
 import { printerState, type PrinterState } from "./table-model";
 
@@ -45,7 +44,7 @@ export function usePrinter(room: GameRoom, shownOutcome: unknown) {
     if (!shownOutcome) setRolling(false);
   }, [shownOutcome]);
 
-  const receipt = room.showResult && isCasinoTerminalRoundResult(room.resultProof) && !rolling;
+  const receipt = room.showResult && room.resultProof != null && !rolling;
   const [printed, setPrinted] = React.useState(false);
   React.useEffect(() => {
     setPrinted(false);

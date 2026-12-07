@@ -2,13 +2,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, renderHook } from "@testing-library/react";
 import type { DomainBet } from "@ssot/ssot";
 
-import {
-  buildCasinoRoundResult,
-  isTerminalDomainBet,
-  isCasinoTerminalRoundResult,
-  useGameResolutionEffect,
-  resolveCasinoTerminalProof
-} from "./resolution";
+import { casinoRoundResult, useGameResolutionEffect } from "./resolution";
+
+const TX = `0x${"bb".repeat(32)}` as const;
 
 const baseBet: DomainBet = {
   betId: 7n,
@@ -35,228 +31,83 @@ const baseBet: DomainBet = {
   resolvedAt: 2
 };
 
-describe("game room resolution helpers", () => {
+const SETTLED = {
+  kind: "settled" as const,
+  settlement: { txHash: TX, payoutGross: 20_000n, payoutNet: 19_600n, refundAmount: 0n }
+};
+
+describe("casinoRoundResult", () => {
+  it("carries the bet's facts and the proof, with how the payout was delivered", () => {
+    const payment = { status: "payable" as const, amount: "19600" };
+    expect(
+      casinoRoundResult(baseBet, {
+        kind: "settled",
+        settlement: { ...SETTLED.settlement, payment }
+      })
+    ).toEqual({
+      kind: "settled",
+      betId: 7n,
+      requestId: 88n,
+      randomHash: baseBet.randomHash,
+      stake: 10_000n,
+      settlement: { ...SETTLED.settlement, payment }
+    });
+  });
+
+  it.each(["refunded", "voided"] as const)("returns the stake of a %s bet", (kind) => {
+    expect(
+      casinoRoundResult({ ...baseBet, state: kind }, { kind, refund: { refundAmount: 10_000n } })
+    ).toMatchObject({ kind, refund: { refundAmount: 10_000n } });
+  });
+
+  it.each([
+    ["no proof", null],
+    ["no payout", { kind: "settled" as const, settlement: { txHash: TX, refundAmount: 0n } }],
+    ["no unused stake", { kind: "settled" as const, settlement: { payoutNet: 19_600n } }],
+    ["no returned stake", { kind: "voided" as const, refund: { txHash: TX } }]
+  ])("is not a result yet with %s", (_name, proof) => {
+    expect(casinoRoundResult(baseBet, proof)).toBeNull();
+  });
+});
+
+describe("useGameResolutionEffect", () => {
   afterEach(() => {
     vi.useRealTimers();
   });
 
-  it("marks finalized, refunded and voided chain bets as terminal", () => {
-    expect(isTerminalDomainBet(baseBet)).toBe(true);
-    expect(isTerminalDomainBet({ ...baseBet, state: "refunded" })).toBe(true);
-    expect(isTerminalDomainBet({ ...baseBet, state: "voided" })).toBe(true);
-    expect(isTerminalDomainBet({ ...baseBet, state: "randomReady" })).toBe(false);
-    expect(isTerminalDomainBet({ ...baseBet, state: "placed" })).toBe(false);
-  });
-
-  it("builds a voided result only once the returned stake is proven", () => {
-    const voidedBet = { ...baseBet, state: "voided" as const };
-    expect(buildCasinoRoundResult({ bet: voidedBet })).toMatchObject({ kind: "indexing" });
-    const result = buildCasinoRoundResult({
-      bet: voidedBet,
-      refund: { refundAmount: 10_000n, txHash: `0x${"dd".repeat(32)}` }
-    });
-    expect(result).toMatchObject({ kind: "voided", refund: { refundAmount: 10_000n } });
-    expect(isCasinoTerminalRoundResult(result)).toBe(true);
-  });
-
-  it("keeps indexed void proof and adds payment evidence from the same transaction", async () => {
-    const txHash = `0x${"ee".repeat(32)}` as const;
-    const payment = { status: "payable" as const, amount: "10000" };
-    const proof = await resolveCasinoTerminalProof({
-      terminalBet: { ...baseBet, state: "voided" },
-      recentBets: [{ betId: "7", state: "voided", lastTxHash: txHash }],
-      db: {
-        gameHubEvents: {
-          where: () => ({
-            equals: () => ({
-              toArray: async () => [
-                {
-                  eventName: "BetVoided",
-                  txHash,
-                  argsJson: JSON.stringify({ positionId: "7", stake: "10000" })
-                }
-              ]
-            })
-          })
-        }
-      } as any,
-      gameHub: {
-        getTerminalProof: vi
-          .fn()
-          .mockResolvedValue({ kind: "voided", refund: { txHash, refundAmount: 10_000n, payment } })
-      }
-    });
-    expect(proof).toEqual({ kind: "voided", refund: { refundAmount: 10_000n, txHash, payment } });
-  });
-
-  it("builds indexing first and enriches with settlement proof", () => {
-    expect(buildCasinoRoundResult({ bet: baseBet })).toEqual({
-      kind: "indexing",
-      betId: 7n,
-      requestId: 88n,
-      randomHash: baseBet.randomHash,
-      player: baseBet.player,
-      stake: 10_000n,
-      vrfFeeCharged: 90n,
-      resolvedAt: 2,
-      settlement: undefined
-    });
-
-    expect(
-      buildCasinoRoundResult({
-        bet: baseBet,
-        settlement: {
-          txHash: "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-          payoutGross: 20_000n,
-          payoutNet: 19_600n,
-          refundAmount: 0n
-        }
-      })
-    ).toMatchObject({
-      kind: "settled",
-      settlement: { payoutNet: 19_600n }
-    });
-  });
-
-  it("falls back to direct GameHub terminal proof when the indexer has not caught up", async () => {
-    const getTerminalProof = vi.fn().mockResolvedValue({
-      kind: "settled",
-      settlement: {
-        txHash: "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-        payoutGross: 20_000n,
-        payoutNet: 19_600n,
-        refundAmount: 0n,
-        feeOnPayout: 400n,
-        protocolFeeAccrual: 200n
-      }
-    });
-
-    const proof = await resolveCasinoTerminalProof({
-      terminalBet: baseBet,
-      recentBets: [],
-      db: undefined,
-      gameHub: { getTerminalProof }
-    });
-
-    expect(getTerminalProof).toHaveBeenCalledWith(7n);
-    expect(proof).toMatchObject({
-      kind: "settled",
-      settlement: {
-        payoutNet: 19_600n,
-        refundAmount: 0n
-      }
-    });
-  });
-
-  it("keeps waiting when a terminal proof is missing payout facts", async () => {
-    await expect(
-      resolveCasinoTerminalProof({
-        terminalBet: baseBet,
-        recentBets: [],
-        db: undefined,
-        gameHub: {
-          getTerminalProof: vi.fn().mockResolvedValue({
-            kind: "settled",
-            settlement: {
-              txHash: "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
-            }
-          })
-        }
-      })
-    ).resolves.toBeNull();
-
-    expect(
-      buildCasinoRoundResult({
-        bet: baseBet,
-        settlement: {
-          txHash: "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
-        }
-      })
-    ).toMatchObject({ kind: "indexing" });
-  });
-
-  it("does not treat incomplete round results as final overlay data", () => {
-    expect(
-      isCasinoTerminalRoundResult(
-        buildCasinoRoundResult({
-          bet: baseBet,
-          settlement: {
-            txHash: "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
-          }
-        })
-      )
-    ).toBe(false);
-
-    expect(
-      isCasinoTerminalRoundResult(
-        buildCasinoRoundResult({
-          bet: baseBet,
-          settlement: {
-            txHash: "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-            payoutNet: 19_600n,
-            refundAmount: 0n
-          }
-        })
-      )
-    ).toBe(true);
-  });
-
-  it("keeps the result in reading state when direct GameHub proof read fails", async () => {
-    const getTerminalProof = vi.fn().mockRejectedValue(new Error("range limit"));
-
-    await expect(
-      resolveCasinoTerminalProof({
-        terminalBet: baseBet,
-        recentBets: [],
-        db: undefined,
-        gameHub: { getTerminalProof }
-      })
-    ).resolves.toBeNull();
-  });
-
-  it("only opens the final result modal after terminal proof is available", async () => {
-    vi.useFakeTimers();
-    const proof = {
-      kind: "settled" as const,
-      settlement: {
-        txHash: "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" as const,
-        payoutGross: 20_000n,
-        payoutNet: 19_600n,
-        refundAmount: 0n
-      }
+  function room(getTerminalProof: ReturnType<typeof vi.fn>, terminalBet: DomainBet = baseBet) {
+    return {
+      terminalBet,
+      gameHub: { getTerminalProof },
+      setIsPending: vi.fn(),
+      setShowResult: vi.fn(),
+      setResultProof: vi.fn(),
+      reset: vi.fn()
     };
-    const getTerminalProof = vi.fn().mockResolvedValueOnce(null).mockResolvedValueOnce(proof);
-    const setIsPending = vi.fn();
-    const setShowResult = vi.fn();
-    const setResultProof = vi.fn();
-    const reset = vi.fn();
+  }
 
-    renderHook(() =>
-      useGameResolutionEffect({
-        terminalBet: baseBet,
-        recentBets: [],
-        db: undefined,
-        gameHub: { getTerminalProof },
-        setIsPending,
-        setShowResult,
-        setResultProof,
-        reset
-      })
-    );
-
-    await act(async () => {
-      await Promise.resolve();
-    });
-    expect(setIsPending).toHaveBeenCalledWith(true);
-    expect(setShowResult).not.toHaveBeenCalledWith(true);
-
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(1_500);
-      await Promise.resolve();
-    });
-
-    expect(setShowResult).toHaveBeenCalledWith(true);
-    expect(setResultProof).toHaveBeenLastCalledWith(
+  it("reads again until the proof is complete, then shows the result", async () => {
+    vi.useFakeTimers();
+    const getTerminalProof = vi
+      .fn()
+      .mockResolvedValueOnce(null)
+      .mockRejectedValueOnce(new Error("RPC unavailable"))
+      .mockResolvedValueOnce({ kind: "settled", settlement: { txHash: TX } })
+      .mockResolvedValueOnce(SETTLED);
+    const args = room(getTerminalProof);
+    renderHook(() => useGameResolutionEffect(args));
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(args.setIsPending).toHaveBeenCalledWith(true);
+    for (const reads of [2, 3]) {
+      await act(() => vi.advanceTimersByTimeAsync(1_500));
+      expect(getTerminalProof).toHaveBeenCalledTimes(reads);
+      expect(args.setShowResult).not.toHaveBeenCalled();
+    }
+    await act(() => vi.advanceTimersByTimeAsync(1_500));
+    expect(getTerminalProof).toHaveBeenLastCalledWith(7n);
+    expect(args.setShowResult).toHaveBeenCalledWith(true);
+    expect(args.setIsPending).toHaveBeenLastCalledWith(false);
+    expect(args.setResultProof).toHaveBeenLastCalledWith(
       expect.objectContaining({
         kind: "settled",
         settlement: expect.objectContaining({ payoutNet: 19_600n })
@@ -265,25 +116,8 @@ describe("game room resolution helpers", () => {
   });
 
   it("reads the proof while the table reveals, and shows it only once the table is done", async () => {
-    const getTerminalProof = vi.fn().mockResolvedValue({
-      kind: "settled" as const,
-      settlement: {
-        txHash: "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" as const,
-        payoutGross: 20_000n,
-        payoutNet: 19_600n,
-        refundAmount: 0n
-      }
-    });
-    const args = {
-      terminalBet: baseBet,
-      recentBets: [],
-      db: undefined,
-      gameHub: { getTerminalProof },
-      setIsPending: vi.fn(),
-      setShowResult: vi.fn(),
-      setResultProof: vi.fn(),
-      reset: vi.fn()
-    };
+    const getTerminalProof = vi.fn().mockResolvedValue(SETTLED);
+    const args = room(getTerminalProof);
     const { rerender } = renderHook(({ hold }) => useGameResolutionEffect({ ...args, hold }), {
       initialProps: { hold: true }
     });
@@ -302,126 +136,30 @@ describe("game room resolution helpers", () => {
     expect(getTerminalProof).toHaveBeenCalledTimes(1);
   });
 
-  it("does not open the final result modal for incomplete terminal proof", async () => {
-    vi.useFakeTimers();
-    const getTerminalProof = vi.fn().mockResolvedValue({
-      kind: "settled",
-      settlement: {
-        txHash: "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
-      }
-    });
-    const setIsPending = vi.fn();
-    const setShowResult = vi.fn();
-    const setResultProof = vi.fn();
-    const reset = vi.fn();
-
-    renderHook(() =>
-      useGameResolutionEffect({
-        terminalBet: baseBet,
-        recentBets: [],
-        db: undefined,
-        gameHub: { getTerminalProof },
-        setIsPending,
-        setShowResult,
-        setResultProof,
-        reset
-      })
+  it("does not show a result again when the SDK changes", async () => {
+    const args = room(vi.fn().mockResolvedValue(SETTLED));
+    const next = { getTerminalProof: vi.fn().mockResolvedValue(SETTLED) };
+    const { rerender } = renderHook(
+      ({ gameHub }) => useGameResolutionEffect({ ...args, gameHub }),
+      { initialProps: { gameHub: args.gameHub } }
     );
-
     await act(async () => {
-      await Promise.resolve();
+      await new Promise((resolve) => setTimeout(resolve, 0));
     });
+    expect(args.setShowResult).toHaveBeenCalledTimes(1);
+    rerender({ gameHub: next });
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(1_500);
-      await Promise.resolve();
+      await new Promise((resolve) => setTimeout(resolve, 0));
     });
+    expect(next.getTerminalProof).not.toHaveBeenCalled();
+    expect(args.setShowResult).toHaveBeenCalledTimes(1);
+    expect(args.setIsPending).toHaveBeenLastCalledWith(false);
+  });
 
-    expect(setShowResult).not.toHaveBeenCalledWith(true);
-    expect(setResultProof).not.toHaveBeenCalledWith(expect.objectContaining({ kind: "settled" }));
-  });
-  it("keeps a payout-only terminal proof in indexing until the refund is proven", async () => {
-    const settlement = { payoutNet: 196000n, txHash: "0xabc" as const };
-    expect(buildCasinoRoundResult({ bet: baseBet, settlement }).kind).toBe("indexing");
-    await expect(
-      resolveCasinoTerminalProof({
-        terminalBet: baseBet,
-        recentBets: [],
-        db: undefined,
-        gameHub: { getTerminalProof: vi.fn().mockResolvedValue({ kind: "settled", settlement }) }
-      })
-    ).resolves.toBeNull();
-  });
-});
-
-describe("payment evidence alongside indexed settlement", () => {
-  const indexedTx = `0x${"ab".repeat(32)}` as const;
-  function db() {
-    return {
-      gameHubEvents: {
-        where: () => ({
-          equals: () => ({
-            toArray: async () => [
-              {
-                eventName: "BetFinalized",
-                txHash: indexedTx,
-                argsJson: JSON.stringify({
-                  positionId: "7",
-                  payoutNet: "19600",
-                  refundAmount: "10000"
-                })
-              }
-            ]
-          })
-        })
-      }
-    } as any;
-  }
-  const recentBets = [{ betId: "7", state: "finalized" as const, lastTxHash: indexedTx }];
-  it("does not mistake complete indexed payout facts for proof of cash delivery", async () => {
-    const payment = { status: "payable", amount: "29600" };
-    const getTerminalProof = vi.fn().mockResolvedValue({
-      kind: "settled",
-      settlement: { txHash: indexedTx, payoutNet: 19600n, refundAmount: 10000n, payment }
-    });
-    const proof = await resolveCasinoTerminalProof({
-      terminalBet: baseBet,
-      recentBets,
-      db: db(),
-      gameHub: { getTerminalProof }
-    });
-    expect(getTerminalProof).toHaveBeenCalledWith(7n);
-    expect(proof).toMatchObject({ kind: "settled", settlement: { txHash: indexedTx, payment } });
-  });
-  it("keeps indexed settlement available without claiming a transfer when RPC is unavailable", async () => {
-    const getTerminalProof = vi.fn().mockRejectedValue(new Error("RPC unavailable"));
-    const proof = await resolveCasinoTerminalProof({
-      terminalBet: baseBet,
-      recentBets,
-      db: db(),
-      gameHub: { getTerminalProof }
-    });
-    expect(proof).toMatchObject({
-      kind: "settled",
-      settlement: { payoutNet: 19600n, refundAmount: 10000n, txHash: indexedTx }
-    });
-    if (proof?.kind === "settled") expect(proof.settlement.payment).toBeUndefined();
-  });
-  it("does not attach replacement transaction payment evidence to the old indexed transaction", async () => {
-    const replacement = {
-      kind: "settled",
-      settlement: {
-        txHash: `0x${"cd".repeat(32)}`,
-        payoutNet: 19600n,
-        refundAmount: 10000n,
-        payment: { status: "transferred", amount: "29600" }
-      }
-    };
-    const proof = await resolveCasinoTerminalProof({
-      terminalBet: baseBet,
-      recentBets,
-      db: db(),
-      gameHub: { getTerminalProof: vi.fn().mockResolvedValue(replacement) }
-    });
-    expect(proof).toEqual(replacement);
+  it("leaves an open bet alone", async () => {
+    const args = room(vi.fn(), { ...baseBet, state: "randomReady" });
+    renderHook(() => useGameResolutionEffect(args));
+    expect(args.gameHub.getTerminalProof).not.toHaveBeenCalled();
+    expect(args.reset).not.toHaveBeenCalled();
   });
 });

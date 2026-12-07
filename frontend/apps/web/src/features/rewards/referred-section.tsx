@@ -3,10 +3,11 @@
 import * as React from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import type { BetRow } from "@ssot/ssot/bets";
 
 import { HEADING, SECTION_GRID } from "../../components/page-styles";
 import { useRelease } from "../../ssot/release/ReleaseProvider";
-import type { AffiliateBetsResponse, RecentBetRow } from "../betting/recent-bets";
+import type { AffiliateBetsResponse } from "../betting/responses";
 import { FOCUS_ON_PAPER } from "../casino/table-room/styles";
 import { useGameName } from "../casino/use-game-name";
 import { betLine, isOpenBet, type BetStatus } from "../portfolio/bet-line";
@@ -29,7 +30,6 @@ export function ReferredSection({
   const t = useTranslations("rewards.referred");
   const { release } = useRelease();
   const rows = data?.rows ?? [];
-  // The index answers without totals when it could not be read; that is not "no bets".
   const stats = data?.stats;
   // Totals of different assets do not add up to one figure.
   const asset = release?.assets.length === 1 ? release.assets[0] : undefined;
@@ -90,7 +90,7 @@ function publicStatus(status: BetStatus): BetStatus {
   return status === "won" || status === "lost" || status === "even" ? "settled" : status;
 }
 
-function BetRows({ rows }: { rows: readonly RecentBetRow[] }) {
+function BetRows({ rows }: { rows: readonly BetRow[] }) {
   const t = useTranslations("rewards.referred");
   const bets = useTranslations("portfolio.bets");
   const time = useLocalTime(useLocale());

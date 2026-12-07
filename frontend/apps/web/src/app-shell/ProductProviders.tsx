@@ -7,7 +7,6 @@ import { ActiveChainProvider } from "./ActiveChainProvider";
 import { ComplianceProvider } from "./compliance";
 import { ReferralAttributionCapture } from "../features/referral/ReferralAttributionCapture";
 import { ReleaseProviderWagmi } from "./ReleaseProviderWagmi";
-import { SSOTRuntimeProvider } from "./SSOTRuntimeProvider";
 import { SSOTSDKProvider } from "./SSOTSDKProvider";
 import { WalletProviderIsland } from "./WalletProviderIsland";
 
@@ -25,12 +24,10 @@ export function ProductProviders({
         <WalletProviderIsland>
           <AnalyticsPageViews />
           <ReleaseProviderWagmi>
-            <SSOTRuntimeProvider>
-              <SSOTSDKProvider>
-                <ReferralAttributionCapture />
-                {children}
-              </SSOTSDKProvider>
-            </SSOTRuntimeProvider>
+            <SSOTSDKProvider>
+              <ReferralAttributionCapture />
+              {children}
+            </SSOTSDKProvider>
           </ReleaseProviderWagmi>
         </WalletProviderIsland>
       </ActiveChainProvider>

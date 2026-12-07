@@ -5,11 +5,8 @@ import { loadEmbeddedRelease } from "@ssot/ssot/release";
 import { buildPageMetadata } from "../../../../../../i18n/metadata";
 import { getRequestI18n } from "../../../../../../i18n/request";
 import { parseStrictRequestChainId } from "../../../../../../server/chain";
-import {
-  normalizeBetId,
-  normalizeOptionalGameHubAddress,
-  queryBetReceipt
-} from "../../../../../../server/betting/recent-bets";
+import { queryBetReceipt } from "../../../../../../server/betting/bet-receipt";
+import { parseBetId, parseReceiptHub } from "../../../../../../server/params";
 import { SITE_URL } from "../../../../../../config/site";
 import { ReceiptPage } from "../../../../../../features/receipt/receipt-page";
 import { buildReceiptPageView } from "../../../../../../features/receipt/receipt-page-model";
@@ -27,7 +24,7 @@ export async function generateMetadata({
   searchParams: ReceiptSearchParams;
 }): Promise<Metadata> {
   const { betId, chainId: rawChainId } = await params;
-  const gameHub = parseReceiptGameHub((await searchParams).hub);
+  const gameHub = parseReceiptHub((await searchParams).hub);
   const { messages } = await getRequestI18n();
   const chainId = parseStrictRequestChainId(rawChainId);
   const meta = buildPageMetadata(
@@ -64,9 +61,9 @@ export default async function CasinoReceiptPage({
   searchParams: ReceiptSearchParams;
 }) {
   const { betId: rawBetId, chainId: rawChainId } = await params;
-  const gameHub = parseReceiptGameHub((await searchParams).hub);
+  const gameHub = parseReceiptHub((await searchParams).hub);
   if (gameHub === null) notFound();
-  const betId = safeNormalizeBetId(rawBetId);
+  const betId = parseBetId(rawBetId);
   if (!betId) notFound();
   const chainId = parseStrictRequestChainId(rawChainId);
   if (!chainId) notFound();
@@ -82,23 +79,4 @@ export default async function CasinoReceiptPage({
   });
 
   return <ReceiptPage view={view} />;
-}
-
-/** The `hub` parameter: undefined when absent, null when it is not one address. */
-function parseReceiptGameHub(value: string | string[] | undefined) {
-  if (value === undefined) return undefined;
-  if (Array.isArray(value)) return null;
-  try {
-    return normalizeOptionalGameHubAddress(value);
-  } catch {
-    return null;
-  }
-}
-
-function safeNormalizeBetId(value: string) {
-  try {
-    return normalizeBetId(value);
-  } catch {
-    return undefined;
-  }
 }

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { BetRow } from "@ssot/ssot/indexer";
+import type { BetRow } from "@ssot/ssot/bets";
 
 import { createCurrentRelease } from "../../test/current-release";
-import type { BetReceiptResponse } from "../betting/recent-bets";
+import type { BetReceiptResponse } from "../betting/responses";
 import { buildReceiptPageView } from "./receipt-page-model";
 
 const release = createCurrentRelease(84532);
@@ -39,12 +39,7 @@ function row(overrides: Partial<BetRow> = {}): BetRow {
 
 function response(overrides: Partial<BetReceiptResponse> = {}): BetReceiptResponse {
   return {
-    schemaVersion: 1,
-    chainId: 84532,
-    betId: "5",
-    cached: false,
-    generatedAt: 1_717_171_720_000,
-    source: "postgres",
+    source: "index",
     row: row(),
     ...overrides
   };
@@ -166,10 +161,8 @@ describe("buildReceiptPageView", () => {
 
   it("tells a missing bet from an index that could not be read", () => {
     expect(build(response({ row: null })).kind).toBe("missing");
-    expect(build(response({ row: null, source: "rpc-window" })).kind).toBe("degraded");
-    expect(build(response({ row: null, source: "rpc-window", missing: true })).kind).toBe(
-      "missing"
-    );
+    expect(build(response({ row: null, source: "chain" })).kind).toBe("degraded");
+    expect(build(response({ row: null, source: "chain", missing: true })).kind).toBe("missing");
     expect(build(null).kind).toBe("degraded");
   });
 });

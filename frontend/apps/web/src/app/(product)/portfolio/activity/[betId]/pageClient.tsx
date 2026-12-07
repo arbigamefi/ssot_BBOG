@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
 import type { DomainBet } from "@ssot/ssot";
-import type { BetRow, GameHubEventRow } from "@ssot/ssot/indexer";
+import type { GameHubTerminalProof } from "@ssot/ssot/sdk";
 
 import { getExplorerAddressUrl, getExplorerTxUrl } from "../../../../../app-shell/chain-registry";
 import {
@@ -15,37 +15,29 @@ import {
   SECTION_GRID
 } from "../../../../../components/page-styles";
 import { isTerminalBetState } from "../../../../../features/betting/bet-state";
-import { isTerminalDomainBet } from "../../../../../features/casino/room/resolution";
 import { DIVIDER, FOCUS_ON_PAPER, LINK } from "../../../../../features/casino/table-room/styles";
 import { useGameName } from "../../../../../features/casino/use-game-name";
 import { BetActions } from "../../../../../features/portfolio/bet-actions";
-import {
-  betResult,
-  betSteps,
-  matchesBetId,
-  type BetStep
-} from "../../../../../features/portfolio/bet-progress";
+import { betResult, betSteps, type BetStep } from "../../../../../features/portfolio/bet-progress";
 import { PortfolioHead, useChainName } from "../../../../../features/portfolio/portfolio-head";
 import { exactAmount, shortId, splitAmount } from "../../../../../features/receipt/receipt";
 import { buildReceiptPath } from "../../../../../features/receipt/receipt-path";
 import { formatLocalDateTime } from "../../../../../i18n/format";
 import { useRelease } from "../../../../../ssot/release/ReleaseProvider";
-import { useSSOTRuntime } from "../../../../../ssot/runtime";
 import { useSSOTSDK } from "../../../../../ssot/sdk";
 
 function parseBetId(value: string) {
   return /^\d+$/.test(value) ? BigInt(value) : undefined;
 }
 
-/** The bet from the chain, and what this browser has indexed about it. */
+/** The bet from the chain, and once it is finished what it paid. */
 function useBet(betId: string) {
-  const { db } = useSSOTRuntime();
   const { sdk } = useSSOTSDK();
-  const { chainId, release } = useRelease();
-  const gameHub = release?.contracts.gameHub?.toLowerCase();
+  const { chainId } = useRelease();
+  const gameHub = sdk?.release.contracts.gameHub;
   const id = parseBetId(betId);
-  const chain = useQuery({
-    queryKey: ["ssot", "getBet", chainId, sdk?.release.contracts.gameHub, betId],
+  const bet = useQuery({
+    queryKey: ["ssot", "getBet", chainId, gameHub, betId],
     enabled: Boolean(sdk && id !== undefined),
     queryFn: async (): Promise<DomainBet | null> => {
       try {
@@ -55,32 +47,25 @@ function useBet(betId: string) {
       }
     },
     // A finished bet never changes, so it is not asked for again.
-    refetchInterval: (query) => (isTerminalDomainBet(query.state.data) ? false : 5_000)
+    refetchInterval: (query) => (isTerminalBetState(query.state.data?.state) ? false : 5_000)
   });
-  const local = useQuery({
-    queryKey: ["ssot", "bet", "local", chainId, gameHub, betId],
-    enabled: Boolean(db && id !== undefined),
-    queryFn: async () => {
-      const [row, events] = await Promise.all([
-        db!.bets.get(`${chainId}:${betId}`),
-        db!.gameHubEvents.where("chainId").equals(chainId).toArray()
-      ]);
-      return {
-        // Bet ids restart with every GameHub.
-        row: row?.gameHub.toLowerCase() === gameHub ? (row ?? null) : null,
-        events: events
-          .filter((event) => event.gameHub.toLowerCase() === gameHub && matchesBetId(event, betId))
-          .sort((a, b) => a.blockNumber - b.blockNumber || a.logIndex - b.logIndex)
-      };
+  const proof = useQuery({
+    queryKey: ["ssot", "terminalProof", chainId, gameHub, betId],
+    enabled: Boolean(sdk && isTerminalBetState(bet.data?.state)),
+    queryFn: async (): Promise<GameHubTerminalProof | null> => {
+      try {
+        return await sdk!.gameHub.getTerminalProof(id!);
+      } catch {
+        return null;
+      }
     },
-    refetchInterval: 2_000
+    refetchInterval: (query) => (query.state.data ? false : 5_000)
   });
   return {
-    bet: chain.data ?? null,
-    row: local.data?.row ?? null,
-    events: local.data?.events ?? [],
-    loading: id !== undefined && (chain.isPending || local.isLoading),
-    refetch: () => void chain.refetch()
+    bet: bet.data ?? null,
+    proof: proof.data ?? null,
+    loading: id !== undefined && bet.isPending,
+    refetch: () => void bet.refetch()
   };
 }
 
@@ -91,14 +76,12 @@ export function BetDetailPageClient({ betId }: { betId: string }) {
   const chain = useChainName();
   const gameName = useGameName();
   const { chainId, release } = useRelease();
-  const { bet, row, events, loading, refetch } = useBet(betId);
-  const state = bet?.state ?? row?.state;
-  const finished = isTerminalBetState(state);
-  const gameId = (bet?.gameId ?? row?.gameId)?.toLowerCase();
+  const { bet, proof, loading, refetch } = useBet(betId);
+  const gameId = bet?.gameId.toLowerCase();
   const game = release?.gamesMeta?.find((item) => item.gameId.toLowerCase() === gameId);
   const name = gameName(game);
 
-  if (!state)
+  if (!bet)
     return (
       <div className="bg-carbon font-text text-body text-paper">
         <PortfolioHead
@@ -118,21 +101,13 @@ export function BetDetailPageClient({ betId }: { betId: string }) {
     <div className="bg-paper font-text text-body text-carbon">
       <PortfolioHead
         title={t("title", { id: betId })}
-        lede={t(`lede.${state}`, { game: name ?? receipt("page.aGame"), chain })}
+        lede={t(`lede.${bet.state}`, { game: name ?? receipt("page.aGame"), chain })}
         paper={
-          <BetSheet
-            betId={betId}
-            game={name ?? "—"}
-            bet={bet}
-            row={row}
-            events={events}
-            state={state}
-            onSent={refetch}
-          />
+          <BetSheet betId={betId} game={name ?? "—"} bet={bet} proof={proof} onSent={refetch} />
         }
       >
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          {finished ? (
+          {isTerminalBetState(bet.state) ? (
             <Link
               href={buildReceiptPath({ betId, chainId, gameHub: release?.contracts.gameHub })}
               className={PAPER_BUTTON}
@@ -154,12 +129,12 @@ export function BetDetailPageClient({ betId }: { betId: string }) {
               {t("steps.title")}
             </h2>
             <ol>
-              {betSteps(state, bet, events).map((step, index) => (
+              {betSteps(bet, proof).map((step, index) => (
                 <Step key={step.key} step={step} index={index} />
               ))}
             </ol>
           </div>
-          {bet ? <Facts bet={bet} /> : null}
+          <Facts bet={bet} />
         </div>
       </section>
     </div>
@@ -171,17 +146,13 @@ function BetSheet({
   betId,
   game,
   bet,
-  row,
-  events,
-  state,
+  proof,
   onSent
 }: {
   betId: string;
   game: string;
-  bet: DomainBet | null;
-  row: BetRow | null;
-  events: readonly GameHubEventRow[];
-  state: BetRow["state"];
+  bet: DomainBet;
+  proof: GameHubTerminalProof | null;
   onSent: () => void;
 }) {
   const t = useTranslations("portfolio.bet");
@@ -189,13 +160,13 @@ function BetSheet({
   const chain = useChainName();
   const { release } = useRelease();
   const asset = release?.assets.find(
-    (item) => item.address.toLowerCase() === (bet?.asset ?? row?.asset)?.toLowerCase()
+    (item) => item.address.toLowerCase() === bet.asset.toLowerCase()
   );
   const symbol = asset?.symbol ?? "";
   const decimals = asset?.decimals ?? 18;
+  const { state } = bet;
   const finished = isTerminalBetState(state);
-  const result = betResult(state, bet, row, events);
-  const stake = bet?.stake ?? (row?.stake ? BigInt(row.stake) : undefined);
+  const result = betResult(bet, proof);
   const money = (value: bigint) => `${exactAmount(value, decimals)} ${symbol}`;
   const note = state === "voided" || state === "refunded" ? receipt(`notes.${state}`) : undefined;
 
@@ -220,7 +191,7 @@ function BetSheet({
         <div aria-hidden="true" className="print-feed mt-3 h-3 motion-safe:animate-feed" />
       )}
       <ul className="mt-4">
-        {stake == null ? null : <SheetLine label={receipt("lines.stake")} value={money(stake)} />}
+        <SheetLine label={receipt("lines.stake")} value={money(bet.stake)} />
         {result ? (
           <>
             <SheetLine label={t("returned")} value={money(result.returned)} />
@@ -232,7 +203,7 @@ function BetSheet({
         ) : null}
       </ul>
       {note ? <p className="mt-2 text-note">{note}</p> : null}
-      {bet ? <BetActions bet={bet} symbol={symbol} decimals={decimals} onSent={onSent} /> : null}
+      <BetActions bet={bet} symbol={symbol} decimals={decimals} onSent={onSent} />
     </article>
   );
 }

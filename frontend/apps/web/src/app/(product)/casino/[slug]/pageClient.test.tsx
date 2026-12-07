@@ -49,12 +49,6 @@ vi.mock("../../../../ssot/sdk", () => ({
   })
 }));
 
-vi.mock("../../../../ssot/runtime", () => ({
-  useSSOTRuntime: () => ({
-    db: null
-  })
-}));
-
 vi.mock("../../../../app-shell/wallet-entry-context", () => ({
   useConnectModal: () => ({
     openConnectModal: vi.fn()

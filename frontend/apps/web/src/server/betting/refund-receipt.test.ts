@@ -23,9 +23,9 @@ vi.mock("@ssot/ssot/release", async (importOriginal) => {
 import type { BetRow } from "@ssot/bet-index";
 import { HOUSE_EDGE_ALLOCATED_ABI } from "@ssot/bet-index/house-edge";
 import { PLAYER_PAYMENT_ABI } from "@ssot/bet-index/player-payment";
-const factory = vi.hoisted(() => vi.fn());
-vi.mock("@ssot/bet-index", () => ({ createPostgresBetIndexStore: factory }));
-import { clearRecentBetsCache, queryBetReceipt } from "./recent-bets";
+const index = vi.hoisted(() => ({ store: null as { getBet: unknown } | null }));
+vi.mock("../bet-index-store", () => ({ getServerBetIndexStore: () => index.store }));
+import { queryBetReceipt } from "./bet-receipt";
 
 const txHash = `0x${"aa".repeat(32)}` as const;
 const asset = "0x4444444444444444444444444444444444444444";
@@ -112,10 +112,6 @@ function clientWithTerminal(proof = terminal, extraLogs: unknown[] = []) {
 }
 
 beforeEach(() => {
-  vi.stubEnv("BET_INDEX_DATABASE_URL", "postgres://unused/test");
-  vi.stubEnv("BET_INDEX_READ_ENABLED", "true");
-  vi.stubEnv("BET_RECEIPT_RPC_FALLBACK_ENABLED", "true");
-  clearRecentBetsCache();
   stored = {
     id: `84532:${activeHub}:42`,
     chainId: 84532,
@@ -130,11 +126,9 @@ beforeEach(() => {
     lastEventName: "BetFinalized"
   };
   getBet = vi.fn(async () => stored);
-  factory.mockReturnValue({ getBet });
+  index.store = { getBet };
 });
 afterEach(() => {
-  vi.unstubAllEnvs();
-  clearRecentBetsCache();
   vi.clearAllMocks();
 });
 
@@ -204,7 +198,7 @@ describe("receipt refund proof repair", () => {
       client: clientWithTerminal()
     });
     expect(result).toMatchObject({
-      source: "rpc-window",
+      source: "chain",
       row: { payout: "196000", refundAmount: "100000", stake: "200000" }
     });
     expect(stored.refundAmount).toBeUndefined();
@@ -222,7 +216,7 @@ describe("receipt refund proof repair", () => {
     expect(getBet).toHaveBeenCalledWith({ betId: "42", chainId: 84532, gameHub: earlierHub });
     // The chain fallbacks read the active release's hub, which issued a different bet 42.
     expect(client.readContract).not.toHaveBeenCalled();
-    expect(result).toMatchObject({ source: "postgres", row: { gameHub: earlierHub } });
+    expect(result).toMatchObject({ source: "index", row: { gameHub: earlierHub } });
   });
   it("reads the active release's hub when the receipt names none", async () => {
     await queryBetReceipt({ betId: "42", chainId: 84532, client: clientWithTerminal() });
@@ -232,14 +226,6 @@ describe("receipt refund proof repair", () => {
       gameHub: getAddress(activeHub)
     });
   });
-  it("respects explicit RPC fallback disablement without inventing a refund", async () => {
-    vi.stubEnv("BET_RECEIPT_RPC_FALLBACK_ENABLED", "false");
-    const client = clientWithTerminal();
-    const result = await queryBetReceipt({ betId: "42", chainId: 84532, client });
-    expect(result.row?.refundAmount).toBeUndefined();
-    expect(result.payment).toBeUndefined();
-    expect(client.readContract).not.toHaveBeenCalled();
-  });
   it("does not invent referral attribution when the immutable payee snapshot cannot be read", async () => {
     const client = clientWithTerminal();
     const read = client.readContract;
@@ -248,7 +234,7 @@ describe("receipt refund proof repair", () => {
       return read(args);
     }) as typeof read;
     const result = await queryBetReceipt({ betId: "42", chainId: 84532, client });
-    expect(result).toMatchObject({ source: "postgres", row: stored });
+    expect(result).toMatchObject({ source: "index", row: stored });
     expect(result.row?.referrerL1).toBeUndefined();
   });
   it("reads the settlement's house-edge allocation from the GameHub's own log", async () => {
@@ -275,7 +261,7 @@ describe("receipt refund proof repair", () => {
       chainId: 84532,
       client: clientWithTerminal({ ...terminal, payoutNet: 195000n })
     });
-    expect(result).toMatchObject({ source: "postgres", row: stored });
+    expect(result).toMatchObject({ source: "index", row: stored });
     expect(result.row?.refundAmount).toBeUndefined();
   });
   it("proves a void's returned stake as a player payable from the void transaction", async () => {

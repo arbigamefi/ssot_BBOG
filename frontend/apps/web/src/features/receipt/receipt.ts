@@ -1,10 +1,10 @@
 import { getCasinoFinancials } from "@ssot/bet-index/financials";
 import type { PlayerPaymentProof } from "@ssot/bet-index/player-payment";
 import type { CasinoOutcome } from "@ssot/ssot/domain";
-import type { BetRow } from "@ssot/ssot/indexer";
+import type { BetRow } from "@ssot/ssot/bets";
 
 import { getExplorerTxUrl } from "../../app-shell/chain-registry";
-import type { CasinoTerminalRoundResult } from "../casino/room/resolution";
+import type { CasinoRoundResult } from "../casino/room/resolution";
 import { buildReceiptPath } from "./receipt-path";
 
 // The receipt every bet prints, as data (docs/design/04-page-blueprints.md §1). The home page's
@@ -240,7 +240,7 @@ export function receiptFromRow(
 
 /** A bet the room just watched settle, refund or void, as its receipt. */
 export function receiptFromResult(
-  result: CasinoTerminalRoundResult,
+  result: CasinoRoundResult,
   outcome: CasinoOutcome | null | undefined,
   { chainId, decimals, gameHub }: { chainId: number; decimals: number; gameHub?: string }
 ): Receipt {

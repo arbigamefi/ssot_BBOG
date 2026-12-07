@@ -51,7 +51,7 @@ If a feature pulls the UI toward any of these non-goals, it is rejected.
 5. **Composition over inheritance.** Pages compose feature view models and UI
    patterns. Pages do not import wagmi, viem, or RainbowKit directly.
 6. **Server-first.** Default to React Server Components. Use Client Components
-   only where the feature requires wallet, signing, IndexedDB, charts with
+   only where the feature requires wallet, signing, charts with
    browser APIs, or interactive bet parameters.
 7. **Delete fearlessly.** Old code does not earn the right to stay. If it is
    not on the route map in `03-information-architecture.md`, it does not ship.

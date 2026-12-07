@@ -2,7 +2,7 @@
 
 | Owner | Frontend Lead |
 | Status | Active |
-| Last Updated | 2026-05-18 |
+| Last Updated | 2026-12-07 |
 | Depends on | `13-web3-ux.md`, `durable-bet-index.md` |
 | Supersedes | Draft v1 data platform spec |
 
@@ -17,7 +17,6 @@ metadata is configuration truth, indexes are acceleration.
 | Release manifest     | Authoritative addresses, game ids, asset metadata, decimals, and chain config. |
 | `@ssot/ssot`         | Typed contract/read/write helpers and event reducers.                          |
 | Durable bet index    | Postgres read model for recent/player bet feeds.                               |
-| Browser Dexie replay | User-verifiable local replay and activity cache.                               |
 | TanStack Query       | UI cache only.                                                                 |
 
 Never use an index row as final proof when a direct chain read or terminal log
@@ -41,7 +40,7 @@ Server code may:
 
 - read release files;
 - query Postgres bet-index;
-- scan bounded RPC windows as fallback;
+- read one bet from the chain for its receipt;
 - call SDK read helpers.
 
 Client code may:
@@ -49,7 +48,7 @@ Client code may:
 - render wallet state;
 - run feature hooks;
 - poll direct chain state for active casino rounds;
-- read browser-local preferences or Dexie caches.
+- read browser-local preferences.
 
 Client components must not import `@ssot/bet-index`, database URLs, filesystem
 helpers, or private RPC/keeper secrets.
@@ -74,15 +73,11 @@ Rules:
 
 ## 5. Recent And Player Bets
 
-Recent bet feeds use:
+`/api/bets/recent`, `/api/bets/player/[address]` and `/api/bets/affiliate/[address]`
+read Postgres. When it is not configured or cannot be read they answer 503, never
+an empty list: the UI would take that for "no bets".
 
-1. `/api/bets/recent`;
-2. `/api/bets/player/[address]`;
-3. Postgres when `BET_INDEX_DATABASE_URL` is configured and readable;
-4. bounded RPC-window fallback when Postgres is unavailable.
-
-The API response must expose source/degraded information so UI and ops can tell
-whether data came from Postgres or fallback.
+The browser keeps no index of its own and never scans logs for a list.
 
 ## 6. Active Casino Round
 
@@ -129,8 +124,8 @@ secrets, signatures, private keys, or approval payloads.
 ## 9. Indexing Strategy
 
 Do not introduce a subgraph for MVP indexing. Current query shapes are recent
-feeds, player feeds, and terminal receipts; Postgres plus bounded RPC fallback
-covers those needs with less operational surface.
+feeds, player feeds, and terminal receipts; Postgres, and the chain for one
+receipt, cover those needs with less operational surface.
 
 Postgres details live in `durable-bet-index.md`. This document only defines how
 the UI consumes that read model.
@@ -139,12 +134,10 @@ the UI consumes that read model.
 
 Data hooks return explicit degraded state when possible:
 
-- `source: "postgres" | "rpc-window"`;
-- `degraded: boolean`;
-- `lastIndexedBlock` or equivalent when available;
-- stable product error message.
+- loading, failed and empty are three different states;
+- a stable product error message.
 
-Player UI should keep working when the index is down. Ops UI should surface the
+Betting, results and receipts keep working from the chain when the index is down. Ops UI should surface the
 failure clearly.
 
 ## 11. Do Not Do

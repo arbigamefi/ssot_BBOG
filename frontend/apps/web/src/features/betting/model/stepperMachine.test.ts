@@ -14,15 +14,21 @@ const dummyPlan = (needsApproval: boolean) =>
       params: "0x" as any,
       stakeSpec: { amountPerRoll: 1n, betCount: 1, stopGain: 0n, stopLoss: 0n },
       affiliate: "0x" as any,
-      maxHouseEdgeBps: 100,
+      maxHouseEdgeBps: 100
     },
-    preview: { vrfFee: 1n, stake: 1n, allowance: 0n, needsApproval, approveAmount: needsApproval ? 1n : undefined },
+    preview: {
+      vrfFee: 1n,
+      stake: 1n,
+      allowance: 0n,
+      needsApproval,
+      approveAmount: needsApproval ? 1n : undefined
+    }
   }) as any;
 
 const dummyError = (code: string) => ({
   code,
   message: `Error: ${code}`,
-  severity: "error" as const,
+  severity: "error" as const
 });
 
 describe("bet stepper machine", () => {
@@ -43,22 +49,28 @@ describe("bet stepper machine", () => {
   });
 
   it("execute success with betId -> reconciled", () => {
-    let s = reduceBetStepper(initialBetStepperState, { type: "PLAN_SUCCESS", plan: dummyPlan(false) });
+    let s = reduceBetStepper(initialBetStepperState, {
+      type: "PLAN_SUCCESS",
+      plan: dummyPlan(false)
+    });
     s = reduceBetStepper(s, { type: "EXECUTE_START" });
     s = reduceBetStepper(s, {
       type: "EXECUTE_SUCCESS",
-      result: { placeBetTx: { txHash: "0x" as any, ok: true }, betId: 123n },
+      result: { placeBetTx: { txHash: "0x" as any, ok: true }, betId: 123n }
     });
     expect(s.status).toBe("reconciled");
     expect(s.betId).toBe(123n);
   });
 
   it("execute success without betId -> mined", () => {
-    let s = reduceBetStepper(initialBetStepperState, { type: "PLAN_SUCCESS", plan: dummyPlan(false) });
+    let s = reduceBetStepper(initialBetStepperState, {
+      type: "PLAN_SUCCESS",
+      plan: dummyPlan(false)
+    });
     s = reduceBetStepper(s, { type: "EXECUTE_START" });
     s = reduceBetStepper(s, {
       type: "EXECUTE_SUCCESS",
-      result: { placeBetTx: { txHash: "0x" as any, ok: true } },
+      result: { placeBetTx: { txHash: "0x" as any, ok: true } }
     });
     expect(s.status).toBe("mined");
   });
@@ -88,7 +100,10 @@ describe("bet stepper machine", () => {
 
   // ——— EXECUTE_START clears previous error ———
   it("EXECUTE_START clears error from previous attempt", () => {
-    let s = reduceBetStepper(initialBetStepperState, { type: "PLAN_SUCCESS", plan: dummyPlan(false) });
+    let s = reduceBetStepper(initialBetStepperState, {
+      type: "PLAN_SUCCESS",
+      plan: dummyPlan(false)
+    });
     s = reduceBetStepper(s, { type: "EXECUTE_START" });
     s = reduceBetStepper(s, { type: "EXECUTE_ERROR", error: dummyError("FAIL") });
     expect(s.error).toBeDefined();
@@ -100,11 +115,14 @@ describe("bet stepper machine", () => {
 
   // ——— Reconciliation flow ———
   it("mined -> RECONCILE_START clears error, keeps mined status", () => {
-    let s = reduceBetStepper(initialBetStepperState, { type: "PLAN_SUCCESS", plan: dummyPlan(false) });
+    let s = reduceBetStepper(initialBetStepperState, {
+      type: "PLAN_SUCCESS",
+      plan: dummyPlan(false)
+    });
     s = reduceBetStepper(s, { type: "EXECUTE_START" });
     s = reduceBetStepper(s, {
       type: "EXECUTE_SUCCESS",
-      result: { placeBetTx: { txHash: "0x" as any, ok: true } },
+      result: { placeBetTx: { txHash: "0x" as any, ok: true } }
     });
     expect(s.status).toBe("mined");
 
@@ -114,11 +132,14 @@ describe("bet stepper machine", () => {
   });
 
   it("mined -> RECONCILE_SUCCESS -> reconciled with betId", () => {
-    let s = reduceBetStepper(initialBetStepperState, { type: "PLAN_SUCCESS", plan: dummyPlan(false) });
+    let s = reduceBetStepper(initialBetStepperState, {
+      type: "PLAN_SUCCESS",
+      plan: dummyPlan(false)
+    });
     s = reduceBetStepper(s, { type: "EXECUTE_START" });
     s = reduceBetStepper(s, {
       type: "EXECUTE_SUCCESS",
-      result: { placeBetTx: { txHash: "0x" as any, ok: true } },
+      result: { placeBetTx: { txHash: "0x" as any, ok: true } }
     });
     s = reduceBetStepper(s, { type: "RECONCILE_SUCCESS", betId: 456n });
     expect(s.status).toBe("reconciled");
@@ -126,11 +147,14 @@ describe("bet stepper machine", () => {
   });
 
   it("mined -> RECONCILE_ERROR stays mined but surfaces error", () => {
-    let s = reduceBetStepper(initialBetStepperState, { type: "PLAN_SUCCESS", plan: dummyPlan(false) });
+    let s = reduceBetStepper(initialBetStepperState, {
+      type: "PLAN_SUCCESS",
+      plan: dummyPlan(false)
+    });
     s = reduceBetStepper(s, { type: "EXECUTE_START" });
     s = reduceBetStepper(s, {
       type: "EXECUTE_SUCCESS",
-      result: { placeBetTx: { txHash: "0x" as any, ok: true } },
+      result: { placeBetTx: { txHash: "0x" as any, ok: true } }
     });
     const error = dummyError("BET_ID_NOT_FOUND");
     s = reduceBetStepper(s, { type: "RECONCILE_ERROR", error });
@@ -140,7 +164,10 @@ describe("bet stepper machine", () => {
 
   // ——— RESET ———
   it("RESET returns to idle from any state", () => {
-    let s = reduceBetStepper(initialBetStepperState, { type: "PLAN_SUCCESS", plan: dummyPlan(true) });
+    let s = reduceBetStepper(initialBetStepperState, {
+      type: "PLAN_SUCCESS",
+      plan: dummyPlan(true)
+    });
     expect(s.status).toBe("needs-approval");
     s = reduceBetStepper(s, { type: "RESET" });
     expect(s.status).toBe("idle");

@@ -1,4 +1,4 @@
-import { createPublicClient, getAddress, http, type Address, type PublicClient } from "viem";
+import { getAddress, type Address, type PublicClient } from "viem";
 import {
   GOVERNANCE_TIMELOCK_CURSOR_SOURCE,
   type BetIndexStore,
@@ -19,7 +19,7 @@ import type {
   VoidWindowView
 } from "../../features/governance/types";
 import { getServerBetIndexStore } from "../bet-index-store";
-import { resolveServerRpcUrl } from "../rpc";
+import { createServerPublicClient } from "../rpc-client";
 
 /** An index this far behind may miss a schedule: the page says the list may be incomplete. */
 export const GOVERNANCE_COVERAGE_STALE_MS = 60 * 60_000;
@@ -35,20 +35,6 @@ const timelockCache = new Map<string, { expiresAt: number; timelock: Address }>(
 export function clearGovernanceQueueCache() {
   responseCache.clear();
   timelockCache.clear();
-}
-
-function createChainClient(chainId: number): PublicClient {
-  const rpcUrl = resolveServerRpcUrl(chainId);
-  if (!rpcUrl) throw new Error(`No RPC URL configured for chainId=${chainId}.`);
-  return createPublicClient({
-    chain: {
-      id: chainId,
-      name: `chain-${chainId}`,
-      nativeCurrency: { name: "Native", symbol: "ETH", decimals: 18 },
-      rpcUrls: { default: { http: [rpcUrl] } }
-    },
-    transport: http(rpcUrl)
-  }) as PublicClient;
 }
 
 /**
@@ -176,7 +162,7 @@ async function readQueue({
   const store = injectedStore === undefined ? getServerBetIndexStore() : injectedStore;
   if (!releaseResult.ok || !store) return null;
   const release = releaseResult.release;
-  const client = injectedClient ?? createChainClient(chainId);
+  const client = injectedClient ?? createServerPublicClient(chainId);
   const timelock = await resolveTimelock(release, client, startedAt);
   const [operations, coverage] = await Promise.all([
     store.getGovernanceTimelockOperations({ chainId, timelock, pendingOnly, now: startedAt }),

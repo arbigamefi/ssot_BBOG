@@ -43,8 +43,6 @@
       "boundaryTitle": "Sayfa yüklenemedi.",
       "unexpected": "Tekrar deneyin. Sürerse hata kimliğini bize iletin. Sayfa hatası bahislerinizi veya paranızı değiştirmez: onlar blokzincirdedir.",
       "transactionFailed": "İşlem başarısız",
-      "recentBetsFailed": "Son bahisler yüklenemedi",
-      "playerBetsFailed": "Bahisleriniz yüklenemedi",
       "errorId": "Hata kimliği",
       "tryAgain": "Tekrar dene",
       "getHelp": "Yardım al",

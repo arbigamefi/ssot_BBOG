@@ -1,9 +1,9 @@
-import { createPublicClient, getAddress, http, type Address } from "viem";
+import { getAddress, type Address } from "viem";
 import { createSSOTSDK } from "@ssot/ssot/sdk";
 import { loadEmbeddedRelease } from "@ssot/ssot/release";
 
 import { getPoolAssetContext } from "../../features/assets/pool-asset";
-import { resolveServerRpcUrl } from "../rpc";
+import { createServerPublicClient } from "../rpc-client";
 
 export type LandingAssetOverviewResponse = {
   schemaVersion: 1;
@@ -24,15 +24,6 @@ export type LandingAssetOverviewResponse = {
     protocolFee: string;
   }>;
 };
-
-function createChain(chainId: number, rpcUrl: string) {
-  return {
-    id: chainId,
-    name: `chain-${chainId}`,
-    nativeCurrency: { name: "Native", symbol: "ETH", decimals: 18 },
-    rpcUrls: { default: { http: [rpcUrl] } }
-  } as const;
-}
 
 function unavailableResponse(
   chainId: number,
@@ -57,16 +48,9 @@ export async function queryLandingAssetOverview(
   }
 
   const release = releaseResult.release;
-  const rpcUrl = resolveServerRpcUrl(chainId);
-  if (!rpcUrl) {
-    return unavailableResponse(chainId, release.releaseDigest);
-  }
 
   try {
-    const publicClient = createPublicClient({
-      chain: createChain(chainId, rpcUrl),
-      transport: http(rpcUrl)
-    });
+    const publicClient = createServerPublicClient(chainId);
     const sdk = createSSOTSDK({ release, publicClient });
     const blockNumber = await publicClient.getBlockNumber();
     const rows = await Promise.all(

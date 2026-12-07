@@ -59,8 +59,7 @@ Negative:
 
 Neutral:
 
-- Browser Dexie replay stays as the user-verifiable layer.
-- API routes keep RPC-window fallback for cold start and outages.
+- Bet lists need the index; a receipt the index lacks is read from the chain.
 
 ## 6. Fresh Schema Initialization
 

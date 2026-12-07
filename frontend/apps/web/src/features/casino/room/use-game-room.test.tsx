@@ -56,10 +56,6 @@ vi.mock("../../../ssot/sdk", () => ({
   useSSOTSDK: () => ({ sdk: null, wrongNetwork: false, switchNetwork: undefined })
 }));
 
-vi.mock("../../../ssot/runtime", () => ({
-  useSSOTRuntime: () => ({ db: null })
-}));
-
 vi.mock("../../betting/useRecentBets", () => ({
   useRecentBets: () => ({ ...state.bets, refetch: vi.fn() })
 }));

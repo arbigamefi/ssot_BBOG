@@ -11,7 +11,6 @@ const state = vi.hoisted(() => ({
   readOnly: false,
   release: { chainId: 84532 },
   publicClient: {},
-  journal: {},
   switchChain: vi.fn()
 }));
 vi.mock("wagmi", () => ({
@@ -25,7 +24,6 @@ vi.mock("wagmi", () => ({
 vi.mock("../ssot/release/ReleaseProvider", () => ({
   useRelease: () => ({ release: state.release, readOnly: state.readOnly })
 }));
-vi.mock("../ssot/runtime", () => ({ useSSOTRuntime: () => ({ journal: state.journal }) }));
 vi.mock("@ssot/ssot/sdk", () => ({ createSSOTSDK: (params: unknown) => params }));
 afterEach(cleanup);
 beforeEach(() => {

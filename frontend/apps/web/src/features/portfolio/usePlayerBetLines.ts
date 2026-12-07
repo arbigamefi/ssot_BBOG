@@ -13,7 +13,7 @@ export function usePlayerBetLines(limit: number) {
   const { sdk } = useSSOTSDK();
   const bets = usePlayerBets({ limit, player: sdk?.account });
   const lines = React.useMemo(
-    () => bets.data.map((row) => betLine(row, release)),
+    () => (bets.data ?? []).map((row) => betLine(row, release)),
     [bets.data, release]
   );
   return { lines, loading: bets.isLoading, failed: Boolean(bets.error) };

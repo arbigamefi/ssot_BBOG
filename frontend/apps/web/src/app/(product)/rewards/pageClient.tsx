@@ -31,7 +31,7 @@ export function RewardsPageClient() {
   const symbol = useRewardPool()?.symbol || "USDC";
   const account = release ? sdk?.account : undefined;
   const access = getCasinoAccess(chainId);
-  const bets = useAffiliateBets({ affiliate: account, chainId, limit: READ });
+  const bets = useAffiliateBets({ affiliate: account, limit: READ });
   const rows = bets.data?.rows;
   const players = React.useMemo(
     () => [...new Set((rows ?? []).flatMap((row) => (row.player ? [row.player as Address] : [])))],

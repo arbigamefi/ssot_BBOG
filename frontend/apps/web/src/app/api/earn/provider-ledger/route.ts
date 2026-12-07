@@ -1,19 +1,13 @@
 import { NextResponse } from "next/server";
-import {
-  createPostgresBetIndexStore,
-  type VaultProviderLedgerRow,
-  type BetIndexStore
-} from "@ssot/bet-index";
+import type { BetIndexStore, VaultProviderLedgerRow } from "@ssot/bet-index";
 import { createSSOTSDK, type Address } from "@ssot/ssot/sdk";
 import type { VaultProviderLedgerEntry } from "@ssot/ssot/sdk";
 import { loadEmbeddedRelease } from "@ssot/ssot/release";
 
 import { parseRequestChainId } from "../../../../server/chain";
-import {
-  createProviderLedgerPublicClient,
-  normalizeProviderLedgerAddress
-} from "../../../../server/earn/provider-ledger-chain";
-import { resolveServerRpcUrl } from "../../../../server/rpc";
+import { getServerBetIndexStore } from "../../../../server/bet-index-store";
+import { parseAddress } from "../../../../server/params";
+import { createServerPublicClient } from "../../../../server/rpc-client";
 import {
   mergeHeaders,
   noStoreHeaders,
@@ -29,7 +23,6 @@ const MAX_LIMIT = 100;
 // Without the durable index, one page reads this many blocks before its cursor: ten 200-block log queries on
 // Base's public RPC, about seven minutes of chain at five blocks a second. Coverage says how far it reached.
 const PROVIDER_LEDGER_RPC_PAGE_BLOCKS = 2_000;
-let durableBetIndexStore: BetIndexStore | null | undefined;
 let durableBetIndexInitialization: Promise<void> | null = null;
 
 function clampLimit(value: string | null) {
@@ -47,7 +40,7 @@ function parsePoolId(value: string | null) {
 
 function parseOwner(value: string | null) {
   if (!value) throw new Error("owner is required.");
-  return normalizeProviderLedgerAddress(value, "owner");
+  return parseAddress(value, "owner");
 }
 
 function parseStartBlock(value: string | null) {
@@ -67,43 +60,8 @@ function parseOptionalNonNegativeInteger(value: string | null, label: string) {
   return parsed;
 }
 
-function cleanEnvValue(value: string | undefined) {
-  const trimmed = value?.trim();
-  return trimmed ? trimmed : undefined;
-}
-
-function isTruthyEnv(value: string | undefined) {
-  return ["1", "true", "yes", "on"].includes(
-    String(value ?? "")
-      .trim()
-      .toLowerCase()
-  );
-}
-
-function isFalseyEnv(value: string | undefined) {
-  return ["0", "false", "no", "off"].includes(
-    String(value ?? "")
-      .trim()
-      .toLowerCase()
-  );
-}
-
-function getDurableBetIndexStore() {
-  if (durableBetIndexStore !== undefined) return durableBetIndexStore;
-  const connectionString = cleanEnvValue(process.env.BET_INDEX_DATABASE_URL);
-  if (!connectionString || isFalseyEnv(process.env.BET_INDEX_READ_ENABLED)) {
-    durableBetIndexStore = null;
-    return durableBetIndexStore;
-  }
-  durableBetIndexStore = createPostgresBetIndexStore({
-    connectionString,
-    ssl: isTruthyEnv(process.env.BET_INDEX_SSL)
-  });
-  return durableBetIndexStore;
-}
-
 async function getReadyDurableBetIndexStore() {
-  const store = getDurableBetIndexStore();
+  const store = getServerBetIndexStore();
   if (!store) return null;
   durableBetIndexInitialization ??= store.initializeSchema();
   await durableBetIndexInitialization;
@@ -235,17 +193,13 @@ export async function GET(request: Request) {
     const requestedVault = url.searchParams.get("vault");
     if (
       requestedVault &&
-      normalizeProviderLedgerAddress(requestedVault, "vault").toLowerCase() !==
-        pool.vault.toLowerCase()
+      parseAddress(requestedVault, "vault").toLowerCase() !== pool.vault.toLowerCase()
     ) {
       throw new Error(
         "vault does not match the selected release pool; refresh before reading its ledger."
       );
     }
-    const rpcUrl = resolveServerRpcUrl(chainId);
-    if (!rpcUrl) throw new Error(`No RPC URL configured for chainId=${chainId}.`);
-
-    const publicClient = createProviderLedgerPublicClient(chainId, rpcUrl);
+    const publicClient = createServerPublicClient(chainId);
     const endBlock = requestedEndBlock ?? Number(await publicClient.getBlockNumber());
     const sdk = createSSOTSDK({ release: releaseResult.release, publicClient });
     let store: BetIndexStore | null = null;
@@ -256,7 +210,7 @@ export async function GET(request: Request) {
         store == null
           ? []
           : await store.getVaultProviderLedger({
-              vault: normalizeProviderLedgerAddress(pool.vault, "pool vault"),
+              vault: parseAddress(pool.vault, "pool vault"),
               beforeBlock,
               beforeLogIndex,
               endBlock,
@@ -287,9 +241,9 @@ export async function GET(request: Request) {
         : [];
     const scannedRows = scannedEntries.map((entry) =>
       toVaultProviderLedgerRow({
-        asset: normalizeProviderLedgerAddress(pool.asset, "pool asset"),
-        bank: normalizeProviderLedgerAddress(pool.bank, "pool bank"),
-        vault: normalizeProviderLedgerAddress(pool.vault, "pool vault"),
+        asset: parseAddress(pool.asset, "pool asset"),
+        bank: parseAddress(pool.bank, "pool bank"),
+        vault: parseAddress(pool.vault, "pool vault"),
         chainId,
         entry,
         poolId

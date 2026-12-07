@@ -1,78 +1,59 @@
-import * as React from "react";
-import { cleanup, renderHook, waitFor } from "@testing-library/react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { TxJournalRow } from "@ssot/ssot/indexer";
+import { act, cleanup, renderHook } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { TxJournalEntry } from "@ssot/ssot/sdk";
 
-const data = vi.hoisted(() => ({ rows: [] as TxJournalRow[] }));
 vi.mock("../../ssot/release/ReleaseProvider", () => ({ useRelease: () => ({ chainId: 84532 }) }));
-vi.mock("../../ssot/runtime", () => ({
-  useSSOTRuntime: () => ({
-    db: {
-      txJournal: {
-        where: () => ({
-          aboveOrEqual: (time: number) => ({
-            toArray: async () => data.rows.filter((row) => row.createdAt >= time)
-          })
-        })
-      }
-    }
-  })
-}));
 
+import { recordTx } from "./journal";
 import { useTxConfirming } from "./useTxConfirming";
 
-const row = (overrides: Partial<TxJournalRow>) =>
-  ({
+let sent = 0;
+function entry(overrides: Partial<TxJournalEntry> = {}): TxJournalEntry {
+  return {
     chainId: 84532,
+    releaseDigest: "0x1",
+    txHash: `0x${++sent}`,
     action: "DEPOSIT",
     status: "submitted",
+    ok: false,
     createdAt: 1_000,
     ...overrides
-  }) as TxJournalRow;
-
-let client: QueryClient;
-function confirming(startedAt: number | undefined) {
-  return renderHook(() => useTxConfirming(["APPROVE_DEPOSIT", "DEPOSIT"], startedAt), {
-    wrapper: ({ children }: { children: React.ReactNode }) => (
-      <QueryClientProvider client={client}>{children}</QueryClientProvider>
-    )
-  }).result;
+  };
 }
-/** The query has answered; its answer is in `result`. */
-const read = () =>
-  waitFor(() => expect(client.getQueryCache().getAll()[0]?.state.status).toBe("success"));
+
+/** Each test starts after the previous one's entries. */
+function confirming(startedAt: number | undefined) {
+  return renderHook(() => useTxConfirming(["APPROVE_DEPOSIT", "DEPOSIT"], startedAt)).result;
+}
 
 describe("useTxConfirming", () => {
-  beforeEach(() => {
-    data.rows = [];
-    client = new QueryClient();
-  });
-  afterEach(() => {
-    cleanup();
-    client.clear();
-  });
+  afterEach(cleanup);
 
-  it("is true while a sent transaction of the flow waits for a block", async () => {
-    data.rows = [row({ action: "APPROVE_DEPOSIT", status: "mined" }), row({})];
+  it("is true from the send of the flow's transaction until its block", () => {
     const result = confirming(1_000);
-    await waitFor(() => expect(result.current).toBe(true));
+    const deposit = entry();
+    expect(result.current).toBe(false);
+    act(() => recordTx(entry({ action: "APPROVE_DEPOSIT", status: "mined" })));
+    expect(result.current).toBe(false);
+    act(() => recordTx(deposit));
+    expect(result.current).toBe(true);
+    act(() => recordTx({ ...deposit, status: "mined", ok: true }));
+    expect(result.current).toBe(false);
   });
 
   it.each([
-    ["an earlier attempt", row({ createdAt: 999 })],
-    ["another action", row({ action: "WITHDRAW" })],
-    ["another chain", row({ chainId: 8453 })],
-    ["a transaction already in a block", row({ status: "mined" })]
-  ])("ignores %s", async (_name, entry) => {
-    data.rows = [entry];
-    const result = confirming(1_000);
-    await read();
+    ["an earlier attempt", entry({ createdAt: 1_999 })],
+    ["another action", entry({ action: "WITHDRAW", createdAt: 2_000 })],
+    ["another chain", entry({ chainId: 8453, createdAt: 2_000 })],
+    ["a transaction already in a block", entry({ status: "mined", createdAt: 2_000 })]
+  ])("ignores %s", (_name, item) => {
+    const result = confirming(2_000);
+    act(() => recordTx(item));
     expect(result.current).toBe(false);
   });
 
   it("is false when nothing is being sent", () => {
-    data.rows = [row({})];
+    act(() => recordTx(entry({ createdAt: 3_000 })));
     expect(confirming(undefined).current).toBe(false);
   });
 });

@@ -26,12 +26,8 @@ vi.mock("@ssot/ssot/release", () => ({
     }
   })
 }));
-vi.mock("../../../../server/rpc", () => ({ resolveServerRpcUrl: () => "http://127.0.0.1:1" }));
-vi.mock("../../../../server/earn/provider-ledger-chain", async () => ({
-  ...(await vi.importActual<typeof import("../../../../server/earn/provider-ledger-chain")>(
-    "../../../../server/earn/provider-ledger-chain"
-  )),
-  createProviderLedgerPublicClient: () => ({ getBlockNumber: async () => 100n })
+vi.mock("../../../../server/rpc-client", () => ({
+  createServerPublicClient: () => ({ getBlockNumber: async () => 100n })
 }));
 
 describe("provider cash flow deployment identity", () => {

@@ -41,7 +41,6 @@ positions. PendingVRF refunds use the fixed per-bet deadline and authoritative a
 random seed; a local GameHub state alone must not turn an already known result into a refund. Recovery must cover
 full history, not a recent-ID tail. Writes serialize by signer; shutdown waits for in-flight work.
 The web reads the same index and may obtain current chain evidence when a receipt needs hydration.
-Browser IndexedDB is a separate disposable current-schema cache scoped to release identity.
 
 Normal callbacks can produce readiness and terminal logs in the same transaction. WS delivery may
 be out of order; a terminal row must not regress, and HTTP replay must not duplicate cash or fees.
