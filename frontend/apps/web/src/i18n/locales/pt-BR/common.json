@@ -1411,7 +1411,7 @@
       },
       "selection": {
         "dice": {
-          "rollUnder": "Abaixo",
+          "rollUnder": "Menor ou igual ao alvo",
           "rollOver": "Acima",
           "targetRange": "Faixa-alvo",
           "targetAria": "Alvo dos dados",
@@ -1826,19 +1826,20 @@
           ]
         },
         "dice": {
-          "tagline": "Role um número de 0 a 99. Escolha um alvo e uma direção.",
+          "tagline": "O dado vai de 1 a 100. Use o controle deslizante para escolher um alvo de 2 a 98. Na aposta abaixo, acertar o alvo também ganha. Na aposta acima, é preciso superar o alvo.",
+          "payoutNote": "Os multiplicadores são brutos. O pagamento de cada rodada vencedora é arredondado para baixo. A taxa da casa é calculada uma vez sobre o total bruto.",
           "bets": [
             {
               "key": "under",
-              "label": "Abaixo do alvo",
-              "coverage": "0 … alvo-1",
-              "multiplier": "99 / target"
+              "label": "Até o alvo, inclusive",
+              "coverage": "1 … alvo",
+              "multiplier": "100 / alvo"
             },
             {
               "key": "over",
               "label": "Acima do alvo",
-              "coverage": "alvo+1 … 99",
-              "multiplier": "99 / (99 − target)"
+              "coverage": "alvo + 1 … 100",
+              "multiplier": "100 / (100 − alvo)"
             }
           ]
         },
@@ -1929,7 +1930,7 @@
           ]
         },
         "baccarat": {
-          "tagline": "Aposte no Jogador, na Banca ou no Empate. Estrutura de pagamento padrão sem comissão.",
+          "tagline": "Aposte no Jogador, na Banca ou no Empate. No empate, só ganha a aposta em Empate. Ao reproduzir a mão, o quinto sorteio fica reservado ao Jogador e o sexto à Banca, mesmo que o Jogador não compre carta.",
           "bets": [
             {
               "key": "player",

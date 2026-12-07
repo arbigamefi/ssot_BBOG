@@ -1411,7 +1411,7 @@
       },
       "selection": {
         "dice": {
-          "rollUnder": "Altında",
+          "rollUnder": "Hedef veya altı",
           "rollOver": "Üstünde",
           "targetRange": "Hedef aralığı",
           "targetAria": "Zar hedefi",
@@ -1826,19 +1826,20 @@
           ]
         },
         "dice": {
-          "tagline": "0 ile 99 arası bir sayı atın. Bir hedef ve yön seçin.",
+          "tagline": "1 ile 100 arasında bir sayı gelir. Kaydırıcıyla 2 ile 98 arasında bir hedef seçin. Alt bahsi hedefe eşit veya daha küçük sayıda, üst bahsi yalnızca hedeften büyük sayıda kazanır.",
+          "payoutNote": "Çarpanlar kesintiden önceki brüt değerlerdir. Kazanılan her turun ödemesi aşağı yuvarlanır. Kasa kesintisi toplam brüt ödeme üzerinden bir kez hesaplanır.",
           "bets": [
             {
               "key": "under",
-              "label": "Hedefin altında",
-              "coverage": "0 … hedef-1",
-              "multiplier": "99 / target"
+              "label": "Hedef veya altı",
+              "coverage": "1 … hedef",
+              "multiplier": "100 / hedef"
             },
             {
               "key": "over",
               "label": "Hedefin üstünde",
-              "coverage": "hedef+1 … 99",
-              "multiplier": "99 / (99 − target)"
+              "coverage": "hedef + 1 … 100",
+              "multiplier": "100 / (100 − hedef)"
             }
           ]
         },
@@ -1929,7 +1930,7 @@
           ]
         },
         "baccarat": {
-          "tagline": "Oyuncu, Banko veya Beraberliğe bahis yapın. Komisyonsuz standart ödeme.",
+          "tagline": "Oyuncu, Banko veya Beraberlik üzerine bahis yapın. Beraberlikte yalnızca Beraberlik bahsi kazanır. Eli yeniden hesaplarken beşinci rastgele sayı Oyuncuya, altıncı sayı Bankoya ayrılır. Oyuncu kart çekmese de Banko altıncı sayıyı kullanır.",
           "bets": [
             {
               "key": "player",

@@ -179,6 +179,17 @@ Use the [Base Sepolia acceptance checklist](v16-sepolia-acceptance.md) to qualif
    it with `GOVERNANCE_CHECKPOINT` only when `GOVERNANCE_CHECKPOINT_SHA256` comes from a signed record. Run the check
    locally through `script/tools/with-ops-rpc.sh infura <network>` with `RPC_URL="$OPS_RPC_URL"`; CI uses the Base
    public RPCs.
+
+   When upgrading the browser indexer from `191df9646`, include the existing-browser checks in
+   [network acceptance](v16-sepolia-acceptance.md#base-denim-plan-a13). Reload all tabs after the new image is installed.
+   The first sync repairs the placement fields of cached bets without players belonging to this chain and GameHub,
+   including terminal bets outside the rewind. It preserves terminal facts and `txJournal`; do not clear all site storage.
+   A lookup error prevents cursor advancement and is retried by a later sync. Check the affected player's terminal
+   row in its game room and portfolio with the server healthy, stale and unavailable, not just a fresh browser or a
+   caught-up cursor. Verify game, asset, stake and returned cash after merging server/local rows. Old-version
+   tabs must be closed so they do not keep writing missing-player rows. Unsupported `batchSize` values (non-integers
+   or fewer than 5 blocks) fail when the indexer is created; the default remains 200.
+
    Release verification also checks the first-callback certificate domain for the snapshot's chain
    (`script/release/first-callback-domain-<chainId>.json`). `make release-v16` runs this check before anything is
    signed, as `release-domain-check`.
@@ -212,6 +223,15 @@ Use the [Base Sepolia acceptance checklist](v16-sepolia-acceptance.md) to qualif
    (seal `5726389a…`, computed on freeze commit `1a5e9df00`) replaces v4. Its independent review accepted it on
    2026-10-15 (`independent-review-certificate-v5-2026-10-15/MANIFEST.sha256`, `2a7b8591…`), and the file is
    `CERTIFIED` again, citing both seals. Each chain needs its own certificate.
+
+   Chain 8453 has its own [mainnet certificate](../audit/first-callback-gas-certificate-mainnet-2026-11-08.md),
+   independently accepted on 2026-11-08 at `2fc1325c7`. Its domain now records `CERTIFIED`, retaining computation
+   seal `17c8ab97…` and adding independent-review seal `80f57ca4…`. The status/reference/errata increment at
+   `13bda9c6e` was independently accepted (`b2693872…`). Public mainnet parameters use
+   `v16/chain-8453.env.example`; Owner-confirmed role inputs are pinned in `v16/roles-8453.json`.
+   They remain subject to the live multisig/control checks before the preflight can pass.
+   This acceptance covers gas sufficiency in the pinned domain; mainnet
+   deployment approval and the remaining release gates are separate requirements.
 
 4. Run the authenticated **Frontend Docker Images** workflow on the same source commit with the
    signed bundle's release tag, exact filename, approved SHA-256, and `chain_id=84532`. Configure the

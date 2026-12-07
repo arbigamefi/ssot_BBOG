@@ -467,7 +467,7 @@
       },
       "selection": {
         "dice": {
-          "rollUnder": "Roll Under",
+          "rollUnder": "At or below target",
           "rollOver": "Roll Over",
           "targetRange": "Target Range",
           "targetAria": "Dice target",
@@ -824,19 +824,20 @@
           ]
         },
         "dice": {
-          "tagline": "Roll a number from 0 to 99. Pick a target and a direction.",
+          "tagline": "Roll 1–100. Choose a target from 2 to 98 with the slider. Under wins on the target or lower. Over wins above it.",
+          "payoutNote": "Gross multipliers are shown before the fee. Each winning roll rounds down. The house fee is calculated once on the total gross payout.",
           "bets": [
             {
               "key": "under",
-              "label": "Under target",
-              "coverage": "0 … target-1",
-              "multiplier": "99 / target"
+              "label": "At or below target",
+              "coverage": "1 … target",
+              "multiplier": "100 / target"
             },
             {
               "key": "over",
               "label": "Over target",
-              "coverage": "target+1 … 99",
-              "multiplier": "99 / (99 − target)"
+              "coverage": "target + 1 … 100",
+              "multiplier": "100 / (100 − target)"
             }
           ]
         },
@@ -927,7 +928,7 @@
           ]
         },
         "baccarat": {
-          "tagline": "Bet on Player, Banker, or Tie. Standard commission-free payout structure.",
+          "tagline": "Bet on Player, Banker, or Tie. A tie pays only a Tie bet. When replaying a hand, the fifth random draw is reserved for Player and the sixth for Banker, even when Player stands.",
           "bets": [
             {
               "key": "player",
