@@ -125,10 +125,6 @@ export type Ball = {
 };
 
 type Timer = ReturnType<typeof setTimeout>;
-export type Timers = {
-  setTimeout: (run: () => void, ms: number) => Timer;
-  clearTimeout: (timer: Timer) => void;
-};
 
 export type DropEvents = {
   /** Ball `i` hit pin `j` of row `r`. */
@@ -141,15 +137,7 @@ export type DropEvents = {
 
 export type DropMotion = ReturnType<typeof createDropMotion>;
 
-export function createDropMotion({
-  timers,
-  reduced,
-  events
-}: {
-  timers: Timers;
-  reduced: boolean;
-  events: DropEvents;
-}) {
+export function createDropMotion({ reduced, events }: { reduced: boolean; events: DropEvents }) {
   const fresh = (): Ball => ({
     i: 0,
     bits: [],
@@ -178,13 +166,13 @@ export function createDropMotion({
   let pending: Timer[] = [];
 
   const clear = () => {
-    if (deadline) timers.clearTimeout(deadline);
+    if (deadline) clearTimeout(deadline);
     deadline = null;
-    pending.forEach((timer) => timers.clearTimeout(timer));
+    pending.forEach((timer) => clearTimeout(timer));
     pending = [];
   };
   const later = (ms: number, run: () => void) => {
-    const timer = timers.setTimeout(() => {
+    const timer = setTimeout(() => {
       pending = pending.filter((t) => t !== timer);
       run();
     }, ms);
@@ -347,7 +335,8 @@ export function createDropMotion({
     get open() {
       return open;
     },
-    get rocking() {
+    /** The ball rocks in its cradle, waiting for the random number. */
+    get waiting() {
       return rocking;
     },
     /** True while anything on the board moves and needs frames. */
@@ -382,7 +371,7 @@ export function createDropMotion({
         for (const b of balls) if (running) land(b, false);
         return;
       }
-      deadline = timers.setTimeout(finishNow, deadlineMs(balls.length));
+      deadline = setTimeout(finishNow, deadlineMs(balls.length));
       launch(balls[0]!);
       balls.slice(1).forEach((b) =>
         later(launchAt(b.i, balls.length) * 1000, () => {

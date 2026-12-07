@@ -20,10 +20,6 @@ import {
 } from "./wheel-motion";
 
 const FRAME = 1000 / 60;
-const timers = {
-  setTimeout: (run: () => void, ms: number) => setTimeout(run, ms),
-  clearTimeout: (timer: ReturnType<typeof setTimeout>) => clearTimeout(timer)
-};
 
 /** A small fixed-seed generator, so a failure can be replayed. */
 function seeded(seed: number) {
@@ -46,7 +42,6 @@ function setup(reduced = false) {
   const frets = vi.fn();
   let wheel: ReturnType<typeof createWheelMotion>;
   wheel = createWheelMotion({
-    timers,
     reduced,
     events: {
       onLand: (index, value) => landed.push([index, value, wheel.psi]),

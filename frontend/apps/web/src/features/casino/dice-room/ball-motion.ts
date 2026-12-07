@@ -35,10 +35,6 @@ export const at = (n: number) => (n - 0.5) / 100;
 export const numberAt = (x: number) => Math.min(100, Math.max(1, Math.ceil(x * 100)));
 
 type Timer = ReturnType<typeof setTimeout>;
-export type BallTimers = {
-  setTimeout: (run: () => void, ms: number) => Timer;
-  clearTimeout: (timer: Timer) => void;
-};
 
 export type BallEvents = {
   /** The ball meets an end of the lane while it waits. */
@@ -77,11 +73,9 @@ export function launchSeconds(d: number, last: boolean) {
 }
 
 export function createBallMotion({
-  timers,
   reduced,
   events = {}
 }: {
-  timers: BallTimers;
   /** prefers-reduced-motion: no waiting roll, the ball is placed on each number. */
   reduced: boolean;
   events?: BallEvents;
@@ -99,8 +93,8 @@ export function createBallMotion({
   let gap: Timer | undefined;
 
   const clear = () => {
-    if (deadline !== undefined) timers.clearTimeout(deadline);
-    if (gap !== undefined) timers.clearTimeout(gap);
+    if (deadline !== undefined) clearTimeout(deadline);
+    if (gap !== undefined) clearTimeout(gap);
     deadline = gap = undefined;
   };
 
@@ -113,7 +107,7 @@ export function createBallMotion({
   };
 
   const land = () => {
-    if (deadline !== undefined) timers.clearTimeout(deadline);
+    if (deadline !== undefined) clearTimeout(deadline);
     deadline = undefined;
     mode = "rest";
     v = 0;
@@ -122,7 +116,7 @@ export function createBallMotion({
     const k = index;
     events.onLand?.(k, rolls[k]!);
     if (k + 1 < rolls.length) {
-      gap = timers.setTimeout(
+      gap = setTimeout(
         () => {
           gap = undefined;
           if (!reduced) events.onNext?.();
@@ -150,7 +144,7 @@ export function createBallMotion({
       land();
       return;
     }
-    deadline = timers.setTimeout(
+    deadline = setTimeout(
       landNow,
       k === 0
         ? FIRST_ROLL_DEADLINE_MS
@@ -173,8 +167,12 @@ export function createBallMotion({
     get mode() {
       return mode;
     },
+    /** Rolling back and forth, waiting for the random number. */
+    get waiting() {
+      return mode === "wait";
+    },
     /** Whether the ball moves or is about to: it rests a moment between rounds. */
-    get playing() {
+    get active() {
       return mode !== "rest" || gap !== undefined;
     },
     /** Roll back and forth until the number arrives. */
@@ -261,7 +259,7 @@ export function createBallMotion({
           x = settle.x1 + settle.dir * 0.004 * Math.exp(-9 * e) * Math.sin(e * 26);
         }
       }
-      return dt > 0 ? Math.abs(x - before) / dt : 0;
+      return dt > 0 && mode !== "rest" ? Math.abs(x - before) / dt : 0;
     },
     /** Cancel timers when the table unmounts. */
     dispose() {

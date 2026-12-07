@@ -3,6 +3,10 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
+import { figureText } from "../../receipt/receipt";
+import type { CasinoOutcome } from "../room/outcome";
+import { cupMultiplier, pathBits, paysMore } from "./plinko-model";
+
 /** Stands in for the path in a sentence, so the sentence can be split around it. */
 const PATH = "⁣";
 
@@ -16,6 +20,17 @@ export type Drop = {
   /** The cup paid more than the stake. */
   paid: boolean;
 };
+
+export const dropsOf = (
+  outcome: Extract<CasinoOutcome, { kind: "plinko" }>,
+  houseEdgeBps: number
+): Drop[] =>
+  outcome.rolls.map((roll) => ({
+    bits: pathBits(roll.path),
+    cup: roll.bucket,
+    multiple: figureText(cupMultiplier(outcome.risk, roll.bucket, houseEdgeBps)),
+    paid: paysMore(outcome.risk, roll.bucket, houseEdgeBps)
+  }));
 
 /**
  * A ball's path as eight printed ticks, \ for a left and / for a right. Decorative: the sentence

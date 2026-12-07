@@ -88,10 +88,6 @@ export type DieState = {
 };
 
 type Timer = ReturnType<typeof setTimeout>;
-export type Timers = {
-  setTimeout: (run: () => void, ms: number) => Timer;
-  clearTimeout: (timer: Timer) => void;
-};
 
 export type RollEvents = {
   /** A die knocks the glass while the dome is shaken. */
@@ -113,12 +109,10 @@ export type RollMotion = ReturnType<typeof createRollMotion>;
 const easeOutCubic = (s: number) => 1 - (1 - s) ** 3;
 
 export function createRollMotion({
-  timers,
   reduced,
   events,
   random = Math.random
 }: {
-  timers: Timers;
   reduced: boolean;
   events: RollEvents;
   random?: () => number;
@@ -149,7 +143,7 @@ export function createRollMotion({
   let settled = { opened: false, marked: false };
 
   const clear = () => {
-    if (deadline) timers.clearTimeout(deadline);
+    if (deadline) clearTimeout(deadline);
     deadline = null;
   };
 
@@ -252,9 +246,9 @@ export function createRollMotion({
     get faces() {
       return faces;
     },
-    /** Shaken, waiting for the random number. */
-    get shaking() {
-      return mode === "shake" && !running;
+    /** The dome is down on a bet that waits for its random number. */
+    get waiting() {
+      return !open && !running;
     },
     /** True while the dice move and need frames. */
     get active() {
@@ -284,7 +278,7 @@ export function createRollMotion({
         finish();
         return;
       }
-      deadline = timers.setTimeout(finishNow, deadlineMs(rolls.length));
+      deadline = setTimeout(finishNow, deadlineMs(rolls.length));
       startLand(0);
     },
     /** Lay the last roll out at once, for a result shown before the table mounted. */

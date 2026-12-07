@@ -13,11 +13,6 @@ import {
   type DealView
 } from "./deal-motion";
 
-const timers = {
-  setTimeout: (run: () => void, ms: number) => setTimeout(run, ms),
-  clearTimeout: (timer: ReturnType<typeof setTimeout>) => clearTimeout(timer)
-};
-
 /** A small fixed-seed generator, so a failure can be replayed. */
 function seeded(seed: number) {
   let state = seed >>> 0;
@@ -76,7 +71,6 @@ function setup({ reduced = false } = {}) {
   const turns = vi.fn();
   let now = 0;
   const motion = createDealMotion({
-    timers,
     reduced,
     events: {
       onChange: (view) => views.push(view),

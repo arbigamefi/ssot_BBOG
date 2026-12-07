@@ -209,10 +209,6 @@ export function laidOut(hand: BaccaratHand, i: number, bet: number): DealView {
 }
 
 type Timer = ReturnType<typeof setTimeout>;
-export type Timers = {
-  setTimeout: (run: () => void, ms: number) => Timer;
-  clearTimeout: (timer: Timer) => void;
-};
 
 export type DealEvents = {
   /** The felt changed: draw it. */
@@ -229,15 +225,7 @@ export type DealEvents = {
 
 export type DealMotion = ReturnType<typeof createDealMotion>;
 
-export function createDealMotion({
-  timers,
-  reduced,
-  events
-}: {
-  timers: Timers;
-  reduced: boolean;
-  events: DealEvents;
-}) {
+export function createDealMotion({ reduced, events }: { reduced: boolean; events: DealEvents }) {
   let view: DealView = EMPTY;
   let bet = 0;
   let dealt = false;
@@ -256,8 +244,8 @@ export function createDealMotion({
   };
 
   const clear = () => {
-    if (next) timers.clearTimeout(next);
-    if (deadline) timers.clearTimeout(deadline);
+    if (next) clearTimeout(next);
+    if (deadline) clearTimeout(deadline);
     next = null;
     deadline = null;
   };
@@ -296,7 +284,7 @@ export function createDealMotion({
       schedule();
       return;
     }
-    next = timers.setTimeout(() => {
+    next = setTimeout(() => {
       next = null;
       const { act } = current;
       show(apply(view, act, hands[index]!, index, hands.length, bet));
@@ -344,7 +332,7 @@ export function createDealMotion({
         return;
       }
       show(dealtView(bet, hands[0]!));
-      deadline = timers.setTimeout(flush, deadlineMs(hands));
+      deadline = setTimeout(flush, deadlineMs(hands));
       steps = stepsOf(hands[0]!, 0, hands.length);
       step = 0;
       schedule();

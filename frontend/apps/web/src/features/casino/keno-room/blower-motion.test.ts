@@ -17,10 +17,6 @@ import {
 } from "./blower-motion";
 
 const FRAME = 1000 / 60;
-const timers = {
-  setTimeout: (run: () => void, ms: number) => setTimeout(run, ms),
-  clearTimeout: (timer: ReturnType<typeof setTimeout>) => clearTimeout(timer)
-};
 
 /** A small fixed-seed generator, so a failure can be replayed. */
 function seeded(seed: number) {
@@ -47,7 +43,6 @@ function setup({ reduced = false, seed = 1 } = {}) {
   const done = vi.fn();
   let now = 1000;
   const motion = createBlowerMotion({
-    timers,
     reduced,
     random: seeded(seed),
     events: {
@@ -92,12 +87,12 @@ describe("the keno blower", () => {
   it("keeps every ball in the glass while the air is on, and settles the pile when it stops", () => {
     const { motion, frames } = setup({ seed: 7 });
     motion.wait();
-    expect(motion.mixing).toBe(true);
+    expect(motion.waiting).toBe(true);
     frames(600, () => expect(inGlass(motion)).toBe(true));
     // The air keeps them moving.
     expect(motion.balls.some((b) => Math.hypot(b.vx, b.vy) > 100)).toBe(true);
     motion.reset();
-    expect(motion.mixing).toBe(false);
+    expect(motion.waiting).toBe(false);
     frames(240);
     expect(inGlass(motion)).toBe(true);
     // At rest they lie in the lower half, none deep inside another.
@@ -190,7 +185,7 @@ describe("the keno blower", () => {
   it("places the balls at once under reduced motion, with no air", () => {
     const { motion, landed, done } = setup({ reduced: true });
     motion.wait();
-    expect(motion.mixing).toBe(false);
+    expect(motion.waiting).toBe(false);
     motion.play([
       [2, 4, 6, 8, 10],
       [1, 3, 5, 7, 9]

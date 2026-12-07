@@ -19,10 +19,6 @@ import {
 } from "./drop-motion";
 
 const FRAME = 1000 / 60;
-const timers = {
-  setTimeout: (run: () => void, ms: number) => setTimeout(run, ms),
-  clearTimeout: (timer: ReturnType<typeof setTimeout>) => clearTimeout(timer)
-};
 
 /** A small fixed-seed generator, so a failure can be replayed. */
 function seeded(seed: number) {
@@ -41,7 +37,6 @@ function setup({ reduced = false } = {}) {
   const done = vi.fn();
   let now = 1000;
   const motion = createDropMotion({
-    timers,
     reduced,
     events: {
       onPin: (i, r, j) => pins.push({ i, r, j }),

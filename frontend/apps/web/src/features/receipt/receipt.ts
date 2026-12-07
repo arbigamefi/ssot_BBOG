@@ -13,6 +13,16 @@ import { buildReceiptPath } from "./receipt-path";
 
 export type SignedAmount = { sign: "+" | "−" | ""; whole: string; fraction: string };
 
+/** A figure as text: "2.19". */
+export const figureText = ({ whole, fraction }: SignedAmount) =>
+  fraction ? `${whole}.${fraction}` : whole;
+
+/** Text as a figure: "48.6". */
+export const figureOf = (text: string): SignedAmount => {
+  const [whole = "", fraction = ""] = text.split(".");
+  return { sign: "", whole, fraction };
+};
+
 export type ReceiptLine = {
   key:
     | "stake"

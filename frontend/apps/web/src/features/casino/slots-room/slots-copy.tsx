@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 
+import type { CasinoOutcome } from "../room/outcome";
 import { SYMBOLS } from "./slots-model";
 
 /** Where a strip goes inside a translated sentence; the sentence is split on it. */
@@ -125,6 +126,9 @@ export function SlotTrio({
 }
 
 export type Spin = { symbols: readonly number[]; paid: boolean };
+
+export const spinsOf = (outcome: Extract<CasinoOutcome, { kind: "slots" }>): Spin[] =>
+  outcome.rolls.map((roll) => ({ symbols: roll.symbols, paid: roll.won }));
 
 /**
  * The slots words: symbol names, and a spin read as words ("seven, seven, seven") for screen

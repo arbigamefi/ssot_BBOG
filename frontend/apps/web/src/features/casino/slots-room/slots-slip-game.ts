@@ -2,7 +2,7 @@
 
 import type { GameRoom } from "../room/use-game-room";
 import type { SlipGame } from "../table-room/room-slip";
-import { useSlotsCopy, type Spin } from "./slots-copy";
+import { spinsOf, useSlotsCopy } from "./slots-copy";
 import { PAY_LINES, slotsChance, slotsPayout } from "./slots-model";
 
 /** The slots bet as the slip and the receipt print it: what each line pays for the stake. */
@@ -10,8 +10,7 @@ export function useSlotsSlipGame(room: GameRoom): SlipGame {
   const copy = useSlotsCopy();
   const { t } = copy;
   const outcome = room.casinoOutcome?.kind === "slots" ? room.casinoOutcome : null;
-  const spins: Spin[] =
-    outcome?.rolls.map((roll) => ({ symbols: roll.symbols, paid: roll.won })) ?? [];
+  const spins = outcome ? spinsOf(outcome) : [];
   const line = t("slip.game");
 
   return {

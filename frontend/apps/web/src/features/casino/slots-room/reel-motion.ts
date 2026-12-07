@@ -141,10 +141,6 @@ export const deadlineMs = (pace: Pace) =>
   600;
 
 type Timer = ReturnType<typeof setTimeout>;
-type Timers = {
-  setTimeout: (run: () => void, ms: number) => Timer;
-  clearTimeout: (timer: Timer) => void;
-};
 export type ReelEvents = {
   /** Reel `i` catches on its stop. */
   onStop?: (i: number) => void;
@@ -172,12 +168,10 @@ type Reel = {
 };
 
 export function createReelMotion({
-  timers,
   reduced,
   events,
   start = START
 }: {
-  timers: Timers;
   reduced: boolean;
   events: ReelEvents;
   /** The symbols on the line before the first spin. */
@@ -205,13 +199,13 @@ export function createReelMotion({
   let ends: Array<number | null> = [null, null, null];
 
   const clear = () => {
-    if (deadline) timers.clearTimeout(deadline);
+    if (deadline) clearTimeout(deadline);
     deadline = null;
-    pending.forEach((timer) => timers.clearTimeout(timer));
+    pending.forEach((timer) => clearTimeout(timer));
     pending = [];
   };
   const later = (ms: number, run: () => void) => {
-    const timer = timers.setTimeout(() => {
+    const timer = setTimeout(() => {
       pending = pending.filter((t) => t !== timer);
       run();
     }, ms);
@@ -247,7 +241,7 @@ export function createReelMotion({
   };
 
   const landed = () => {
-    if (deadline) timers.clearTimeout(deadline);
+    if (deadline) clearTimeout(deadline);
     deadline = null;
     const k = index;
     events.onLand?.(k, rounds[k]!);
@@ -286,8 +280,8 @@ export function createReelMotion({
       reels.forEach((_, i) => stopped(i, true));
       return;
     }
-    if (deadline) timers.clearTimeout(deadline);
-    deadline = timers.setTimeout(finishNow, deadlineMs(pace));
+    if (deadline) clearTimeout(deadline);
+    deadline = setTimeout(finishNow, deadlineMs(pace));
     reels.forEach((reel, i) => {
       later((pace.lead + i * pace.gap) * 1000, () => {
         if (reel.mode === "spin") reel.target = stripIndex(i, symbols[i]!);
@@ -302,11 +296,11 @@ export function createReelMotion({
     get plannedSeconds() {
       return planned;
     },
-    get spinning() {
+    get waiting() {
       return reels.some((reel) => reel.mode !== "rest");
     },
     /** Whether a reel turns or is about to: they rest a moment between rounds. */
-    get playing() {
+    get active() {
       return rounds.length > 0 || reels.some((reel) => reel.mode !== "rest");
     },
     /** Waiting for the random number: every reel spins. */

@@ -66,10 +66,6 @@ export function planDrop(psi: number, u0: number, target: number, tmin: number) 
 }
 
 type Timer = ReturnType<typeof setTimeout>;
-type Timers = {
-  setTimeout: (run: () => void, ms: number) => Timer;
-  clearTimeout: (timer: Timer) => void;
-};
 export type WheelEvents = {
   /** The ball clips a deflector while slowing. */
   onDeflect?: () => void;
@@ -93,15 +89,7 @@ type Drop = ReturnType<typeof planDrop> & {
   knock?: number;
 };
 
-export function createWheelMotion({
-  timers,
-  reduced,
-  events
-}: {
-  timers: Timers;
-  reduced: boolean;
-  events: WheelEvents;
-}) {
+export function createWheelMotion({ reduced, events }: { reduced: boolean; events: WheelEvents }) {
   let theta = 0;
   let omega = 0;
   let psi = 203;
@@ -121,8 +109,8 @@ export function createWheelMotion({
   const idle = reduced ? 0 : IDLE;
 
   const clear = () => {
-    if (deadline) timers.clearTimeout(deadline);
-    if (gap) timers.clearTimeout(gap);
+    if (deadline) clearTimeout(deadline);
+    if (gap) clearTimeout(gap);
     deadline = null;
     gap = null;
   };
@@ -138,7 +126,7 @@ export function createWheelMotion({
 
   // The ball is in: report it, then roll the next round after a pause, or finish.
   const finish = () => {
-    if (deadline) timers.clearTimeout(deadline);
+    if (deadline) clearTimeout(deadline);
     deadline = null;
     mode = "ride";
     r = R_POCKET;
@@ -148,7 +136,7 @@ export function createWheelMotion({
     const k = index;
     events.onLand?.(k, values[k]!);
     if (k + 1 < values.length) {
-      gap = timers.setTimeout(
+      gap = setTimeout(
         () => {
           gap = null;
           index = k + 1;
@@ -179,8 +167,8 @@ export function createWheelMotion({
     }
     target = pocketAngle(n);
     if (mode !== "spin") launch(tmin);
-    if (deadline) timers.clearTimeout(deadline);
-    deadline = timers.setTimeout(landNow, deadlineMs(tmin));
+    if (deadline) clearTimeout(deadline);
+    deadline = setTimeout(landNow, deadlineMs(tmin));
   };
 
   return {
@@ -195,6 +183,14 @@ export function createWheelMotion({
     },
     get mode() {
       return mode;
+    },
+    /** Circling the track, waiting for the random number. */
+    get waiting() {
+      return mode === "spin";
+    },
+    /** The ball is in play, or about to be: it rests a moment between rounds. */
+    get active() {
+      return mode === "spin" || mode === "drop" || mode === "settle" || gap !== null;
     },
     /** The table's last drop, for tests: its length in seconds. */
     get plannedSeconds() {
@@ -323,7 +319,7 @@ export function createWheelMotion({
     },
     /** Whether anything still moves: the idle wheel turns unless motion is reduced. */
     get moving() {
-      return mode !== "ride" && mode !== "rest" ? true : omega !== 0 || idle !== 0;
+      return (mode !== "ride" && mode !== "rest") || omega !== 0 || idle !== 0;
     },
     dispose() {
       clear();

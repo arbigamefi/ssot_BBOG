@@ -2,7 +2,7 @@
 
 import type { GameRoom } from "../room/use-game-room";
 import type { SlipGame } from "../table-room/room-slip";
-import { useSicBoCopy, type Roll } from "./sicbo-copy";
+import { useSicBoCopy } from "./sicbo-copy";
 import { areaChance, headlineFactor, payoutFor, type Area } from "./sicbo-model";
 
 /**
@@ -14,7 +14,7 @@ export function useSicBoSlipGame(room: GameRoom): SlipGame {
   const { t } = copy;
   const area: Area = { kind: room.sicBoKind, value: room.sicBoValue };
   const outcome = room.casinoOutcome?.kind === "sic-bo" ? room.casinoOutcome : null;
-  const rolls: Roll[] = outcome?.rolls.map((roll) => ({ dice: roll.dice, won: roll.won })) ?? [];
+  const rolls = outcome?.rolls ?? [];
   const bet: Area = outcome ? { kind: outcome.betKind, value: outcome.betValue } : area;
   const factor = headlineFactor(area);
   const payout = (perRound: bigint, houseEdgeBps: number) =>

@@ -15,10 +15,6 @@ import {
 } from "./reel-motion";
 
 const FRAME = 1000 / 60;
-const timers = {
-  setTimeout: (run: () => void, ms: number) => setTimeout(run, ms),
-  clearTimeout: (timer: ReturnType<typeof setTimeout>) => clearTimeout(timer)
-};
 
 /** A small fixed-seed generator, so a failure can be replayed. */
 function seeded(seed: number) {
@@ -38,7 +34,6 @@ function setup(reduced = false) {
   const done = vi.fn();
   let now = 1000;
   const motion = createReelMotion({
-    timers,
     reduced,
     events: {
       onStop: (i) => stops.push([i, now]),
@@ -195,10 +190,10 @@ describe("the slot reels", () => {
       [6, 0, 6]
     ]);
     while (landed.length === 0) frames(1);
-    expect(motion.spinning).toBe(false);
-    expect(motion.playing).toBe(true);
+    expect(motion.waiting).toBe(false);
+    expect(motion.active).toBe(true);
     while (!done.mock.calls.length) frames(1);
-    expect(motion.playing).toBe(false);
+    expect(motion.active).toBe(false);
   });
 
   it("is done before the room's fallback reveal, up to 25 rounds", () => {
@@ -232,7 +227,7 @@ describe("the slot reels", () => {
   it("under reduced motion never spins and places each round's symbols", () => {
     const { motion, landed, done, frames } = setup(true);
     motion.wait();
-    expect(motion.spinning).toBe(false);
+    expect(motion.waiting).toBe(false);
     const before = motion.reels.map((reel) => reel.c);
     frames(60);
     expect(motion.reels.map((reel) => reel.c)).toEqual(before);
@@ -257,7 +252,7 @@ describe("the slot reels", () => {
     motion.wait();
     frames(40);
     motion.reset();
-    expect(motion.spinning).toBe(false);
+    expect(motion.waiting).toBe(false);
     expect(motion.reels.every((reel) => Number.isInteger(reel.c))).toBe(true);
     vi.advanceTimersByTime(10_000);
     frames(30);
