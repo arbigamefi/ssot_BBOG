@@ -1,7 +1,7 @@
 {
   "app": {
     "skipToContent": "Skip to content",
-    "readOnlyTitle": "Read-only",
+    "readOnlyTitle": "Bets and deposits are off right now",
     "nav": {
       "label": "Main",
       "menu": "Menu",
@@ -43,15 +43,17 @@
     "connectWalletDescription": "Connect a wallet to use this feature.",
     "indexerWorkerFailed": "Indexer worker failed to start",
     "walletRequired": "Wallet required",
-    "writesDisabled": "Writes are disabled.",
+    "writesDisabled": "You can still look around.",
     "errors": {
-      "boundaryTitle": "Something went wrong",
-      "unexpected": "An unexpected error occurred.",
+      "boundaryTitle": "This page didn’t load.",
+      "unexpected": "Try again. If it keeps happening, tell us the error ID. A page error does not change your bets or your money: those are on the blockchain.",
       "transactionFailed": "Transaction failed",
       "recentBetsFailed": "Recent bets failed",
       "playerBetsFailed": "Player bets failed",
-      "errorId": "Error ID: {digest}",
-      "tryAgain": "Try again"
+      "errorId": "Error ID",
+      "tryAgain": "Try again",
+      "getHelp": "Get help",
+      "unexpectedNoId": "Try again. A page error does not change your bets or your money: those are on the blockchain."
     },
     "walletMenu": {
       "connect": "Connect wallet",
@@ -75,13 +77,11 @@
     },
     "install": {
       "title": "Install ArbiGameFi",
-      "description": "Add to your home screen for a faster, app-like experience.",
+      "description": "Add it to your home screen to open it like an app.",
       "action": "Install",
-      "dismiss": "Dismiss"
+      "dismiss": "Not now"
     },
     "mobileWallet": {
-      "title": "Connect wallet",
-      "hint": "Open this page in your wallet to connect and confirm transactions there.",
       "browserHint": "Choose a wallet to open this page in its browser. WalletConnect keeps you in this browser.",
       "notOpened": "Didn't open {wallet}? Retry, or download it if you don't have it.",
       "retryOpen": "Open wallet again",
@@ -108,7 +108,8 @@
       "readFailed": "This could not be read from the chain just now. It is not assumed to be zero; check again shortly.",
       "unknown": "The transaction could not be completed. Check your wallet activity before trying again."
     },
-    "asset": "Asset"
+    "asset": "Asset",
+    "closeMessage": "Close message"
   },
   "metadata": {
     "siteTitle": "ArbiGameFi",
@@ -171,8 +172,8 @@
   "casino": {
     "room": {
       "empty": {
-        "moduleNotFound": "Game not found",
-        "gameNotFound": "Game not found."
+        "title": "Game not found",
+        "body": "This game isn’t available on this network yet."
       },
       "names": {
         "dice": "Dice",
@@ -254,7 +255,7 @@
         "inactive": "The {symbol} pool is not taking new bets right now. Bets already placed still settle."
       },
       "closed": {
-        "title": "This game is closed.",
+        "title": "{game} is closed.",
         "body": "Bets placed before it closed still settle, and their receipts stay available.",
         "viewBets": "View your bets",
         "browse": "Browse open games"
@@ -1911,79 +1912,129 @@
         "title": "Terms of Service",
         "description": "These terms govern access to the ArbiGameFi frontend and summarize the on-chain rules that apply to bets and pool deposits. The contracts enforce these rules; where this page and a contract differ, the contract decides.",
         "highlights": {
-          "0": "The frontend is an interface for public on-chain systems; the contracts decide every bet and withdrawal.",
-          "1": "Every change to pools, games and parameters waits at least 72 hours in a public governance timelock and can be cancelled while it waits.",
-          "2": "A pause stops new bets and new deposits only. Settlement, refunds, claims and withdrawals continue.",
-          "3": "A bet whose result arrives but cannot be settled can be voided: the stake is returned, the randomness fee is not.",
-          "4": "Users remain responsible for wallet custody, transaction review, gas, and local compliance."
+          "0": "You must be at least 18 and of legal age, and playing must be lawful where you are.",
+          "1": "The frontend is an interface for public on-chain systems; the contracts decide every bet and withdrawal.",
+          "2": "Every change to pools, games and parameters waits at least 72 hours in a public governance timelock and can be cancelled while it waits.",
+          "3": "A pause stops new bets and new deposits only. Settlement, refunds, claims and withdrawals continue.",
+          "4": "A bet whose result arrives but cannot be settled can be voided: the stake is returned, the randomness fee is not.",
+          "5": "Users remain responsible for wallet custody, transaction review, gas, and local compliance."
         },
         "sections": {
           "0": {
+            "title": "Who can use this site",
+            "body": "You must be at least 18 and of legal age where you are, and playing or providing liquidity must be lawful there. You may not use this site from a country where it is blocked, if sanctions prohibit dealing with you, or while you are self-excluded. Use only your own money, from lawful sources, and play only for yourself. Do not hide your location, for example with a VPN, to get around a block."
+          },
+          "1": {
             "title": "Use of the frontend",
             "body": "The ArbiGameFi frontend presents wallet-native access to on-chain games and the house pool. Access to the frontend does not remove the need to review transaction contents, quoted fees, network conditions, or the contracts being called before signing."
           },
-          "1": {
+          "2": {
             "title": "Wallets and execution",
             "body": "Users retain custody of their wallets and private keys. ArbiGameFi does not take custody of wallets, cannot recover private keys, and cannot reverse transactions that have been confirmed by the relevant network."
           },
-          "2": {
+          "3": {
             "title": "Bets and limits",
             "body": "A bet is accepted only while the pool can reserve its largest possible payout. In the USDC pool every round stakes at least 0.01 USDC, and one bet has at most 25 rounds. A pool holds at most 128 open bets and each player at most 2 of them, so a new bet can be rejected while the pool is full or while two of your bets are still open. When a bet is accepted it fixes its game rules, house edge, referral terms and refund deadline; later changes apply only to new bets."
           },
-          "3": {
+          "4": {
             "title": "Results, refunds and voids",
             "body": "Each bet requests one random value from Chainlink VRF and normally settles in the transaction that delivers it. If no random value arrives by the bet's refund deadline (one hour by default, never more than one day), anyone can refund the bet. Once a random value has arrived it is never drawn again: the bet settles with it, and anyone can retry a settlement that failed. If settlement keeps failing, anyone can void the bet 24 hours after its request when a void window covers it, or 7 days after its request without one. A void first tries to settle the bet once more; only if that fails is the stake returned as a claimable balance. The randomness fee is not refunded, and a voided bet pays no winnings, even when its result would have won."
           },
-          "4": {
+          "5": {
             "title": "Who decides about voids",
             "body": "A void window for a pool can be opened by the governance timelock, the operator's Safe or the pool's guardian, and only while a result in that pool is waiting to be booked. Whoever opens it chooses when, after the random values are public; while a failure lasts, the order in which bets are voided decides which ones end first. The operator's keeper attempts every eligible bet in request order and publishes the results. A void needs about 11 million gas: some smart-contract wallets and bundlers cannot send it, but any other account or the keeper can void the bet for you. A void also needs the pool's accounting to balance. If the asset issuer freezes the pool's tokens, a returned stake is paid once the freeze ends; if the issuer seizes or burns them, the accounting no longer balances and bets cannot be voided."
           },
-          "5": {
+          "6": {
             "title": "Pauses and stopped games",
             "body": "The operator's Safe or the pool's guardian can pause a pool at once. A pause stops new bets and new deposits only: settlement, refunds, voids, claims and withdrawals continue. Unpausing is a governance change and waits at least 72 hours. The Safe can also deactivate a pool or disable a game at once; bets already accepted still settle, refund or void, and a disabled game is never enabled again."
           },
-          "6": {
+          "7": {
             "title": "Governance and changes",
             "body": "The contracts cannot be upgraded. Every change to pools, hubs, games and parameters is an operation of the governance timelock: the operator's Safe schedules it, it is published, and it waits at least 72 hours, a delay that can be raised but never set below 72 hours. While it waits, the Safe or the guardian, an independent multisig whose signers are not Safe signers, can cancel it; once it is ready, anyone can execute it. A house-edge change then waits seven more days. Governance cannot take LP funds or player balances. If the Safe is lost or gives up its role, no rule can change again and the pools can only wind down: settlement, refunds, 7-day voids and withdrawals continue, and an existing pause stays."
           },
-          "7": {
+          "8": {
             "title": "Providing liquidity",
             "body": "Each deposit creates its own NFT with a 24-hour withdrawal lock. A pool can take deposits before betting starts: betting begins only after a separate activation has waited 72 hours in the timelock. Once the lock has passed, the NFT's owner can withdraw up to the pool's free capital. LP capital takes the other side of every bet, and earlier and later deposits can share results; the risk disclaimer explains how."
           },
-          "8": {
+          "9": {
             "title": "Protocol and game risk",
             "body": "Games depend on smart contracts, randomness or oracle providers, indexers, RPC infrastructure, and third-party wallet providers. Service availability and outcome visibility may be affected by any of these layers."
           },
-          "9": {
+          "10": {
             "title": "No universal availability",
             "body": "The frontend may not be available in every jurisdiction, network condition, browser environment, or release channel. Users are responsible for determining whether access or participation is permitted where they are located. The smart contracts do not check a user's location, age or identity, and anyone can call them directly. The country restrictions, entry confirmation and responsible-gambling tools of this frontend apply to the frontend only. Using the contracts directly from a place where participation is not permitted, or to get around those restrictions, breaches these terms."
+          },
+          "11": {
+            "title": "Responsible gambling",
+            "body": "The house edge means that players as a whole get back less than they stake. Gambling can be addictive: never stake money you cannot afford to lose, and do not play to win back losses. The site offers a playing-time reminder and self-exclusion for up to 180 days. Both apply only in the browser where you set them. If you need a stronger block, use blocking software or contact a gambling support service where you live."
+          },
+          "12": {
+            "title": "Prohibited use",
+            "body": "Do not use this site to launder money, pay for crime or evade sanctions, to let someone under age play, to attack, overload or disrupt the site or its services, or to pass yourself off as ArbiGameFi. If you do, or if the law requires it, we can block your access to the site. That does not take your funds: open bets still settle, and your balances and deposits can still be collected through the public contracts under their rules."
+          },
+          "13": {
+            "title": "Taxes",
+            "body": "Winnings, rewards and liquidity results may be taxable where you live. Reporting and paying tax is your responsibility; we do not withhold it for you."
+          },
+          "14": {
+            "title": "No warranty and limits of liability",
+            "body": "The site is provided as it is and as available. We do not promise that it will be uninterrupted, free of errors or fit for a particular purpose, and nothing on it is financial, legal or tax advice. As far as the law allows, we are not liable for losses from gambling or providing liquidity, from lost keys or mistaken transactions, or from failures of the blockchain, wallets, the randomness provider, the asset issuer or other services we do not control. Nothing in these terms limits a liability that the law does not allow to be limited, or takes away rights that consumer law gives you."
+          },
+          "15": {
+            "title": "Complaints and disputes",
+            "body": "If something went wrong, write to <email></email> with the link to the receipt or the transaction, and say what you expected. We check it against the on-chain record. A result the contracts have settled cannot be changed or reversed, by us or by anyone else. You keep any right the law gives you to go to a court or a regulator."
+          },
+          "16": {
+            "title": "Changes to these terms",
+            "body": "We can change these terms; the date at the top of this page shows the last change. After an important change, the site asks you to accept the new terms before you open the games again. A bet already accepted keeps the rules it was accepted with. If you do not agree to a change, stop using the site; you can still collect what is yours."
           }
         }
       },
       "privacy": {
         "title": "Privacy Policy",
-        "description": "ArbiGameFi is built around public-chain execution. This policy explains the limited data the frontend may process in addition to wallet and transaction data already visible on-chain.",
+        "description": "ArbiGameFi has no accounts and never asks for your name. This policy says what is public because it happens on a blockchain, what the site stores, and what other companies see when you use it.",
         "highlights": {
-          "0": "Wallet addresses and transaction hashes may be displayed when they are already public on-chain.",
-          "1": "Product analytics and performance telemetry may be used to improve reliability and usability.",
-          "2": "Wallet connectors, RPC providers, indexers, and oracle integrations may process request metadata."
+          "0": "You play with a wallet. There is no sign-up, and playing needs no name or email address.",
+          "1": "Your wallet address, bets and deposits are on a public blockchain. Nobody can hide or erase them there.",
+          "2": "Your settings stay in your browser, and page-view analytics are off unless you accept them.",
+          "3": "We do not sell personal data or use it for advertising."
         },
         "sections": {
           "0": {
-            "title": "Public blockchain data",
-            "body": "Wallet addresses, transaction hashes, bet states, settlement outcomes, and house pool activity may be shown in public lists of bets because they are already visible on-chain."
+            "title": "What is public on the blockchain",
+            "body": "Every bet, deposit, withdrawal and claim is a public transaction. It shows your wallet address, the amounts and the result and, if you came through a referral link, the referrer’s address. We keep a searchable copy of these records to show lists of bets, receipts and your portfolio. We cannot change or delete what is on the blockchain. Anyone who knows that a wallet is yours can see what it has done."
           },
           "1": {
-            "title": "Frontend analytics",
-            "body": "The frontend may collect product analytics, performance metrics, and engagement signals to improve page layouts, onboarding, operational visibility, and release quality."
+            "title": "What stays in your browser",
+            "body": "The site saves in your browser: that you confirmed your age and the terms, your analytics choice, a playing-time reminder or self-exclusion, the network, asset and sound you chose, the referral link you came through (for 30 days), your wallet connection, and a copy of public bets so that pages load faster. Your language is kept in a cookie for one year. Cloudflare may set a security cookie to tell people from bots."
           },
           "2": {
-            "title": "Third-party services",
-            "body": "Wallet connectors, RPC providers, indexers, analytics services, and oracle integrations may process request metadata as part of normal operation. Their own terms and privacy rules also apply."
+            "title": "What our servers see",
+            "body": "Like any website, ours receives your IP address, your browser type and the pages you open. We use the IP address to stop too many requests at once; that count is kept in memory only. Cloudflare uses it to tell your country, because the site is blocked in some countries. When a page looks up your bets or deposits, the request contains your wallet address."
           },
           "3": {
-            "title": "Data minimization",
-            "body": "The product should avoid collecting private keys, seed phrases, unnecessary personal identifiers, or raw wallet activity that is not required for product reliability, fraud prevention, or legal compliance."
+            "title": "Analytics",
+            "body": "If you accept, the site counts page views with an analytics service that receives the address of the page and of the page you came from. If you reject it, or have not chosen, nothing is sent to it. Cloudflare counts visits and measures page speed either way, without cookies."
+          },
+          "4": {
+            "title": "Companies that receive data",
+            "body": "Other companies run parts of the site and receive your IP address with each request: Cloudflare, which delivers and protects the site and looks up whether your wallet has an ENS name; the providers of the blockchain connection, which see your wallet address and what you read or send; WalletConnect and, on phones, MetaMask, which connect your wallet; and your wallet app. Block explorers, faucets, Telegram and X receive data when you open their links. Their own privacy policies apply, and they may process data in other countries."
+          },
+          "5": {
+            "title": "When you write to us",
+            "body": "If you email us or message us on Telegram or X, we receive your address or account name and what you write. We use it to answer you and to handle complaints, and keep it only as long as that takes or the law requires. Never send us your recovery phrase or private key."
+          },
+          "6": {
+            "title": "Why we use data, and your rights",
+            "body": "We use data to run and protect the site, to answer you, to count page views if you agreed, and to meet legal duties. You can ask us what we hold about you, ask us to correct or delete it, or object to how we use it: write to <email></email>. You can also complain to your data protection authority. What is on the blockchain cannot be corrected or deleted."
+          },
+          "7": {
+            "title": "People under 18",
+            "body": "The site is for adults only. We do not knowingly collect data from anyone under 18."
+          },
+          "8": {
+            "title": "Changes to this policy",
+            "body": "The date at the top of this page shows the last change. After an important change, the site asks you to accept the new policy before you open the games again."
           }
         }
       },
@@ -2039,6 +2090,13 @@
           }
         }
       }
+    },
+    "updated": "Last updated {date}",
+    "analyticsChoice": {
+      "accepted": "You accepted page-view analytics in this browser.",
+      "rejected": "You rejected page-view analytics in this browser.",
+      "accept": "Accept analytics",
+      "reject": "Reject analytics"
     }
   },
   "rewards": {
@@ -2172,14 +2230,12 @@
   "compliance": {
     "gate": {
       "title": "Before you enter",
-      "subtitle": "Confirm a few things to continue",
-      "age": "I am at least 18 years old (or the legal age in my jurisdiction).",
-      "jurisdiction": "Online gaming is legal where I live, and I am solely responsible for complying with my local laws.",
-      "termsPrefix": "I have read and accept the",
-      "termsLink": "Terms of Service",
-      "and": "and",
-      "privacyLink": "Privacy Policy",
-      "termsSuffix": ".",
+      "lede": "Confirm each line to open the games.",
+      "changedTitle": "Our terms have changed",
+      "changedLede": "Read the new Terms of Service and Privacy Policy, then confirm each line again to open the games.",
+      "age": "I am at least 18 and of legal age where I am.",
+      "jurisdiction": "Playing here is legal where I am, and following local law is my responsibility.",
+      "terms": "I have read and accept the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>.",
       "enter": "Enter",
       "leave": "Leave"
     },
@@ -2194,24 +2250,27 @@
       "title": "Responsible gambling",
       "close": "Close",
       "intro": "Set a reminder that tells you how long you have been playing. It is saved in this browser only. Clear the field to turn it off.",
-      "sessionReminder": "Session reminder",
-      "minutes": "min",
+      "sessionReminder": "Remind me every",
+      "minutes": "minutes",
       "off": "Off",
       "saveReminder": "Save reminder",
       "selfExclude": {
         "title": "Self-exclude",
         "description": "Block bets in this browser for a fixed period. It cannot be undone here before it expires, and it does not apply to other browsers or devices.",
+        "active": "Bets are blocked in this browser until {until}. You can choose a longer period, not a shorter one.",
         "d1": "1 day",
         "d7": "7 days",
         "d30": "30 days",
         "d180": "180 days",
-        "confirm": "Self-exclude for {period}? You will not be able to place bets in this browser until it expires."
+        "confirm": "Block bets in this browser for {period}? This cannot be undone before it expires.",
+        "confirmAction": "Block bets for {period}",
+        "back": "Go back"
       }
     },
     "selfExcludedGate": {
-      "title": "You are self-excluded",
-      "description": "Betting is paused on your device until {until}. You can still review your history and find support resources.",
-      "viewHistory": "View history",
+      "title": "You are self-excluded.",
+      "description": "Bets are blocked in this browser until {until}. You can still see your bets and claim what you are owed.",
+      "viewHistory": "Your bets",
       "getHelp": "Get help"
     },
     "realityCheck": {
@@ -2219,10 +2278,10 @@
     }
   },
   "notFound": {
-    "title": "Page not found",
-    "description": "The page you’re looking for doesn’t exist or has moved.",
-    "home": "Back home",
-    "casino": "Browse games"
+    "title": "This page doesn’t exist.",
+    "description": "Check the address, or start from one of these.",
+    "home": "Home page",
+    "casino": "See the games"
   },
   "support": {
     "title": "Help",
@@ -2308,10 +2367,10 @@
     },
     "contact": {
       "title": "Still need help?",
-      "lede": "Ask on Telegram or X. If it is about a bet, include the link to its receipt.",
+      "lede": "Write to us, or ask on Telegram or X. If it is about a bet, include the link to its receipt.",
       "telegram": "Ask on Telegram",
       "x": "Ask on X",
-      "safety": "These are our only official accounts. Nobody from ArbiGameFi will ever ask for your recovery phrase or private key."
+      "safety": "This address and these two accounts are the only official ones. Nobody from ArbiGameFi will ever ask for your recovery phrase or private key."
     }
   },
   "status": {

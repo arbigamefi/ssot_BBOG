@@ -18,7 +18,7 @@ function ReleaseProbe() {
       <span data-testid="read-only">{String(release.readOnly)}</span>
       <span data-testid="release-read-only">{String(release.releaseReadOnly)}</span>
       <span data-testid="wallet-mismatch">{String(release.walletChainMismatch)}</span>
-      <span data-testid="reason">{release.readOnlyReason ?? ""}</span>
+      <span data-testid="release">{release.release ? "loaded" : "none"}</span>
     </div>
   );
 }
@@ -34,9 +34,7 @@ describe("ReleaseProvider", () => {
     );
     expect(screen.getByTestId("read-only").textContent).toBe("true");
     expect(screen.getByTestId("release-read-only").textContent).toBe("true");
-    expect(screen.getByTestId("reason").textContent).toContain(
-      "No embedded release for chainId=99999"
-    );
+    expect(screen.getByTestId("release").textContent).toBe("none");
   });
 
   it("keeps reads available while blocking writes on wallet chain mismatch", () => {
@@ -50,6 +48,6 @@ describe("ReleaseProvider", () => {
     expect(screen.getByTestId("read-only").textContent).toBe("true");
     expect(screen.getByTestId("release-read-only").textContent).toBe("false");
     expect(screen.getByTestId("wallet-mismatch").textContent).toBe("true");
-    expect(screen.getByTestId("reason").textContent).toContain("Base Sepolia");
+    expect(screen.getByTestId("release").textContent).toBe("loaded");
   });
 });

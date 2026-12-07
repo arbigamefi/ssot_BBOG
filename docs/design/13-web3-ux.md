@@ -80,9 +80,9 @@ For casino:
 - VRF fulfillment is asynchronous;
 - keeper finalizes automatically when randomness is ready;
 - manual settle is fallback copy, not the normal path;
-- the final modal appears only after terminal chain state is known.
+- the receipt prints only after terminal chain state is known.
 
-Do not show a final result modal that still says values are indexing.
+Do not print a receipt that still says values are indexing.
 
 ## 6. Transaction States
 

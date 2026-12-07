@@ -1,6 +1,8 @@
 import { expect, type Page } from "@playwright/test";
 import { embeddedChainIds } from "@ssot/ssot/release";
 
+import { TERMS_VERSION } from "../src/config/legal";
+
 const hasRelease = embeddedChainIds.length > 0;
 
 export const coreRoutes = [
@@ -34,14 +36,14 @@ export async function useEnglishLocale(page: Page) {
 
 export async function clearComplianceGate(page: Page) {
   await useEnglishLocale(page);
-  await page.addInitScript(() => {
+  await page.addInitScript((version) => {
     window.localStorage.setItem("arbigamefi.compliance.age.v1", JSON.stringify(true));
     window.localStorage.setItem(
       "arbigamefi.compliance.terms.v1",
-      JSON.stringify({ version: "2026-05-28", acceptedAt: Date.now() })
+      JSON.stringify({ version, acceptedAt: Date.now() })
     );
     window.localStorage.setItem("arbigamefi.compliance.cookies.v1", JSON.stringify("rejected"));
-  });
+  }, TERMS_VERSION);
 }
 
 export async function gotoReady(page: Page, path: string) {
@@ -49,7 +51,7 @@ export async function gotoReady(page: Page, path: string) {
   expect(response?.status(), path).toBeLessThan(400);
   await expect(page.getByRole("main")).toBeVisible();
   await expect(page.locator("body")).not.toContainText(
-    /Application error|Internal Server Error|Something went wrong/i
+    /Application error|Internal Server Error|This page didn’t load/i
   );
   return response;
 }

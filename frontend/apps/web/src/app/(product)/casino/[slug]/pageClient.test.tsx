@@ -5,7 +5,6 @@ import * as React from "react";
 
 const state = {
   release: null as any,
-  readOnlyReason: null as string | null,
   chainId: 84532,
   bets: [] as any[],
   betsLoading: false,
@@ -32,7 +31,6 @@ vi.mock("next/link", () => ({
 vi.mock("../../../../ssot/release/ReleaseProvider", () => ({
   useRelease: () => ({
     release: state.release,
-    readOnlyReason: state.readOnlyReason,
     chainId: state.chainId
   })
 }));
@@ -74,8 +72,8 @@ vi.mock("next-intl", () => ({
   useLocale: () => "en",
   useTranslations: (namespace?: string) => (relativeKey: string) =>
     ({
-      "casino.room.empty.moduleNotFound": "Module not found",
-      "casino.room.empty.gameNotFound": "Game not found.",
+      "casino.room.empty.title": "Game not found",
+      "casino.room.empty.body": "This game isn’t available on this network yet.",
       "casino.room.names.dice": "Precision Dice",
       "casino.room.names.roulette": "European Roulette",
       "casino.room.names.coinToss": "Coin Toss",
@@ -99,19 +97,6 @@ vi.mock("next-intl", () => ({
       "casino.table.action.telegram": "Join on Telegram",
       "casino.table.slip.label": "Bet slip"
     })[namespace ? `${namespace}.${relativeKey}` : relativeKey] ?? relativeKey
-}));
-
-vi.mock("../../../../components/ProductStateCard", () => ({
-  ProductStateCard: ({ title, description }: any) => (
-    <div data-testid="placeholder">
-      <h2>{title}</h2>
-      <p>{description}</p>
-    </div>
-  )
-}));
-
-vi.mock("../../../../components/PageTransition", () => ({
-  PageTransition: ({ children }: any) => <div>{children}</div>
 }));
 
 vi.mock("@ssot/ui", () => ({
@@ -217,7 +202,6 @@ describe("GamePageClient", () => {
   afterEach(() => {
     cleanup();
     state.release = null;
-    state.readOnlyReason = null;
     state.bets = [];
     state.betsLoading = false;
     state.betsError = null;
@@ -228,10 +212,8 @@ describe("GamePageClient", () => {
 
   it("shows placeholder when release is unavailable", () => {
     state.release = null;
-    state.readOnlyReason = "No release";
     renderRoom("dice");
-    expect(screen.getByTestId("placeholder")).toBeDefined();
-    expect(screen.getByText("No release")).toBeDefined();
+    expect(screen.getByRole("heading", { name: "Game not found" })).toBeDefined();
   });
 
   it("separates wallet transaction progress from game-stage waiting animation", () => {
@@ -385,8 +367,7 @@ describe("GamePageClient", () => {
   it("shows placeholder when slug is not present in release", () => {
     state.release = MOCK_RELEASE;
     renderRoom("keno");
-    expect(screen.getByTestId("placeholder")).toBeDefined();
-    expect(screen.getByText("Game not found.")).toBeDefined();
+    expect(screen.getByRole("heading", { name: "Game not found" })).toBeDefined();
   });
 
   it("shows a disabled game as closed, without a bet panel", async () => {

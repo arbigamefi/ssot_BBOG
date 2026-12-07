@@ -9,6 +9,9 @@ import {
   type Address
 } from "viem";
 import { getContractAbis } from "@ssot/ssot/abis";
+
+import { TERMS_VERSION } from "../src/config/legal";
+
 const { LiquidityVaultAbi, GameHubAbi, BankAbi, VRFHubAbi, SettlementRouterAbi } =
   getContractAbis();
 const rpc = process.env.BANK_ANVIL_RPC;
@@ -63,11 +66,11 @@ test("connected wallet LP cash flow and casino approval-to-callback accounting",
       : route.abort();
   });
   await page.addInitScript(
-    ({ rpc, account }) => {
+    ({ rpc, account, termsVersion }) => {
       localStorage.setItem("arbigamefi.compliance.age.v1", "true");
       localStorage.setItem(
         "arbigamefi.compliance.terms.v1",
-        JSON.stringify({ version: "2026-05-28", acceptedAt: Date.now() })
+        JSON.stringify({ version: termsVersion, acceptedAt: Date.now() })
       );
       localStorage.setItem("arbigamefi.compliance.cookies.v1", '"rejected"');
       let approved = sessionStorage.getItem("bank-test-connected") === "1";
@@ -156,7 +159,7 @@ test("connected wallet LP cash flow and casino approval-to-callback accounting",
       };
       Object.defineProperty(window, "ethereum", { value: provider });
     },
-    { rpc: rpc!, account: state.owner }
+    { rpc: rpc!, account: state.owner, termsVersion: TERMS_VERSION }
   );
   await context.addCookies([{ name: "arbi-locale", value: "en", url: baseURL! }]);
   // The slip's main button; the tab of the same name is not a button.

@@ -148,9 +148,7 @@ clicks it. The frontend must never auto-refund a player round.
 
 The result is the receipt printed on the slip (`04-page-blueprints.md` §4), not a
 modal. The slip prints it only after the frontend has a terminal chain read or
-terminal receipt with enough facts to tell the player the outcome. Rooms not yet
-rebuilt in Carbon copy still open a result modal with the same facts; it goes when
-the room is rebuilt (`01-brand.md` §11).
+terminal receipt with enough facts to tell the player the outcome.
 
 The receipt must show only chain-derived facts (rows in `04-page-blueprints.md` §1):
 

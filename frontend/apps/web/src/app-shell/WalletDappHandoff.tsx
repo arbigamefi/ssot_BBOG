@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import { useTranslations } from "next-intl";
+
+import { FOCUS_ON_PAPER, LINK } from "../features/casino/table-room/styles";
 import { useActiveChain } from "./ActiveChainProvider";
 import { isMobileBrowser, isWalletBrowser } from "./mobile-wallet-browser";
 import {
@@ -79,15 +81,17 @@ export function WalletDappHandoff() {
 
   if (!eligible) return null;
   return (
-    <div className="text-sm leading-5 text-fg-muted" data-testid="wallet-dapp-handoff">
+    <div className="font-text text-note text-faded" data-testid="wallet-dapp-handoff">
       <p>{t("browserHint")}</p>
       {handoff ? (
-        <div className="mt-3 rounded-lg border border-border bg-surface-2 p-3">
-          <p role="status">{t("notOpened", { wallet: handoff.name })}</p>
+        <div className="mt-3 border-t border-thermal pt-3">
+          <p role="status" className="text-carbon">
+            {t("notOpened", { wallet: handoff.name })}
+          </p>
           <div className="mt-2 flex flex-wrap justify-center gap-2">
             <a
               href={handoff.href}
-              className="inline-flex min-h-11 items-center rounded-lg bg-brand px-3 font-semibold text-fg-inverse"
+              className={`inline-flex min-h-11 items-center rounded-print bg-ink px-4 font-semibold text-paper hover:bg-ink-bright ${FOCUS_ON_PAPER}`}
             >
               {t("retryOpen")}
             </a>
@@ -95,7 +99,7 @@ export function WalletDappHandoff() {
               href={handoff.downloadHref}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex min-h-11 items-center rounded-lg border border-border px-3 text-fg"
+              className={`inline-flex min-h-11 items-center px-3 text-ink ${LINK} ${FOCUS_ON_PAPER}`}
             >
               {t("downloadWallet")}
             </a>

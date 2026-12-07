@@ -2,19 +2,34 @@
 
 import Link from "next/link";
 import * as React from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
+import { useCompliance } from "../../app-shell/compliance";
 import { SECTION_GRID } from "../../components/page-styles";
-import { FOCUS_ON_CARBON } from "../casino/table-room/styles";
-import { LEGAL_LAYOUT, LEGAL_NAV, type LegalSlug } from "./content";
+import { TERMS_VERSION } from "../../config/legal";
+import { SUPPORT_EMAIL } from "../../config/site";
+import { FOCUS_ON_CARBON, FOCUS_ON_PAPER, LINK } from "../casino/table-room/styles";
+import { ANALYTICS_SECTION, LEGAL_LAYOUT, LEGAL_NAV, type LegalSlug } from "./content";
 
 function indices(count: number) {
   return Array.from({ length: count }, (_, index) => index);
 }
 
+function SupportEmail() {
+  return (
+    <a href={`mailto:${SUPPORT_EMAIL}`} className={`text-ink ${LINK} ${FOCUS_ON_PAPER}`}>
+      {SUPPORT_EMAIL}
+    </a>
+  );
+}
+
 /** A legal document in Carbon copy: its key points on carbon beside the title, its text on paper. */
 export function LegalPage({ slug }: { slug: LegalSlug }) {
   const t = useTranslations("legal");
+  const locale = useLocale();
+  const updated = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
+    new Date(TERMS_VERSION)
+  );
   const layout = LEGAL_LAYOUT[slug];
 
   return (
@@ -43,6 +58,7 @@ export function LegalPage({ slug }: { slug: LegalSlug }) {
             <p className="mt-6 max-w-[34em] text-lede text-on-carbon-muted">
               {t(`pages.${slug}.description`)}
             </p>
+            <p className="mt-4 text-note text-on-carbon-muted">{t("updated", { date: updated })}</p>
           </div>
           <section
             aria-labelledby="legal-key-points"
@@ -72,12 +88,35 @@ export function LegalPage({ slug }: { slug: LegalSlug }) {
             <h2 className="text-lede font-semibold text-balance lg:col-span-4">
               {t(`pages.${slug}.sections.${index}.title`)}
             </h2>
-            <p className="max-w-[42em] lg:col-span-8">
-              {t(`pages.${slug}.sections.${index}.body`)}
-            </p>
+            <div className="max-w-[42em] lg:col-span-8">
+              <p>
+                {t.rich(`pages.${slug}.sections.${index}.body`, { email: () => <SupportEmail /> })}
+              </p>
+              {slug === "privacy" && index === ANALYTICS_SECTION ? <AnalyticsChoice /> : null}
+            </div>
           </section>
         ))}
       </article>
     </div>
+  );
+}
+
+/** Once a visitor has answered the cookie banner, the privacy policy is where they change it. */
+function AnalyticsChoice() {
+  const t = useTranslations("legal.analyticsChoice");
+  const { cookieConsent, setCookieConsent } = useCompliance();
+  if (cookieConsent === null) return null;
+  const accepted = cookieConsent === "accepted";
+  return (
+    <p className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+      <span role="status">{t(cookieConsent)}</span>
+      <button
+        type="button"
+        onClick={() => setCookieConsent(accepted ? "rejected" : "accepted")}
+        className={`text-ink ${LINK} ${FOCUS_ON_PAPER}`}
+      >
+        {t(accepted ? "reject" : "accept")}
+      </button>
+    </p>
   );
 }

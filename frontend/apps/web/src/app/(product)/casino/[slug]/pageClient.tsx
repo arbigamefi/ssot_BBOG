@@ -4,10 +4,7 @@ import * as React from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 
-import { ProductStateCard } from "../../../../components/ProductStateCard";
-import { PageTransition } from "../../../../components/PageTransition";
-
-import { GameClosedState } from "../../../../features/casino/room/game-closed";
+import { GameClosedState, GameMissingState } from "../../../../features/casino/room/game-closed";
 import { useGameRoom, type GameRoom } from "../../../../features/casino/room/use-game-room";
 import { getLocalizedGameName } from "./pageClient-helpers";
 
@@ -54,34 +51,13 @@ export { getCasinoRoomPendingStates } from "../../../../features/casino/room/use
 export function GamePageClient({ slug }: { slug: string }) {
   const t = useTranslations();
   const room = useGameRoom(slug);
-  const { game, release, casinoPoolAsset, readOnlyReason } = room;
+  const { game, release, casinoPoolAsset } = room;
 
-  if (!release || !game || !casinoPoolAsset)
-    return (
-      <ProductStateCard
-        title={t("casino.room.empty.moduleNotFound")}
-        description={readOnlyReason ?? t("casino.room.empty.gameNotFound")}
-      />
-    );
+  if (!release || !game || !casinoPoolAsset) return <GameMissingState />;
   // No bet panel for a disabled game: it takes no new bets, but accepted ones still settle.
   if (room.casinoRound.gameDisabled)
-    return (
-      <PageTransition pageKey={`game-${slug}-closed`}>
-        <GameClosedState gameName={getLocalizedGameName(t, game)} />
-      </PageTransition>
-    );
+    return <GameClosedState gameName={getLocalizedGameName(t, game)} />;
 
   const Room = ROOMS[game.slug];
-  if (!Room)
-    return (
-      <ProductStateCard
-        title={t("casino.room.empty.moduleNotFound")}
-        description={t("casino.room.empty.gameNotFound")}
-      />
-    );
-  return (
-    <PageTransition pageKey={`game-${slug}`}>
-      <Room room={room} />
-    </PageTransition>
-  );
+  return Room ? <Room room={room} /> : <GameMissingState />;
 }

@@ -17,6 +17,9 @@ export const IS_INDEXABLE =
   (process.env.NEXT_PUBLIC_ENV ?? "development") === "production" &&
   !/sepolia|testnet|preview|localhost|vercel\.app/i.test(SITE_URL);
 
+/** The one support address, on the help page and in the legal texts. */
+export const SUPPORT_EMAIL = "support@arbigamefi.com";
+
 /** Official channels. The site links only these, so players can tell an impersonator apart. */
 export const OFFICIAL_CHANNELS = {
   telegram: "https://t.me/arbigamefi",

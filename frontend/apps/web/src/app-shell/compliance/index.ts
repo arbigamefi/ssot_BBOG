@@ -1,7 +1,6 @@
 export {
   ComplianceProvider,
   useCompliance,
-  TERMS_VERSION,
   type CookieConsent,
   type ResponsibleGamblingLimits
 } from "./ComplianceProvider";

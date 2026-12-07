@@ -2,6 +2,8 @@
 
 import * as React from "react";
 
+import { TERMS_VERSION } from "../../config/legal";
+
 /**
  * Single source of truth for client-side compliance state.
  *
@@ -9,11 +11,7 @@ import * as React from "react";
  * real teeth (geo-blocking, sanctions screening, deposit/loss enforcement)
  * must live server-side / on-chain. This provider exists so those rules have
  * a place to hook in with ZERO additional UI work once they land.
- *
- * Bump TERMS_VERSION whenever the Terms / Privacy change materially — it
- * forces every returning user back through the acceptance gate.
  */
-export const TERMS_VERSION = "2026-05-28";
 
 export type CookieConsent = "accepted" | "rejected";
 
@@ -114,7 +112,9 @@ export function ComplianceProvider({ children }: { children: React.ReactNode }) 
 
   const selfExclude = React.useCallback((durationMs: number) => {
     setLimitsState((prev) => {
-      const next = { ...prev, selfExcludedUntil: Date.now() + durationMs };
+      // A running exclusion can be extended, never cut short.
+      const until = Math.max(prev.selfExcludedUntil ?? 0, Date.now() + durationMs);
+      const next = { ...prev, selfExcludedUntil: until };
       writeJSON(KEY_LIMITS, next);
       return next;
     });

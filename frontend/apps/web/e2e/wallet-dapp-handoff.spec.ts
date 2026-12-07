@@ -1,5 +1,7 @@
 import { devices, expect, test } from "@playwright/test";
 
+import { TERMS_VERSION } from "../src/config/legal";
+
 // This verifies browser navigation intent with the real RainbowKit selector.
 // It does NOT certify iOS/Android installation, app launch or injected accounts.
 const origin = "https://wallet-entry.test";
@@ -43,14 +45,14 @@ for (const device of ["iPhone 13", "Pixel 7"]) {
         await context.route("https://go.cb-w.com/**", (route) =>
           route.fulfill({ status: 200, body: "Wallet handoff captured" })
         );
-        await page.addInitScript(() => {
+        await page.addInitScript((version) => {
           localStorage.setItem("arbigamefi.compliance.age.v1", "true");
           localStorage.setItem(
             "arbigamefi.compliance.terms.v1",
-            JSON.stringify({ version: "2026-05-28", acceptedAt: Date.now() })
+            JSON.stringify({ version, acceptedAt: Date.now() })
           );
           localStorage.setItem("arbigamefi.compliance.cookies.v1", '"rejected"');
-        });
+        }, TERMS_VERSION);
         const navigations: string[] = [];
         const cdp = await context.newCDPSession(page);
         await cdp.send("Page.enable");

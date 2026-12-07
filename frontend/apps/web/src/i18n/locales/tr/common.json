@@ -1,7 +1,7 @@
 {
   "app": {
     "skipToContent": "İçeriğe geç",
-    "readOnlyTitle": "Salt okunur",
+    "readOnlyTitle": "Bahisler ve yatırımlar şu anda kapalı",
     "nav": {
       "label": "Ana menü",
       "menu": "Menü",
@@ -42,15 +42,17 @@
     "connectWalletButton": "Cüzdan bağla",
     "connectWalletDescription": "Bu özelliği kullanmak için bir cüzdan bağlayın.",
     "walletRequired": "Cüzdan gerekli",
-    "writesDisabled": "İşlemler devre dışı.",
+    "writesDisabled": "Siteye göz atmaya devam edebilirsiniz.",
     "errors": {
-      "boundaryTitle": "Bir şeyler ters gitti",
-      "unexpected": "Beklenmeyen bir hata oluştu.",
+      "boundaryTitle": "Sayfa yüklenemedi.",
+      "unexpected": "Tekrar deneyin. Sürerse hata kimliğini bize iletin. Sayfa hatası bahislerinizi veya paranızı değiştirmez: onlar blokzincirdedir.",
       "transactionFailed": "İşlem başarısız",
       "recentBetsFailed": "Son bahisler yüklenemedi",
       "playerBetsFailed": "Bahisleriniz yüklenemedi",
-      "errorId": "Hata kimliği: {digest}",
-      "tryAgain": "Tekrar dene"
+      "errorId": "Hata kimliği",
+      "tryAgain": "Tekrar dene",
+      "getHelp": "Yardım al",
+      "unexpectedNoId": "Tekrar deneyin. Sayfa hatası bahislerinizi veya paranızı değiştirmez: onlar blokzincirdedir."
     },
     "walletMenu": {
       "connect": "Cüzdan bağla",
@@ -73,10 +75,10 @@
       "viewOnExplorer": "Blok gezgininde görüntüle"
     },
     "install": {
-      "title": "ArbiGameFi'yi yükle",
-      "description": "Uygulama gibi daha hızlı bir deneyim için ana ekrana ekleyin.",
+      "title": "ArbiGameFi’yi yükle",
+      "description": "Uygulama gibi açmak için ana ekrana ekleyin.",
       "action": "Yükle",
-      "dismiss": "Kapat"
+      "dismiss": "Şimdi değil"
     },
     "txErrors": {
       "canceled": "İsteği cüzdanınızda iptal ettiniz.",
@@ -99,7 +101,14 @@
       "readFailed": "Bu bilgi şu anda zincirden okunamadı. Sıfır kabul edilmez; birazdan tekrar kontrol edin.",
       "unknown": "İşlem tamamlanamadı. Tekrar denemeden önce cüzdan geçmişinizi kontrol edin."
     },
-    "asset": "Varlık"
+    "asset": "Varlık",
+    "mobileWallet": {
+      "browserHint": "Bu sayfayı kendi tarayıcısında açmak için bir cüzdan seçin. WalletConnect ile bu tarayıcıda kalırsınız.",
+      "notOpened": "{wallet} açılmadı mı? Tekrar deneyin veya yüklü değilse indirin.",
+      "retryOpen": "Cüzdanı yeniden aç",
+      "downloadWallet": "Cüzdanı indir"
+    },
+    "closeMessage": "Mesajı kapat"
   },
   "locale": {
     "label": "Dil"
@@ -108,22 +117,20 @@
     "games": "Oyunlar"
   },
   "notFound": {
-    "title": "Sayfa bulunamadı",
-    "description": "Aradığınız sayfa mevcut değil veya taşındı.",
-    "home": "Ana sayfaya dön",
-    "casino": "Oyunlara göz at"
+    "title": "Böyle bir sayfa yok.",
+    "description": "Adresi kontrol edin veya buradan başlayın.",
+    "home": "Ana sayfa",
+    "casino": "Oyunlara bak"
   },
   "compliance": {
     "gate": {
       "title": "Girmeden önce",
-      "subtitle": "Devam etmek için birkaç şeyi onaylayın",
-      "age": "En az 18 yaşındayım (veya bulunduğum yargı bölgesindeki yasal yaştayım).",
-      "jurisdiction": "Yaşadığım yerde çevrimiçi oyun yasaldır ve yerel yasalara uymaktan yalnızca ben sorumluyum.",
-      "termsPrefix": "Okudum ve kabul ediyorum:",
-      "termsLink": "Hizmet Koşulları",
-      "and": "ve",
-      "privacyLink": "Gizlilik Politikası",
-      "termsSuffix": ".",
+      "lede": "Oyunları açmak için her satırı onaylayın.",
+      "changedTitle": "Koşullarımız değişti",
+      "changedLede": "Yeni Hizmet Koşulları’nı ve Gizlilik Politikası’nı okuyun, sonra oyunları açmak için her satırı yeniden onaylayın.",
+      "age": "En az 18 yaşındayım ve bulunduğum yerde yasal yaştayım.",
+      "jurisdiction": "Bulunduğum yerde burada oynamak yasaldır ve yerel yasalara uymak benim sorumluluğumdur.",
+      "terms": "<terms>Hizmet Koşulları</terms>’nı ve <privacy>Gizlilik Politikası</privacy>’nı okudum, kabul ediyorum.",
       "enter": "Gir",
       "leave": "Ayrıl"
     },
@@ -137,22 +144,28 @@
     "responsible": {
       "title": "Sorumlu oyun",
       "close": "Kapat",
-      "sessionReminder": "Oturum hatırlatıcısı",
-      "minutes": "dk",
+      "intro": "Ne kadar süredir oynadığınızı söyleyen bir hatırlatıcı kurun. Yalnızca bu tarayıcıda saklanır. Kapatmak için alanı boş bırakın.",
+      "sessionReminder": "Hatırlatma aralığı",
+      "minutes": "dakika",
       "off": "Kapalı",
       "saveReminder": "Hatırlatıcıyı kaydet",
       "selfExclude": {
         "title": "Kendini hariç tut",
+        "description": "Bu tarayıcıda bahisleri belirli bir süre için engelleyin. Süre dolmadan buradan geri alınamaz; başka tarayıcı veya cihazlarda geçerli olmaz.",
+        "active": "Bu tarayıcıda bahisler {until} tarihine kadar engelli. Daha uzun bir süre seçebilirsiniz, daha kısa değil.",
         "d1": "1 gün",
         "d7": "7 gün",
         "d30": "30 gün",
-        "d180": "180 gün"
+        "d180": "180 gün",
+        "confirm": "Bu tarayıcıda bahisler {period} süreyle engellensin mi? Süre dolmadan geri alınamaz.",
+        "confirmAction": "Bahisleri {period} engelle",
+        "back": "Geri dön"
       }
     },
     "selfExcludedGate": {
-      "title": "Kendinizi hariç tuttunuz",
-      "description": "Bu cihazda bahisler {until} tarihine kadar duraklatıldı. Geçmişinizi görüntülemeye ve destek kaynaklarına ulaşmaya devam edebilirsiniz.",
-      "viewHistory": "Geçmişi görüntüle",
+      "title": "Kendinizi hariç tuttunuz.",
+      "description": "Bu tarayıcıda bahisler {until} tarihine kadar engelli. Bahislerinizi görmeye ve alacaklarınızı talep etmeye devam edebilirsiniz.",
+      "viewHistory": "Bahisleriniz",
       "getHelp": "Yardım al"
     },
     "realityCheck": {
@@ -243,10 +256,10 @@
     },
     "contact": {
       "title": "Hâlâ yardım mı gerekiyor?",
-      "lede": "Telegram veya X’te sorun. Bir bahisle ilgiliyse fişinin bağlantısını ekleyin.",
+      "lede": "Bize yazın veya Telegram ya da X’te sorun. Bir bahisle ilgiliyse fişinin bağlantısını ekleyin.",
       "telegram": "Telegram’da sor",
       "x": "X’te sor",
-      "safety": "Bunlar tek resmî hesaplarımızdır. ArbiGameFi’den hiç kimse kurtarma ifadenizi veya özel anahtarınızı istemez."
+      "safety": "Yalnızca bu adres ve bu iki hesap resmîdir. ArbiGameFi’den hiç kimse kurtarma ifadenizi veya özel anahtarınızı istemez."
     }
   },
   "metadata": {
@@ -460,79 +473,129 @@
         "title": "Hizmet Koşulları",
         "description": "Bu koşullar ArbiGameFi arayüzüne erişimi düzenler ve bahislere ve havuz yatırımlarına uygulanan zincir üstü kuralları özetler. Bu kuralları sözleşmeler uygular; bu sayfa ile bir sözleşme farklıysa sözleşme geçerlidir.",
         "highlights": {
-          "0": "Arayüz, herkese açık zincir üstü sistemlere erişim sağlar; her bahsi ve her çekimi sözleşmeler belirler.",
-          "1": "Havuzlarda, oyunlarda ve parametrelerde yapılan her değişiklik, herkese açık bir yönetişim zaman kilidinde en az 72 saat bekler ve beklerken iptal edilebilir.",
-          "2": "Duraklatma yalnızca yeni bahisleri ve yeni yatırımları durdurur. Sonuçlandırma, iadeler, talepler ve çekimler devam eder.",
-          "3": "Sonucu gelen ama sonuçlandırılamayan bir bahis geçersiz kılınabilir: bahis tutarı iade edilir, rastgelelik ücreti edilmez.",
-          "4": "Cüzdan saklama, işlem kontrolü, gas ve yerel uyumluluk kullanıcının sorumluluğundadır."
+          "0": "En az 18 yaşında ve yasal yaşta olmalısınız; bulunduğunuz yerde oynamak da yasal olmalıdır.",
+          "1": "Arayüz, herkese açık zincir üstü sistemlere erişim sağlar; her bahsi ve her çekimi sözleşmeler belirler.",
+          "2": "Havuzlarda, oyunlarda ve parametrelerde yapılan her değişiklik, herkese açık bir yönetişim zaman kilidinde en az 72 saat bekler ve beklerken iptal edilebilir.",
+          "3": "Duraklatma yalnızca yeni bahisleri ve yeni yatırımları durdurur. Sonuçlandırma, iadeler, talepler ve çekimler devam eder.",
+          "4": "Sonucu gelen ama sonuçlandırılamayan bir bahis geçersiz kılınabilir: bahis tutarı iade edilir, rastgelelik ücreti edilmez.",
+          "5": "Cüzdan saklama, işlem kontrolü, gas ve yerel uyumluluk kullanıcının sorumluluğundadır."
         },
         "sections": {
           "0": {
+            "title": "Bu siteyi kimler kullanabilir",
+            "body": "En az 18 yaşında ve bulunduğunuz yerde yasal yaşta olmalısınız; orada oynamak veya likidite sağlamak da yasal olmalıdır. Sitenin engellendiği bir ülkeden, yaptırımlar sizinle işlem yapılmasını yasaklıyorsa veya kendinizi hariç tuttuğunuz süre boyunca bu siteyi kullanamazsınız. Yalnızca size ait, yasal kaynaklı para kullanın ve yalnızca kendiniz için oynayın. Bir engeli aşmak için konumunuzu, örneğin VPN ile, gizlemeyin."
+          },
+          "1": {
             "title": "Arayüzün kullanımı",
             "body": "ArbiGameFi arayüzü, zincir üstü oyunlara ve casino havuzuna cüzdanla erişim sağlar. Arayüze erişmek, imzalamadan önce işlem içeriğini, gösterilen ücretleri, ağ koşullarını ve çağrılan sözleşmeleri kontrol etme gerekliliğini ortadan kaldırmaz."
           },
-          "1": {
+          "2": {
             "title": "Cüzdanlar ve yürütme",
             "body": "Kullanıcılar cüzdanlarını ve özel anahtarlarını kendileri saklar. ArbiGameFi cüzdanları saklamaz, özel anahtarları kurtaramaz ve ağ tarafından onaylanmış işlemleri geri alamaz."
           },
-          "2": {
+          "3": {
             "title": "Bahisler ve limitler",
             "body": "Bir bahis, ancak havuz olası en yüksek ödemesini ayırabildiği sürece kabul edilir. USDC havuzunda her tur en az 0,01 USDC'dir ve bir bahis en fazla 25 turdan oluşur. Bir havuzda en fazla 128 açık bahis, her oyuncunun da en fazla 2 açık bahsi olabilir; bu yüzden havuz doluyken ya da iki bahsiniz hâlâ açıkken yeni bir bahis reddedilebilir. Bahis kabul edildiğinde oyun kuralları, kasa avantajı, referans koşulları ve iade süresi sabitlenir; sonraki değişiklikler yalnızca yeni bahisleri etkiler."
           },
-          "3": {
+          "4": {
             "title": "Sonuçlar, iadeler ve geçersiz kılma",
             "body": "Her bahis Chainlink VRF'ten bir rastgele değer ister ve normalde bu değeri getiren işlemde sonuçlandırılır. Bahsin iade süresine kadar (varsayılan bir saat, en fazla bir gün) rastgele değer gelmezse bahsi herkes iade edebilir. Gelen rastgele değer bir daha çekilmez: bahis onunla sonuçlandırılır ve başarısız olan bir sonuçlandırmayı herkes yeniden deneyebilir. Sonuçlandırma başarısız olmaya devam ederse, bir geçersiz kılma penceresi kapsıyorsa talepten 24 saat sonra, pencere yoksa talepten 7 gün sonra bahsi herkes geçersiz kılabilir. Geçersiz kılma önce bahsi bir kez daha sonuçlandırmayı dener; ancak bu da başarısız olursa bahis tutarı talep edilebilir bakiye olarak iade edilir. Rastgelelik ücreti iade edilmez ve geçersiz kılınan bir bahis, sonucu kazandıracak olsa bile kazanç ödemez."
           },
-          "4": {
+          "5": {
             "title": "Geçersiz kılmaya kim karar verir",
             "body": "Bir havuzun geçersiz kılma penceresini yönetişim zaman kilidi, operatörün Safe'i veya havuzun koruyucusu (guardian) açabilir; bu da yalnızca o havuzda kaydedilmeyi bekleyen bir sonuç varken mümkündür. Pencereyi açan, rastgele değerler herkese açık olduktan sonra zamanlamayı seçer; arıza sürdükçe bahislerin geçersiz kılınma sırası hangilerinin önce biteceğini belirler. Operatörün keeper'ı uygun her bahsi talep sırasıyla dener ve sonuçları yayımlar. Geçersiz kılma yaklaşık 11 milyon gas gerektirir: bazı akıllı sözleşme cüzdanları ve bundler'lar bu işlemi gönderemez, ancak başka herhangi bir hesap veya keeper bahsi sizin yerinize geçersiz kılabilir. Geçersiz kılma, havuzun muhasebesinin denk olmasını da gerektirir. Varlık ihraççısı havuzun tokenlarını dondurursa iade edilen tutar dondurma bitince ödenir; ihraççı tokenlara el koyar veya onları yakarsa muhasebe artık denk olmaz ve bahisler geçersiz kılınamaz."
           },
-          "5": {
+          "6": {
             "title": "Duraklatmalar ve kapatılan oyunlar",
             "body": "Operatörün Safe'i veya havuzun koruyucusu (guardian) bir havuzu hemen duraklatabilir. Duraklatma yalnızca yeni bahisleri ve yeni yatırımları durdurur: sonuçlandırma, iadeler, geçersiz kılmalar, talepler ve çekimler devam eder. Duraklatmayı kaldırmak bir yönetişim değişikliğidir ve en az 72 saat bekler. Safe ayrıca bir havuzu veya bir oyunu hemen kapatabilir; kabul edilmiş bahisler yine sonuçlandırılır, iade edilir veya geçersiz kılınır ve kapatılan bir oyun bir daha açılmaz."
           },
-          "6": {
+          "7": {
             "title": "Yönetişim ve değişiklikler",
             "body": "Sözleşmeler yükseltilemez. Havuzlarda, hub'larda, oyunlarda ve parametrelerde yapılan her değişiklik yönetişim zaman kilidinin bir işlemidir: operatörün Safe'i onu sıraya koyar, işlem yayımlanır ve en az 72 saat bekler; bu süre artırılabilir ama hiçbir zaman 72 saatin altına indirilemez. Beklerken Safe veya koruyucu (guardian) — imzacıları Safe imzacısı olmayan bağımsız bir multisig — işlemi iptal edebilir; işlem hazır olduğunda herkes yürütebilir. Kasa avantajı değişikliği bundan sonra yedi gün daha bekler. Yönetişim LP fonlarını veya oyuncu bakiyelerini alamaz. Safe kaybolur ya da rolünden vazgeçerse hiçbir kural bir daha değişemez ve havuzlar yalnızca tasfiye edilebilir: sonuçlandırma, iadeler, 7 günlük geçersiz kılmalar ve çekimler devam eder, mevcut bir duraklatma da sürer."
           },
-          "7": {
+          "8": {
             "title": "Likidite sağlama",
             "body": "Her yatırım, 24 saatlik çekim kilidi olan kendi NFT'sini oluşturur. Bir havuz bahisler başlamadan yatırım kabul edebilir: bahisler ancak ayrı bir etkinleştirme zaman kilidinde 72 saat bekledikten sonra başlar. Kilit süresi dolunca NFT sahibi havuzun serbest sermayesi kadar çekim yapabilir. LP sermayesi her bahsin karşı tarafıdır ve önceki ile sonraki yatırımlar sonuçları paylaşabilir; nasıl olduğunu risk bildirimi açıklar."
           },
-          "8": {
+          "9": {
             "title": "Protokol ve oyun riski",
             "body": "Oyunlar akıllı sözleşmelere, rastgelelik veya oracle sağlayıcılarına, indeksleyicilere, RPC altyapısına ve üçüncü taraf cüzdan sağlayıcılarına bağlıdır. Hizmetin erişilebilirliği ve sonuçların görünürlüğü bu katmanlardan herhangi birinden etkilenebilir."
           },
-          "9": {
+          "10": {
             "title": "Her yerde erişilebilir değil",
             "body": "Arayüz her yargı bölgesinde, ağ koşulunda, tarayıcıda veya sürüm kanalında erişilebilir olmayabilir. Bulunduğu yerde erişimin veya katılımın serbest olup olmadığını belirlemek kullanıcının sorumluluğundadır. Akıllı sözleşmeler kullanıcının konumunu, yaşını veya kimliğini kontrol etmez ve herkes onları doğrudan çağırabilir. Bu arayüzün ülke kısıtlamaları, giriş onayı ve sorumlu oyun araçları yalnızca arayüz için geçerlidir. Sözleşmeleri katılımın yasak olduğu bir yerden ya da bu kısıtlamaları aşmak için doğrudan kullanmak bu şartların ihlalidir."
+          },
+          "11": {
+            "title": "Sorumlu oyun",
+            "body": "Casino avantajı, oyuncuların toplamda yatırdıklarından daha azını geri aldığı anlamına gelir. Kumar bağımlılık yapabilir: kaybetmeyi göze alamayacağınız parayla oynamayın ve kayıpları geri kazanmak için oynamayın. Site, oyun süresi hatırlatıcısı ve 180 güne kadar kendini hariç tutma sunar. İkisi de yalnızca ayarladığınız tarayıcıda geçerlidir. Daha güçlü bir engele ihtiyacınız varsa engelleme yazılımı kullanın veya yaşadığınız yerdeki bir kumar destek hizmetine başvurun."
+          },
+          "12": {
+            "title": "Yasak kullanım",
+            "body": "Bu siteyi kara para aklamak, suçu finanse etmek veya yaptırımları aşmak, reşit olmayan birini oynatmak, siteye veya hizmetlerine saldırmak, aşırı yüklemek ya da onları aksatmak veya kendinizi ArbiGameFi gibi göstermek için kullanmayın. Bunu yaparsanız veya yasa gerektirirse siteye erişiminizi engelleyebiliriz. Bu, paranızı elinizden almaz: açık bahisler yine sonuçlandırılır, bakiyeleriniz ve yatırımlarınız herkese açık sözleşmelerden, onların kurallarına göre alınabilir."
+          },
+          "13": {
+            "title": "Vergiler",
+            "body": "Kazançlar, ödüller ve likidite sonuçları yaşadığınız yerde vergiye tabi olabilir. Bildirmek ve ödemek sizin sorumluluğunuzdadır; sizin adınıza kesinti yapmayız."
+          },
+          "14": {
+            "title": "Garanti verilmemesi ve sorumluluğun sınırları",
+            "body": "Site olduğu gibi ve erişilebilir olduğu ölçüde sunulur. Kesintisiz, hatasız veya belirli bir amaca uygun olacağına söz vermeyiz; sitedeki hiçbir şey finansal, hukuki veya vergisel tavsiye değildir. Yasanın izin verdiği ölçüde; oyundan veya likidite sağlamaktan doğan kayıplardan, kaybedilen anahtarlardan, hatalı işlemlerden ya da blokzincirin, cüzdanların, rastgele sayı sağlayıcısının, varlık ihraççısının veya denetimimizde olmayan diğer hizmetlerin arızalarından sorumlu değiliz. Bu koşullar, yasanın sınırlanmasına izin vermediği bir sorumluluğu sınırlamaz ve tüketici hukukunun size tanıdığı hakları ortadan kaldırmaz."
+          },
+          "15": {
+            "title": "Şikâyetler ve anlaşmazlıklar",
+            "body": "Bir sorun olduysa fişin veya işlemin bağlantısıyla ve ne beklediğinizi belirterek <email></email> adresine yazın. Bunu zincir üstü kayıtla karşılaştırırız. Sözleşmelerin sonuçlandırdığı bir sonuç, biz dahil hiç kimse tarafından değiştirilemez veya geri alınamaz. Yasanın size tanıdığı mahkemeye veya düzenleyici kuruma başvurma hakkınız saklıdır."
+          },
+          "16": {
+            "title": "Bu koşullardaki değişiklikler",
+            "body": "Bu koşulları değiştirebiliriz; sayfanın üstündeki tarih son değişikliği gösterir. Önemli bir değişiklikten sonra site, oyunları yeniden açmadan önce yeni koşulları kabul etmenizi ister. Kabul edilmiş bir bahis, kabul edildiği kurallarla kalır. Bir değişikliği kabul etmiyorsanız siteyi kullanmayı bırakın; size ait olanı yine alabilirsiniz."
           }
         }
       },
       "privacy": {
         "title": "Gizlilik Politikası",
-        "description": "ArbiGameFi herkese açık blokzincirde yürütme üzerine kuruludur. Bu politika, arayüzün zincir üstünde zaten görünen cüzdan ve işlem verilerine ek olarak işleyebileceği sınırlı verileri açıklar.",
+        "description": "ArbiGameFi’de hesap yoktur ve adınız sorulmaz. Bu politika; blokzincirde gerçekleştiği için nelerin herkese açık olduğunu, sitenin neleri sakladığını ve siteyi kullandığınızda diğer şirketlerin neleri gördüğünü açıklar.",
         "highlights": {
-          "0": "Cüzdan adresleri ve işlem hash'leri, zincir üstünde zaten herkese açık olduklarında gösterilebilir.",
-          "1": "Ürün analitiği ve performans telemetrisi, güvenilirliği ve kullanılabilirliği artırmak için kullanılabilir.",
-          "2": "Cüzdan bağlayıcıları, RPC sağlayıcıları, indeksleyiciler ve oracle entegrasyonları istek meta verilerini işleyebilir."
+          "0": "Bir cüzdanla oynarsınız. Kayıt yoktur; oynamak için ad veya e-posta adresi gerekmez.",
+          "1": "Cüzdan adresiniz, bahisleriniz ve yatırımlarınız herkese açık bir blokzincirdedir. Orada kimse bunları gizleyemez veya silemez.",
+          "2": "Ayarlarınız tarayıcınızda kalır; kabul etmedikçe sayfa görüntüleme sayımı kapalıdır.",
+          "3": "Kişisel verileri satmayız ve reklam için kullanmayız."
         },
         "sections": {
           "0": {
-            "title": "Herkese açık blokzincir verileri",
-            "body": "Cüzdan adresleri, işlem hash'leri, bahis durumları, sonuçlandırma sonuçları ve havuz hareketleri zincir üstünde zaten görünür olduğu için herkese açık bahis listelerinde gösterilebilir."
+            "title": "Blokzincirde herkese açık olanlar",
+            "body": "Her bahis, yatırma, çekme ve talep herkese açık bir işlemdir. Cüzdan adresinizi, tutarları, sonucu ve bir davet bağlantısıyla geldiyseniz davet edenin adresini gösterir. Bahis listelerini, fişleri ve portföyünüzü göstermek için bu kayıtların aranabilir bir kopyasını tutarız. Blokzincirdekileri değiştiremez veya silemeyiz. Bir cüzdanın size ait olduğunu bilen herkes onunla yapılanları görebilir."
           },
           "1": {
-            "title": "Arayüz analitiği",
-            "body": "Arayüz; sayfa düzenlerini, kullanıcıların sisteme alışmasını, operasyonel görünürlüğü ve sürüm kalitesini iyileştirmek için ürün analitiği, performans ölçümleri ve etkileşim sinyalleri toplayabilir."
+            "title": "Tarayıcınızda kalanlar",
+            "body": "Site tarayıcınızda şunları saklar: yaşınızı ve koşulları onayladığınız, sayfa görüntüleme sayımıyla ilgili seçiminiz, oyun süresi hatırlatıcısı veya kendini hariç tutma, seçtiğiniz ağ, varlık ve ses, geldiğiniz davet bağlantısı (30 gün), cüzdan bağlantınız ve sayfalar daha hızlı açılsın diye herkese açık bahislerin bir kopyası. Diliniz bir yıl boyunca bir çerezde tutulur. Cloudflare, insanları botlardan ayırmak için bir güvenlik çerezi koyabilir."
           },
           "2": {
-            "title": "Üçüncü taraf hizmetler",
-            "body": "Cüzdan bağlayıcıları, RPC sağlayıcıları, indeksleyiciler, analitik hizmetleri ve oracle entegrasyonları olağan çalışmanın parçası olarak istek meta verilerini işleyebilir. Onların kendi koşulları ve gizlilik kuralları da geçerlidir."
+            "title": "Sunucularımızın gördükleri",
+            "body": "Her web sitesi gibi bizimki de IP adresinizi, tarayıcı türünüzü ve açtığınız sayfaları alır. IP adresini aynı anda çok fazla isteği önlemek için kullanırız; bu sayım yalnızca bellekte tutulur. Site bazı ülkelerde engellendiği için Cloudflare ülkenizi bu adresten belirler. Bir sayfa bahislerinizi veya yatırımlarınızı sorguladığında istekte cüzdan adresiniz bulunur."
           },
           "3": {
-            "title": "Veri en aza indirme",
-            "body": "Ürün; ürün güvenilirliği, dolandırıcılığın önlenmesi veya yasal uyumluluk için gerekli olmayan özel anahtarları, kurtarma ifadelerini, gereksiz kişisel tanımlayıcıları veya ham cüzdan hareketlerini toplamaktan kaçınmalıdır."
+            "title": "Sayfa görüntüleme sayımı",
+            "body": "Kabul ederseniz site, sayfanın ve geldiğiniz sayfanın adresini alan bir analiz hizmetiyle sayfa görüntülemelerini sayar. Reddederseniz veya henüz seçmediyseniz ona hiçbir şey gönderilmez. Cloudflare her durumda, çerez kullanmadan ziyaretleri sayar ve sayfa hızını ölçer."
+          },
+          "4": {
+            "title": "Veri alan şirketler",
+            "body": "Sitenin bazı bölümlerini başka şirketler çalıştırır ve her istekte IP adresinizi alırlar: siteyi ulaştıran, koruyan ve cüzdanınızın ENS adı olup olmadığına bakan Cloudflare; cüzdan adresinizi ve okuduğunuz veya gönderdiğiniz verileri gören blokzincir bağlantısı sağlayıcıları; cüzdanınızı bağlayan WalletConnect ve telefonlarda MetaMask; ve cüzdan uygulamanız. Blok gezginleri, musluklar, Telegram ve X, bağlantılarını açtığınızda veri alır. Onların kendi gizlilik politikaları geçerlidir ve verileri başka ülkelerde işleyebilirler."
+          },
+          "5": {
+            "title": "Bize yazdığınızda",
+            "body": "Bize e-posta gönderirseniz veya Telegram ya da X’ten yazarsanız adresinizi veya hesap adınızı ve yazdıklarınızı alırız. Bunları size yanıt vermek ve şikâyetleri ele almak için kullanır, yalnızca bunun gerektirdiği veya yasanın istediği süre boyunca saklarız. Kurtarma ifadenizi veya özel anahtarınızı bize asla göndermeyin."
+          },
+          "6": {
+            "title": "Verileri neden kullanıyoruz ve haklarınız",
+            "body": "Verileri siteyi çalıştırmak ve korumak, size yanıt vermek, kabul ettiyseniz sayfa görüntülemelerini saymak ve yasal yükümlülükleri yerine getirmek için kullanırız. Hakkınızda ne tuttuğumuzu sorabilir, düzeltilmesini veya silinmesini isteyebilir ya da kullanımına itiraz edebilirsiniz: <email></email> adresine yazın. Veri koruma kurumunuza da şikâyette bulunabilirsiniz. Blokzincirdekiler düzeltilemez veya silinemez."
+          },
+          "7": {
+            "title": "18 yaşından küçükler",
+            "body": "Site yalnızca yetişkinler içindir. 18 yaşından küçük kimselerden bilerek veri toplamayız."
+          },
+          "8": {
+            "title": "Bu politikadaki değişiklikler",
+            "body": "Sayfanın üstündeki tarih son değişikliği gösterir. Önemli bir değişiklikten sonra site, oyunları yeniden açmadan önce yeni politikayı kabul etmenizi ister."
           }
         }
       },
@@ -588,6 +651,13 @@
           }
         }
       }
+    },
+    "updated": "Son güncelleme: {date}",
+    "analyticsChoice": {
+      "accepted": "Bu tarayıcıda sayfa görüntüleme sayımını kabul ettiniz.",
+      "rejected": "Bu tarayıcıda sayfa görüntüleme sayımını reddettiniz.",
+      "accept": "Sayımı kabul et",
+      "reject": "Sayımı reddet"
     }
   },
   "rewards": {
@@ -957,8 +1027,8 @@
         "sicBo": "Sic Bo"
       },
       "empty": {
-        "moduleNotFound": "Oyun bulunamadı",
-        "gameNotFound": "Oyun bulunamadı."
+        "title": "Oyun bulunamadı",
+        "body": "Bu oyun bu ağda henüz yok."
       },
       "warnings": {
         "vrfTimeout": "Çekiliş bekleniyor... rastgelelik test ağlarında 30-120s sürebilir."
@@ -1008,8 +1078,8 @@
         "inactive": "Bu havuz şu anda yeni bahis almıyor. Yapılmış bahisler yine kontrol edilebilir veya sonuçlandırılabilir."
       },
       "closed": {
-        "title": "Bu oyun kapandı.",
-        "body": "Kapanmadan önce yapılan bahisler yine sonuçlandırılır ve makbuzları erişilebilir kalır.",
+        "title": "{game} kapandı.",
+        "body": "Kapanmadan önce yapılan bahisler yine sonuçlandırılır ve fişleri erişilebilir kalır.",
         "viewBets": "Bahislerinizi görün",
         "browse": "Açık oyunlara göz atın"
       },

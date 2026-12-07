@@ -18,7 +18,6 @@ vi.mock("next-intl", () => ({
 vi.mock("../../../ssot/release/ReleaseProvider", () => ({
   useRelease: () => ({
     chainId: 84532,
-    readOnlyReason: null,
     release: {
       chainId: 84532,
       contracts: { gameHub: "0x1234567890abcdef1234567890abcdef12345678" },

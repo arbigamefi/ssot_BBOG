@@ -154,8 +154,8 @@ Copy depends on what the build offers (`getCasinoAccess`):
 | Testnet | Betting is open on a test chain                         | Bets use test USDC with no value; where to get it.                                                  |
 | Live    | Betting is open on a main chain                         | The launch copy.                                                                                    |
 
-The official channels are Telegram (t.me/arbigamefi) and X (@arbi_game_fi), read from
-`config/site.ts`. The site collects no email addresses.
+The official channels are Telegram (t.me/arbigamefi) and X (@arbi_game_fi), and the support address
+is support@arbigamefi.com; all are read from `config/site.ts`. The site collects no email addresses.
 
 The printer's status line in a game room reads, in order: Ready (就绪); Waiting for the random
 number, N s (等随机数，N 秒); Number received (随机数已到); Printing receipt (正在打印凭证);
