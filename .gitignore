@@ -16,11 +16,7 @@ broadcast/
 # Release packaging output
 /dist/
 
-lib
-lib/*
-# Allow frontend src/lib directories (utils, not Foundry deps)
-!frontend/packages/*/src/lib
-!frontend/packages/*/src/lib/**
+/lib
 
 frontend/node_modules
 frontend/apps/web/node_modules
