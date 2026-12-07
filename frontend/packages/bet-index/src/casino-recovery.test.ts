@@ -43,7 +43,6 @@ describe("casino recovery and Bank deployment identity", () => {
     await store.writeGameHubEvents(input);
     expect(await store.getUnresolvedBetIds(query)).toEqual([2n, 10n]);
     expect(await store.getUnresolvedBetIds({ ...query, afterBetId: 10n })).toEqual([2n ** 255n]);
-    expect(await store.getRandomReadyBetIds(query)).toEqual([10n]);
     await store.writeGameHubEvents([event(2n, "BetRefunded", 11)]);
     expect(await store.getUnresolvedBetIds(query)).toEqual([10n, 2n ** 255n]);
   });

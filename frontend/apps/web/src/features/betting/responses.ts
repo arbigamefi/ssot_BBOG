@@ -1,4 +1,4 @@
-import type { BetRow } from "@ssot/ssot/bets";
+import type { BetRow } from "@ssot/bet-index/types";
 import type { PlayerPaymentProof } from "@ssot/bet-index/player-payment";
 
 export type BetsResponse = { rows: BetRow[] };

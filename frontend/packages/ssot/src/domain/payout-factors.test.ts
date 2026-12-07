@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { KENO_GAIN_TABLE, kenoGainFactor, kenoMultiplier } from "./kenoGains";
+import { KENO_FACTORS, kenoFactor } from "./payout-factors";
 
 // `C(n, r)` — exact enough in IEEE-754 for the N=15 keno domain.
 function comb(n: number, r: number): number {
@@ -17,17 +17,17 @@ function hypergeom(played: number, k: number): number {
 
 describe("keno gain table", () => {
   // Spot-checks against `KenoModule.sol` `_gain(played, matchCount)`. If this
-  // fails, the on-chain table moved — regenerate KENO_GAIN_TABLE from the
+  // fails, the on-chain table moved — regenerate KENO_FACTORS from the
   // contract; do NOT edit these expectations to make the test pass.
   it("mirrors the KenoModule._gain contract table", () => {
-    expect(KENO_GAIN_TABLE[1]).toEqual([7500, 15000]);
-    expect(KENO_GAIN_TABLE[2]).toEqual([7777, 7000, 35000]);
-    expect(KENO_GAIN_TABLE[5]).toEqual([19861, 4766, 4170, 11122, 100100, 5005000]);
+    expect(KENO_FACTORS[1]).toEqual([7500, 15000]);
+    expect(KENO_FACTORS[2]).toEqual([7777, 7000, 35000]);
+    expect(KENO_FACTORS[5]).toEqual([19861, 4766, 4170, 11122, 100100, 5005000]);
   });
 
   it("has played+1 entries per row for played 1..5", () => {
     for (let played = 1; played <= 5; played += 1) {
-      expect(KENO_GAIN_TABLE[played]).toHaveLength(played + 1);
+      expect(KENO_FACTORS[played]).toHaveLength(played + 1);
     }
   });
 
@@ -40,7 +40,7 @@ describe("keno gain table", () => {
     for (let played = 1; played <= 5; played += 1) {
       let ev = 0;
       for (let k = 0; k <= played; k += 1) {
-        ev += hypergeom(played, k) * kenoGainFactor(played, k);
+        ev += hypergeom(played, k) * kenoFactor(played, k);
       }
       expect(ev).toBeGreaterThan(9990);
       expect(ev).toBeLessThanOrEqual(10000);
@@ -48,16 +48,9 @@ describe("keno gain table", () => {
   });
 
   it("rejects out-of-range (played, matchCount)", () => {
-    expect(kenoGainFactor(0, 0)).toBe(0);
-    expect(kenoGainFactor(6, 1)).toBe(0);
-    expect(kenoGainFactor(3, 4)).toBe(0);
-    expect(kenoGainFactor(3, -1)).toBe(0);
-  });
-
-  it("kenoMultiplier is the gain factor in 1x units", () => {
-    expect(kenoMultiplier(1, 1)).toBeCloseTo(1.5);
-    expect(kenoMultiplier(2, 2)).toBeCloseTo(3.5);
-    expect(kenoMultiplier(5, 5)).toBeCloseTo(500.5);
-    expect(kenoMultiplier(0, 0)).toBe(0);
+    expect(kenoFactor(0, 0)).toBe(0);
+    expect(kenoFactor(6, 1)).toBe(0);
+    expect(kenoFactor(3, 4)).toBe(0);
+    expect(kenoFactor(3, -1)).toBe(0);
   });
 });

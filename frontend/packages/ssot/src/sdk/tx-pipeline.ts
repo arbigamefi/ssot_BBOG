@@ -65,20 +65,7 @@ export interface TxPipeline {
     /** Final synchronous intent check immediately before the wallet request. */
     beforeWrite?: () => void;
   }): Promise<TxResult>;
-  writeNoSimulate(params: {
-    chainId: number;
-    releaseDigest: string;
-    action: string;
-    publicClient: PublicClient;
-    walletClient: WalletClient;
-    address: Address;
-    abi: Abi;
-    functionName: string;
-    args: readonly unknown[];
-    value?: bigint;
-    gasPrice?: bigint;
-  }): Promise<TxResult>;
-  extractEventArgs<T extends { eventName: string }>(params: {
+  extractEventArgs(params: {
     abi: Abi;
     receiptLogs: { data: Hex; topics: Hex[]; address: Address }[];
     eventName: string;
@@ -339,121 +326,6 @@ export function createTxPipeline(opts?: {
     }
   }
 
-  async function writeNoSimulate(params: {
-    chainId: number;
-    releaseDigest: string;
-    action: string;
-    publicClient: PublicClient;
-    walletClient: WalletClient;
-    address: Address;
-    abi: Abi;
-    functionName: string;
-    args: readonly unknown[];
-    value?: bigint;
-    gasPrice?: bigint;
-  }): Promise<TxResult> {
-    let txHash = "0x0" as Hex;
-    let walletRequested = false;
-    try {
-      await throttle();
-      opts?.beforeWrite?.();
-      walletRequested = true;
-      txHash = await params.walletClient.writeContract({
-        chain: params.walletClient.chain,
-        account: params.walletClient.account!,
-        address: params.address,
-        abi: params.abi,
-        functionName: params.functionName as any,
-        args: params.args as any,
-        value: params.value,
-        ...(params.gasPrice == null ? {} : { gasPrice: params.gasPrice })
-      });
-      journal?.({
-        chainId: params.chainId,
-        releaseDigest: params.releaseDigest,
-        action: params.action,
-        txHash,
-        status: "submitted",
-        ok: true,
-        createdAt: Date.now()
-      });
-
-      const receipt = await waitReceipt(params.publicClient, txHash);
-
-      // Check for on-chain revert
-      if (receipt.status === "reverted") {
-        const error: DomainError = {
-          code: "TX_REVERTED",
-          message:
-            "Transaction was mined but reverted on-chain. Gas was consumed but the operation had no effect.",
-          severity: "error",
-          details: { chainId: params.chainId, action: params.action, txHash }
-        };
-        journal?.({
-          chainId: params.chainId,
-          releaseDigest: params.releaseDigest,
-          action: params.action,
-          txHash,
-          status: "failed",
-          ok: false,
-          createdAt: Date.now(),
-          minedAt: Date.now(),
-          blockNumber: Number(receipt.blockNumber),
-          errorCode: error.code
-        });
-        return { txHash, ok: false, error };
-      }
-
-      journal?.({
-        chainId: params.chainId,
-        releaseDigest: params.releaseDigest,
-        action: params.action,
-        txHash,
-        status: "mined",
-        ok: true,
-        createdAt: Date.now(),
-        minedAt: Date.now(),
-        blockNumber: Number(receipt.blockNumber)
-      });
-      return { txHash, ok: true };
-    } catch (e) {
-      const isTimeout = (e as any)?.name === "TxTimeoutError";
-      const cause = toDomainError(e);
-      const uncertain =
-        txHash !== "0x0" || (walletRequested && ["RPC_ERROR", "UNKNOWN"].includes(cause.code));
-      const error: DomainError = isTimeout
-        ? makeTxTimeoutError()
-        : uncertain
-          ? {
-              code: "TX_STATUS_UNKNOWN",
-              message: "Check the wallet transaction before submitting again.",
-              severity: "warning",
-              retryable: false
-            }
-          : cause;
-      error.details = {
-        ...error.details,
-        chainId: params.chainId,
-        action: params.action,
-        txHash,
-        causeCode: cause.code,
-        phase: walletRequested ? "wallet" : "beforeWrite",
-        ...(walletRequested ? {} : { transactionSubmitted: false })
-      };
-      journal?.({
-        chainId: params.chainId,
-        releaseDigest: params.releaseDigest,
-        action: params.action,
-        txHash,
-        status: isTimeout || uncertain ? "timeout" : "failed",
-        ok: false,
-        createdAt: Date.now(),
-        errorCode: error.code
-      });
-      return { txHash, ok: false, error };
-    }
-  }
-
   function extractEventArgs(params: {
     abi: Abi;
     receiptLogs: { data: Hex; topics: Hex[]; address: Address }[];
@@ -473,5 +345,5 @@ export function createTxPipeline(opts?: {
     return decoded.map((l) => (l as any).args as Record<string, unknown>);
   }
 
-  return { simulateAndWrite, writeNoSimulate, extractEventArgs };
+  return { simulateAndWrite, extractEventArgs };
 }

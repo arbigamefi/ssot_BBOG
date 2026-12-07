@@ -1,4 +1,4 @@
-export * from "./stakeSpec";
+export * from "./stake-spec";
 export * from "./dice";
 export * from "./cointoss";
 export * from "./roulette";
@@ -7,4 +7,3 @@ export * from "./plinko";
 export * from "./slots";
 export * from "./baccarat";
 export * from "./sicbo";
-export * from "./registry";

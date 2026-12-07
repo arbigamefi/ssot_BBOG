@@ -1,12 +1,11 @@
+import { FACTOR_ONE } from "@ssot/ssot/payout-factors";
+
 import { splitAmount, type SignedAmount } from "../../lib/amount";
 
 // What a winning round pays. The game's module works out a gross payout from the stake, GameHub
 // takes the house edge off it, and both round down.
 
 export type Ratio = { numerator: bigint; denominator: bigint };
-
-/** The modules' tables hold payouts in ten-thousandths of the stake. */
-export const FACTOR_ONE = 10_000;
 
 /** A table's factor as a ratio of the stake. */
 export const factorRatio = (factor: number): Ratio => ({

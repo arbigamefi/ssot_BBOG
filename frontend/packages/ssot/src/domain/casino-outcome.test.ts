@@ -7,11 +7,11 @@ import {
   encodeRouletteParams,
   encodeSicBoParams,
   encodeSlotsParams
-} from "@ssot/ssot/encoding";
-import type { DomainBet } from "@ssot/ssot";
+} from "../encoding";
 import { describe, expect, it } from "vitest";
 
-import { deriveCasinoOutcome } from "@ssot/ssot/domain";
+import type { DomainBet } from "./bet";
+import { deriveCasinoOutcome } from "./casino-outcome";
 
 const baseBet: DomainBet = {
   betId: 11n,

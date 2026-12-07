@@ -9,12 +9,12 @@ import {
   type Address,
   type Hex
 } from "viem";
-import { createSSOTSDK, type SSOTSDK } from "../create";
-import { getContractAbis } from "../../abis/index.mjs";
-import type { SSOTRelease } from "../../release/schema";
-import type { JournalSink, TxJournalEntry } from "../txPipeline";
-import type { PlaceBetInput, PlaceBetPlan } from "../types";
-import { encodeStakeSpec } from "../../encoding/stakeSpec";
+import { createSSOTSDK, type SSOTSDK } from "./create";
+import { getContractAbis } from "../abis/index.mjs";
+import type { SSOTRelease } from "../release/schema";
+import type { JournalSink, TxJournalEntry } from "./tx-pipeline";
+import type { PlaceBetInput, PlaceBetPlan } from "./types";
+import { encodeStakeSpec } from "../encoding/stake-spec";
 import { PLAYER_PAYMENT_ABI } from "@ssot/bet-index/player-payment";
 
 const ACCOUNT = "0x1111111111111111111111111111111111111111" as Address;
@@ -1051,7 +1051,6 @@ describe("createSSOTSDK", () => {
       planReads({ isPoolActive: false });
       for (const result of [
         await sdk.bank.claimPlayerPayable(1),
-        await sdk.bank.claimProtocolFees(1, 1n, ACCOUNT),
         await sdk.bank.claimXPAccrued(1, 1n, ACCOUNT),
         await sdk.bank.unlockXPLocked(1, ACCOUNT, ACCOUNT)
       ])

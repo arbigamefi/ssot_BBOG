@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { useRelease } from "../../ssot/release/release-provider";
 import { useSSOTSDK } from "../../ssot/sdk";
-import { isTerminalBetState } from "../betting/bet-state";
+import { isTerminalBetState } from "@ssot/bet-index/lifecycle";
 
 const POLL_MS = 5_000;
 

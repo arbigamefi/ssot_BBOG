@@ -12,7 +12,7 @@ import {
   isTransientError,
   type JournalSink,
   type TxJournalEntry
-} from "./txPipeline";
+} from "./tx-pipeline";
 
 import { getContractAbis } from "../abis/index.mjs";
 const { GameHubAbi } = getContractAbis();
@@ -194,59 +194,6 @@ describe("createTxPipeline", () => {
     });
   });
 
-  // ——— writeNoSimulate ———
-  describe("writeNoSimulate", () => {
-    it("writes without simulating and returns ok result", async () => {
-      const pub = mockPublicClient();
-      const wal = mockWalletClient();
-      const pipeline = createTxPipeline({ journal: journalSink });
-
-      const result = await pipeline.writeNoSimulate({
-        ...BASE_PARAMS,
-        publicClient: pub,
-        walletClient: wal
-      });
-
-      expect(result.ok).toBe(true);
-      expect(result.txHash).toBe(TX_HASH);
-      expect(pub.simulateContract).not.toHaveBeenCalled();
-      expect(wal.writeContract).toHaveBeenCalledOnce();
-    });
-
-    it("records journal entries: submitted → mined", async () => {
-      const pub = mockPublicClient();
-      const wal = mockWalletClient();
-      const pipeline = createTxPipeline({ journal: journalSink });
-
-      await pipeline.writeNoSimulate({
-        ...BASE_PARAMS,
-        publicClient: pub,
-        walletClient: wal
-      });
-
-      expect(journal).toHaveLength(2);
-      expect(journal[0]!.status).toBe("submitted");
-      expect(journal[1]!.status).toBe("mined");
-    });
-
-    it("returns error result when writeContract rejects", async () => {
-      const pub = mockPublicClient();
-      const wal = mockWalletClient({
-        writeContract: vi.fn().mockRejectedValue(new Error("user rejected"))
-      });
-      const pipeline = createTxPipeline({ journal: journalSink });
-
-      const result = await pipeline.writeNoSimulate({
-        ...BASE_PARAMS,
-        publicClient: pub,
-        walletClient: wal
-      });
-
-      expect(result.ok).toBe(false);
-      expect(result.error).toBeDefined();
-    });
-  });
-
   it("checks current bet context after simulation and before invoking the wallet", async () => {
     const pipeline = createTxPipeline({ config: { minIntervalMs: 0 } });
     const wal = mockWalletClient();
@@ -263,36 +210,33 @@ describe("createTxPipeline", () => {
     expect(wal.writeContract).not.toHaveBeenCalled();
   });
 
-  it.each(["simulateAndWrite", "writeNoSimulate"] as const)(
-    "%s retains the broadcast hash when receipt lookup disconnects",
-    async (method) => {
-      const pipeline = createTxPipeline({
-        journal: journalSink,
-        config: { minIntervalMs: 0, maxRetries: 0 }
-      });
-      const pub = mockPublicClient({
-        waitForTransactionReceipt: vi.fn().mockRejectedValue(new Error("lost response"))
-      });
-      const wal = mockWalletClient();
-      const result = await pipeline[method]({
-        ...BASE_PARAMS,
-        publicClient: pub,
-        walletClient: wal,
-        account: ACCOUNT
-      });
-      expect(result).toMatchObject({
-        ok: false,
-        txHash: TX_HASH,
-        error: {
-          code: "TX_STATUS_UNKNOWN",
-          retryable: false,
-          details: { txHash: TX_HASH, chainId: 84532 }
-        }
-      });
-      expect(wal.writeContract).toHaveBeenCalledOnce();
-      expect(journal.at(-1)).toMatchObject({ txHash: TX_HASH, status: "timeout" });
-    }
-  );
+  it("retains the broadcast hash when receipt lookup disconnects", async () => {
+    const pipeline = createTxPipeline({
+      journal: journalSink,
+      config: { minIntervalMs: 0, maxRetries: 0 }
+    });
+    const pub = mockPublicClient({
+      waitForTransactionReceipt: vi.fn().mockRejectedValue(new Error("lost response"))
+    });
+    const wal = mockWalletClient();
+    const result = await pipeline.simulateAndWrite({
+      ...BASE_PARAMS,
+      publicClient: pub,
+      walletClient: wal,
+      account: ACCOUNT
+    });
+    expect(result).toMatchObject({
+      ok: false,
+      txHash: TX_HASH,
+      error: {
+        code: "TX_STATUS_UNKNOWN",
+        retryable: false,
+        details: { txHash: TX_HASH, chainId: 84532 }
+      }
+    });
+    expect(wal.writeContract).toHaveBeenCalledOnce();
+    expect(journal.at(-1)).toMatchObject({ txHash: TX_HASH, status: "timeout" });
+  });
 
   it("marks simulation failures as not submitted and retries nested transport failures only", async () => {
     const pipeline = createTxPipeline({ config: { minIntervalMs: 0, retryDelayMs: 0 } });
@@ -388,47 +332,6 @@ describe("createTxPipeline", () => {
         publicClient: pub,
         walletClient: wal,
         account: ACCOUNT
-      });
-
-      expect(journal).toHaveLength(2);
-      expect(journal[0]!.status).toBe("submitted");
-      expect(journal[0]!.ok).toBe(true);
-      expect(journal[1]!.status).toBe("failed");
-      expect(journal[1]!.ok).toBe(false);
-      expect(journal[1]!.errorCode).toBe("TX_REVERTED");
-      expect(journal[1]!.blockNumber).toBe(101);
-    });
-
-    it("writeNoSimulate returns ok:false with TX_REVERTED when receipt.status is reverted", async () => {
-      const pub = mockPublicClient({
-        waitForTransactionReceipt: vi.fn().mockResolvedValue(REVERTED_RECEIPT)
-      });
-      const wal = mockWalletClient();
-      const pipeline = createTxPipeline({ journal: journalSink, config: { minIntervalMs: 0 } });
-
-      const result = await pipeline.writeNoSimulate({
-        ...BASE_PARAMS,
-        publicClient: pub,
-        walletClient: wal
-      });
-
-      expect(result.ok).toBe(false);
-      expect(result.txHash).toBe(TX_HASH);
-      expect(result.error).toBeDefined();
-      expect(result.error!.code).toBe("TX_REVERTED");
-    });
-
-    it("writeNoSimulate journals submitted → failed on revert", async () => {
-      const pub = mockPublicClient({
-        waitForTransactionReceipt: vi.fn().mockResolvedValue(REVERTED_RECEIPT)
-      });
-      const wal = mockWalletClient();
-      const pipeline = createTxPipeline({ journal: journalSink, config: { minIntervalMs: 0 } });
-
-      await pipeline.writeNoSimulate({
-        ...BASE_PARAMS,
-        publicClient: pub,
-        walletClient: wal
       });
 
       expect(journal).toHaveLength(2);
@@ -560,32 +463,6 @@ describe("createTxPipeline", () => {
       expect(journal[1]!.txHash).toBe(journal[0]!.txHash);
       expect(journal[1]!.ok).toBe(false);
     });
-
-    it("writeNoSimulate returns TX_TIMEOUT when receipt exceeds timeout", async () => {
-      const pub = mockPublicClient({
-        waitForTransactionReceipt: vi.fn().mockReturnValue(new Promise(() => {}))
-      });
-      const wal = mockWalletClient();
-      const pipeline = createTxPipeline({
-        journal: journalSink,
-        config: { receiptTimeoutMs: 50, minIntervalMs: 0 }
-      });
-
-      const result = await pipeline.writeNoSimulate({
-        ...BASE_PARAMS,
-        publicClient: pub,
-        walletClient: wal
-      });
-
-      expect(result.ok).toBe(false);
-      expect(result.error!.code).toBe("TX_TIMEOUT");
-
-      // Journal: submitted → timeout
-      expect(journal).toHaveLength(2);
-      expect(journal[0]!.status).toBe("submitted");
-      expect(journal[1]!.status).toBe("timeout");
-      expect(journal[1]!.txHash).toBe(journal[0]!.txHash);
-    });
   });
 
   // ——— Retry behavior ———
@@ -703,7 +580,7 @@ describe("isTransientError", () => {
   });
 });
 
-it("rejects an invalidated context before an unsimulated wallet request without unknown delivery", async () => {
+it("rejects an invalidated context before the wallet request without unknown delivery", async () => {
   const walletClient = mockWalletClient();
   const publicClient = mockPublicClient();
   const pipeline = createTxPipeline({
@@ -712,7 +589,12 @@ it("rejects an invalidated context before an unsimulated wallet request without 
       throw Object.assign(new Error("Context changed"), { name: "WalletContextChangedError" });
     }
   });
-  const result = await pipeline.writeNoSimulate({ ...BASE_PARAMS, walletClient, publicClient });
+  const result = await pipeline.simulateAndWrite({
+    ...BASE_PARAMS,
+    account: ACCOUNT,
+    walletClient,
+    publicClient
+  });
   expect(result).toMatchObject({
     ok: false,
     txHash: "0x0",

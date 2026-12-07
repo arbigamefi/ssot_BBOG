@@ -1,3 +1,4 @@
+import { PLINKO_FACTORS } from "@ssot/ssot/payout-factors";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -5,7 +6,6 @@ import {
   cupFigure,
   cupMultiplier,
   cupOdds,
-  FACTORS,
   CUP_LIST,
   pathBits,
   paysMore,
@@ -36,7 +36,10 @@ describe("the plinko model", () => {
 
   it("is close to fair before the house edge at every risk, as the module's table is", () => {
     for (const risk of RISKS) {
-      const expected = CUP_LIST.reduce((sum, cup) => sum + WEIGHTS[cup]! * FACTORS[risk][cup]!, 0);
+      const expected = CUP_LIST.reduce(
+        (sum, cup) => sum + WEIGHTS[cup]! * PLINKO_FACTORS[risk][cup]!,
+        0
+      );
       expect(expected / 256 / 10_000).toBeCloseTo(1, 2);
     }
   });

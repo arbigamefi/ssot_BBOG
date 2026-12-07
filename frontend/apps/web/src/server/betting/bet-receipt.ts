@@ -1,5 +1,5 @@
 import type { Address, PublicClient } from "viem";
-import { isTerminalBetState } from "../../features/betting/bet-state";
+import { isTerminalBetState } from "@ssot/bet-index/lifecycle";
 import type { BetReceiptResponse } from "../../features/betting/responses";
 import { getServerBetIndexStore } from "../bet-index-store";
 import { getActiveGameHub, isSameGameHub } from "./active-game-hub";

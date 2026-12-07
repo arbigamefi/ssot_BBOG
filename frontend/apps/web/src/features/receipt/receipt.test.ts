@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { BetRow } from "@ssot/ssot/bets";
+import type { BetRow } from "@ssot/bet-index/types";
 
 import type { CasinoRoundResult } from "../casino/room/use-result";
 import { exactAmount, figureDigits, splitAmount } from "../../lib/amount";

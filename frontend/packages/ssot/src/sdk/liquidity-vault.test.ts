@@ -1,8 +1,8 @@
 import { BaseError, decodeFunctionResult, encodeFunctionResult } from "viem";
-import { getContractAbis } from "../../abis/index.mjs";
+import { getContractAbis } from "../abis/index.mjs";
 import { describe, expect, it } from "vitest";
-import { encodeStakeSpec } from "../../encoding/stakeSpec";
-import { quoteNftWithdrawal, MAX_TREE_CAPITAL } from "../liquidityVault";
+import { encodeStakeSpec } from "../encoding/stake-spec";
+import { quoteNftWithdrawal, MAX_TREE_CAPITAL } from "./vault-deposits";
 import { nftFixture, OWNER, VAULT, ASSET, OTHER, HASH, GAME, FIRST_ID, ONE } from "./fixtures/nft";
 
 describe("NFT liquidity SDK", () => {

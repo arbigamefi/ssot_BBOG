@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useSearchParams } from "next/navigation";
 import type { DomainBet } from "@ssot/ssot";
-import type { BetRow } from "@ssot/ssot/bets";
+import type { BetRow } from "@ssot/bet-index/types";
 
 import { isCasinoRiskInEnabledForChain } from "../../../config/casino-access";
 import { useSSOTSDK } from "../../../ssot/sdk";

@@ -1,4 +1,5 @@
 import type { PlinkoRisk } from "@ssot/ssot/encoding";
+import { PLINKO_FACTORS } from "@ssot/ssot/payout-factors";
 
 import { factorPayout, factorRatio, multiplier, winsNet, type LobbyOdds } from "../payout";
 
@@ -13,13 +14,6 @@ export const CUP_LIST = Array.from({ length: CUPS }, (_, k) => k);
 export type { PlinkoRisk };
 export const RISKS: readonly PlinkoRisk[] = ["low", "medium", "high"];
 
-/** What each cup pays, in ten-thousandths of the stake: the module's own table. */
-export const FACTORS: Record<PlinkoRisk, readonly number[]> = {
-  low: [15264, 13083, 10902, 9812, 8722, 9812, 10902, 13083, 15264],
-  medium: [82714, 34464, 16542, 6892, 2067, 6892, 16542, 34464, 82714],
-  high: [246153, 61538, 13186, 3076, 0, 3076, 13186, 61538, 246153]
-};
-
 /** In how many of the 256 paths a ball lands in each cup. */
 export const WEIGHTS = [1, 8, 28, 56, 70, 56, 28, 8, 1] as const;
 const PATHS = 2 ** ROWS;
@@ -30,7 +24,7 @@ export function plinkoPayout(
   cup: number,
   houseEdgeBps: number
 ) {
-  return factorPayout(perRound, FACTORS[risk][cup] ?? 0, houseEdgeBps);
+  return factorPayout(perRound, PLINKO_FACTORS[risk][cup] ?? 0, houseEdgeBps);
 }
 
 export function cupMultiplier(risk: PlinkoRisk, cup: number, houseEdgeBps: number) {
@@ -71,11 +65,11 @@ export const pathBits = (path: ReadonlyArray<"L" | "R">) => path.map((step) => s
 
 /** The cup that pays the most of these balls: the one the chips are paid onto. */
 export function bestCup(risk: PlinkoRisk, cups: readonly number[]) {
-  const factor = (cup: number) => FACTORS[risk][cup] ?? 0;
+  const factor = (cup: number) => PLINKO_FACTORS[risk][cup] ?? 0;
   return cups.reduce((best, cup) => (factor(cup) > factor(best) ? cup : best), cups[0] ?? 0);
 }
 
 export const plinkoOdds: LobbyOdds = {
-  top: factorRatio(Math.max(...FACTORS.high)),
+  top: factorRatio(Math.max(...PLINKO_FACTORS.high)),
   chances: (houseEdgeBps) => RISKS.map((risk) => netWinChance(risk, houseEdgeBps))
 };

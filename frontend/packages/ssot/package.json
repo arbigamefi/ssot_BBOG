@@ -8,11 +8,10 @@
     ".": "./src/index.ts",
     "./release": "./src/release/index.ts",
     "./domain": "./src/domain/index.ts",
-    "./keeper-health": "./src/domain/keeperHealth.ts",
-    "./keno-gains": "./src/domain/kenoGains.ts",
+    "./keeper-health": "./src/domain/keeper-health.ts",
+    "./payout-factors": "./src/domain/payout-factors.ts",
     "./sdk": "./src/sdk/index.ts",
     "./encoding": "./src/encoding/index.ts",
-    "./bets": "./src/bets/index.ts",
     "./abis": {
       "types": "./src/abis/index.d.mts",
       "import": "./src/abis/index.mjs",

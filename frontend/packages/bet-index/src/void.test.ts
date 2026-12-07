@@ -159,7 +159,7 @@ for (const backend of ["memory", "postgres"] as const) {
       });
     });
 
-    it("excludes voided bets from pending and ready recovery", async () => {
+    it("excludes voided bets from recovery", async () => {
       await store.writeGameHubEvents([
         placed(1n, 10n),
         ready(1n, 12n),
@@ -170,7 +170,6 @@ for (const backend of ["memory", "postgres"] as const) {
       await store.writeGameHubEvents([voided(1n, 20n)]);
       const query = { chainId, gameHub, afterBetId: 0n, limit: 10 };
       expect(await store.getUnresolvedBetIds(query)).toEqual([2n, 3n]);
-      expect(await store.getRandomReadyBetIds(query)).toEqual([2n]);
     });
 
     it("counts a void as settled with neither turnover nor award in every aggregate", async () => {

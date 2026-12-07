@@ -5,7 +5,7 @@ import type { DomainBet } from "@ssot/ssot";
 import type { SSOTSDK } from "@ssot/ssot/sdk";
 
 import { resolvePublicWsRpcUrl } from "../../../config/rpc";
-import { isTerminalBetState } from "../../betting/bet-state";
+import { isTerminalBetState } from "@ssot/bet-index/lifecycle";
 import { isContractRevert } from "./bet-error";
 import { betPhase, isOverdue, type BetKnowledge, type RoundPhase } from "./round-phase";
 

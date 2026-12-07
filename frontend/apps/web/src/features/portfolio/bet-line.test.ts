@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { BetRow } from "@ssot/ssot/bets";
+import type { BetRow } from "@ssot/bet-index/types";
 
 import { BET_FILTERS, betLine, inBetFilter, isOpenBet } from "./bet-line";
 

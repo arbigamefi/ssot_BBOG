@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { KENO_GAIN_TABLE } from "@ssot/ssot/keno-gains";
+import { KENO_FACTORS } from "@ssot/ssot/payout-factors";
 
 import {
   bestHits,
@@ -29,7 +29,7 @@ describe("the keno model", () => {
     for (let picked = 1; picked <= 5; picked++) {
       let expected = 0;
       for (let hits = 0; hits <= picked; hits++)
-        expected += ways(picked, hits) * KENO_GAIN_TABLE[picked]![hits]!;
+        expected += ways(picked, hits) * KENO_FACTORS[picked]![hits]!;
       expect(expected / 3003 / 10_000).toBeCloseTo(1, 2);
     }
   });

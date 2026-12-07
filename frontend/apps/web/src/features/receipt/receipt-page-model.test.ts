@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { BetRow } from "@ssot/ssot/bets";
+import type { BetRow } from "@ssot/bet-index/types";
 
 import { createCurrentRelease } from "../../test/current-release";
 import type { BetReceiptResponse } from "../betting/responses";

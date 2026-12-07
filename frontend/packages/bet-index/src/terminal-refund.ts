@@ -1,5 +1,5 @@
 import { parseAbi, type Address, type PublicClient } from "viem";
-import type { BetIndexEvent } from "./index.js";
+import type { BetIndexEvent } from "./types.js";
 
 const TERMINAL_ABI = parseAbi([
   "function getBetTerminal(uint256 betId) view returns ((uint8 state, uint256 payoutGross, uint256 payoutNet, uint256 feeOnPayout, uint256 protocolFeeAccrual, uint256 refundAmount))"

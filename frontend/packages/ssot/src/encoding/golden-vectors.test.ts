@@ -1,9 +1,28 @@
 import fs from "node:fs/promises";
 import { describe, it, expect } from "vitest";
 import { encodeFunctionData, type Hex } from "viem";
-import { encodeStakeSpec } from "./stakeSpec";
+import { decodeBaccaratParams, encodeBaccaratParams } from "./baccarat";
+import { decodeCoinTossParams, encodeCoinTossParams } from "./cointoss";
+import { decodeDiceParams, encodeDiceParams } from "./dice";
+import { decodeKenoParams, encodeKenoParams } from "./keno";
+import { decodePlinkoParams, encodePlinkoParams } from "./plinko";
+import { decodeRouletteParams, encodeRouletteParams } from "./roulette";
+import { decodeSicBoParams, encodeSicBoParams } from "./sicbo";
+import { decodeSlotsParams, encodeSlotsParams } from "./slots";
+import { encodeStakeSpec } from "./stake-spec";
 import { getContractAbis } from "../abis/index.mjs";
-import { requireGameEncoder } from "./registry";
+
+/** Decodes a game's params and encodes them again. */
+const REENCODE: Record<string, (params: Hex) => Hex> = {
+  dice: (params) => encodeDiceParams(decodeDiceParams(params)),
+  "coin-toss": (params) => encodeCoinTossParams(decodeCoinTossParams(params).face),
+  roulette: (params) => encodeRouletteParams(decodeRouletteParams(params)),
+  keno: (params) => encodeKenoParams(decodeKenoParams(params).mask),
+  plinko: (params) => encodePlinkoParams(decodePlinkoParams(params).risk),
+  slots: (params) => encodeSlotsParams(decodeSlotsParams(params).profile),
+  baccarat: (params) => encodeBaccaratParams(decodeBaccaratParams(params).side),
+  "sic-bo": (params) => encodeSicBoParams(decodeSicBoParams(params))
+};
 
 function normalizeHex(value: string): Hex {
   return value.toLowerCase() as Hex;
@@ -32,10 +51,7 @@ describe("current contract golden vectors", () => {
         (entry: { gameId: string }) => normalizeHex(entry.gameId) === normalizeHex(vector.gameId)
       );
       expect(game).toBeDefined();
-      const encoder = requireGameEncoder(game.slug);
-      expect(normalizeHex(encoder.encode(encoder.decode(vector.params)))).toBe(
-        normalizeHex(vector.params)
-      );
+      expect(normalizeHex(REENCODE[game.slug]!(vector.params))).toBe(normalizeHex(vector.params));
       checkedGames.add(game.gameId.toLowerCase());
       const stakeSpec = {
         amountPerRoll: BigInt(vector.stakeSpec.amountPerRoll),

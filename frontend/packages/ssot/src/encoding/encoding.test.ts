@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { decodeStakeSpec, encodeStakeSpec } from "./stakeSpec";
+import { decodeStakeSpec, encodeStakeSpec } from "./stake-spec";
 import { decodeDiceParams, encodeDiceParams } from "./dice";
 import { decodeCoinTossParams, encodeCoinTossParams } from "./cointoss";
 import { decodeRouletteParams, encodeRouletteParams } from "./roulette";

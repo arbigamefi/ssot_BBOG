@@ -16,7 +16,7 @@ import {
   PAPER_BUTTON,
   SECTION_GRID
 } from "../../../../../components/styles";
-import { isTerminalBetState } from "../../../../../features/betting/bet-state";
+import { isTerminalBetState } from "@ssot/bet-index/lifecycle";
 import { useGameName } from "../../../../../features/casino/use-game-name";
 import { BetActions } from "../../../../../features/portfolio/bet-actions";
 import { betResult, betSteps, type BetStep } from "../../../../../features/portfolio/bet-progress";

@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import type { BetRow } from "@ssot/ssot/bets";
+import type { BetRow } from "@ssot/bet-index/types";
 
 import { FOCUS_ON_PAPER, HEADING, SECTION_GRID } from "../../components/styles";
 import { useRelease } from "../../ssot/release/release-provider";

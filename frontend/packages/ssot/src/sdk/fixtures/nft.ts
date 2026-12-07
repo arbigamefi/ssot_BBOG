@@ -1,7 +1,7 @@
 import { vi } from "vitest";
 import type { PublicClient, WalletClient } from "viem";
-import { createSSOTSDK } from "../../create";
-import type { SSOTRelease } from "../../../release/schema";
+import { createSSOTSDK } from "../create";
+import type { SSOTRelease } from "../../release/schema";
 export const OWNER = "0x0000000000000000000000000000000000000011" as const;
 export const BANK = "0x0000000000000000000000000000000000000022" as const;
 export const ASSET = "0x0000000000000000000000000000000000000033" as const;

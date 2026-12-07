@@ -15,11 +15,12 @@ import {
   type Address,
   type Hex
 } from "viem";
-import { createSSOTSDK, VOID_BET_GAS_LIMIT } from "../create";
-import { toDomainError } from "../errors";
-import { encodeStakeSpec } from "../../encoding/stakeSpec";
-import { getContractAbis } from "../../abis/index.mjs";
-import type { SSOTRelease } from "../../release/schema";
+import { createSSOTSDK } from "./create";
+import { VOID_BET_GAS_LIMIT } from "./void";
+import { toDomainError } from "./errors";
+import { encodeStakeSpec } from "../encoding/stake-spec";
+import { getContractAbis } from "../abis/index.mjs";
+import type { SSOTRelease } from "../release/schema";
 
 // Opt-in local execution only. CI creates and owns the Anvil process and rebuilds current artifacts.
 // Unset BANK_ANVIL_RPC means these tests are explicitly skipped, never counted as integration passes.

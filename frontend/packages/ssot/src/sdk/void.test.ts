@@ -11,9 +11,10 @@ import {
   type PublicClient,
   type WalletClient
 } from "viem";
-import { createSSOTSDK, VOID_BET_GAS_LIMIT } from "../create";
-import { getContractAbis } from "../../abis/index.mjs";
-import type { SSOTRelease } from "../../release/schema";
+import { createSSOTSDK } from "./create";
+import { VOID_BET_GAS_LIMIT } from "./void";
+import { getContractAbis } from "../abis/index.mjs";
+import type { SSOTRelease } from "../release/schema";
 
 const { GameHubAbi, BankAbi } = getContractAbis();
 const HUB = getAddress("0x99c8c8b55803a566561b58188027fb9e46aca215");
