@@ -2,6 +2,7 @@ import { getCasinoCashReturned } from "@ssot/bet-index/financials";
 import type { SSOTRelease } from "@ssot/ssot/release";
 
 import type { BetReceiptResponse } from "../betting/recent-bets";
+import { isZeroAddress } from "../referral/referral-link";
 import { exactAmount, receiptFromRow, type Receipt } from "./receipt";
 
 // What the public receipt page shows for one bet (docs/design/04-page-blueprints.md §5), as plain
@@ -117,7 +118,7 @@ function allocationOf(
 
 /**
  * The page for one bet. `response` is null when the bet index could not be read at all; a
- * response without a row is a missing bet, unless no index was there to ask.
+ * response without a row is a missing bet, unless neither an index nor the chain could answer.
  */
 export function buildReceiptPageView({
   chainId,
@@ -147,7 +148,11 @@ export function buildReceiptPageView({
   };
 
   if (!response) return { kind: "degraded", bet };
-  if (!row) return { kind: response.source === "postgres" ? "missing" : "degraded", bet };
+  if (!row)
+    return {
+      kind: response.source === "postgres" || response.missing ? "missing" : "degraded",
+      bet
+    };
   if (row.state === "placed" || row.state === "randomReady") {
     const stake = row.stake ? toBigInt(row.stake) : undefined;
     return {
@@ -183,8 +188,8 @@ export function buildReceiptPageView({
       : {}),
     ...(pools.length === 1 ? { poolId: pools[0]!.poolId } : {}),
     ...(row.player ? { player: row.player } : {}),
-    ...(row.referrerL1 ? { referrerL1: row.referrerL1 } : {}),
-    ...(row.referrerL2 ? { referrerL2: row.referrerL2 } : {}),
+    ...(row.referrerL1 && !isZeroAddress(row.referrerL1) ? { referrerL1: row.referrerL1 } : {}),
+    ...(row.referrerL2 && !isZeroAddress(row.referrerL2) ? { referrerL2: row.referrerL2 } : {}),
     asset: asset.address,
     ...(row.placedBlock == null ? {} : { placedBlock: row.placedBlock }),
     lastEventName: row.lastEventName,

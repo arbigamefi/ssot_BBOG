@@ -577,8 +577,27 @@ describe("recent bets server aggregation", () => {
       } as any,
       now: () => 1234
     });
-    expect(response.row).toBeNull();
+    expect(response).toMatchObject({ row: null, missing: true });
     expect(getLogs).not.toHaveBeenCalled();
+  });
+
+  it("tells a bet the chain does not have from a chain that could not be read", async () => {
+    process.env.BET_INDEX_READ_ENABLED = "0";
+    process.env.BET_INDEX_RPC_FALLBACK_ENABLED = "false";
+    process.env.BET_RECEIPT_RPC_FALLBACK_ENABLED = "true";
+    const ask = (error: string) =>
+      queryBetReceipt({
+        betId: "8",
+        chainId: 84532,
+        client: {
+          ...chainAt(releaseBlock() + 100n),
+          readContract: vi.fn().mockRejectedValue(new Error(error))
+        } as any
+      });
+    expect((await ask("reverted with the following reason: BetNotFound(uint256)")).missing).toBe(
+      true
+    );
+    expect((await ask("HTTP request failed")).missing).toBeUndefined();
   });
 
   it("folds a voided bet from receipt logs with its stake returned", async () => {
