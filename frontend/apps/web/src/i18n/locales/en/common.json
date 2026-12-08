@@ -255,31 +255,26 @@
         "switchNetwork": "Switch to {chain}",
         "signing": {
           "prepare": {
-            "label": "Checking the bet",
-            "sub": "Before your wallet opens"
+            "label": "Checking",
+            "sub": "Wallet opens next"
           },
           "one": {
-            "label": "Confirm in wallet",
-            "sub": "Then the bet is placed"
+            "label": "Confirm bet",
+            "sub": "In your wallet"
           },
           "allow": {
-            "label": "Approve {symbol} in wallet",
-            "sub": "Step 1 of 2"
+            "label": "Approve {symbol}",
+            "sub": "In wallet, 1 of 2"
           },
           "bet": {
-            "label": "Confirm bet in wallet",
-            "sub": "Step 2 of 2"
+            "label": "Confirm bet",
+            "sub": "In wallet, 2 of 2"
           }
         },
         "poolLoading": "Reading the house pool",
         "checkAgain": "Check again",
         "raise": "Raise to {amount}",
         "lower": "Lower to {amount}",
-        "setStakeSub": {
-          "min": "The minimum",
-          "overMax": "The most at these odds",
-          "balance": "All of your balance"
-        },
         "faucetUsdc": "Get test {symbol}",
         "faucetEth": "Get test ETH",
         "blocked": {
@@ -291,8 +286,7 @@
         "checkTransaction": "Check the transaction",
         "checking": "Checking the transaction",
         "place": "Place bet",
-        "approve": "Approve {symbol} and place bet",
-        "approveSub": "Two steps in your wallet"
+        "approveSub": "Approval first"
       },
       "notice": {
         "preview": {

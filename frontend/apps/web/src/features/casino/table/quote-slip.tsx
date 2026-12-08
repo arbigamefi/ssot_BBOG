@@ -225,7 +225,6 @@ export function QuoteSlip({
               action={quote.action}
               room={room}
               chainName={chainName}
-              hideSub={bad}
               onSetStake={setStake}
             />
           }
@@ -332,13 +331,11 @@ function MainButton({
   action,
   room,
   chainName,
-  hideSub,
   onSetStake
 }: {
   action: SlipAction;
   room: Room;
   chainName: string;
-  hideSub: boolean;
   onSetStake: (raw: bigint) => void;
 }) {
   const t = useTranslations("casino.table.action");
@@ -347,7 +344,7 @@ function MainButton({
   const content = (label: string, sub?: string) => (
     <>
       <b className="font-semibold">{label}</b>
-      {sub && !hideSub ? <small className="text-note font-normal opacity-80">{sub}</small> : null}
+      {sub ? <small className="text-note font-normal opacity-80">{sub}</small> : null}
     </>
   );
   const button = (label: string, onClick?: () => void, sub?: string) => (
@@ -385,8 +382,7 @@ function MainButton({
         action.why === "min"
           ? t("raise", { amount: formatStake(action.to, decimals) })
           : t("lower", { amount: formatStake(action.to, decimals) }),
-        () => onSetStake(action.to),
-        t(`setStakeSub.${action.why}`)
+        () => onSetStake(action.to)
       );
     case "faucet":
       return action.asset === "usdc"
@@ -399,8 +395,6 @@ function MainButton({
         ? button(t("checking"))
         : button(t("checkTransaction"), () => void room.checkTransaction?.());
     case "place":
-      return action.approval
-        ? button(t("approve", { symbol }), room.placeBet, t("approveSub"))
-        : button(t("place"), room.placeBet);
+      return button(t("place"), room.placeBet, action.approval ? t("approveSub") : undefined);
   }
 }
