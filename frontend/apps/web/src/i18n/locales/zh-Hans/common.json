@@ -724,7 +724,8 @@
         "top": "全中赔付",
         "board": "你的号码，最多 5 个",
         "spotPicked": "{n}，已选",
-        "clear": "清除选号",
+        "clear": "清除",
+        "quickPick": "机选",
         "paystrip": "命中几个赔多少",
         "rows": {
           "hits": "命中",

@@ -1507,7 +1507,8 @@
         "top": "Hepsi tutarsa",
         "board": "Sayılarınız, en fazla 5",
         "spotPicked": "{n}, seçildi",
-        "clear": "Seçimi temizle",
+        "clear": "Temizle",
+        "quickPick": "Rastgele",
         "paystrip": "Kaç isabet ne öder",
         "rows": {
           "hits": "İsabet",

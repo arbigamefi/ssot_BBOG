@@ -177,7 +177,8 @@ table shows "Game not found".
 - The figures are Win chance (at least one hit that pays more than the stake: 24.2% for three picks
   with a 2% edge), All hit pays and Picked; results read "2/3". The board is fifteen numbers in one
   row, or in rows of five on a narrow felt, each taking a chip when picked. A sixth pick is refused
-  with a hint.
+  with a hint. Quick pick, beside the call, swaps the picks for as many others, or picks five when
+  there are none.
 - Under both the pay strip is printed on the felt: a column for each number of hits from 0 to the
   numbers picked, with what it pays per round (stake included, house edge taken, rounded down)
   and how often it comes up ("26.4%", or "1 in 3003"). A pay below the stake is printed soft, so

@@ -724,7 +724,8 @@
         "top": "All hit pays",
         "board": "Your numbers, up to 5",
         "spotPicked": "{n}, picked",
-        "clear": "Clear picks",
+        "clear": "Clear",
+        "quickPick": "Quick pick",
         "paystrip": "What each number of hits pays",
         "rows": {
           "hits": "Hits",

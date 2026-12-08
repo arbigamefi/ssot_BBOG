@@ -66,6 +66,20 @@ export function bestHits(picked: number, hits: readonly number[]) {
   );
 }
 
+/**
+ * A quick pick: as many numbers as `picks` holds, or five when it is empty, and never the same ones
+ * again. It only fills in the player's own choice; the draw's numbers come from the chain.
+ */
+export function quickPick(picks: readonly number[]): number[] {
+  const numbers = Array.from({ length: POOL }, (_, i) => i + 1);
+  for (let i = POOL - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [numbers[i], numbers[j]] = [numbers[j]!, numbers[i]!];
+  }
+  const picked = numbers.slice(0, picks.length || MAX_PICKS).sort((a, b) => a - b);
+  return picked.every((n) => picks.includes(n)) ? quickPick(picks) : picked;
+}
+
 /** The most `picked` numbers can pay, as the module's factor. */
 export function topGain(picked: number) {
   const row = KENO_FACTORS[picked];

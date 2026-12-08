@@ -10,6 +10,7 @@ import {
   kenoPayout,
   OUTCOMES,
   paysMore,
+  quickPick,
   ways
 } from "./keno-rules";
 
@@ -49,6 +50,18 @@ describe("the keno model", () => {
     expect(paysMore(5, 0, 200)).toBe(true);
     expect(kenoChance(3, 200)).toBe("24.2");
     expect(kenoChance(0, 200)).toBe("0.0");
+  });
+
+  it("quick picks as many other numbers as are picked, or five", () => {
+    for (let i = 0; i < 200; i++) {
+      for (const picks of [[], [8], [2, 9, 15], [1, 2, 3, 4, 5]]) {
+        const next = quickPick(picks);
+        expect(new Set(next).size).toBe(picks.length || 5);
+        expect(next.every((n) => Number.isInteger(n) && n >= 1 && n <= 15)).toBe(true);
+        expect(next).toEqual([...next].sort((a, b) => a - b));
+        expect(next).not.toEqual(picks);
+      }
+    }
   });
 
   it("gives the odds of each number of hits", () => {

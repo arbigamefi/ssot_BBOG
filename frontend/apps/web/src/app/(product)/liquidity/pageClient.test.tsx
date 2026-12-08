@@ -222,7 +222,7 @@ describe("liquidity page", () => {
     expect(button).toBeInTheDocument();
     expect(button).not.toBeDisabled();
     answer({ items: [position({ assets: 8_000_000n, maxAssets: 8_000_000n })] });
-    await waitFor(() => expect(button).toHaveTextContent("8 USDC"));
+    expect(await screen.findAllByText("8 USDC")).not.toHaveLength(0);
   });
   it("keeps the deposits on the page but closes the withdrawal when a later read fails", async () => {
     mount();

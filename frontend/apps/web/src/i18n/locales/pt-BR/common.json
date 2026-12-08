@@ -1507,7 +1507,8 @@
         "top": "Paga se acertar tudo",
         "board": "Seus números, até 5",
         "spotPicked": "{n}, escolhido",
-        "clear": "Limpar números",
+        "clear": "Limpar",
+        "quickPick": "Surpresinha",
         "paystrip": "Quanto paga cada número de acertos",
         "rows": {
           "hits": "Acertos",

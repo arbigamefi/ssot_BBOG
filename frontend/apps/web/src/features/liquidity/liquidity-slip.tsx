@@ -132,17 +132,20 @@ function SlipLine({ label, value }: { label: string; value: string }) {
 
 function Notice({ children }: { children: React.ReactNode }) {
   return (
-    <p role="status" className="mb-3 border-l-2 border-ink pl-4 text-note">
+    <p role="status" className="my-3 border-l-2 border-ink pl-4 text-note">
       {children}
     </p>
   );
 }
 
-/** The slip's one field with its main button in the same frame, as on the bet slip. */
+/**
+ * The slip's one field with its main button in the same frame: under the field on a phone, beside it
+ * from there, so neither what is typed nor the button's words change the field's width.
+ */
 function FieldRow({ bad, children }: { bad: boolean; children: React.ReactNode }) {
   return (
     <div
-      className={`flex flex-wrap gap-1 rounded-sheet border-ink max-md:[&>*:last-child]:flex-[1_0_auto] ${
+      className={`grid gap-1 rounded-sheet border-ink md:grid-cols-[minmax(0,1fr)_11rem] ${
         bad ? "border-2 p-[3px]" : "border p-1"
       }`}
     >
@@ -151,31 +154,16 @@ function FieldRow({ bad, children }: { bad: boolean; children: React.ReactNode }
   );
 }
 
-const FIELD = `h-14 min-w-0 flex-1 rounded-print bg-transparent pr-1 pl-3 text-lede font-semibold text-carbon tabular-nums disabled:text-faded ${FOCUS_INSIDE}`;
+/** The field and its unit, focused as one. */
+const FIELD_BOX =
+  "flex min-w-0 items-center rounded-print has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-ink";
+const FIELD =
+  "h-14 min-w-0 flex-1 bg-transparent pr-2 pl-3 text-lede font-semibold text-carbon tabular-nums outline-none disabled:text-faded";
 
-function MainButton({
-  label,
-  sub,
-  onClick
-}: {
-  label: string;
-  sub?: string;
-  onClick?: () => void;
-}) {
+function MainButton({ label, onClick }: { label: string; onClick?: () => void }) {
   return (
-    <button
-      type="button"
-      disabled={!onClick}
-      onClick={onClick}
-      className={`${MAIN_BUTTON} md:min-w-40`}
-    >
-      <b className="font-semibold">{label}</b>
-      {sub ? (
-        <>
-          {" "}
-          <small className="text-note font-normal opacity-80">{sub}</small>
-        </>
-      ) : null}
+    <button type="button" disabled={!onClick} onClick={onClick} className={MAIN_BUTTON}>
+      {label}
     </button>
   );
 }
@@ -232,9 +220,8 @@ function DepositPanel({ pool }: { pool: LiquidityPool }) {
         </button>
       </div>
       <div className="mt-3">
-        <DepositNotice block={busy ? undefined : block} pool={pool} />
         <FieldRow bad={bad}>
-          <span className="flex min-w-0 flex-[1000_1_112px] items-center md:flex-1">
+          <span className={FIELD_BOX}>
             <input
               id="liquidity-amount"
               type="text"
@@ -253,13 +240,10 @@ function DepositPanel({ pool }: { pool: LiquidityPool }) {
           {walletFirst ? (
             <WalletButton pool={pool} />
           ) : (
-            <MainButton
-              label={action("deposit")}
-              sub={ready ? money(deposit.assets ?? undefined) : undefined}
-              onClick={ready ? deposit.submit : undefined}
-            />
+            <MainButton label={action("deposit")} onClick={ready ? deposit.submit : undefined} />
           )}
         </FieldRow>
+        <DepositNotice block={busy ? undefined : block} pool={pool} />
       </div>
       <FinePrint title={t("depositMore")}>
         <p>{t("depositTerms")}</p>
@@ -282,9 +266,11 @@ function WithdrawPanel({ pool }: { pool: LiquidityPool }) {
   const { withdraw, connected, symbol, decimals, busy } = pool;
   const { items, selected, quote } = withdraw;
   const chain = getAppChain(pool.chainId)?.name ?? String(pool.chainId);
-  const partial =
-    selected && quote?.executable && quote.percent < NFT_WITHDRAWAL_ONE
-      ? selected.assets - quote.assets
+  const stays =
+    selected && quote?.executable
+      ? quote.percent < NFT_WITHDRAWAL_ONE
+        ? selected.assets - quote.assets
+        : 0n
       : undefined;
   const invalid = withdraw.parsedPercent == null;
   const reason = quote?.reason ?? selected?.status;
@@ -343,9 +329,7 @@ function WithdrawPanel({ pool }: { pool: LiquidityPool }) {
           <hr className={DIVIDER} />
           <ul>
             <SlipLine label={t("slip.lines.pays")} value={money(quote?.assets)} />
-            {partial != null ? (
-              <SlipLine label={t("slip.lines.stays")} value={money(partial)} />
-            ) : null}
+            <SlipLine label={t("slip.lines.stays")} value={money(stays)} />
           </ul>
           <hr className={DIVIDER} />
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -378,12 +362,9 @@ function WithdrawPanel({ pool }: { pool: LiquidityPool }) {
       ) : null}
 
       <div className="mt-3">
-        {selected && !busy && (invalid || (reason && reason !== "ready")) ? (
-          <Notice>{t(`status.${invalid ? "invalidPercent" : reason}`)}</Notice>
-        ) : null}
         {selected ? (
           <FieldRow bad={invalid}>
-            <span className="flex min-w-0 flex-[1000_1_112px] items-center md:flex-1">
+            <span className={FIELD_BOX}>
               <input
                 id="liquidity-percent"
                 type="text"
@@ -402,7 +383,6 @@ function WithdrawPanel({ pool }: { pool: LiquidityPool }) {
             ) : (
               <MainButton
                 label={t(quote?.closeOnly ? "action.close" : "action.withdraw")}
-                sub={ready && !quote?.closeOnly ? money(quote?.assets) : undefined}
                 onClick={ready ? withdraw.submit : undefined}
               />
             )}
@@ -411,6 +391,9 @@ function WithdrawPanel({ pool }: { pool: LiquidityPool }) {
           <div className="grid">
             <WalletButton pool={pool} />
           </div>
+        ) : null}
+        {selected && !busy && (invalid || (reason && reason !== "ready")) ? (
+          <Notice>{t(`status.${invalid ? "invalidPercent" : reason}`)}</Notice>
         ) : null}
       </div>
       {selected ? (
