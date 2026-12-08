@@ -73,14 +73,25 @@ describe("what the games have made", () => {
 
   it("charts the running result on gross winnings and reads out the day under the pointer", () => {
     show(<ResultsSection pool={pool()} />);
-    expect(screen.getByRole("img", { name: "Running result: +2 USDC" })).toBeTruthy();
-    expect(screen.getByText("+8 USDC")).toBeTruthy();
+    expect(screen.getByRole("img", { name: "Running result: +2.00 USDC" })).toBeTruthy();
+    expect(screen.getByText("+8.00 USDC")).toBeTruthy();
     const chart = screen.getByTestId("results-chart");
     chart.getBoundingClientRect = () => ({ left: 0, width: 100 }) as DOMRect;
     // jsdom has no PointerEvent, so a mouse event carries the position.
     fireEvent(chart, new MouseEvent("pointermove", { bubbles: true, clientX: 0 }));
     // The first day alone: its running result and its own result are the same loss.
-    expect(screen.getAllByText("−6 USDC")).toHaveLength(2);
+    expect(screen.getAllByText("−6.00 USDC")).toHaveLength(2);
+  });
+
+  it("puts each day at its date, level across the days without bets", () => {
+    const day = (date: string) => ({ date, turnover: "1000000", payoutGross: "0" });
+    series.value = {
+      data: { source: "postgres", points: ["2026-11-01", "2026-11-02", "2026-11-11"].map(day) }
+    };
+    const { container } = show(<ResultsSection pool={pool()} />);
+    expect(container.querySelector("path")!.getAttribute("d")).toBe(
+      "M0.0,118.0L60.0,62.0H540.0L600.0,6.0"
+    );
   });
 
   it("asks the index for the pool's asset and the chosen days", () => {

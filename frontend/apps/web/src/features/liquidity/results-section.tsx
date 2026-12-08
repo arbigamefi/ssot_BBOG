@@ -6,8 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useCasinoTimeseries } from "../casino/use-casino-stats";
 import { FOCUS_ON_PAPER, HEADING, SECTION_GRID } from "../../components/styles";
 import { PrintedFigure } from "../../components/printed-figure";
-import { splitAmount } from "../../lib/amount";
-import { formatTokenAmount } from "../../lib/format";
+import { joined, splitAmount } from "../../lib/amount";
 import { ResultsChart, type ResultsDay } from "./results-chart";
 import type { LiquidityPool } from "./use-liquidity-pool";
 
@@ -49,7 +48,8 @@ export function ResultsSection({ pool }: { pool: LiquidityPool }) {
   }, [series.data]);
 
   if (!snapshot) return null;
-  const money = (value: bigint) => formatTokenAmount(value, decimals, symbol, 2);
+  const money = (value: bigint) =>
+    `${joined(splitAmount(value, decimals, Math.min(2, decimals)))} ${symbol}`;
   const rows: Array<[string, string]> = [
     ["staked", money(turnover)],
     ["paid", money(payouts)],

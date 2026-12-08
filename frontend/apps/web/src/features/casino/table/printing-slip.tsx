@@ -106,7 +106,7 @@ export function PrintingSlip({
         <hr className={DIVIDER} />
       </div>
       <div role="status" className={SHEET_FULL}>
-        <p className="text-lede font-semibold">{title}</p>
+        <p className="text-lede font-semibold max-[720px]:hidden">{title}</p>
         {feeding ? (
           <div aria-hidden="true" className="print-feed my-3 h-3 motion-safe:animate-feed" />
         ) : null}

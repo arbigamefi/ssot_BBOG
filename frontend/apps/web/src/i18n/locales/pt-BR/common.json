@@ -916,9 +916,9 @@
     },
     "history": {
       "title": "Seus depósitos e saques",
-      "lede": "Transferências de NFTs mudam a titularidade sem transferir os tokens que os lastreiam. Não é possível calcular o retorno do destinatário de um NFT sem seu custo de aquisição. O pagador, o proprietário inicial e o destinatário do saque são mostrados separadamente.",
-      "empty": "Nenhuma movimentação de depósito foi encontrada no intervalo carregado.",
-      "incomplete": "O histórico está incompleto. Os registros carregados não permitem determinar o retorno total da carteira.",
+      "lede": "Transferir um NFT muda o dono do depósito sem pagamento, então o retorno do novo dono não pode ser calculado aqui.",
+      "empty": "Nada ainda.",
+      "incomplete": "Movimentos novos podem demorar a aparecer, então não use esta lista para calcular um retorno.",
       "noCash": "Sem pagamento",
       "view": "Ver transação",
       "action": {

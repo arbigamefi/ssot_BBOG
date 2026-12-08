@@ -916,9 +916,9 @@
     },
     "history": {
       "title": "Yatırdıklarınız ve çektikleriniz",
-      "lede": "NFT transferleri, NFT’nin temsil ettiği tokenlar hareket etmeden sahipliği değiştirir. NFT’yi alan kişinin getirisi, edinme maliyeti bilinmeden hesaplanamaz. Ödeyen kişi, ilk sahip ve çekim ödemesini alan kişi ayrı gösterilir.",
-      "empty": "Yüklenen aralıkta likidite NFT’leriyle ilgili bir işlem bulunamadı.",
-      "incomplete": "Geçmiş eksik. Yüklenen kayıtlar cüzdanın toplam getirisini belirlemek için yeterli değildir.",
+      "lede": "NFT transferi, kimseye ödeme yapmadan yatırımı devreder; bu yüzden yeni sahibinin getirisi burada hesaplanamaz.",
+      "empty": "Henüz bir şey yok.",
+      "incomplete": "Yeni işlemlerin görünmesi zaman alabilir; bu yüzden getiriyi bu listeye göre hesaplamayın.",
       "noCash": "Ödeme yok",
       "view": "İşlemi görüntüle",
       "action": {
