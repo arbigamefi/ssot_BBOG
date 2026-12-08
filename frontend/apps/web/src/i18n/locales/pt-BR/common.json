@@ -1017,7 +1017,7 @@
         "ifWin": "Se ganhar",
         "eachWin": "Cada ganho paga",
         "total": "Aposta total",
-        "fee": "Taxa de aleatoriedade",
+        "fee": "Taxa",
         "feeUpTo": "até {fee}",
         "feeTip": "Paga à Chainlink pelo número aleatório. Uma taxa cobre todas as rodadas, e o que sobrar volta para sua carteira.",
         "rounds": "Rodadas",
@@ -1074,7 +1074,6 @@
         "checkTransaction": "Verificar a transação",
         "checking": "Verificando a transação",
         "place": "Fazer aposta",
-        "placeSub": "{amount} {symbol} + taxa",
         "approve": "Aprovar {symbol} e apostar",
         "approveSub": "Dois passos na carteira"
       },

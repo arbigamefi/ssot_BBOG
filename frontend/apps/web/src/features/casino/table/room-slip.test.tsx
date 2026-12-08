@@ -114,10 +114,10 @@ describe("DiceSlip", () => {
     renderSlip(room);
     expect(slip().getAllByText("Dice, win on 1–50")).toHaveLength(2);
     expect(slip().getAllByText("1.96 USDC").length).toBeGreaterThan(0);
-    expect(slip().getByText("up to 0.00005583 ETH")).toBeDefined();
+    expect(slip().getByText("up to 0.000056 ETH")).toBeDefined();
     expect(slip().getByText("Balance 12.40 USDC.")).toBeDefined();
     const place = slip().getByRole("button", { name: /Place bet/ });
-    expect(place.textContent).toBe("Place bet1.00 USDC + fee");
+    expect(place.textContent).toBe("Place bet");
     fireEvent.click(place);
     expect(room.placeBet).toHaveBeenCalledTimes(1);
   });
@@ -127,9 +127,8 @@ describe("DiceSlip", () => {
     expect(slip().getByText("Total stake")).toBeDefined();
     expect(slip().getByText("5.00 USDC")).toBeDefined();
     expect(slip().getByLabelText("Stake per round")).toBeDefined();
-    expect(slip().getByRole("button", { name: /Place bet/ }).textContent).toContain(
-      "5.00 USDC + fee"
-    );
+    // A closed phone sheet says what the whole bet stakes.
+    expect(slip().getByText("Total stake 5.00 USDC")).toBeDefined();
   });
 
   it("takes as many rounds as the game does", () => {

@@ -10,6 +10,7 @@ import { formatLocalDateTime } from "../../i18n/format";
 import { formatUnits } from "../../lib/units";
 import { DIVIDER, LINE_BUTTON, LINK, MAIN_BUTTON } from "../../components/styles";
 import { FinePrint } from "../../components/fold";
+import { SlipField } from "../../components/slip-field";
 import { PrintedFigure } from "../../components/printed-figure";
 import { splitAmount } from "../../lib/amount";
 import { formatTokenAmount } from "../../lib/format";
@@ -138,28 +139,6 @@ function Notice({ children }: { children: React.ReactNode }) {
   );
 }
 
-/**
- * The slip's one field with its main button in the same frame: under the field on a phone, beside it
- * from there, so neither what is typed nor the button's words change the field's width.
- */
-function FieldRow({ bad, children }: { bad: boolean; children: React.ReactNode }) {
-  return (
-    <div
-      className={`grid gap-1 rounded-sheet border-ink md:grid-cols-[minmax(0,1fr)_11rem] ${
-        bad ? "border-2 p-[3px]" : "border p-1"
-      }`}
-    >
-      {children}
-    </div>
-  );
-}
-
-/** The field and its unit, focused as one. */
-const FIELD_BOX =
-  "flex min-w-0 items-center rounded-print has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-ink";
-const FIELD =
-  "h-14 min-w-0 flex-1 bg-transparent pr-2 pl-3 text-lede font-semibold text-carbon tabular-nums outline-none disabled:text-faded";
-
 function MainButton({ label, onClick }: { label: string; onClick?: () => void }) {
   return (
     <button type="button" disabled={!onClick} onClick={onClick} className={MAIN_BUTTON}>
@@ -220,29 +199,25 @@ function DepositPanel({ pool }: { pool: LiquidityPool }) {
         </button>
       </div>
       <div className="mt-3">
-        <FieldRow bad={bad}>
-          <span className={FIELD_BOX}>
-            <input
-              id="liquidity-amount"
-              type="text"
-              inputMode="decimal"
-              autoComplete="off"
-              placeholder="0.00"
-              disabled={busy || block?.kind === "closed"}
-              value={deposit.amount}
-              aria-invalid={bad || undefined}
-              aria-describedby="liquidity-ordering"
-              onChange={(event) => deposit.setAmount(event.target.value)}
-              className={`${FIELD} placeholder:text-faded`}
-            />
-            <span className="pr-3 text-note text-faded">{symbol}</span>
-          </span>
-          {walletFirst ? (
-            <WalletButton pool={pool} />
-          ) : (
-            <MainButton label={action("deposit")} onClick={ready ? deposit.submit : undefined} />
-          )}
-        </FieldRow>
+        <SlipField
+          bad={bad}
+          stack
+          id="liquidity-amount"
+          inputMode="decimal"
+          placeholder="0.00"
+          disabled={busy || block?.kind === "closed"}
+          value={deposit.amount}
+          aria-describedby="liquidity-ordering"
+          onChange={(event) => deposit.setAmount(event.target.value)}
+          unit={symbol}
+          action={
+            walletFirst ? (
+              <WalletButton pool={pool} />
+            ) : (
+              <MainButton label={action("deposit")} onClick={ready ? deposit.submit : undefined} />
+            )
+          }
+        />
         <DepositNotice block={busy ? undefined : block} pool={pool} />
       </div>
       <FinePrint title={t("depositMore")}>
@@ -363,30 +338,26 @@ function WithdrawPanel({ pool }: { pool: LiquidityPool }) {
 
       <div className="mt-3">
         {selected ? (
-          <FieldRow bad={invalid}>
-            <span className={FIELD_BOX}>
-              <input
-                id="liquidity-percent"
-                type="text"
-                inputMode="decimal"
-                autoComplete="off"
-                disabled={busy}
-                value={withdraw.percent}
-                aria-invalid={invalid || undefined}
-                onChange={(event) => withdraw.setPercent(event.target.value)}
-                className={FIELD}
-              />
-              <span className="pr-3 text-note text-faded">%</span>
-            </span>
-            {busy || pool.wrongNetwork ? (
-              <WalletButton pool={pool} />
-            ) : (
-              <MainButton
-                label={t(quote?.closeOnly ? "action.close" : "action.withdraw")}
-                onClick={ready ? withdraw.submit : undefined}
-              />
-            )}
-          </FieldRow>
+          <SlipField
+            bad={invalid}
+            stack
+            id="liquidity-percent"
+            inputMode="decimal"
+            disabled={busy}
+            value={withdraw.percent}
+            onChange={(event) => withdraw.setPercent(event.target.value)}
+            unit="%"
+            action={
+              busy || pool.wrongNetwork ? (
+                <WalletButton pool={pool} />
+              ) : (
+                <MainButton
+                  label={t(quote?.closeOnly ? "action.close" : "action.withdraw")}
+                  onClick={ready ? withdraw.submit : undefined}
+                />
+              )
+            }
+          />
         ) : !connected || pool.wrongNetwork ? (
           <div className="grid">
             <WalletButton pool={pool} />

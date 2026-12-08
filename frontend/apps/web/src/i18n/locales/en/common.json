@@ -234,7 +234,7 @@
         "ifWin": "If you win",
         "eachWin": "Each win pays",
         "total": "Total stake",
-        "fee": "Randomness fee",
+        "fee": "Fee",
         "feeUpTo": "up to {fee}",
         "feeTip": "Pays Chainlink for the random number. One fee covers every round, and what isn't used goes back to your wallet.",
         "rounds": "Rounds",
@@ -291,7 +291,6 @@
         "checkTransaction": "Check the transaction",
         "checking": "Checking the transaction",
         "place": "Place bet",
-        "placeSub": "{amount} {symbol} + fee",
         "approve": "Approve {symbol} and place bet",
         "approveSub": "Two steps in your wallet"
       },

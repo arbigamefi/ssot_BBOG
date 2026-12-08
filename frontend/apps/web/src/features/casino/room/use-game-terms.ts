@@ -75,12 +75,9 @@ function termsStatus({ config, quote }: Terms, rounds: number): Availability {
 export const vrfFeeBudget = (quote: bigint | undefined) =>
   quote == null ? undefined : quote + quote / 2n;
 
-/** A fee to eight decimals, rounded up so it never says less than is sent. */
+/** A fee to two figures, rounded up so it never says less than is sent. */
 export function formatFee(wei: bigint | undefined) {
   if (wei == null) return "—";
-  const step = 10n ** 10n;
-  const up = ((wei + step - 1n) / step) * step;
-  const [whole = "0", fraction = ""] = formatUnits(up, 18).split(".");
-  const digits = fraction.slice(0, 8).replace(/0+$/, "");
-  return `${whole}${digits ? `.${digits}` : ""} ETH`;
+  const step = 10n ** BigInt(Math.max(0, wei.toString().length - 2));
+  return `${formatUnits(((wei + step - 1n) / step) * step, 18)} ETH`;
 }

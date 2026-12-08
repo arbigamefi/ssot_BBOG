@@ -303,7 +303,9 @@ The slip is one sheet through the whole bet, with no overlays:
 
 1. **Quote.** The game line, the most the player can win, the total stake for several rounds,
    the randomness fee as "up to X ETH" (the amount the wallet attaches), rounds, stake and the
-   main button.
+   main button. The button keeps one width and never repeats the stake, so the stake field does
+   not move. The fee is printed to two figures and, but in Chinese, named "Fee", so its line never
+   wraps. A closed phone sheet gives the total stake in place of the win for several rounds.
 2. **Wait.** Once the bet is placed a short waiting slip feeds out of the slot. The status line
    reads "Waiting for the random number, N s" with a slow blink, then "Number received" while
    the ball rolls.
