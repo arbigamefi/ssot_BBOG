@@ -161,9 +161,6 @@
     & [data-row="pays"] :is(b, b span) {
       font: 800 11.5px/1 var(--font-text);
     }
-    & [data-row="pays"] [data-x] {
-      display: none;
-    }
     & [data-row="odds"] td {
       font-size: 9px;
       letter-spacing: -0.04em;

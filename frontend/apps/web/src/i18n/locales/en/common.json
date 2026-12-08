@@ -1427,7 +1427,7 @@
       "title": "Your deposits and withdrawals",
       "lede": "Transferring an NFT moves the deposit without paying anyone, so its new owner's return cannot be worked out here.",
       "empty": "Nothing yet.",
-      "incomplete": "This list is not complete yet, so don't use it to work out a return.",
+      "incomplete": "New activity can take a while to appear, so don't use this list to work out a return.",
       "noCash": "No payment",
       "view": "View transaction",
       "action": {

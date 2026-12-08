@@ -49,9 +49,7 @@ export function PlinkoCups({
                 ) : (
                   <>
                     <PrintedFigure value={cupFigure(risk, cup, houseEdgeBps)} />
-                    <span data-x="" className="text-[0.75em]">
-                      ×
-                    </span>
+                    <span className="sr-only">×</span>
                   </>
                 )}
               </b>

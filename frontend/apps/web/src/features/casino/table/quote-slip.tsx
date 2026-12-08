@@ -99,8 +99,10 @@ export function QuoteSlip({
         </span>
       </SheetHead>
       <div className={SHEET_FULL}>
-        <SlipHeader right={t("slip.title")} />
-        <GameLine game={game} />
+        <div className="max-[720px]:hidden">
+          <SlipHeader right={t("slip.title")} />
+        </div>
+        <GameLine game={game} className="max-[720px]:hidden" />
         <hr className={DIVIDER} />
         <ul>
           {game.lines ? (
@@ -173,7 +175,7 @@ export function QuoteSlip({
         <label htmlFor={`${game.id}-stake`} className="font-semibold">
           {stakeLabel}
         </label>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
             disabled={locked}

@@ -7,7 +7,7 @@ export type SlipSheet = { open: boolean; toggle: () => void };
 
 /**
  * The phone's summary line at the top of the docked sheet. Tapping it opens the whole slip or
- * receipt; it is not drawn above 720px.
+ * receipt, under the line's title; it is not drawn above 720px.
  */
 export function SheetHead({
   sheet,
@@ -23,6 +23,7 @@ export function SheetHead({
   display?: React.ReactNode;
   /** A button of its own beside the summary. */
   action?: React.ReactNode;
+  /** The figure beside the title, until the open sheet prints it. */
   children?: React.ReactNode;
 }) {
   const t = useTranslations("casino.table.sheet");
@@ -36,7 +37,7 @@ export function SheetHead({
         className="-ml-4 flex min-h-11 min-w-0 flex-auto items-center gap-3 pl-4 text-left text-ink last:-mr-4 last:pr-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink"
       >
         <b className="min-w-0 flex-auto font-semibold">{display ?? title}</b>
-        {children}
+        {sheet.open ? null : children}
       </button>
       {action}
     </div>

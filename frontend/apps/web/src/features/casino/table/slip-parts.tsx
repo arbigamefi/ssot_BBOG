@@ -40,22 +40,22 @@ export function SlipHeader({ right }: { right: string }) {
 
 export function QuoteLine({ label, value, tip }: { label: string; value: string; tip?: string }) {
   return (
-    <li className="relative flex items-baseline gap-2 py-1">
+    <li className="relative flex flex-wrap items-baseline gap-x-2 py-1">
       <span>
         {label}
         {tip ? <Tip term={label}>{tip}</Tip> : null}
       </span>
       <span aria-hidden="true" className="print-leader" />
-      <span className="font-semibold">{value}</span>
+      <span className="ml-auto text-right font-semibold">{value}</span>
     </li>
   );
 }
 
 /** The bet's line, and under it the numbers it covers when the line does not say. */
-export function GameLine({ game }: { game: SlipGame }) {
+export function GameLine({ game, className = "" }: { game: SlipGame; className?: string }) {
   return (
     <>
-      <p className="mt-4 text-lede font-semibold">{game.line}</p>
+      <p className={`mt-4 text-lede font-semibold ${className}`}>{game.line}</p>
       {game.covers ? <p className="mt-1 text-note text-faded">{game.covers}</p> : null}
     </>
   );
