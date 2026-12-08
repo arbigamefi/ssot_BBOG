@@ -91,6 +91,22 @@ test.describe("current route smoke", () => {
     await expect(page.getByRole("heading", { name: /Roulette/i })).toBeVisible();
   });
 
+  for (const path of [
+    "/no-page",
+    "/casino/no-game",
+    "/casino/receipt/84532/x",
+    "/casino/receipt/1/1"
+  ]) {
+    test(`an address that leads nowhere answers 404: ${path}`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      expect((await page.goto(path))?.status()).toBe(404);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+      await expect(page.getByRole("main").locator('a[href="/casino"]')).toBeVisible();
+      expect(errors).toEqual([]);
+    });
+  }
+
   for (const route of coreRoutes) {
     test(`core route renders without wallet interaction: ${route.path}`, async ({ page }) => {
       await gotoReady(page, route.path);

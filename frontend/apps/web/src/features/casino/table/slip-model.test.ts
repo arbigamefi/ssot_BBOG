@@ -103,10 +103,15 @@ describe("deriveSlipQuote", () => {
       kind: "signing",
       step: "prepare"
     });
-    expect(deriveSlipQuote({ ...READY, placing: { status: "signing" } }).action).toEqual({
-      kind: "signing",
-      step: "one"
-    });
+    // Planned, but the wallet has not opened yet.
+    for (const plan of [undefined, APPROVAL.plan])
+      expect(deriveSlipQuote({ ...READY, placing: { status: "signing", plan } }).action).toEqual({
+        kind: "signing",
+        step: "prepare"
+      });
+    expect(
+      deriveSlipQuote({ ...READY, placing: { status: "signing", stage: "placeBet" } }).action
+    ).toEqual({ kind: "signing", step: "one" });
     expect(
       deriveSlipQuote({ ...READY, placing: { status: "signing", stage: "approve" } }).action
     ).toEqual({ kind: "signing", step: "allow" });
