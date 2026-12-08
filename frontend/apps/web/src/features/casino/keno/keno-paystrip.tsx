@@ -4,13 +4,14 @@ import * as React from "react";
 
 import { PrintedFigure } from "../../../components/printed-figure";
 import { useKenoCopy } from "./keno-copy";
-import { hitMultiplier, hitOdds, paysMore } from "./keno-rules";
+import { hitMultiplier, hitOdds, MAX_PICKS, paysMore } from "./keno-rules";
 
 /**
  * The pay strip printed on the felt: for the numbers picked, a column for each number of hits,
  * with what it pays per round after the house edge and how often it comes up. A pay below the
  * stake is printed soft, so a partial refund never reads as a win. The column a result hits
- * lights; a net win's chips are paid onto it (`paidRef`).
+ * lights; a net win's chips are paid onto it (`paidRef`). Before a pick a wide felt prints it
+ * blank, so the board does not move with the first one.
  */
 export function KenoPaystrip({
   picked,
@@ -25,12 +26,15 @@ export function KenoPaystrip({
   paidRef: React.RefObject<HTMLSpanElement>;
 }) {
   const { t } = useKenoCopy();
-  if (picked < 1) return null;
-  const columns = Array.from({ length: picked + 1 }, (_, hits) => hits);
+  const columns = Array.from({ length: (picked || MAX_PICKS) + 1 }, (_, hits) => hits);
+  const blank = picked < 1;
   const lit = (hits: number) =>
     now?.hits === hits ? { "data-now": "", "data-win": now.win ? "" : undefined } : {};
   return (
-    <table className="table-paystrip mt-3 @max-[460px]/felt:mt-3.5">
+    <table
+      data-empty={blank || undefined}
+      className="table-paystrip mt-3 max-[720px]:data-empty:hidden @max-[460px]/felt:mt-3.5"
+    >
       <caption className="sr-only">{t("table.paystrip")}</caption>
       <tbody>
         <tr data-row="hits">
@@ -47,7 +51,7 @@ export function KenoPaystrip({
             <td
               key={hits}
               data-under={
-                houseEdgeBps == null || !paysMore(picked, hits, houseEdgeBps) || undefined
+                blank || houseEdgeBps == null || !paysMore(picked, hits, houseEdgeBps) || undefined
               }
               className="relative"
               {...lit(hits)}
@@ -60,7 +64,7 @@ export function KenoPaystrip({
                 />
               ) : null}
               <b>
-                {houseEdgeBps == null ? (
+                {blank || houseEdgeBps == null ? (
                   "–"
                 ) : (
                   <PrintedFigure value={hitMultiplier(picked, hits, houseEdgeBps)} suffix="×" />
@@ -72,6 +76,7 @@ export function KenoPaystrip({
         <tr data-row="odds">
           <th scope="row">{t("table.rows.odds")}</th>
           {columns.map((hits) => {
+            if (blank) return <td key={hits}>–</td>;
             const odds = hitOdds(picked, hits);
             return (
               <td key={hits} {...lit(hits)}>

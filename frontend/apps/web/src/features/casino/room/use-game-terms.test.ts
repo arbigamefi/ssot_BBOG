@@ -98,9 +98,12 @@ describe("the randomness fee", () => {
     expect(vrfFeeBudget(undefined)).toBeUndefined();
   });
 
-  it("prints eight decimals, rounded up", () => {
-    expect(formatFee(73_169_600_001_705n)).toBe("0.00007317 ETH");
-    expect(formatFee(73_170_000_000_000n)).toBe("0.00007317 ETH");
+  it("prints two figures, rounded up", () => {
+    expect(formatFee(73_169_600_001_705n)).toBe("0.000074 ETH");
+    expect(formatFee(73_000_000_000_000n)).toBe("0.000073 ETH");
+    expect(formatFee(99_100_000_000_000n)).toBe("0.0001 ETH");
+    expect(formatFee(1_240_000_000_000_000_000n)).toBe("1.3 ETH");
+    expect(formatFee(0n)).toBe("0 ETH");
     expect(formatFee(undefined)).toBe("—");
   });
 });

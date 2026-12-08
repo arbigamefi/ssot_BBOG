@@ -12,7 +12,7 @@ import { createBlowerMotion, type BlowerMotion } from "./blower-motion";
 import { drawBlower, KenoBlower, markBall } from "./keno-blower";
 import { KenoBoard } from "./keno-board";
 import { drawsOf, useKenoCopy, type Draw } from "./keno-copy";
-import { bestHits, hitMultiplier, kenoChance } from "./keno-rules";
+import { bestHits, hitMultiplier, kenoChance, quickPick } from "./keno-rules";
 import { KenoPaystrip } from "./keno-paystrip";
 
 type KenoOutcome = OutcomeOf<"keno">;
@@ -193,9 +193,16 @@ export function KenoTable({
       }
       status={hint || status}
       action={
-        <FeltButton disabled={locked || picked === 0} onClick={() => changePicks([])}>
-          {t("table.clear")}
-        </FeltButton>
+        <div className="flex gap-2">
+          {picked > 0 ? (
+            <FeltButton disabled={locked} onClick={() => changePicks([])}>
+              {t("table.clear")}
+            </FeltButton>
+          ) : null}
+          <FeltButton disabled={locked} onClick={() => changePicks(quickPick(picks))}>
+            {t("table.quickPick")}
+          </FeltButton>
+        </div>
       }
       paidRef={paidRef}
     >

@@ -291,7 +291,6 @@
         "checkTransaction": "查看这笔交易",
         "checking": "正在查看交易",
         "place": "下注",
-        "placeSub": "{amount} {symbol} + 费用",
         "approve": "授权 {symbol} 并下注",
         "approveSub": "钱包里要确认两次"
       },
@@ -724,7 +723,8 @@
         "top": "全中赔付",
         "board": "你的号码，最多 5 个",
         "spotPicked": "{n}，已选",
-        "clear": "清除选号",
+        "clear": "清除",
+        "quickPick": "机选",
         "paystrip": "命中几个赔多少",
         "rows": {
           "hits": "命中",

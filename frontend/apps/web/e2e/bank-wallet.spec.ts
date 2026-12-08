@@ -162,8 +162,10 @@ test("connected wallet LP cash flow and casino approval-to-callback accounting",
     { rpc: rpc!, account: state.owner, termsVersion: TERMS_VERSION }
   );
   await context.addCookies([{ name: "arbi-locale", value: "en", url: baseURL! }]);
-  // The slip's main button; the tab of the same name is not a button.
-  const slipWithdraw = page.locator("#liquidity-slip").getByRole("button", { name: /^Withdraw/ });
+  // The slip's main buttons; the tabs of the same names are not buttons.
+  const liquiditySlip = page.locator("#liquidity-slip");
+  const slipDeposit = liquiditySlip.getByRole("button", { name: "Deposit", exact: true });
+  const slipWithdraw = liquiditySlip.getByRole("button", { name: "Withdraw", exact: true });
   await page.goto("/liquidity?chainId=84532");
   await page.getByRole("button", { name: "Connect wallet", exact: true }).first().click();
   await page.getByRole("button", { name: "Browser Wallet", exact: true }).click();
@@ -173,7 +175,7 @@ test("connected wallet LP cash flow and casino approval-to-callback accounting",
   const [, secondAccount] = await wallet.getAddresses();
   await page.evaluate(() => (window as any).bankTestWallet.holdNextSend());
   await page.locator("#liquidity-amount").fill("100");
-  await page.getByRole("button", { name: /^Deposit \d/ }).click();
+  await slipDeposit.click();
   await expect
     .poll(() => page.evaluate(() => (window as any).bankTestWallet.isSendHeld()))
     .toBe(true);
@@ -211,7 +213,7 @@ test("connected wallet LP cash flow and casino approval-to-callback accounting",
   // is pending: the app must not continue the deposit on the former network.
   await page.evaluate(() => (window as any).bankTestWallet.holdNextSend());
   await page.locator("#liquidity-amount").fill("120");
-  await page.getByRole("button", { name: /^Deposit \d/ }).click();
+  await slipDeposit.click();
   await expect
     .poll(() => page.evaluate(() => (window as any).bankTestWallet.isSendHeld()))
     .toBe(true);
@@ -248,7 +250,7 @@ test("connected wallet LP cash flow and casino approval-to-callback accounting",
   await page.keyboard.press("Escape");
   // A fresh user action under the restored account consumes the existing exact allowance.
   await page.locator("#liquidity-amount").fill("100");
-  await page.getByRole("button", { name: /^Deposit \d/ }).click();
+  await slipDeposit.click();
   const read = (functionName: string, args: readonly unknown[] = []) =>
     client.readContract({ address: state.vault, abi: LiquidityVaultAbi, functionName, args });
   await expect.poll(() => read("balanceOf", [state.owner]), { timeout: 40_000 }).toBe(1n);

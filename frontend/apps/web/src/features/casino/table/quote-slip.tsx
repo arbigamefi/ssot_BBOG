@@ -27,6 +27,7 @@ import {
   type SlipNotice
 } from "./slip-model";
 import { GameLine, QuoteLine, SlipHeader, type Payout, type SlipGame } from "./slip-parts";
+import { SlipField } from "../../../components/slip-field";
 import { DIVIDER, LINE_BUTTON, LINK, MAIN_BUTTON } from "../../../components/styles";
 import { SHEET, SHEET_FULL } from "./styles";
 
@@ -49,7 +50,6 @@ export function QuoteSlip({
   const t = useTranslations("casino.table");
   const { balance, decimals, maxRounds, perRound, placing, poolMaxStake, rounds, symbol } = room;
   const signing = placing.status === "checking" || placing.status === "signing";
-  const total = perRound * BigInt(rounds);
   const minPerRound = room.minStake ?? 0n;
   const hasAccount = Boolean(room.account);
 
@@ -85,6 +85,7 @@ export function QuoteSlip({
     room.houseEdgeBps == null || perRound === 0n || room.missing
       ? "—"
       : `${amount(payout(perRound, room.houseEdgeBps))} ${symbol}`;
+  const totalText = perRound > 0n ? `${amount(perRound * BigInt(rounds))} ${symbol}` : "—";
   const stakeLabel = rounds > 1 ? t("slip.stakePer") : t("slip.stake");
   const bad = ["min", "overMax", "balance"].includes(quote.notice?.kind ?? "");
 
@@ -95,7 +96,7 @@ export function QuoteSlip({
         title={rounds > 1 ? t("slip.gameRounds", { game: game.line, rounds }) : game.line}
       >
         <span className="text-note whitespace-nowrap text-faded">
-          {winLabel} {pays(game.payout)}
+          {rounds > 1 ? `${t("slip.total")} ${totalText}` : `${winLabel} ${pays(game.payout)}`}
         </span>
       </SheetHead>
       <div className={SHEET_FULL}>
@@ -112,12 +113,7 @@ export function QuoteSlip({
           ) : (
             <QuoteLine label={winLabel} value={pays(game.payout)} />
           )}
-          {rounds > 1 ? (
-            <QuoteLine
-              label={t("slip.total")}
-              value={perRound > 0n ? `${amount(total)} ${symbol}` : "—"}
-            />
-          ) : null}
+          {rounds > 1 ? <QuoteLine label={t("slip.total")} value={totalText} /> : null}
           <QuoteLine
             label={t("slip.fee")}
             value={t("slip.feeUpTo", { fee: formatFee(room.fee) })}
@@ -214,38 +210,26 @@ export function QuoteSlip({
         {quote.notice ? (
           <SlipNoticeText notice={quote.notice} game={game} room={room} chainName={chainName} />
         ) : null}
-        <div
-          className={`flex flex-wrap gap-1 rounded-sheet border-ink max-md:[&>*:last-child]:flex-[1_0_auto] ${
-            bad ? "border-2 p-[3px]" : "border p-1"
-          }`}
-        >
-          <span className="flex min-w-0 flex-[1000_1_112px] items-center md:flex-1">
-            <input
-              id={`${game.id}-stake`}
-              // A closed phone sheet hides the label.
-              aria-label={stakeLabel}
-              type="text"
-              inputMode="decimal"
-              autoComplete="off"
-              disabled={locked}
-              value={room.stake}
-              aria-invalid={bad || undefined}
-              onChange={(event) =>
-                room.setStake(normalizeBetAmountInput(event.target.value, decimals))
-              }
-              className="h-14 min-w-0 flex-1 rounded-print bg-transparent pr-1 pl-3 text-lede font-semibold text-carbon tabular-nums focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ink disabled:text-faded md:pl-4"
+        <SlipField
+          bad={bad}
+          id={`${game.id}-stake`}
+          // A closed phone sheet hides the label.
+          aria-label={stakeLabel}
+          inputMode="decimal"
+          disabled={locked}
+          value={room.stake}
+          onChange={(event) => room.setStake(normalizeBetAmountInput(event.target.value, decimals))}
+          unit={symbol}
+          action={
+            <MainButton
+              action={quote.action}
+              room={room}
+              chainName={chainName}
+              hideSub={bad}
+              onSetStake={setStake}
             />
-            <span className="pr-3 text-note text-faded">{symbol}</span>
-          </span>
-          <MainButton
-            action={quote.action}
-            room={room}
-            chainName={chainName}
-            total={total}
-            hideSub={bad}
-            onSetStake={setStake}
-          />
-        </div>
+          }
+        />
       </div>
 
       {!isBettingClosed(access) && hasAccount && balance != null ? (
@@ -348,21 +332,18 @@ function MainButton({
   action,
   room,
   chainName,
-  total,
   hideSub,
   onSetStake
 }: {
   action: SlipAction;
   room: Room;
   chainName: string;
-  total: bigint;
   hideSub: boolean;
   onSetStake: (raw: bigint) => void;
 }) {
   const t = useTranslations("casino.table.action");
   const closed = useTranslations("casino.closed");
   const { decimals, symbol } = room;
-  const className = `${MAIN_BUTTON} md:min-w-44`;
   const content = (label: string, sub?: string) => (
     <>
       <b className="font-semibold">{label}</b>
@@ -370,12 +351,12 @@ function MainButton({
     </>
   );
   const button = (label: string, onClick?: () => void, sub?: string) => (
-    <button type="button" disabled={!onClick} onClick={onClick} className={className}>
+    <button type="button" disabled={!onClick} onClick={onClick} className={MAIN_BUTTON}>
       {content(label, sub)}
     </button>
   );
   const link = (label: string, href: string) => (
-    <a href={href} target="_blank" rel="noreferrer noopener" className={className}>
+    <a href={href} target="_blank" rel="noreferrer noopener" className={MAIN_BUTTON}>
       {content(label)}
     </a>
   );
@@ -420,10 +401,6 @@ function MainButton({
     case "place":
       return action.approval
         ? button(t("approve", { symbol }), room.placeBet, t("approveSub"))
-        : button(
-            t("place"),
-            room.placeBet,
-            t("placeSub", { amount: formatQuote(total, decimals), symbol })
-          );
+        : button(t("place"), room.placeBet);
   }
 }

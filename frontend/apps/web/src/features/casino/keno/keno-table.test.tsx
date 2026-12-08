@@ -108,8 +108,18 @@ describe("KenoTable", () => {
     expect(screen.getAllByText("Up to 5 numbers. Take one off to change.").length).toBe(2);
     expect(spot(9).hasAttribute("data-dim")).toBe(true);
 
-    fireEvent.click(screen.getByRole("button", { name: "Clear picks" }));
+    fireEvent.click(screen.getByRole("button", { name: "Clear" }));
     expect(p.onPicksChange).toHaveBeenLastCalledWith([]);
+  });
+
+  it("quick picks numbers until a bet locks the table", () => {
+    const { props: p, rerender } = renderTable();
+    fireEvent.click(screen.getByRole("button", { name: "Quick pick" }));
+    const next = vi.mocked(p.onPicksChange).mock.lastCall![0];
+    expect(next).toHaveLength(3);
+    expect(next).not.toEqual([1, 2, 3]);
+    rerender({ locked: true });
+    expect(screen.getByRole("button", { name: "Quick pick" }).hasAttribute("disabled")).toBe(true);
   });
 
   it("tumbles while the number is awaited", () => {

@@ -1017,7 +1017,7 @@
         "ifWin": "Kazanırsanız",
         "eachWin": "Her kazanç öder",
         "total": "Toplam bahis",
-        "fee": "Rastgelelik ücreti",
+        "fee": "Ücret",
         "feeUpTo": "en fazla {fee}",
         "feeTip": "Rastgele sayı için Chainlink'e ödenir. Tek ücret tüm turları kapsar; kullanılmayan kısım cüzdanınıza döner.",
         "rounds": "Tur",
@@ -1074,7 +1074,6 @@
         "checkTransaction": "İşlemi kontrol et",
         "checking": "İşlem kontrol ediliyor",
         "place": "Bahis yap",
-        "placeSub": "{amount} {symbol} + ücret",
         "approve": "{symbol} izni ver ve bahis yap",
         "approveSub": "Cüzdanda iki adım"
       },
@@ -1507,7 +1506,8 @@
         "top": "Hepsi tutarsa",
         "board": "Sayılarınız, en fazla 5",
         "spotPicked": "{n}, seçildi",
-        "clear": "Seçimi temizle",
+        "clear": "Temizle",
+        "quickPick": "Rastgele",
         "paystrip": "Kaç isabet ne öder",
         "rows": {
           "hits": "İsabet",

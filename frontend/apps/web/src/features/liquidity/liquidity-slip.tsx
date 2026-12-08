@@ -10,6 +10,7 @@ import { formatLocalDateTime } from "../../i18n/format";
 import { formatUnits } from "../../lib/units";
 import { DIVIDER, LINE_BUTTON, LINK, MAIN_BUTTON } from "../../components/styles";
 import { FinePrint } from "../../components/fold";
+import { SlipField } from "../../components/slip-field";
 import { PrintedFigure } from "../../components/printed-figure";
 import { splitAmount } from "../../lib/amount";
 import { formatTokenAmount } from "../../lib/format";
@@ -132,50 +133,16 @@ function SlipLine({ label, value }: { label: string; value: string }) {
 
 function Notice({ children }: { children: React.ReactNode }) {
   return (
-    <p role="status" className="mb-3 border-l-2 border-ink pl-4 text-note">
+    <p role="status" className="my-3 border-l-2 border-ink pl-4 text-note">
       {children}
     </p>
   );
 }
 
-/** The slip's one field with its main button in the same frame, as on the bet slip. */
-function FieldRow({ bad, children }: { bad: boolean; children: React.ReactNode }) {
+function MainButton({ label, onClick }: { label: string; onClick?: () => void }) {
   return (
-    <div
-      className={`flex flex-wrap gap-1 rounded-sheet border-ink max-md:[&>*:last-child]:flex-[1_0_auto] ${
-        bad ? "border-2 p-[3px]" : "border p-1"
-      }`}
-    >
-      {children}
-    </div>
-  );
-}
-
-const FIELD = `h-14 min-w-0 flex-1 rounded-print bg-transparent pr-1 pl-3 text-lede font-semibold text-carbon tabular-nums disabled:text-faded ${FOCUS_INSIDE}`;
-
-function MainButton({
-  label,
-  sub,
-  onClick
-}: {
-  label: string;
-  sub?: string;
-  onClick?: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      disabled={!onClick}
-      onClick={onClick}
-      className={`${MAIN_BUTTON} md:min-w-40`}
-    >
-      <b className="font-semibold">{label}</b>
-      {sub ? (
-        <>
-          {" "}
-          <small className="text-note font-normal opacity-80">{sub}</small>
-        </>
-      ) : null}
+    <button type="button" disabled={!onClick} onClick={onClick} className={MAIN_BUTTON}>
+      {label}
     </button>
   );
 }
@@ -232,34 +199,26 @@ function DepositPanel({ pool }: { pool: LiquidityPool }) {
         </button>
       </div>
       <div className="mt-3">
+        <SlipField
+          bad={bad}
+          stack
+          id="liquidity-amount"
+          inputMode="decimal"
+          placeholder="0.00"
+          disabled={busy || block?.kind === "closed"}
+          value={deposit.amount}
+          aria-describedby="liquidity-ordering"
+          onChange={(event) => deposit.setAmount(event.target.value)}
+          unit={symbol}
+          action={
+            walletFirst ? (
+              <WalletButton pool={pool} />
+            ) : (
+              <MainButton label={action("deposit")} onClick={ready ? deposit.submit : undefined} />
+            )
+          }
+        />
         <DepositNotice block={busy ? undefined : block} pool={pool} />
-        <FieldRow bad={bad}>
-          <span className="flex min-w-0 flex-[1000_1_112px] items-center md:flex-1">
-            <input
-              id="liquidity-amount"
-              type="text"
-              inputMode="decimal"
-              autoComplete="off"
-              placeholder="0.00"
-              disabled={busy || block?.kind === "closed"}
-              value={deposit.amount}
-              aria-invalid={bad || undefined}
-              aria-describedby="liquidity-ordering"
-              onChange={(event) => deposit.setAmount(event.target.value)}
-              className={`${FIELD} placeholder:text-faded`}
-            />
-            <span className="pr-3 text-note text-faded">{symbol}</span>
-          </span>
-          {walletFirst ? (
-            <WalletButton pool={pool} />
-          ) : (
-            <MainButton
-              label={action("deposit")}
-              sub={ready ? money(deposit.assets ?? undefined) : undefined}
-              onClick={ready ? deposit.submit : undefined}
-            />
-          )}
-        </FieldRow>
       </div>
       <FinePrint title={t("depositMore")}>
         <p>{t("depositTerms")}</p>
@@ -282,9 +241,11 @@ function WithdrawPanel({ pool }: { pool: LiquidityPool }) {
   const { withdraw, connected, symbol, decimals, busy } = pool;
   const { items, selected, quote } = withdraw;
   const chain = getAppChain(pool.chainId)?.name ?? String(pool.chainId);
-  const partial =
-    selected && quote?.executable && quote.percent < NFT_WITHDRAWAL_ONE
-      ? selected.assets - quote.assets
+  const stays =
+    selected && quote?.executable
+      ? quote.percent < NFT_WITHDRAWAL_ONE
+        ? selected.assets - quote.assets
+        : 0n
       : undefined;
   const invalid = withdraw.parsedPercent == null;
   const reason = quote?.reason ?? selected?.status;
@@ -343,9 +304,7 @@ function WithdrawPanel({ pool }: { pool: LiquidityPool }) {
           <hr className={DIVIDER} />
           <ul>
             <SlipLine label={t("slip.lines.pays")} value={money(quote?.assets)} />
-            {partial != null ? (
-              <SlipLine label={t("slip.lines.stays")} value={money(partial)} />
-            ) : null}
+            <SlipLine label={t("slip.lines.stays")} value={money(stays)} />
           </ul>
           <hr className={DIVIDER} />
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -378,39 +337,34 @@ function WithdrawPanel({ pool }: { pool: LiquidityPool }) {
       ) : null}
 
       <div className="mt-3">
-        {selected && !busy && (invalid || (reason && reason !== "ready")) ? (
-          <Notice>{t(`status.${invalid ? "invalidPercent" : reason}`)}</Notice>
-        ) : null}
         {selected ? (
-          <FieldRow bad={invalid}>
-            <span className="flex min-w-0 flex-[1000_1_112px] items-center md:flex-1">
-              <input
-                id="liquidity-percent"
-                type="text"
-                inputMode="decimal"
-                autoComplete="off"
-                disabled={busy}
-                value={withdraw.percent}
-                aria-invalid={invalid || undefined}
-                onChange={(event) => withdraw.setPercent(event.target.value)}
-                className={FIELD}
-              />
-              <span className="pr-3 text-note text-faded">%</span>
-            </span>
-            {busy || pool.wrongNetwork ? (
-              <WalletButton pool={pool} />
-            ) : (
-              <MainButton
-                label={t(quote?.closeOnly ? "action.close" : "action.withdraw")}
-                sub={ready && !quote?.closeOnly ? money(quote?.assets) : undefined}
-                onClick={ready ? withdraw.submit : undefined}
-              />
-            )}
-          </FieldRow>
+          <SlipField
+            bad={invalid}
+            stack
+            id="liquidity-percent"
+            inputMode="decimal"
+            disabled={busy}
+            value={withdraw.percent}
+            onChange={(event) => withdraw.setPercent(event.target.value)}
+            unit="%"
+            action={
+              busy || pool.wrongNetwork ? (
+                <WalletButton pool={pool} />
+              ) : (
+                <MainButton
+                  label={t(quote?.closeOnly ? "action.close" : "action.withdraw")}
+                  onClick={ready ? withdraw.submit : undefined}
+                />
+              )
+            }
+          />
         ) : !connected || pool.wrongNetwork ? (
           <div className="grid">
             <WalletButton pool={pool} />
           </div>
+        ) : null}
+        {selected && !busy && (invalid || (reason && reason !== "ready")) ? (
+          <Notice>{t(`status.${invalid ? "invalidPercent" : reason}`)}</Notice>
         ) : null}
       </div>
       {selected ? (

@@ -177,7 +177,8 @@ table shows "Game not found".
 - The figures are Win chance (at least one hit that pays more than the stake: 24.2% for three picks
   with a 2% edge), All hit pays and Picked; results read "2/3". The board is fifteen numbers in one
   row, or in rows of five on a narrow felt, each taking a chip when picked. A sixth pick is refused
-  with a hint.
+  with a hint. Quick pick, beside the call, swaps the picks for as many others, or picks five when
+  there are none.
 - Under both the pay strip is printed on the felt: a column for each number of hits from 0 to the
   numbers picked, with what it pays per round (stake included, house edge taken, rounded down)
   and how often it comes up ("26.4%", or "1 in 3003"). A pay below the stake is printed soft, so
@@ -302,7 +303,9 @@ The slip is one sheet through the whole bet, with no overlays:
 
 1. **Quote.** The game line, the most the player can win, the total stake for several rounds,
    the randomness fee as "up to X ETH" (the amount the wallet attaches), rounds, stake and the
-   main button.
+   main button. The button keeps one width and never repeats the stake, so the stake field does
+   not move. The fee is printed to two figures and, but in Chinese, named "Fee", so its line never
+   wraps. A closed phone sheet gives the total stake in place of the win for several rounds.
 2. **Wait.** Once the bet is placed a short waiting slip feeds out of the slot. The status line
    reads "Waiting for the random number, N s" with a slow blink, then "Number received" while
    the ball rolls.
