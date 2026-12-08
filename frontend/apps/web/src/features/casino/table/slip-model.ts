@@ -108,8 +108,8 @@ export function deriveSlipQuote(input: SlipQuoteInput): SlipQuote {
     return { action: { kind: "switchNetwork" }, notice: { kind: "network" } };
   if (status === "checking") return { action: { kind: "signing", step: "prepare" } };
   if (status === "signing") {
-    const step =
-      stage === "approve" ? "allow" : stage === "placeBet" && needsApproval ? "bet" : "one";
+    // The stage is known when the wallet opens; until then the slip is still checking.
+    const step = !stage ? "prepare" : stage === "approve" ? "allow" : needsApproval ? "bet" : "one";
     return { action: { kind: "signing", step } };
   }
   if (errorKind === "unconfirmed")
