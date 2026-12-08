@@ -200,9 +200,9 @@ describe("DiceSlip", () => {
         placing: { status: "signing", stage: "approve" }
       })
     );
-    const step = slip().getByRole("button", { name: /Approve USDC in wallet/ });
+    const step = slip().getByRole("button", { name: /Approve USDC/ });
     expect(step.hasAttribute("disabled")).toBe(true);
-    expect(step.textContent).toContain("Step 1 of 2");
+    expect(step.textContent).toContain("In wallet, 1 of 2");
     expect(slip().getByLabelText("Stake").hasAttribute("disabled")).toBe(true);
     expect(screen.getByText("Confirm in your wallet.")).toBeDefined();
   });

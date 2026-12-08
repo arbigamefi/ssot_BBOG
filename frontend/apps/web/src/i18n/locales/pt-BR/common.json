@@ -1038,31 +1038,26 @@
         "switchNetwork": "Mudar para {chain}",
         "signing": {
           "prepare": {
-            "label": "Verificando a aposta",
-            "sub": "Antes de abrir a carteira"
+            "label": "Verificando",
+            "sub": "Depois, a carteira"
           },
           "one": {
-            "label": "Confirme na carteira",
-            "sub": "Depois a aposta é feita"
+            "label": "Confirme",
+            "sub": "Na sua carteira"
           },
           "allow": {
-            "label": "Aprove {symbol} na carteira",
-            "sub": "Passo 1 de 2"
+            "label": "Aprove {symbol}",
+            "sub": "Na carteira, 1 de 2"
           },
           "bet": {
-            "label": "Confirme a aposta na carteira",
-            "sub": "Passo 2 de 2"
+            "label": "Confirme",
+            "sub": "Na carteira, 2 de 2"
           }
         },
         "poolLoading": "Lendo o pool da casa",
         "checkAgain": "Verificar de novo",
         "raise": "Subir para {amount}",
         "lower": "Baixar para {amount}",
-        "setStakeSub": {
-          "min": "O mínimo",
-          "overMax": "O máximo com estas chances",
-          "balance": "Todo o seu saldo"
-        },
         "faucetUsdc": "Obter {symbol} de teste",
         "faucetEth": "Obter ETH de teste",
         "blocked": {
@@ -1074,8 +1069,7 @@
         "checkTransaction": "Verificar a transação",
         "checking": "Verificando a transação",
         "place": "Fazer aposta",
-        "approve": "Aprovar {symbol} e apostar",
-        "approveSub": "Dois passos na carteira"
+        "approveSub": "Aprovação primeiro"
       },
       "notice": {
         "preview": {

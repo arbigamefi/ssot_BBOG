@@ -1038,31 +1038,26 @@
         "switchNetwork": "{chain} ağına geç",
         "signing": {
           "prepare": {
-            "label": "Bahis kontrol ediliyor",
-            "sub": "Cüzdan açılmadan önce"
+            "label": "Kontrol ediliyor",
+            "sub": "Sonra cüzdan açılır"
           },
           "one": {
-            "label": "Cüzdanda onaylayın",
-            "sub": "Ardından bahis yapılır"
+            "label": "Bahsi onaylayın",
+            "sub": "Cüzdanınızda"
           },
           "allow": {
-            "label": "Cüzdanda {symbol} izni verin",
-            "sub": "Adım 1 / 2"
+            "label": "{symbol} izni verin",
+            "sub": "Cüzdanda, 1 / 2"
           },
           "bet": {
-            "label": "Cüzdanda bahsi onaylayın",
-            "sub": "Adım 2 / 2"
+            "label": "Bahsi onaylayın",
+            "sub": "Cüzdanda, 2 / 2"
           }
         },
         "poolLoading": "Casino havuzu okunuyor",
         "checkAgain": "Tekrar kontrol et",
         "raise": "{amount} yap",
         "lower": "{amount} değerine düşür",
-        "setStakeSub": {
-          "min": "En düşük tutar",
-          "overMax": "Bu şansta en yüksek tutar",
-          "balance": "Bakiyenizin tamamı"
-        },
         "faucetUsdc": "Test {symbol} al",
         "faucetEth": "Test ETH al",
         "blocked": {
@@ -1074,8 +1069,7 @@
         "checkTransaction": "İşlemi kontrol et",
         "checking": "İşlem kontrol ediliyor",
         "place": "Bahis yap",
-        "approve": "{symbol} izni ver ve bahis yap",
-        "approveSub": "Cüzdanda iki adım"
+        "approveSub": "Önce izin verin"
       },
       "notice": {
         "preview": {

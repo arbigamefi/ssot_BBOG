@@ -255,31 +255,26 @@
         "switchNetwork": "切换到 {chain}",
         "signing": {
           "prepare": {
-            "label": "正在检查这一注",
-            "sub": "检查完会打开钱包"
+            "label": "正在检查",
+            "sub": "随后打开钱包"
           },
           "one": {
-            "label": "在钱包里确认",
-            "sub": "确认后即下注"
+            "label": "确认下注",
+            "sub": "在钱包里确认"
           },
           "allow": {
-            "label": "在钱包里授权 {symbol}",
-            "sub": "第 1 步，共 2 步"
+            "label": "授权 {symbol}",
+            "sub": "在钱包里确认 1/2"
           },
           "bet": {
-            "label": "在钱包里确认下注",
-            "sub": "第 2 步，共 2 步"
+            "label": "确认下注",
+            "sub": "在钱包里确认 2/2"
           }
         },
         "poolLoading": "正在读取庄池",
         "checkAgain": "再检查一次",
         "raise": "提高到 {amount}",
         "lower": "降到 {amount}",
-        "setStakeSub": {
-          "min": "最低下注额",
-          "overMax": "当前赔率下的上限",
-          "balance": "全部余额"
-        },
         "faucetUsdc": "领取测试 {symbol}",
         "faucetEth": "领取测试 ETH",
         "blocked": {
@@ -291,8 +286,7 @@
         "checkTransaction": "查看这笔交易",
         "checking": "正在查看交易",
         "place": "下注",
-        "approve": "授权 {symbol} 并下注",
-        "approveSub": "钱包里要确认两次"
+        "approveSub": "先授权，再下注"
       },
       "notice": {
         "preview": {
