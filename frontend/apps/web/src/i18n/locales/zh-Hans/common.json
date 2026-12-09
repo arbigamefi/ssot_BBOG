@@ -1996,14 +1996,15 @@
   "compliance": {
     "gate": {
       "title": "进入前请确认",
-      "lede": "逐条确认后即可打开游戏。",
+      "lede": "逐条确认后即可继续。",
       "changedTitle": "我们的条款有更新",
-      "changedLede": "请阅读新的服务条款和隐私政策，再逐条确认，即可打开游戏。",
+      "changedLede": "请阅读新的服务条款和隐私政策，再逐条确认。",
       "age": "我已年满 18 岁，并达到所在地的法定年龄。",
-      "jurisdiction": "在我所在的地方参与游戏是合法的，遵守当地法律由我自己负责。",
+      "jurisdiction": "在我所在的地方参与游戏或提供流动性是合法的，遵守当地法律由我自己负责。",
       "terms": "我已阅读并接受<terms>服务条款</terms>和<privacy>隐私政策</privacy>。",
       "enter": "进入",
-      "leave": "离开"
+      "leave": "离开",
+      "withdrawOnly": "只取出存款"
     },
     "cookies": {
       "title": "Cookie 偏好",

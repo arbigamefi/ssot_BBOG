@@ -121,14 +121,15 @@
   "compliance": {
     "gate": {
       "title": "Girmeden önce",
-      "lede": "Oyunları açmak için her satırı onaylayın.",
+      "lede": "Devam etmek için her satırı onaylayın.",
       "changedTitle": "Koşullarımız değişti",
-      "changedLede": "Yeni Hizmet Koşulları’nı ve Gizlilik Politikası’nı okuyun, sonra oyunları açmak için her satırı yeniden onaylayın.",
+      "changedLede": "Yeni Hizmet Koşulları’nı ve Gizlilik Politikası’nı okuyun, sonra her satırı yeniden onaylayın.",
       "age": "En az 18 yaşındayım ve bulunduğum yerde yasal yaştayım.",
-      "jurisdiction": "Bulunduğum yerde burada oynamak yasaldır ve yerel yasalara uymak benim sorumluluğumdur.",
+      "jurisdiction": "Bulunduğum yerde burada oynamak veya likidite sağlamak yasaldır ve yerel yasalara uymak benim sorumluluğumdur.",
       "terms": "<terms>Hizmet Koşulları</terms>’nı ve <privacy>Gizlilik Politikası</privacy>’nı okudum, kabul ediyorum.",
       "enter": "Gir",
-      "leave": "Ayrıl"
+      "leave": "Ayrıl",
+      "withdrawOnly": "Yalnızca para çek"
     },
     "cookies": {
       "title": "Çerez tercihleri",

@@ -450,8 +450,10 @@ not support.
   because the player signs on it: that a deposit can fall to zero, the 24-hour lock, and the most
   the randomness fee can be.
 
-The entry gate opens on `/casino` and the pages under it, not on the rest of the site. It asks for
-age, location and the terms, and opens again for a player who accepted an earlier `TERMS_VERSION`.
+The entry gate opens on `/casino`, the pages under it and `/liquidity`, not on the rest of the site.
+It asks for age, location and the terms, and opens again for anyone who accepted an earlier
+`TERMS_VERSION`. Taking money out never depends on it: on `/liquidity`, "Withdraw only" opens the
+withdrawal slip without accepting, and choosing Deposit brings the gate back.
 A running self-exclusion can be made longer from the responsible-gambling slip, never shorter.
 
 ## 14. Verification

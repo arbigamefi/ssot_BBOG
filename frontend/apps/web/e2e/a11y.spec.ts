@@ -28,6 +28,12 @@ test.describe("accessibility smoke", () => {
     await expect(gate).toBeVisible();
     await expect(gate.getByRole("checkbox")).toHaveCount(3);
     await expectAccessible(page, "/casino compliance gate");
+
+    // Only the liquidity page's gate lets a provider through, to withdraw.
+    await gotoReady(page, "/liquidity");
+    await expectAccessible(page, "/liquidity compliance gate");
+    await gate.getByRole("button", { name: "Withdraw only" }).click();
+    await expect(gate).toBeHidden();
   });
 });
 

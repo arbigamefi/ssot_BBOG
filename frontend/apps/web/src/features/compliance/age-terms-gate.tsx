@@ -8,12 +8,13 @@ import { useTranslations } from "next-intl";
 import { SlipDialog } from "../../components/overlay";
 import { FOCUS_ON_PAPER, LINK, MAIN_BUTTON } from "../../components/styles";
 import { useCompliance } from "./compliance-provider";
-import { isWagerRoute } from "./wager-routes";
+import { isLiquidityRoute, isWagerRoute } from "./wager-routes";
 
 /**
- * Entry gate for wager routes: a slip nobody can dismiss until the visitor confirms age and local
- * law and accepts the current Terms. Only wager-bearing routes (casino) are gated. Marketing, legal,
- * support and status pages never are, so:
+ * Entry gate for the games and the liquidity page: a slip nobody can dismiss until the visitor
+ * confirms age and local law and accepts the current Terms. Taking money out never depends on it: on
+ * the liquidity page it lets a provider through to withdraw only. Marketing, legal, support and
+ * status pages are not gated, so:
  *   1. visitors can read the Terms/Privacy they must accept (no catch-22), and
  *   2. the public landing pages stay open for SEO and conversion.
  *
@@ -21,17 +22,19 @@ import { isWagerRoute } from "./wager-routes";
  */
 export function AgeTermsGate() {
   const pathname = usePathname();
-  const { hydrated, entryCleared } = useCompliance();
+  const { hydrated, entryCleared, withdrawOnly } = useCompliance();
+  const liquidity = isLiquidityRoute(pathname);
 
   // Avoid SSR/client flash — only decide after hydration reads storage, and
   // only on the routes that actually require clearance.
-  if (!hydrated || entryCleared || !isWagerRoute(pathname)) return null;
-  return <EntrySlip />;
+  if (!hydrated || entryCleared) return null;
+  if (!isWagerRoute(pathname) && !(liquidity && !withdrawOnly)) return null;
+  return <EntrySlip liquidity={liquidity} />;
 }
 
-function EntrySlip() {
+function EntrySlip({ liquidity }: { liquidity: boolean }) {
   const t = useTranslations("compliance.gate");
-  const { terms, confirmAgeAndTerms } = useCompliance();
+  const { terms, confirmAgeAndTerms, setWithdrawOnly } = useCompliance();
   const [checked, setChecked] = React.useState({ age: false, jurisdiction: false, terms: false });
   // Someone who accepted an earlier version is told why they are asked again.
   const changed = terms !== null;
@@ -86,7 +89,16 @@ function EntrySlip() {
       >
         {t("enter")}
       </button>
-      <p className="mt-2 text-center">
+      <p className="mt-2 flex flex-wrap justify-center gap-x-6">
+        {liquidity ? (
+          <button
+            type="button"
+            onClick={() => setWithdrawOnly(true)}
+            className={`min-h-11 ${LINK} ${FOCUS_ON_PAPER}`}
+          >
+            {t("withdrawOnly")}
+          </button>
+        ) : null}
         <Link href="/" className={`inline-flex min-h-11 items-center ${LINK} ${FOCUS_ON_PAPER}`}>
           {t("leave")}
         </Link>

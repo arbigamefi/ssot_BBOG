@@ -59,6 +59,7 @@ vi.mock("../../../features/liquidity/use-provider-ledger", () => ({
 }));
 vi.mock("../../../features/tx/use-tx-confirming", () => ({ useTxConfirming: () => false }));
 vi.mock("../../../components/toaster", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+import { ComplianceProvider, useCompliance } from "../../../features/compliance";
 import { LiquidityPageClient } from "./pageClient";
 
 function position(overrides: Record<string, unknown> = {}) {
@@ -101,13 +102,16 @@ function snapshot(overrides: Record<string, unknown> = {}) {
   };
 }
 let queryClient: QueryClient;
-function mount() {
+function mount(extra?: React.ReactNode) {
   queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } }
   });
   return render(
     <QueryClientProvider client={queryClient}>
-      <LiquidityPageClient />
+      <ComplianceProvider>
+        <LiquidityPageClient />
+        {extra}
+      </ComplianceProvider>
     </QueryClientProvider>
   );
 }
@@ -170,6 +174,23 @@ describe("liquidity page", () => {
     expect(state.sdk.vault.addDeposit).toHaveBeenCalledTimes(1);
     finish(tx);
     await waitFor(() => expect(screen.getByLabelText("liquidity.slip.amount")).toHaveValue(""));
+  });
+  it("shows a visitor let in only to withdraw the withdrawal, until they choose to deposit", () => {
+    function Probe() {
+      const { withdrawOnly, setWithdrawOnly } = useCompliance();
+      return (
+        <button type="button" onClick={() => setWithdrawOnly(true)}>
+          {withdrawOnly ? "withdraw only" : "gated"}
+        </button>
+      );
+    }
+    mount(<Probe />);
+    const tab = (mode: string) => screen.getByRole("tab", { name: `liquidity.slip.${mode}` });
+    expect(tab("deposit")).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(screen.getByRole("button", { name: "gated" }));
+    expect(tab("withdraw")).toHaveAttribute("aria-selected", "true");
+    fireEvent.click(tab("deposit"));
+    expect(screen.getByRole("button", { name: "gated" })).toBeVisible();
   });
   it("deposits asset units through Vault", async () => {
     mount();

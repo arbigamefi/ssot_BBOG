@@ -121,14 +121,15 @@
   "compliance": {
     "gate": {
       "title": "Antes de entrar",
-      "lede": "Confirme cada linha para abrir os jogos.",
+      "lede": "Confirme cada linha para continuar.",
       "changedTitle": "Nossos termos mudaram",
-      "changedLede": "Leia os novos Termos de Serviço e a nova Política de Privacidade e confirme cada linha de novo para abrir os jogos.",
+      "changedLede": "Leia os novos Termos de Serviço e a nova Política de Privacidade e confirme cada linha de novo.",
       "age": "Tenho pelo menos 18 anos e a idade legal onde estou.",
-      "jurisdiction": "Jogar aqui é permitido onde estou, e cumprir a lei local é responsabilidade minha.",
+      "jurisdiction": "Jogar ou fornecer liquidez aqui é permitido onde estou, e cumprir a lei local é responsabilidade minha.",
       "terms": "Li e aceito os <terms>Termos de Serviço</terms> e a <privacy>Política de Privacidade</privacy>.",
       "enter": "Entrar",
-      "leave": "Sair"
+      "leave": "Sair",
+      "withdrawOnly": "Só sacar"
     },
     "cookies": {
       "title": "Preferências de cookies",
