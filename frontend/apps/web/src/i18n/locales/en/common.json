@@ -909,8 +909,8 @@
     },
     "closed": {
       "preview": "Betting isn't open yet. Until it opens, you can read each game's rules and odds.",
-      "lp": "Pool 1 accepts USDC liquidity deposits on Base. Mainnet betting is closed. You can play with test USDC on Base Sepolia.",
-      "play": "Play on Base Sepolia"
+      "lp": "The house pool takes deposits. Betting isn't open yet.",
+      "play": "Play on testnet"
     }
   },
   "receipt": {
@@ -1996,14 +1996,15 @@
   "compliance": {
     "gate": {
       "title": "Before you enter",
-      "lede": "Confirm each line to open the games.",
+      "lede": "Confirm each line to go on.",
       "changedTitle": "Our terms have changed",
-      "changedLede": "Read the new Terms of Service and Privacy Policy, then confirm each line again to open the games.",
+      "changedLede": "Read the new Terms of Service and Privacy Policy, then confirm each line again.",
       "age": "I am at least 18 and of legal age where I am.",
-      "jurisdiction": "Playing here is legal where I am, and following local law is my responsibility.",
+      "jurisdiction": "Playing or providing liquidity here is legal where I am, and following local law is my responsibility.",
       "terms": "I have read and accept the <terms>Terms of Service</terms> and the <privacy>Privacy Policy</privacy>.",
       "enter": "Enter",
-      "leave": "Leave"
+      "leave": "Leave",
+      "withdrawOnly": "Withdraw only"
     },
     "cookies": {
       "title": "Cookie preferences",
@@ -2124,7 +2125,7 @@
     },
     "links": {
       "games": "See the games",
-      "testnet": "Play on Base Sepolia",
+      "testnet": "Play on testnet",
       "faucetUsdc": "Get test USDC",
       "faucetEth": "Get test ETH",
       "status": "Check system status",

@@ -83,7 +83,7 @@ describe("SupportPage", () => {
       renderPage();
       fireEvent.click(answer("start").getByRole("heading", { level: 3 }));
       expect(answer("start").getByText(/Betting isn’t open here yet/)).toBeVisible();
-      expect(answer("start").getByRole("link", { name: "Play on Base Sepolia" })).toBeVisible();
+      expect(answer("start").getByRole("link", { name: "Play on testnet" })).toBeVisible();
       expect(answer("start").queryByText(/Connect a wallet/)).toBeNull();
     }
   );

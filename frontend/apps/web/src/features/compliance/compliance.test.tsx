@@ -114,10 +114,53 @@ describe("entry gate", () => {
     }
   );
 
-  it.each(["/casino", "/casino/roulette"])("gates %s", (path) => {
+  it.each(["/casino", "/casino/roulette", "/liquidity"])("gates %s", (path) => {
     state.pathname = path;
     renderIn(<AgeTermsGate />);
     expect(screen.getByRole("dialog")).toBeVisible();
+  });
+});
+
+describe("entry gate on the liquidity page", () => {
+  function Probe() {
+    const { withdrawOnly, setWithdrawOnly } = useCompliance();
+    return (
+      <button type="button" onClick={() => setWithdrawOnly(false)}>
+        {withdrawOnly ? "withdraw only" : "open"}
+      </button>
+    );
+  }
+
+  it("lets a provider out with their money without accepting, and asks again to deposit", () => {
+    state.pathname = "/liquidity";
+    renderIn(
+      <>
+        <AgeTermsGate />
+        <Probe />
+      </>
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Withdraw only" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(stored(TERMS_KEY)).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "withdraw only" }));
+    expect(screen.getByRole("dialog", { name: "Before you enter" })).toBeVisible();
+  });
+
+  it("gives the games no way around it", () => {
+    renderIn(<AgeTermsGate />);
+    expect(screen.queryByRole("button", { name: "Withdraw only" })).toBeNull();
+  });
+
+  it("is the only one there: self-exclusion never blocks a withdrawal", () => {
+    store(LIMITS_KEY, { selfExcludedUntil: Date.now() + 60_000 });
+    state.pathname = "/liquidity";
+    renderIn(
+      <SelfExclusionGate>
+        <div data-testid="slip">slip</div>
+      </SelfExclusionGate>
+    );
+    expect(screen.getByTestId("slip")).toBeVisible();
   });
 });
 

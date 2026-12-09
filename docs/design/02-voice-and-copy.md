@@ -141,12 +141,12 @@ Rules:
 
 Copy depends on what the build offers (`getCasinoAccess`):
 
-| State   | When                                                    | What the copy says                                                                                  |
-| ------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Preview | Betting is closed                                       | Betting isn't open yet; launch news is on the official Telegram channel.                            |
-| LP      | Betting is closed on Base mainnet and deposits are open | Pool 1 accepts USDC deposits, mainnet betting is closed, and test play is on the Base Sepolia site. |
-| Testnet | Betting is open on a test chain                         | Bets use test USDC with no value; where to get it.                                                  |
-| Live    | Betting is open on a main chain                         | The launch copy.                                                                                    |
+| State   | When                                                    | What the copy says                                                                                 |
+| ------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Preview | Betting is closed                                       | Betting isn't open yet; launch news is on the official Telegram channel.                           |
+| LP      | Betting is closed on Base mainnet and deposits are open | The house pool takes deposits, betting isn't open yet, and the games can be played on the testnet. |
+| Testnet | Betting is open on a test chain                         | Bets use test USDC with no value; where to get it.                                                 |
+| Live    | Betting is open on a main chain                         | The launch copy.                                                                                   |
 
 The official channels are Telegram (t.me/arbigamefi) and X (@arbi_game_fi), and the support address
 is support@arbigamefi.com; all are read from `config/site.ts`. The site collects no email addresses.

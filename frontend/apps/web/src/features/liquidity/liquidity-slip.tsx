@@ -12,6 +12,7 @@ import { DIVIDER, LINE_BUTTON, LINK, MAIN_BUTTON } from "../../components/styles
 import { FinePrint } from "../../components/fold";
 import { SlipField } from "../../components/slip-field";
 import { PrintedFigure } from "../../components/printed-figure";
+import { useCompliance } from "../compliance";
 import { splitAmount } from "../../lib/amount";
 import { formatTokenAmount } from "../../lib/format";
 import type { DepositBlock } from "./slip-model";
@@ -31,11 +32,20 @@ export function LiquiditySlip({ pool }: { pool: LiquidityPool }) {
     withdraw: null
   });
   const { mode, setMode, busy } = pool;
+  const { withdrawOnly, setWithdrawOnly } = useCompliance();
+  // Past the entry gate only to withdraw: depositing opens the gate again.
+  React.useEffect(() => {
+    if (withdrawOnly) setMode("withdraw");
+  }, [withdrawOnly, setMode]);
+  const choose = (next: SlipMode) => {
+    if (next === "deposit") setWithdrawOnly(false);
+    setMode(next);
+  };
   const move = (event: React.KeyboardEvent) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
     const next = mode === "deposit" ? "withdraw" : "deposit";
-    setMode(next);
+    choose(next);
     tabs.current[next]?.focus();
   };
 
@@ -69,7 +79,7 @@ export function LiquiditySlip({ pool }: { pool: LiquidityPool }) {
             aria-controls="liquidity-panel"
             tabIndex={mode === item ? 0 : -1}
             disabled={busy}
-            onClick={() => setMode(item)}
+            onClick={() => choose(item)}
             className={`min-h-11 rounded-print px-3 font-semibold aria-selected:bg-ink aria-selected:text-paper hover:not-aria-selected:underline ${FOCUS_INSIDE}`}
           >
             {t(item)}

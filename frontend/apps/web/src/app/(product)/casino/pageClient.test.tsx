@@ -137,8 +137,8 @@ describe("casino lobby", () => {
     renderLobby();
 
     const header = screen.getByRole("banner");
-    expect(within(header).getByText(/accepts USDC liquidity deposits on Base/)).toBeVisible();
-    expect(within(header).getByRole("link", { name: "Play on Base Sepolia" })).toHaveAttribute(
+    expect(within(header).getByText(/The house pool takes deposits/)).toBeVisible();
+    expect(within(header).getByRole("link", { name: "Play on testnet" })).toHaveAttribute(
       "href",
       "https://sepolia.arbigamefi.com/casino"
     );

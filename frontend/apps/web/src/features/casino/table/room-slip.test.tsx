@@ -122,6 +122,15 @@ describe("DiceSlip", () => {
     expect(room.placeBet).toHaveBeenCalledTimes(1);
   });
 
+  it("while Base takes only deposits, sends the player to the same game on the testnet", () => {
+    renderSlip(makeRoom({ meta: { slug: "dice" }, poolMaxStake: 0n } as Partial<DiceRoom>), "lp");
+    expect(slip().getByRole("link", { name: "Play on testnet" })).toHaveAttribute(
+      "href",
+      "https://sepolia.arbigamefi.com/casino/dice"
+    );
+    expect(slip().getByRole("button", { name: "Max" })).toBeDisabled();
+  });
+
   it("quotes each win and the total stake for several rounds", () => {
     renderSlip(makeRoom({ rounds: 5 }));
     expect(slip().getByText("Total stake")).toBeDefined();

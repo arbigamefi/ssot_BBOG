@@ -31,12 +31,15 @@ type ComplianceContextValue = {
   termsCurrent: boolean;
   /** Both age confirmed AND current terms accepted — the gate to enter. */
   entryCleared: boolean;
+  /** On the liquidity page without clearance, to withdraw and not to deposit; for this visit only. */
+  withdrawOnly: boolean;
   cookieConsent: CookieConsent | null;
   limits: ResponsibleGamblingLimits;
   isSelfExcluded: boolean;
   selfExcludedUntil?: number;
 
   confirmAgeAndTerms: () => void;
+  setWithdrawOnly: (only: boolean) => void;
   setCookieConsent: (consent: CookieConsent) => void;
   setLimits: (partial: ResponsibleGamblingLimits) => void;
   selfExclude: (durationMs: number) => void;
@@ -79,6 +82,7 @@ export function ComplianceProvider({ children }: { children: React.ReactNode }) 
   const [cookieConsent, setCookieConsentState] = React.useState<CookieConsent | null>(null);
   const [limits, setLimitsState] = React.useState<ResponsibleGamblingLimits>({});
   const [rgDialogOpen, setRgDialogOpen] = React.useState(false);
+  const [withdrawOnly, setWithdrawOnly] = React.useState(false);
 
   // Hydrate from storage once on mount — guards against SSR/client flash.
   React.useEffect(() => {
@@ -95,6 +99,7 @@ export function ComplianceProvider({ children }: { children: React.ReactNode }) 
     writeJSON(KEY_TERMS, record);
     setAgeConfirmed(true);
     setTerms(record);
+    setWithdrawOnly(false);
   }, []);
 
   const setCookieConsent = React.useCallback((consent: CookieConsent) => {
@@ -133,6 +138,8 @@ export function ComplianceProvider({ children }: { children: React.ReactNode }) 
       terms,
       termsCurrent,
       entryCleared,
+      withdrawOnly,
+      setWithdrawOnly,
       cookieConsent,
       limits,
       isSelfExcluded,
@@ -151,6 +158,7 @@ export function ComplianceProvider({ children }: { children: React.ReactNode }) 
       terms,
       termsCurrent,
       entryCleared,
+      withdrawOnly,
       cookieConsent,
       limits,
       isSelfExcluded,

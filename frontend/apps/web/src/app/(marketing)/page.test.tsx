@@ -164,6 +164,7 @@ describe("home page", () => {
   it("says when no bet has settled instead of printing a made-up receipt", () => {
     renderHome();
     expect(screen.getByRole("status")).toHaveTextContent("No bet has settled yet.");
+    expect(screen.queryByText(/wins and losses alike/)).toBeNull();
     expect(screen.queryByRole("article", { name: /Receipt/ })).toBeNull();
     expect(screen.queryByRole("button", { name: "Print another receipt" })).toBeNull();
   });
@@ -192,8 +193,10 @@ describe("home page", () => {
     state.chainId = 8453;
     state.release = release(8453);
     renderHome();
-    expect(screen.getByText(/Mainnet betting is closed/)).toBeVisible();
-    expect(screen.getByRole("link", { name: "Play on Base Sepolia" })).toHaveAttribute(
+    expect(
+      screen.getByText("The house pool takes deposits. Betting isn't open yet.")
+    ).toBeVisible();
+    expect(screen.getByRole("link", { name: "Play on testnet" })).toHaveAttribute(
       "href",
       "https://sepolia.arbigamefi.com/casino"
     );
