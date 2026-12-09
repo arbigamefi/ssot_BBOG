@@ -909,8 +909,8 @@
     },
     "closed": {
       "preview": "下注尚未开放。开放之前，你可以先看每个游戏的规则和赔率。",
-      "lp": "Base 主网池 1 已开放 USDC 流动性入金，主网投注仍关闭。你可以在 Base Sepolia 使用测试 USDC 试玩。",
-      "play": "在 Base Sepolia 试玩"
+      "lp": "庄池已开放存入，下注还没开放。",
+      "play": "在测试网上玩"
     }
   },
   "receipt": {
@@ -2124,7 +2124,7 @@
     },
     "links": {
       "games": "看看游戏",
-      "testnet": "在 Base Sepolia 试玩",
+      "testnet": "在测试网上玩",
       "faucetUsdc": "领取测试 USDC",
       "faucetEth": "领取测试 ETH",
       "status": "查看系统状态",

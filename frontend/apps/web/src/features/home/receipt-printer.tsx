@@ -45,6 +45,7 @@ export function ReceiptPrinter({
     receipts.findIndex((receipt) => receipt.betId === shownId)
   );
   const receipt = receipts[shownIndex];
+  const empty = status === "ready" && !receipt;
 
   const printNext = () => {
     const next = receipts[(shownIndex + 1) % receipts.length];
@@ -71,7 +72,10 @@ export function ReceiptPrinter({
   };
 
   return (
-    <figure aria-labelledby="home-receipt-caption" className="w-full">
+    <figure
+      aria-labelledby={empty ? "home-receipt-empty" : "home-receipt-caption"}
+      className="w-full"
+    >
       <div aria-hidden="true" className="print-slot relative z-10 h-4" />
       <div className="-mt-2 mx-4 overflow-hidden pb-6">
         {receipt ? (
@@ -83,9 +87,20 @@ export function ReceiptPrinter({
             phase={phase}
             onAnimationEnd={onAnimationEnd}
           />
+        ) : empty ? (
+          <div className="print-sheet print-torn px-7 pt-8 pb-10">
+            <b className="text-note font-semibold text-ink">ArbiGameFi</b>
+            <p
+              id="home-receipt-empty"
+              role="status"
+              className="mt-4 text-lede font-semibold text-balance"
+            >
+              {t("empty")}
+            </p>
+          </div>
         ) : (
           <p role="status" className="pt-8 text-note text-on-carbon-muted">
-            {status === "loading" ? t("loading") : status === "error" ? t("error") : t("empty")}
+            {status === "error" ? t("error") : t("loading")}
           </p>
         )}
       </div>
@@ -99,12 +114,14 @@ export function ReceiptPrinter({
             {t("reprint")}
           </button>
         ) : null}
-        <figcaption
-          id="home-receipt-caption"
-          className="min-w-0 flex-[1_1_14em] text-note text-on-carbon-muted"
-        >
-          {caption}
-        </figcaption>
+        {empty ? null : (
+          <figcaption
+            id="home-receipt-caption"
+            className="min-w-0 flex-[1_1_14em] text-note text-on-carbon-muted"
+          >
+            {caption}
+          </figcaption>
+        )}
       </div>
       <p className="sr-only" aria-live="polite">
         {announcement}

@@ -198,7 +198,9 @@ export function QuoteSlip({
             onClick={() => maxStake != null && setStake(maxStake)}
             className={LINE_BUTTON}
           >
-            {maxStake == null ? t("slip.maxUnknown") : t("slip.max", { amount: amount(maxStake) })}
+            {maxStake == null || isBettingClosed(access)
+              ? t("slip.maxUnknown")
+              : t("slip.max", { amount: amount(maxStake) })}
           </button>
         </div>
       </div>
@@ -362,7 +364,7 @@ function MainButton({
     case "telegram":
       return link(t("telegram"), OFFICIAL_CHANNELS.telegram);
     case "playOnSepolia":
-      return link(closed("play"), SEPOLIA_CASINO_URL);
+      return link(closed("play"), `${SEPOLIA_CASINO_URL}/${room.meta.slug}`);
     case "connect":
       return button(t("connect"), requestWalletConnect);
     case "switchNetwork":

@@ -243,7 +243,7 @@
     },
     "links": {
       "games": "Ver os jogos",
-      "testnet": "Jogar na Base Sepolia",
+      "testnet": "Jogar na testnet",
       "faucetUsdc": "Obter USDC de teste",
       "faucetEth": "Obter ETH de teste",
       "status": "Ver o status do sistema",
@@ -1692,8 +1692,8 @@
     },
     "closed": {
       "preview": "As apostas ainda não abriram. Até lá, você pode ler as regras e as chances de cada jogo.",
-      "lp": "O pool 1 aceita depósitos de liquidez em USDC na Base. As apostas na rede principal estão fechadas. Jogue com USDC de teste na Base Sepolia.",
-      "play": "Jogar na Base Sepolia"
+      "lp": "O pool da casa já aceita depósitos. As apostas ainda não abriram.",
+      "play": "Jogar na testnet"
     }
   },
   "receipt": {

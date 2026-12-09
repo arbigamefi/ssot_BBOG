@@ -909,8 +909,8 @@
     },
     "closed": {
       "preview": "Betting isn't open yet. Until it opens, you can read each game's rules and odds.",
-      "lp": "Pool 1 accepts USDC liquidity deposits on Base. Mainnet betting is closed. You can play with test USDC on Base Sepolia.",
-      "play": "Play on Base Sepolia"
+      "lp": "The house pool takes deposits. Betting isn't open yet.",
+      "play": "Play on testnet"
     }
   },
   "receipt": {
@@ -2124,7 +2124,7 @@
     },
     "links": {
       "games": "See the games",
-      "testnet": "Play on Base Sepolia",
+      "testnet": "Play on testnet",
       "faucetUsdc": "Get test USDC",
       "faucetEth": "Get test ETH",
       "status": "Check system status",

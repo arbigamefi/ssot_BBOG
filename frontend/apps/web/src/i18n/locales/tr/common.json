@@ -243,7 +243,7 @@
     },
     "links": {
       "games": "Oyunlara bak",
-      "testnet": "Base Sepolia’da oyna",
+      "testnet": "Testnet'te oyna",
       "faucetUsdc": "Test USDC al",
       "faucetEth": "Test ETH al",
       "status": "Sistem durumuna bak",
@@ -1692,8 +1692,8 @@
     },
     "closed": {
       "preview": "Bahisler henüz açılmadı. Açılana kadar her oyunun kurallarını ve şanslarını okuyabilirsiniz.",
-      "lp": "Base ana ağındaki 1 numaralı havuz USDC likidite yatırımlarını kabul ediyor. Ana ağda bahisler kapalı. Base Sepolia’da test USDC ile oynayabilirsiniz.",
-      "play": "Base Sepolia’da oyna"
+      "lp": "Casino havuzu para yatırmaya açık. Bahisler henüz açılmadı.",
+      "play": "Testnet'te oyna"
     }
   },
   "receipt": {
